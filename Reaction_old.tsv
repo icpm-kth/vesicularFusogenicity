@@ -1,4 +1,4 @@
-!!SBtab	Document='vesicularFusogenicity' TableName='Reaction'					
+!!SBtab	Document='vesicularFusogenicity' TableName='Reaction-old'					
 !ID	!Name	!KineticLaw	!isReversible	!Location	!ReactionFormula	!Comment
 ReactionFlux1	ReactionFlux3	k1f_Ca*Np-k1b*Vdh	TRUE		Np<=>Vdh	
 ReactionFlux2	ReactionFlux4	k2f_Ca*Vdh-k2b*Vph	TRUE		Vdh<=>Vph	

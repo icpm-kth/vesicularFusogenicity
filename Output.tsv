@@ -1,5 +1,5 @@
-!!SBtab	Document='vesicularFusogenicity' TableName='Output'		
-!ID	!Name	!Formula	!Unit
-EPSC	EPSC	ph*Vph+pl*Vpl	1
-RRP	RRP	Vph+Vpl	1
-PvR	PvR	kf*(p4*ph*Vph+p3*pl*Vpl)/Vph+Vpl	1
+!!SBtab	Document='vesicularFusogenicity' TableName='Output'			
+!ID	!Name	!Formula	!Unit	!Comment
+EPSC	EPSC	ph*Vph+pl*Vpl	1	Note: unnormalized expression, has to be normilized to compare with data
+RRP	RRP	Vph+Vpl	1	Note: unnormalized expression, has to be normilized to compare with data
+PvR	PvR	kf*(p4*ph*Vph+p3*pl*Vpl)/Vph+Vpl	1	Note: unnormalized expression, has to be normilized to compare with data
