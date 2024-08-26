@@ -1,0 +1,47 @@
+<?xml version="1.0" ?>
+<VectorField Name="vesicularFusogenicity" Description="model created by an R script «sbtab_to_vfgen.R» (https://github.com/a-kramer/SBtabVFGEN)">
+ <Parameter Name="k1f" Description="independent parameter" DefaultValue="0.15"/>
+ <Parameter Name="k1b" Description="independent parameter" DefaultValue="0.002"/>
+ <Parameter Name="k2f" Description="independent parameter" DefaultValue="0.05"/>
+ <Parameter Name="k2b" Description="independent parameter" DefaultValue="0.05"/>
+ <Parameter Name="k3f" Description="independent parameter" DefaultValue="0.0007"/>
+ <Parameter Name="k4f" Description="independent parameter" DefaultValue="0.001"/>
+ <Parameter Name="k5f" Description="independent parameter" DefaultValue="0.09"/>
+ <Parameter Name="Cag0" Description="independent parameter" DefaultValue="0.1"/>
+ <Parameter Name="Cal0" Description="independent parameter" DefaultValue="0.2"/>
+ <Parameter Name="taug" Description="independent parameter" DefaultValue="0.1"/>
+ <Parameter Name="taul" Description="independent parameter" DefaultValue="0.1"/>
+ <Parameter Name="dCag" Description="independent parameter" DefaultValue="0.5"/>
+ <Parameter Name="dCal" Description="independent parameter" DefaultValue="20"/>
+ <Parameter Name="Kh" Description="independent parameter" DefaultValue="42.5"/>
+ <Parameter Name="c" Description="independent parameter" DefaultValue="4"/>
+ <Parameter Name="p3" Description="independent parameter" DefaultValue="0.1"/>
+ <Parameter Name="p4" Description="independent parameter" DefaultValue="0.9"/>
+ <Parameter Name="Ntot" Description="independent parameter" DefaultValue="8000"/>
+ <Parameter Name="kf" Description="input parameter" DefaultValue="1"/>
+ <Parameter Name="Cag" Description="input parameter" DefaultValue="0.1"/>
+ <Parameter Name="Cal" Description="input parameter" DefaultValue="0.1"/>
+ <Expression Name="pl" Description="defined expression" Formula="kf*p3*Cal^c/(Cal^c+Kh^c)"/>
+ <Expression Name="ph" Description="defined expression" Formula="kf*p4*Cal^c/(Cal^c+Kh^c)"/>
+ <Expression Name="k1f_Ca" Description="defined expression" Formula="k1f*(Cag/Cag0)"/>
+ <Expression Name="k2f_Ca" Description="defined expression" Formula="k2f*(Cag/Cag0)"/>
+ <Expression Name="k5f_Ca" Description="defined expression" Formula="k5f*(Cag/Cag0)"/>
+ <Expression Name="ReactionFlux1" Description="flux" Formula="-1/taug*Cag+Cag0/taug"/>
+ <Expression Name="ReactionFlux2" Description="flux" Formula="-1/taul*Cal+Cal0/taul"/>
+ <Expression Name="ReactionFlux3" Description="flux" Formula="k1f_Ca*Np-k1b*Vdh"/>
+ <Expression Name="ReactionFlux4" Description="flux" Formula="k2f_Ca*Vdh-k2b*Vph"/>
+ <Expression Name="ReactionFlux5" Description="flux" Formula="k4f*Vph"/>
+ <Expression Name="ReactionFlux6" Description="flux" Formula="k5f_Ca*Nu"/>
+ <Expression Name="ReactionFlux7" Description="flux" Formula="k1f_Ca*Np-k1b*Vdl"/>
+ <Expression Name="ReactionFlux8" Description="flux" Formula="k2f_Ca*Vdl-k2b*Vpl"/>
+ <Expression Name="ReactionFlux9" Description="flux" Formula="k3f*Vpl"/>
+ <StateVariable Name="Vdh" Description="compound" DefaultInitialCondition="0" Formula="+ReactionFlux3-ReactionFlux4"/>
+ <StateVariable Name="Vdl" Description="compound" DefaultInitialCondition="0" Formula="+ReactionFlux7-ReactionFlux8"/>
+ <StateVariable Name="Vph" Description="compound" DefaultInitialCondition="0" Formula="+ReactionFlux4-ReactionFlux5"/>
+ <StateVariable Name="Vpl" Description="compound" DefaultInitialCondition="0" Formula="+ReactionFlux8-ReactionFlux9"/>
+ <StateVariable Name="Np" Description="compound" DefaultInitialCondition="0" Formula="-ReactionFlux3+ReactionFlux6-ReactionFlux7"/>
+ <StateVariable Name="Nu" Description="compound" DefaultInitialCondition="Ntot" Formula="+ReactionFlux5-ReactionFlux6+ReactionFlux9"/>
+ <Function Name="EPSC" Description="output" Formula="ph*Vph+pl*Vpl"/>
+ <Function Name="RRP" Description="output" Formula="Vph+Vpl"/>
+ <Function Name="PvR" Description="output" Formula="kf*(p4*ph*Vph+p3*pl*Vpl)/Vph+Vpl"/>
+</VectorField>

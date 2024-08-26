@@ -101,7 +101,7 @@ vesicularFusogenicity_jac<-function(t, state, parameters)
 	ReactionFlux9 <- k3f*Vpl
 	jac_ <- matrix(NA,6,6)
 # column 1
-	jac_[1,1] <- (-(Cag*k2f)/Cag0)-k1b
+	jac_[1,1] <- -((Cag*k2f)/Cag0)-k1b
 	jac_[2,1] <- 0
 	jac_[3,1] <- (Cag*k2f)/Cag0
 	jac_[4,1] <- 0
@@ -109,7 +109,7 @@ vesicularFusogenicity_jac<-function(t, state, parameters)
 	jac_[6,1] <- 0
 # column 2
 	jac_[1,2] <- 0
-	jac_[2,2] <- (-(Cag*k2f)/Cag0)-k1b
+	jac_[2,2] <- -((Cag*k2f)/Cag0)-k1b
 	jac_[3,2] <- 0
 	jac_[4,2] <- (Cag*k2f)/Cag0
 	jac_[5,2] <- k1b
@@ -117,7 +117,7 @@ vesicularFusogenicity_jac<-function(t, state, parameters)
 # column 3
 	jac_[1,3] <- k2b
 	jac_[2,3] <- 0
-	jac_[3,3] <- (-k4f)-k2b
+	jac_[3,3] <- -k4f-k2b
 	jac_[4,3] <- 0
 	jac_[5,3] <- 0
 	jac_[6,3] <- k4f
@@ -125,7 +125,7 @@ vesicularFusogenicity_jac<-function(t, state, parameters)
 	jac_[1,4] <- 0
 	jac_[2,4] <- k2b
 	jac_[3,4] <- 0
-	jac_[4,4] <- (-k3f)-k2b
+	jac_[4,4] <- -k3f-k2b
 	jac_[5,4] <- 0
 	jac_[6,4] <- k3f
 # column 5
@@ -133,7 +133,7 @@ vesicularFusogenicity_jac<-function(t, state, parameters)
 	jac_[2,5] <- (Cag*k1f)/Cag0
 	jac_[3,5] <- 0
 	jac_[4,5] <- 0
-	jac_[5,5] <- -(2*Cag*k1f)/Cag0
+	jac_[5,5] <- -((2*Cag*k1f)/Cag0)
 	jac_[6,5] <- 0
 # column 6
 	jac_[1,6] <- 0
@@ -141,7 +141,7 @@ vesicularFusogenicity_jac<-function(t, state, parameters)
 	jac_[3,6] <- 0
 	jac_[4,6] <- 0
 	jac_[5,6] <- (Cag*k5f)/Cag0
-	jac_[6,6] <- -(Cag*k5f)/Cag0
+	jac_[6,6] <- -((Cag*k5f)/Cag0)
 	rownames(jac_) <- c("Vdh", "Vdl", "Vph", "Vpl", "Np", "Nu")
 	colnames(jac_) <- c("Vdh", "Vdl", "Vph", "Vpl", "Np", "Nu")
 	return(jac_)
@@ -196,7 +196,7 @@ vesicularFusogenicity_jacp<-function(t, state, parameters)
 	jacp_[2,1] <- (Cag*Np)/Cag0
 	jacp_[3,1] <- 0
 	jacp_[4,1] <- 0
-	jacp_[5,1] <- -(2*Cag*Np)/Cag0
+	jacp_[5,1] <- -((2*Cag*Np)/Cag0)
 	jacp_[6,1] <- 0
 # column 2
 	jacp_[1,2] <- -Vdh
@@ -206,8 +206,8 @@ vesicularFusogenicity_jacp<-function(t, state, parameters)
 	jacp_[5,2] <- Vdl+Vdh
 	jacp_[6,2] <- 0
 # column 3
-	jacp_[1,3] <- -(Cag*Vdh)/Cag0
-	jacp_[2,3] <- -(Cag*Vdl)/Cag0
+	jacp_[1,3] <- -((Cag*Vdh)/Cag0)
+	jacp_[2,3] <- -((Cag*Vdl)/Cag0)
 	jacp_[3,3] <- (Cag*Vdh)/Cag0
 	jacp_[4,3] <- (Cag*Vdl)/Cag0
 	jacp_[5,3] <- 0
@@ -239,12 +239,12 @@ vesicularFusogenicity_jacp<-function(t, state, parameters)
 	jacp_[3,7] <- 0
 	jacp_[4,7] <- 0
 	jacp_[5,7] <- (Cag*Nu)/Cag0
-	jacp_[6,7] <- -(Cag*Nu)/Cag0
+	jacp_[6,7] <- -((Cag*Nu)/Cag0)
 # column 8
 	jacp_[1,8] <- (Cag*Vdh*k2f)/Cag0^2-(Cag*Np*k1f)/Cag0^2
 	jacp_[2,8] <- (Cag*Vdl*k2f)/Cag0^2-(Cag*Np*k1f)/Cag0^2
-	jacp_[3,8] <- -(Cag*Vdh*k2f)/Cag0^2
-	jacp_[4,8] <- -(Cag*Vdl*k2f)/Cag0^2
+	jacp_[3,8] <- -((Cag*Vdh*k2f)/Cag0^2)
+	jacp_[4,8] <- -((Cag*Vdl*k2f)/Cag0^2)
 	jacp_[5,8] <- (2*Cag*Np*k1f)/Cag0^2-(Cag*Nu*k5f)/Cag0^2
 	jacp_[6,8] <- (Cag*Nu*k5f)/Cag0^2
 # column 9
@@ -330,7 +330,7 @@ vesicularFusogenicity_jacp<-function(t, state, parameters)
 	jacp_[3,20] <- (Vdh*k2f)/Cag0
 	jacp_[4,20] <- (Vdl*k2f)/Cag0
 	jacp_[5,20] <- (Nu*k5f)/Cag0-(2*Np*k1f)/Cag0
-	jacp_[6,20] <- -(Nu*k5f)/Cag0
+	jacp_[6,20] <- -((Nu*k5f)/Cag0)
 # column 21
 	jacp_[1,21] <- 0
 	jacp_[2,21] <- 0
@@ -447,13 +447,13 @@ vesicularFusogenicity_funcJac<-function(t, state, parameters)
 	fjac_[2,2] <- 0
 	fjac_[3,2] <- 0
 # column 3
-	fjac_[1,3] <- (pow(Cal,c)*kf*p4)/(pow(Kh,c)+pow(Cal,c))
+	fjac_[1,3] <- (kf*p4)/2
 	fjac_[2,3] <- 1
-	fjac_[3,3] <- (pow(Cal,c)*kf^2*p4^2)/((pow(Kh,c)+pow(Cal,c))*Vph)-(kf*((pow(Cal,c)*Vph*kf*p4^2)/(pow(Kh,c)+pow(Cal,c))+(pow(Cal,c)*Vpl*kf*p3^2)/(pow(Kh,c)+pow(Cal,c))))/Vph^2
+	fjac_[3,3] <- (kf^2*p4^2)/(2*Vph)-(kf*((Vph*kf*p4^2)/2+(Vpl*kf*p3^2)/2))/Vph^2
 # column 4
-	fjac_[1,4] <- (pow(Cal,c)*kf*p3)/(pow(Kh,c)+pow(Cal,c))
+	fjac_[1,4] <- (kf*p3)/2
 	fjac_[2,4] <- 1
-	fjac_[3,4] <- (pow(Cal,c)*kf^2*p3^2)/((pow(Kh,c)+pow(Cal,c))*Vph)+1
+	fjac_[3,4] <- (kf^2*p3^2)/(2*Vph)+1
 # column 5
 	fjac_[1,5] <- 0
 	fjac_[2,5] <- 0
@@ -564,37 +564,37 @@ vesicularFusogenicity_funcJacp<-function(t, state, parameters)
 	fjacp_[2,13] <- 0
 	fjacp_[3,13] <- 0
 # column 14
-	fjacp_[1,14] <- (-(pow(Cal,c)*'diff(pow(Kh,c),Kh,1)*Vph*kf*p4)/(pow(Kh,c)+pow(Cal,c))^2)-(pow(Cal,c)*'diff(pow(Kh,c),Kh,1)*Vpl*kf*p3)/(pow(Kh,c)+pow(Cal,c))^2
+	fjacp_[1,14] <- 0
 	fjacp_[2,14] <- 0
-	fjacp_[3,14] <- (kf*((-(pow(Cal,c)*'diff(pow(Kh,c),Kh,1)*Vph*kf*p4^2)/(pow(Kh,c)+pow(Cal,c))^2)-(pow(Cal,c)*'diff(pow(Kh,c),Kh,1)*Vpl*kf*p3^2)/(pow(Kh,c)+pow(Cal,c))^2))/Vph
+	fjacp_[3,14] <- 0
 # column 15
-	fjacp_[1,15] <- (-(pow(Cal,c)*('diff(pow(Kh,c),c,1)+'diff(pow(Cal,c),c,1))*Vph*kf*p4)/(pow(Kh,c)+pow(Cal,c))^2)+('diff(pow(Cal,c),c,1)*Vph*kf*p4)/(pow(Kh,c)+pow(Cal,c))-(pow(Cal,c)*('diff(pow(Kh,c),c,1)+'diff(pow(Cal,c),c,1))*Vpl*kf*p3)/(pow(Kh,c)+pow(Cal,c))^2+('diff(pow(Cal,c),c,1)*Vpl*kf*p3)/(pow(Kh,c)+pow(Cal,c))
+	fjacp_[1,15] <- 0
 	fjacp_[2,15] <- 0
-	fjacp_[3,15] <- (kf*((-(pow(Cal,c)*('diff(pow(Kh,c),c,1)+'diff(pow(Cal,c),c,1))*Vph*kf*p4^2)/(pow(Kh,c)+pow(Cal,c))^2)+('diff(pow(Cal,c),c,1)*Vph*kf*p4^2)/(pow(Kh,c)+pow(Cal,c))-(pow(Cal,c)*('diff(pow(Kh,c),c,1)+'diff(pow(Cal,c),c,1))*Vpl*kf*p3^2)/(pow(Kh,c)+pow(Cal,c))^2+('diff(pow(Cal,c),c,1)*Vpl*kf*p3^2)/(pow(Kh,c)+pow(Cal,c))))/Vph
+	fjacp_[3,15] <- 0
 # column 16
-	fjacp_[1,16] <- (pow(Cal,c)*Vpl*kf)/(pow(Kh,c)+pow(Cal,c))
+	fjacp_[1,16] <- (Vpl*kf)/2
 	fjacp_[2,16] <- 0
-	fjacp_[3,16] <- (2*pow(Cal,c)*Vpl*kf^2*p3)/((pow(Kh,c)+pow(Cal,c))*Vph)
+	fjacp_[3,16] <- (Vpl*kf^2*p3)/Vph
 # column 17
-	fjacp_[1,17] <- (pow(Cal,c)*Vph*kf)/(pow(Kh,c)+pow(Cal,c))
+	fjacp_[1,17] <- (Vph*kf)/2
 	fjacp_[2,17] <- 0
-	fjacp_[3,17] <- (2*pow(Cal,c)*kf^2*p4)/(pow(Kh,c)+pow(Cal,c))
+	fjacp_[3,17] <- kf^2*p4
 # column 18
 	fjacp_[1,18] <- 0
 	fjacp_[2,18] <- 0
 	fjacp_[3,18] <- 0
 # column 19
-	fjacp_[1,19] <- (pow(Cal,c)*Vph*p4)/(pow(Kh,c)+pow(Cal,c))+(pow(Cal,c)*Vpl*p3)/(pow(Kh,c)+pow(Cal,c))
+	fjacp_[1,19] <- (Vph*p4)/2+(Vpl*p3)/2
 	fjacp_[2,19] <- 0
-	fjacp_[3,19] <- ((pow(Cal,c)*Vph*kf*p4^2)/(pow(Kh,c)+pow(Cal,c))+(pow(Cal,c)*Vpl*kf*p3^2)/(pow(Kh,c)+pow(Cal,c)))/Vph+(kf*((pow(Cal,c)*Vph*p4^2)/(pow(Kh,c)+pow(Cal,c))+(pow(Cal,c)*Vpl*p3^2)/(pow(Kh,c)+pow(Cal,c))))/Vph
+	fjacp_[3,19] <- ((Vph*kf*p4^2)/2+(Vpl*kf*p3^2)/2)/Vph+(kf*((Vph*p4^2)/2+(Vpl*p3^2)/2))/Vph
 # column 20
 	fjacp_[1,20] <- 0
 	fjacp_[2,20] <- 0
 	fjacp_[3,20] <- 0
 # column 21
-	fjacp_[1,21] <- ('diff(pow(Cal,c),Cal,1)*Vph*kf*p4)/(pow(Kh,c)+pow(Cal,c))-(pow(Cal,c)*'diff(pow(Cal,c),Cal,1)*Vph*kf*p4)/(pow(Kh,c)+pow(Cal,c))^2+('diff(pow(Cal,c),Cal,1)*Vpl*kf*p3)/(pow(Kh,c)+pow(Cal,c))-(pow(Cal,c)*'diff(pow(Cal,c),Cal,1)*Vpl*kf*p3)/(pow(Kh,c)+pow(Cal,c))^2
+	fjacp_[1,21] <- 0
 	fjacp_[2,21] <- 0
-	fjacp_[3,21] <- (kf*(('diff(pow(Cal,c),Cal,1)*Vph*kf*p4^2)/(pow(Kh,c)+pow(Cal,c))-(pow(Cal,c)*'diff(pow(Cal,c),Cal,1)*Vph*kf*p4^2)/(pow(Kh,c)+pow(Cal,c))^2+('diff(pow(Cal,c),Cal,1)*Vpl*kf*p3^2)/(pow(Kh,c)+pow(Cal,c))-(pow(Cal,c)*'diff(pow(Cal,c),Cal,1)*Vpl*kf*p3^2)/(pow(Kh,c)+pow(Cal,c))^2))/Vph
+	fjacp_[3,21] <- 0
 	rownames(fjacp_) <- c("EPSC", "RRP", "PvR")
 	colnames(fjacp_) <- c("k1f", "k1b", "k2f", "k2b", "k3f", "k4f", "k5f", "Cag0", "Cal0", "taug", "taul", "dCag", "dCal", "Kh", "c", "p3", "p4", "Ntot", "kf", "Cag", "Cal")
 	return(fjacp_)
@@ -622,8 +622,8 @@ vesicularFusogenicity_default<-function(t=0.0)
 	parameters[17] <- 0.9
 	parameters[18] <- 8000
 	parameters[19] <- 1
-	parameters[20] <- 1
-	parameters[21] <- 1
+	parameters[20] <- 0.1
+	parameters[21] <- 0.1
 	names(parameters) <- c("k1f", "k1b", "k2f", "k2b", "k3f", "k4f", "k5f", "Cag0", "Cal0", "taug", "taul", "dCag", "dCal", "Kh", "c", "p3", "p4", "Ntot", "kf", "Cag", "Cal")
 	return(parameters);
 }
