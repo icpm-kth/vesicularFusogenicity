@@ -1,0 +1,8 @@
+!!SBtab	Document='vesicularFusogenicity' TableName='Compound'				
+!ID	!Name	!InitialValue	!Unit	!Location	!Comment
+Vdh	Vdh	0	1	presynaptic spine	
+Vdl	Vdl	0	1	presynaptic spine	
+Vph	Vph	0	1	presynaptic spine	
+Vpl	Vpl	0	1	presynaptic spine	
+Np	Np	0	1	presynaptic spine	Nprimed (earlier Nfree)
+Nu	Nu	Ntot	1	presynaptic spine	Nunprimed

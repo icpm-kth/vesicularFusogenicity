@@ -1,0 +1,3 @@
+!!SBtab	Document='vesicularFusogenicity' TableName='Transformation'				
+!ID	>Cag	>Cal	>Vph	>Vpl	>Nu
+AP	Cag+dCag	Cal+dCal	Vph-ph*Vph	Vpl-pl*Vpl	Nu+ph*Vph+pl*Vpl

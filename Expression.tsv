@@ -1,0 +1,7 @@
+!!SBtab	Document='vesicularFusogenicity' TableName='Expression'		
+!ID	!Name	!Formula	!Unit
+pl	pl	kf*p3*Cal^c/(Cal^c+Kh^c)	1/s
+ph	ph	kf*p4*Cal^c/(Cal^c+Kh^c)	1/s
+k1f_Ca	k1f_Ca	k1f*(Cag/Cag0)	1/s
+k2f_Ca	k2f_Ca	k2f*(Cag/Cag0)	1/s
+k5f_Ca	k5f_Ca	k5f*(Cag/Cag0)	1/s
