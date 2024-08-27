@@ -1,665 +1,743 @@
-# require("deSolve")
+#include <stdlib.h>
+#include <math.h>
+#include <gsl/gsl_errno.h>
+#include <gsl/gsl_odeiv2.h>
+#include <gsl/gsl_math.h>
 
-# ode vector field: y'=f(t,y;p)
-vesicularFusogenicity_vf <- function(t, state, parameters)
+/* The error code indicates how to pre-allocate memory
+ * for output values such as `f_`. The _vf function returns
+ * the number of state variables, if any of the args are `NULL`.
+ * evaluation errors can be indicated by negative return values.
+ * GSL_SUCCESS (0) is returned when no error occurred.
+ */
+
+/* ode vector field: y'=f(t,y;p) */
+int vesicularFusogenicity_vf(double t, const double y_[], double f_[], void *par)
 {
-	k1f <- parameters[1]
-	k1b <- parameters[2]
-	k2f <- parameters[3]
-	k2b <- parameters[4]
-	k3f <- parameters[5]
-	k4f <- parameters[6]
-	k5f <- parameters[7]
-	Cag0 <- parameters[8]
-	Cal0 <- parameters[9]
-	taug <- parameters[10]
-	taul <- parameters[11]
-	dCag <- parameters[12]
-	dCal <- parameters[13]
-	Kh <- parameters[14]
-	c <- parameters[15]
-	p3 <- parameters[16]
-	p4 <- parameters[17]
-	Ntot <- parameters[18]
-	kf <- parameters[19]
-	Cag <- parameters[20]
-	Cal <- parameters[21]
-	Vdh <- state[1]
-	Vdl <- state[2]
-	Vph <- state[3]
-	Vpl <- state[4]
-	Np <- state[5]
-	Nu <- state[6]
-	pl <- kf*p3*Cal^c/(Cal^c+Kh^c)
-	ph <- kf*p4*Cal^c/(Cal^c+Kh^c)
-	k1f_Ca <- k1f*(Cag/Cag0)
-	k2f_Ca <- k2f*(Cag/Cag0)
-	k5f_Ca <- k5f*(Cag/Cag0)
-	ReactionFlux1 <- -1/taug*Cag+Cag0/taug
-	ReactionFlux2 <- -1/taul*Cal+Cal0/taul
-	ReactionFlux3 <- k1f_Ca*Np-k1b*Vdh
-	ReactionFlux4 <- k2f_Ca*Vdh-k2b*Vph
-	ReactionFlux5 <- k4f*Vph
-	ReactionFlux6 <- k5f_Ca*Nu
-	ReactionFlux7 <- k1f_Ca*Np-k1b*Vdl
-	ReactionFlux8 <- k2f_Ca*Vdl-k2b*Vpl
-	ReactionFlux9 <- k3f*Vpl
-	f_<-vector(mode='numeric',len=6)
-	f_[1] <- +ReactionFlux3-ReactionFlux4
-	f_[2] <- +ReactionFlux7-ReactionFlux8
-	f_[3] <- +ReactionFlux4-ReactionFlux5
-	f_[4] <- +ReactionFlux8-ReactionFlux9
-	f_[5] <- -ReactionFlux3+ReactionFlux6-ReactionFlux7
-	f_[6] <- +ReactionFlux5-ReactionFlux6+ReactionFlux9
-	names(f_) <- c("Vdh", "Vdl", "Vph", "Vpl", "Np", "Nu")
-## for some weird reason deSolve wants this to be a list:
-	return(list(f_))
+	double *p_=par;
+	if (!y_ || !f_) return 8;
+	double k1f=p_[0];
+	double k1b=p_[1];
+	double k2f=p_[2];
+	double k2b=p_[3];
+	double k3f=p_[4];
+	double k4f=p_[5];
+	double k5f=p_[6];
+	double taug=p_[7];
+	double taul=p_[8];
+	double dCag=p_[9];
+	double dCal=p_[10];
+	double Kh=p_[11];
+	double c=p_[12];
+	double p3=p_[13];
+	double p4=p_[14];
+	double Ntot=p_[15];
+	double kf=p_[16];
+	double Cag0=p_[17];
+	double Cal0=p_[18];
+	double Cag=y_[0];
+	double Cal=y_[1];
+	double Vdh=y_[2];
+	double Vdl=y_[3];
+	double Vph=y_[4];
+	double Vpl=y_[5];
+	double Np=y_[6];
+	double Nu=y_[7];
+	double pl=kf*p3*pow(Cal,c)/(pow(Cal,c)+pow(Kh,c));
+	double ph=kf*p4*pow(Cal,c)/(pow(Cal,c)+pow(Kh,c));
+	double k1f_Ca=k1f*(Cag/Cag0);
+	double k2f_Ca=k2f*(Cag/Cag0);
+	double k5f_Ca=k5f*(Cag/Cag0);
+	double ReactionFlux1=-1/taug*Cag+Cag0/taug;
+	double ReactionFlux2=-1/taul*Cal+Cal0/taul;
+	double ReactionFlux3=k1f_Ca*Np-k1b*Vdh;
+	double ReactionFlux4=k2f_Ca*Vdh-k2b*Vph;
+	double ReactionFlux5=k4f*Vph;
+	double ReactionFlux6=k5f_Ca*Nu;
+	double ReactionFlux7=k1f_Ca*Np-k1b*Vdl;
+	double ReactionFlux8=k2f_Ca*Vdl-k2b*Vpl;
+	double ReactionFlux9=k3f*Vpl;
+	f_[0] = -ReactionFlux1;
+	f_[1] = -ReactionFlux2;
+	f_[2] = +ReactionFlux3-ReactionFlux4;
+	f_[3] = +ReactionFlux7-ReactionFlux8;
+	f_[4] = +ReactionFlux4-ReactionFlux5;
+	f_[5] = +ReactionFlux8-ReactionFlux9;
+	f_[6] = -ReactionFlux3+ReactionFlux6-ReactionFlux7;
+	f_[7] = +ReactionFlux5-ReactionFlux6+ReactionFlux9;
+	return GSL_SUCCESS;
 }
-# ode Jacobian df(t,y;p)/dy
-vesicularFusogenicity_jac<-function(t, state, parameters)
+/* Scheduled Event function,
+   EventLabel specifies which of the possible transformations to apply,
+   dose can specify a scalar intensity for this transformation. */
+int vesicularFusogenicity_event(double t, double y_[], void *par, int EventLabel, double dose)
 {
-	k1f <- parameters[1]
-	k1b <- parameters[2]
-	k2f <- parameters[3]
-	k2b <- parameters[4]
-	k3f <- parameters[5]
-	k4f <- parameters[6]
-	k5f <- parameters[7]
-	Cag0 <- parameters[8]
-	Cal0 <- parameters[9]
-	taug <- parameters[10]
-	taul <- parameters[11]
-	dCag <- parameters[12]
-	dCal <- parameters[13]
-	Kh <- parameters[14]
-	c <- parameters[15]
-	p3 <- parameters[16]
-	p4 <- parameters[17]
-	Ntot <- parameters[18]
-	kf <- parameters[19]
-	Cag <- parameters[20]
-	Cal <- parameters[21]
-	Vdh <- state[1]
-	Vdl <- state[2]
-	Vph <- state[3]
-	Vpl <- state[4]
-	Np <- state[5]
-	Nu <- state[6]
-	pl <- kf*p3*Cal^c/(Cal^c+Kh^c)
-	ph <- kf*p4*Cal^c/(Cal^c+Kh^c)
-	k1f_Ca <- k1f*(Cag/Cag0)
-	k2f_Ca <- k2f*(Cag/Cag0)
-	k5f_Ca <- k5f*(Cag/Cag0)
-	ReactionFlux1 <- -1/taug*Cag+Cag0/taug
-	ReactionFlux2 <- -1/taul*Cal+Cal0/taul
-	ReactionFlux3 <- k1f_Ca*Np-k1b*Vdh
-	ReactionFlux4 <- k2f_Ca*Vdh-k2b*Vph
-	ReactionFlux5 <- k4f*Vph
-	ReactionFlux6 <- k5f_Ca*Nu
-	ReactionFlux7 <- k1f_Ca*Np-k1b*Vdl
-	ReactionFlux8 <- k2f_Ca*Vdl-k2b*Vpl
-	ReactionFlux9 <- k3f*Vpl
-	jac_ <- matrix(NA,6,6)
-# column 1
-	jac_[1,1] <- -((Cag*k2f)/Cag0)-k1b
-	jac_[2,1] <- 0
-	jac_[3,1] <- (Cag*k2f)/Cag0
-	jac_[4,1] <- 0
-	jac_[5,1] <- k1b
-	jac_[6,1] <- 0
-# column 2
-	jac_[1,2] <- 0
-	jac_[2,2] <- -((Cag*k2f)/Cag0)-k1b
-	jac_[3,2] <- 0
-	jac_[4,2] <- (Cag*k2f)/Cag0
-	jac_[5,2] <- k1b
-	jac_[6,2] <- 0
-# column 3
-	jac_[1,3] <- k2b
-	jac_[2,3] <- 0
-	jac_[3,3] <- -k4f-k2b
-	jac_[4,3] <- 0
-	jac_[5,3] <- 0
-	jac_[6,3] <- k4f
-# column 4
-	jac_[1,4] <- 0
-	jac_[2,4] <- k2b
-	jac_[3,4] <- 0
-	jac_[4,4] <- -k3f-k2b
-	jac_[5,4] <- 0
-	jac_[6,4] <- k3f
-# column 5
-	jac_[1,5] <- (Cag*k1f)/Cag0
-	jac_[2,5] <- (Cag*k1f)/Cag0
-	jac_[3,5] <- 0
-	jac_[4,5] <- 0
-	jac_[5,5] <- -((2*Cag*k1f)/Cag0)
-	jac_[6,5] <- 0
-# column 6
-	jac_[1,6] <- 0
-	jac_[2,6] <- 0
-	jac_[3,6] <- 0
-	jac_[4,6] <- 0
-	jac_[5,6] <- (Cag*k5f)/Cag0
-	jac_[6,6] <- -((Cag*k5f)/Cag0)
-	rownames(jac_) <- c("Vdh", "Vdl", "Vph", "Vpl", "Np", "Nu")
-	colnames(jac_) <- c("Vdh", "Vdl", "Vph", "Vpl", "Np", "Nu")
-	return(jac_)
+	double *p_=par;
+	if (!y_ || !par || EventLabel<0) return 1;
+	enum eventLabel { AP, numEvents }; /* event name indexes */
+	enum stateVariable { var_Cag,var_Cal,var_Vdh,var_Vdl,var_Vph,var_Vpl,var_Np,var_Nu, numStateVar }; /* state variable indexes  */
+	enum param { par_k1f,par_k1b,par_k2f,par_k2b,par_k3f,par_k4f,par_k5f,par_taug,par_taul,par_dCag,par_dCal,par_Kh,par_c,par_p3,par_p4,par_Ntot,par_kf,par_Cag0,par_Cal0, numParam }; /* parameter indexes  */
+	double k1f=p_[0];
+	double k1b=p_[1];
+	double k2f=p_[2];
+	double k2b=p_[3];
+	double k3f=p_[4];
+	double k4f=p_[5];
+	double k5f=p_[6];
+	double taug=p_[7];
+	double taul=p_[8];
+	double dCag=p_[9];
+	double dCal=p_[10];
+	double Kh=p_[11];
+	double c=p_[12];
+	double p3=p_[13];
+	double p4=p_[14];
+	double Ntot=p_[15];
+	double kf=p_[16];
+	double Cag0=p_[17];
+	double Cal0=p_[18];
+	double Cag=y_[0];
+	double Cal=y_[1];
+	double Vdh=y_[2];
+	double Vdl=y_[3];
+	double Vph=y_[4];
+	double Vpl=y_[5];
+	double Np=y_[6];
+	double Nu=y_[7];
+	double pl=kf*p3*pow(Cal,c)/(pow(Cal,c)+pow(Kh,c));
+	double ph=kf*p4*pow(Cal,c)/(pow(Cal,c)+pow(Kh,c));
+	double k1f_Ca=k1f*(Cag/Cag0);
+	double k2f_Ca=k2f*(Cag/Cag0);
+	double k5f_Ca=k5f*(Cag/Cag0);
+	double ReactionFlux1=-1/taug*Cag+Cag0/taug;
+	double ReactionFlux2=-1/taul*Cal+Cal0/taul;
+	double ReactionFlux3=k1f_Ca*Np-k1b*Vdh;
+	double ReactionFlux4=k2f_Ca*Vdh-k2b*Vph;
+	double ReactionFlux5=k4f*Vph;
+	double ReactionFlux6=k5f_Ca*Nu;
+	double ReactionFlux7=k1f_Ca*Np-k1b*Vdl;
+	double ReactionFlux8=k2f_Ca*Vdl-k2b*Vpl;
+	double ReactionFlux9=k3f*Vpl;
+	switch(EventLabel){
+	case AP:
+		y_[var_Cag] = Cag+dCag; /* state variable transformation */
+		y_[var_Cal] = Cal+dCal; /* state variable transformation */
+		y_[var_Vph] = Vph-ph*Vph; /* state variable transformation */
+		y_[var_Vpl] = Vpl-pl*Vpl; /* state variable transformation */
+		y_[var_Nu] = Nu+ph*Vph+pl*Vpl; /* state variable transformation */
+	break;
+	}
+	return GSL_SUCCESS;
 }
-# ode parameter Jacobian df(t,y;p)/dp
-vesicularFusogenicity_jacp<-function(t, state, parameters)
+
+/* ode Jacobian df(t,y;p)/dy */
+int vesicularFusogenicity_jac(double t, const double y_[], double *jac_, double *dfdt_, void *par)
 {
-	k1f <- parameters[1]
-	k1b <- parameters[2]
-	k2f <- parameters[3]
-	k2b <- parameters[4]
-	k3f <- parameters[5]
-	k4f <- parameters[6]
-	k5f <- parameters[7]
-	Cag0 <- parameters[8]
-	Cal0 <- parameters[9]
-	taug <- parameters[10]
-	taul <- parameters[11]
-	dCag <- parameters[12]
-	dCal <- parameters[13]
-	Kh <- parameters[14]
-	c <- parameters[15]
-	p3 <- parameters[16]
-	p4 <- parameters[17]
-	Ntot <- parameters[18]
-	kf <- parameters[19]
-	Cag <- parameters[20]
-	Cal <- parameters[21]
-	Vdh <- state[1]
-	Vdl <- state[2]
-	Vph <- state[3]
-	Vpl <- state[4]
-	Np <- state[5]
-	Nu <- state[6]
-	pl<-kf*p3*Cal^c/(Cal^c+Kh^c)
-	ph<-kf*p4*Cal^c/(Cal^c+Kh^c)
-	k1f_Ca<-k1f*(Cag/Cag0)
-	k2f_Ca<-k2f*(Cag/Cag0)
-	k5f_Ca<-k5f*(Cag/Cag0)
-	ReactionFlux1<--1/taug*Cag+Cag0/taug
-	ReactionFlux2<--1/taul*Cal+Cal0/taul
-	ReactionFlux3<-k1f_Ca*Np-k1b*Vdh
-	ReactionFlux4<-k2f_Ca*Vdh-k2b*Vph
-	ReactionFlux5<-k4f*Vph
-	ReactionFlux6<-k5f_Ca*Nu
-	ReactionFlux7<-k1f_Ca*Np-k1b*Vdl
-	ReactionFlux8<-k2f_Ca*Vdl-k2b*Vpl
-	ReactionFlux9<-k3f*Vpl
-	jacp_ <- matrix(NA,6,21)
-# column 1
-	jacp_[1,1] <- (Cag*Np)/Cag0
-	jacp_[2,1] <- (Cag*Np)/Cag0
-	jacp_[3,1] <- 0
-	jacp_[4,1] <- 0
-	jacp_[5,1] <- -((2*Cag*Np)/Cag0)
-	jacp_[6,1] <- 0
-# column 2
-	jacp_[1,2] <- -Vdh
-	jacp_[2,2] <- -Vdl
-	jacp_[3,2] <- 0
-	jacp_[4,2] <- 0
-	jacp_[5,2] <- Vdl+Vdh
-	jacp_[6,2] <- 0
-# column 3
-	jacp_[1,3] <- -((Cag*Vdh)/Cag0)
-	jacp_[2,3] <- -((Cag*Vdl)/Cag0)
-	jacp_[3,3] <- (Cag*Vdh)/Cag0
-	jacp_[4,3] <- (Cag*Vdl)/Cag0
-	jacp_[5,3] <- 0
-	jacp_[6,3] <- 0
-# column 4
-	jacp_[1,4] <- Vph
-	jacp_[2,4] <- Vpl
-	jacp_[3,4] <- -Vph
-	jacp_[4,4] <- -Vpl
-	jacp_[5,4] <- 0
-	jacp_[6,4] <- 0
-# column 5
-	jacp_[1,5] <- 0
-	jacp_[2,5] <- 0
-	jacp_[3,5] <- 0
-	jacp_[4,5] <- -Vpl
-	jacp_[5,5] <- 0
-	jacp_[6,5] <- Vpl
-# column 6
-	jacp_[1,6] <- 0
-	jacp_[2,6] <- 0
-	jacp_[3,6] <- -Vph
-	jacp_[4,6] <- 0
-	jacp_[5,6] <- 0
-	jacp_[6,6] <- Vph
-# column 7
-	jacp_[1,7] <- 0
-	jacp_[2,7] <- 0
-	jacp_[3,7] <- 0
-	jacp_[4,7] <- 0
-	jacp_[5,7] <- (Cag*Nu)/Cag0
-	jacp_[6,7] <- -((Cag*Nu)/Cag0)
-# column 8
-	jacp_[1,8] <- (Cag*Vdh*k2f)/Cag0^2-(Cag*Np*k1f)/Cag0^2
-	jacp_[2,8] <- (Cag*Vdl*k2f)/Cag0^2-(Cag*Np*k1f)/Cag0^2
-	jacp_[3,8] <- -((Cag*Vdh*k2f)/Cag0^2)
-	jacp_[4,8] <- -((Cag*Vdl*k2f)/Cag0^2)
-	jacp_[5,8] <- (2*Cag*Np*k1f)/Cag0^2-(Cag*Nu*k5f)/Cag0^2
-	jacp_[6,8] <- (Cag*Nu*k5f)/Cag0^2
-# column 9
-	jacp_[1,9] <- 0
-	jacp_[2,9] <- 0
-	jacp_[3,9] <- 0
-	jacp_[4,9] <- 0
-	jacp_[5,9] <- 0
-	jacp_[6,9] <- 0
-# column 10
-	jacp_[1,10] <- 0
-	jacp_[2,10] <- 0
-	jacp_[3,10] <- 0
-	jacp_[4,10] <- 0
-	jacp_[5,10] <- 0
-	jacp_[6,10] <- 0
-# column 11
-	jacp_[1,11] <- 0
-	jacp_[2,11] <- 0
-	jacp_[3,11] <- 0
-	jacp_[4,11] <- 0
-	jacp_[5,11] <- 0
-	jacp_[6,11] <- 0
-# column 12
-	jacp_[1,12] <- 0
-	jacp_[2,12] <- 0
-	jacp_[3,12] <- 0
-	jacp_[4,12] <- 0
-	jacp_[5,12] <- 0
-	jacp_[6,12] <- 0
-# column 13
-	jacp_[1,13] <- 0
-	jacp_[2,13] <- 0
-	jacp_[3,13] <- 0
-	jacp_[4,13] <- 0
-	jacp_[5,13] <- 0
-	jacp_[6,13] <- 0
-# column 14
-	jacp_[1,14] <- 0
-	jacp_[2,14] <- 0
-	jacp_[3,14] <- 0
-	jacp_[4,14] <- 0
-	jacp_[5,14] <- 0
-	jacp_[6,14] <- 0
-# column 15
-	jacp_[1,15] <- 0
-	jacp_[2,15] <- 0
-	jacp_[3,15] <- 0
-	jacp_[4,15] <- 0
-	jacp_[5,15] <- 0
-	jacp_[6,15] <- 0
-# column 16
-	jacp_[1,16] <- 0
-	jacp_[2,16] <- 0
-	jacp_[3,16] <- 0
-	jacp_[4,16] <- 0
-	jacp_[5,16] <- 0
-	jacp_[6,16] <- 0
-# column 17
-	jacp_[1,17] <- 0
-	jacp_[2,17] <- 0
-	jacp_[3,17] <- 0
-	jacp_[4,17] <- 0
-	jacp_[5,17] <- 0
-	jacp_[6,17] <- 0
-# column 18
-	jacp_[1,18] <- 0
-	jacp_[2,18] <- 0
-	jacp_[3,18] <- 0
-	jacp_[4,18] <- 0
-	jacp_[5,18] <- 0
-	jacp_[6,18] <- 0
-# column 19
-	jacp_[1,19] <- 0
-	jacp_[2,19] <- 0
-	jacp_[3,19] <- 0
-	jacp_[4,19] <- 0
-	jacp_[5,19] <- 0
-	jacp_[6,19] <- 0
-# column 20
-	jacp_[1,20] <- (Np*k1f)/Cag0-(Vdh*k2f)/Cag0
-	jacp_[2,20] <- (Np*k1f)/Cag0-(Vdl*k2f)/Cag0
-	jacp_[3,20] <- (Vdh*k2f)/Cag0
-	jacp_[4,20] <- (Vdl*k2f)/Cag0
-	jacp_[5,20] <- (Nu*k5f)/Cag0-(2*Np*k1f)/Cag0
-	jacp_[6,20] <- -((Nu*k5f)/Cag0)
-# column 21
-	jacp_[1,21] <- 0
-	jacp_[2,21] <- 0
-	jacp_[3,21] <- 0
-	jacp_[4,21] <- 0
-	jacp_[5,21] <- 0
-	jacp_[6,21] <- 0
-	rownames(jacp_) <- c("Vdh", "Vdl", "Vph", "Vpl", "Np", "Nu")
-	colnames(jacp_) <- c("k1f", "k1b", "k2f", "k2b", "k3f", "k4f", "k5f", "Cag0", "Cal0", "taug", "taul", "dCag", "dCal", "Kh", "c", "p3", "p4", "Ntot", "kf", "Cag", "Cal")
-	return(jacp_)
+	double *p_=par;
+	if (!y_ || !jac_) return 8*8;
+	double k1f=p_[0];
+	double k1b=p_[1];
+	double k2f=p_[2];
+	double k2b=p_[3];
+	double k3f=p_[4];
+	double k4f=p_[5];
+	double k5f=p_[6];
+	double taug=p_[7];
+	double taul=p_[8];
+	double dCag=p_[9];
+	double dCal=p_[10];
+	double Kh=p_[11];
+	double c=p_[12];
+	double p3=p_[13];
+	double p4=p_[14];
+	double Ntot=p_[15];
+	double kf=p_[16];
+	double Cag0=p_[17];
+	double Cal0=p_[18];
+	double Cag=y_[0];
+	double Cal=y_[1];
+	double Vdh=y_[2];
+	double Vdl=y_[3];
+	double Vph=y_[4];
+	double Vpl=y_[5];
+	double Np=y_[6];
+	double Nu=y_[7];
+	double pl=kf*p3*pow(Cal,c)/(pow(Cal,c)+pow(Kh,c));
+	double ph=kf*p4*pow(Cal,c)/(pow(Cal,c)+pow(Kh,c));
+	double k1f_Ca=k1f*(Cag/Cag0);
+	double k2f_Ca=k2f*(Cag/Cag0);
+	double k5f_Ca=k5f*(Cag/Cag0);
+	double ReactionFlux1=-1/taug*Cag+Cag0/taug;
+	double ReactionFlux2=-1/taul*Cal+Cal0/taul;
+	double ReactionFlux3=k1f_Ca*Np-k1b*Vdh;
+	double ReactionFlux4=k2f_Ca*Vdh-k2b*Vph;
+	double ReactionFlux5=k4f*Vph;
+	double ReactionFlux6=k5f_Ca*Nu;
+	double ReactionFlux7=k1f_Ca*Np-k1b*Vdl;
+	double ReactionFlux8=k2f_Ca*Vdl-k2b*Vpl;
+	double ReactionFlux9=k3f*Vpl;
+/* column 1 (df/dy_0) */
+	jac_[0] = 1/taug; /* [0, 0] */
+	jac_[8] = 0; /* [1, 0] */
+	jac_[16] = (Np*k1f)/Cag0-(Vdh*k2f)/Cag0; /* [2, 0] */
+	jac_[24] = (Np*k1f)/Cag0-(Vdl*k2f)/Cag0; /* [3, 0] */
+	jac_[32] = (Vdh*k2f)/Cag0; /* [4, 0] */
+	jac_[40] = (Vdl*k2f)/Cag0; /* [5, 0] */
+	jac_[48] = (Nu*k5f)/Cag0-(2*Np*k1f)/Cag0; /* [6, 0] */
+	jac_[56] = -(Nu*k5f)/Cag0; /* [7, 0] */
+/* column 2 (df/dy_1) */
+	jac_[1] = 0; /* [0, 1] */
+	jac_[9] = 1/taul; /* [1, 1] */
+	jac_[17] = 0; /* [2, 1] */
+	jac_[25] = 0; /* [3, 1] */
+	jac_[33] = 0; /* [4, 1] */
+	jac_[41] = 0; /* [5, 1] */
+	jac_[49] = 0; /* [6, 1] */
+	jac_[57] = 0; /* [7, 1] */
+/* column 3 (df/dy_2) */
+	jac_[2] = 0; /* [0, 2] */
+	jac_[10] = 0; /* [1, 2] */
+	jac_[18] = (-(Cag*k2f)/Cag0)-k1b; /* [2, 2] */
+	jac_[26] = 0; /* [3, 2] */
+	jac_[34] = (Cag*k2f)/Cag0; /* [4, 2] */
+	jac_[42] = 0; /* [5, 2] */
+	jac_[50] = k1b; /* [6, 2] */
+	jac_[58] = 0; /* [7, 2] */
+/* column 4 (df/dy_3) */
+	jac_[3] = 0; /* [0, 3] */
+	jac_[11] = 0; /* [1, 3] */
+	jac_[19] = 0; /* [2, 3] */
+	jac_[27] = (-(Cag*k2f)/Cag0)-k1b; /* [3, 3] */
+	jac_[35] = 0; /* [4, 3] */
+	jac_[43] = (Cag*k2f)/Cag0; /* [5, 3] */
+	jac_[51] = k1b; /* [6, 3] */
+	jac_[59] = 0; /* [7, 3] */
+/* column 5 (df/dy_4) */
+	jac_[4] = 0; /* [0, 4] */
+	jac_[12] = 0; /* [1, 4] */
+	jac_[20] = k2b; /* [2, 4] */
+	jac_[28] = 0; /* [3, 4] */
+	jac_[36] = (-k4f)-k2b; /* [4, 4] */
+	jac_[44] = 0; /* [5, 4] */
+	jac_[52] = 0; /* [6, 4] */
+	jac_[60] = k4f; /* [7, 4] */
+/* column 6 (df/dy_5) */
+	jac_[5] = 0; /* [0, 5] */
+	jac_[13] = 0; /* [1, 5] */
+	jac_[21] = 0; /* [2, 5] */
+	jac_[29] = k2b; /* [3, 5] */
+	jac_[37] = 0; /* [4, 5] */
+	jac_[45] = (-k3f)-k2b; /* [5, 5] */
+	jac_[53] = 0; /* [6, 5] */
+	jac_[61] = k3f; /* [7, 5] */
+/* column 7 (df/dy_6) */
+	jac_[6] = 0; /* [0, 6] */
+	jac_[14] = 0; /* [1, 6] */
+	jac_[22] = (Cag*k1f)/Cag0; /* [2, 6] */
+	jac_[30] = (Cag*k1f)/Cag0; /* [3, 6] */
+	jac_[38] = 0; /* [4, 6] */
+	jac_[46] = 0; /* [5, 6] */
+	jac_[54] = -(2*Cag*k1f)/Cag0; /* [6, 6] */
+	jac_[62] = 0; /* [7, 6] */
+/* column 8 (df/dy_7) */
+	jac_[7] = 0; /* [0, 7] */
+	jac_[15] = 0; /* [1, 7] */
+	jac_[23] = 0; /* [2, 7] */
+	jac_[31] = 0; /* [3, 7] */
+	jac_[39] = 0; /* [4, 7] */
+	jac_[47] = 0; /* [5, 7] */
+	jac_[55] = (Cag*k5f)/Cag0; /* [6, 7] */
+	jac_[63] = -(Cag*k5f)/Cag0; /* [7, 7] */
+	return GSL_SUCCESS;
 }
-# ode Functions F(t,y;p)
-vesicularFusogenicity_func<-function(t, state, parameters)
+/* ode parameter Jacobian df(t,y;p)/dp */
+int vesicularFusogenicity_jacp(double t, const double y_[], double *jacp_, double *dfdt_, void *par)
 {
-	k1f <- parameters[1]
-	k1b <- parameters[2]
-	k2f <- parameters[3]
-	k2b <- parameters[4]
-	k3f <- parameters[5]
-	k4f <- parameters[6]
-	k5f <- parameters[7]
-	Cag0 <- parameters[8]
-	Cal0 <- parameters[9]
-	taug <- parameters[10]
-	taul <- parameters[11]
-	dCag <- parameters[12]
-	dCal <- parameters[13]
-	Kh <- parameters[14]
-	c <- parameters[15]
-	p3 <- parameters[16]
-	p4 <- parameters[17]
-	Ntot <- parameters[18]
-	kf <- parameters[19]
-	Cag <- parameters[20]
-	Cal <- parameters[21]
-	Vdh <- state[1]
-	Vdl <- state[2]
-	Vph <- state[3]
-	Vpl <- state[4]
-	Np <- state[5]
-	Nu <- state[6]
-	pl <- kf*p3*Cal^c/(Cal^c+Kh^c)
-	ph <- kf*p4*Cal^c/(Cal^c+Kh^c)
-	k1f_Ca <- k1f*(Cag/Cag0)
-	k2f_Ca <- k2f*(Cag/Cag0)
-	k5f_Ca <- k5f*(Cag/Cag0)
-	ReactionFlux1 <- -1/taug*Cag+Cag0/taug
-	ReactionFlux2 <- -1/taul*Cal+Cal0/taul
-	ReactionFlux3 <- k1f_Ca*Np-k1b*Vdh
-	ReactionFlux4 <- k2f_Ca*Vdh-k2b*Vph
-	ReactionFlux5 <- k4f*Vph
-	ReactionFlux6 <- k5f_Ca*Nu
-	ReactionFlux7 <- k1f_Ca*Np-k1b*Vdl
-	ReactionFlux8 <- k2f_Ca*Vdl-k2b*Vpl
-	ReactionFlux9 <- k3f*Vpl
-	func_ <- vector(mode='numeric',len=3)
-	func_[1] <- ph*Vph+pl*Vpl # EPSC
-	func_[2] <- Vph+Vpl # RRP
-	func_[3] <- kf*(p4*ph*Vph+p3*pl*Vpl)/Vph+Vpl # PvR
-	names(func_) <- c("EPSC", "RRP", "PvR")
-	return(func_)
+	double *p_=par;
+	if (!y_ || !jacp_) return 8*19;
+	double k1f=p_[0];
+	double k1b=p_[1];
+	double k2f=p_[2];
+	double k2b=p_[3];
+	double k3f=p_[4];
+	double k4f=p_[5];
+	double k5f=p_[6];
+	double taug=p_[7];
+	double taul=p_[8];
+	double dCag=p_[9];
+	double dCal=p_[10];
+	double Kh=p_[11];
+	double c=p_[12];
+	double p3=p_[13];
+	double p4=p_[14];
+	double Ntot=p_[15];
+	double kf=p_[16];
+	double Cag0=p_[17];
+	double Cal0=p_[18];
+	double Cag=y_[0];
+	double Cal=y_[1];
+	double Vdh=y_[2];
+	double Vdl=y_[3];
+	double Vph=y_[4];
+	double Vpl=y_[5];
+	double Np=y_[6];
+	double Nu=y_[7];
+	double pl=kf*p3*pow(Cal,c)/(pow(Cal,c)+pow(Kh,c));
+	double ph=kf*p4*pow(Cal,c)/(pow(Cal,c)+pow(Kh,c));
+	double k1f_Ca=k1f*(Cag/Cag0);
+	double k2f_Ca=k2f*(Cag/Cag0);
+	double k5f_Ca=k5f*(Cag/Cag0);
+	double ReactionFlux1=-1/taug*Cag+Cag0/taug;
+	double ReactionFlux2=-1/taul*Cal+Cal0/taul;
+	double ReactionFlux3=k1f_Ca*Np-k1b*Vdh;
+	double ReactionFlux4=k2f_Ca*Vdh-k2b*Vph;
+	double ReactionFlux5=k4f*Vph;
+	double ReactionFlux6=k5f_Ca*Nu;
+	double ReactionFlux7=k1f_Ca*Np-k1b*Vdl;
+	double ReactionFlux8=k2f_Ca*Vdl-k2b*Vpl;
+	double ReactionFlux9=k3f*Vpl;
+/* column 1 (df/dp_0) */
+	jacp_[0] = 0; /* [0, 0] */
+	jacp_[19] = 0; /* [1, 0] */
+	jacp_[38] = (Cag*Np)/Cag0; /* [2, 0] */
+	jacp_[57] = (Cag*Np)/Cag0; /* [3, 0] */
+	jacp_[76] = 0; /* [4, 0] */
+	jacp_[95] = 0; /* [5, 0] */
+	jacp_[114] = -(2*Cag*Np)/Cag0; /* [6, 0] */
+	jacp_[133] = 0; /* [7, 0] */
+/* column 2 (df/dp_1) */
+	jacp_[1] = 0; /* [0, 1] */
+	jacp_[20] = 0; /* [1, 1] */
+	jacp_[39] = -Vdh; /* [2, 1] */
+	jacp_[58] = -Vdl; /* [3, 1] */
+	jacp_[77] = 0; /* [4, 1] */
+	jacp_[96] = 0; /* [5, 1] */
+	jacp_[115] = Vdl+Vdh; /* [6, 1] */
+	jacp_[134] = 0; /* [7, 1] */
+/* column 3 (df/dp_2) */
+	jacp_[2] = 0; /* [0, 2] */
+	jacp_[21] = 0; /* [1, 2] */
+	jacp_[40] = -(Cag*Vdh)/Cag0; /* [2, 2] */
+	jacp_[59] = -(Cag*Vdl)/Cag0; /* [3, 2] */
+	jacp_[78] = (Cag*Vdh)/Cag0; /* [4, 2] */
+	jacp_[97] = (Cag*Vdl)/Cag0; /* [5, 2] */
+	jacp_[116] = 0; /* [6, 2] */
+	jacp_[135] = 0; /* [7, 2] */
+/* column 4 (df/dp_3) */
+	jacp_[3] = 0; /* [0, 3] */
+	jacp_[22] = 0; /* [1, 3] */
+	jacp_[41] = Vph; /* [2, 3] */
+	jacp_[60] = Vpl; /* [3, 3] */
+	jacp_[79] = -Vph; /* [4, 3] */
+	jacp_[98] = -Vpl; /* [5, 3] */
+	jacp_[117] = 0; /* [6, 3] */
+	jacp_[136] = 0; /* [7, 3] */
+/* column 5 (df/dp_4) */
+	jacp_[4] = 0; /* [0, 4] */
+	jacp_[23] = 0; /* [1, 4] */
+	jacp_[42] = 0; /* [2, 4] */
+	jacp_[61] = 0; /* [3, 4] */
+	jacp_[80] = 0; /* [4, 4] */
+	jacp_[99] = -Vpl; /* [5, 4] */
+	jacp_[118] = 0; /* [6, 4] */
+	jacp_[137] = Vpl; /* [7, 4] */
+/* column 6 (df/dp_5) */
+	jacp_[5] = 0; /* [0, 5] */
+	jacp_[24] = 0; /* [1, 5] */
+	jacp_[43] = 0; /* [2, 5] */
+	jacp_[62] = 0; /* [3, 5] */
+	jacp_[81] = -Vph; /* [4, 5] */
+	jacp_[100] = 0; /* [5, 5] */
+	jacp_[119] = 0; /* [6, 5] */
+	jacp_[138] = Vph; /* [7, 5] */
+/* column 7 (df/dp_6) */
+	jacp_[6] = 0; /* [0, 6] */
+	jacp_[25] = 0; /* [1, 6] */
+	jacp_[44] = 0; /* [2, 6] */
+	jacp_[63] = 0; /* [3, 6] */
+	jacp_[82] = 0; /* [4, 6] */
+	jacp_[101] = 0; /* [5, 6] */
+	jacp_[120] = (Cag*Nu)/Cag0; /* [6, 6] */
+	jacp_[139] = -(Cag*Nu)/Cag0; /* [7, 6] */
+/* column 8 (df/dp_7) */
+	jacp_[7] = Cag0/gsl_pow_2(taug)-Cag/gsl_pow_2(taug); /* [0, 7] */
+	jacp_[26] = 0; /* [1, 7] */
+	jacp_[45] = 0; /* [2, 7] */
+	jacp_[64] = 0; /* [3, 7] */
+	jacp_[83] = 0; /* [4, 7] */
+	jacp_[102] = 0; /* [5, 7] */
+	jacp_[121] = 0; /* [6, 7] */
+	jacp_[140] = 0; /* [7, 7] */
+/* column 9 (df/dp_8) */
+	jacp_[8] = 0; /* [0, 8] */
+	jacp_[27] = Cal0/gsl_pow_2(taul)-Cal/gsl_pow_2(taul); /* [1, 8] */
+	jacp_[46] = 0; /* [2, 8] */
+	jacp_[65] = 0; /* [3, 8] */
+	jacp_[84] = 0; /* [4, 8] */
+	jacp_[103] = 0; /* [5, 8] */
+	jacp_[122] = 0; /* [6, 8] */
+	jacp_[141] = 0; /* [7, 8] */
+/* column 10 (df/dp_9) */
+	jacp_[9] = 0; /* [0, 9] */
+	jacp_[28] = 0; /* [1, 9] */
+	jacp_[47] = 0; /* [2, 9] */
+	jacp_[66] = 0; /* [3, 9] */
+	jacp_[85] = 0; /* [4, 9] */
+	jacp_[104] = 0; /* [5, 9] */
+	jacp_[123] = 0; /* [6, 9] */
+	jacp_[142] = 0; /* [7, 9] */
+/* column 11 (df/dp_10) */
+	jacp_[10] = 0; /* [0, 10] */
+	jacp_[29] = 0; /* [1, 10] */
+	jacp_[48] = 0; /* [2, 10] */
+	jacp_[67] = 0; /* [3, 10] */
+	jacp_[86] = 0; /* [4, 10] */
+	jacp_[105] = 0; /* [5, 10] */
+	jacp_[124] = 0; /* [6, 10] */
+	jacp_[143] = 0; /* [7, 10] */
+/* column 12 (df/dp_11) */
+	jacp_[11] = 0; /* [0, 11] */
+	jacp_[30] = 0; /* [1, 11] */
+	jacp_[49] = 0; /* [2, 11] */
+	jacp_[68] = 0; /* [3, 11] */
+	jacp_[87] = 0; /* [4, 11] */
+	jacp_[106] = 0; /* [5, 11] */
+	jacp_[125] = 0; /* [6, 11] */
+	jacp_[144] = 0; /* [7, 11] */
+/* column 13 (df/dp_12) */
+	jacp_[12] = 0; /* [0, 12] */
+	jacp_[31] = 0; /* [1, 12] */
+	jacp_[50] = 0; /* [2, 12] */
+	jacp_[69] = 0; /* [3, 12] */
+	jacp_[88] = 0; /* [4, 12] */
+	jacp_[107] = 0; /* [5, 12] */
+	jacp_[126] = 0; /* [6, 12] */
+	jacp_[145] = 0; /* [7, 12] */
+/* column 14 (df/dp_13) */
+	jacp_[13] = 0; /* [0, 13] */
+	jacp_[32] = 0; /* [1, 13] */
+	jacp_[51] = 0; /* [2, 13] */
+	jacp_[70] = 0; /* [3, 13] */
+	jacp_[89] = 0; /* [4, 13] */
+	jacp_[108] = 0; /* [5, 13] */
+	jacp_[127] = 0; /* [6, 13] */
+	jacp_[146] = 0; /* [7, 13] */
+/* column 15 (df/dp_14) */
+	jacp_[14] = 0; /* [0, 14] */
+	jacp_[33] = 0; /* [1, 14] */
+	jacp_[52] = 0; /* [2, 14] */
+	jacp_[71] = 0; /* [3, 14] */
+	jacp_[90] = 0; /* [4, 14] */
+	jacp_[109] = 0; /* [5, 14] */
+	jacp_[128] = 0; /* [6, 14] */
+	jacp_[147] = 0; /* [7, 14] */
+/* column 16 (df/dp_15) */
+	jacp_[15] = 0; /* [0, 15] */
+	jacp_[34] = 0; /* [1, 15] */
+	jacp_[53] = 0; /* [2, 15] */
+	jacp_[72] = 0; /* [3, 15] */
+	jacp_[91] = 0; /* [4, 15] */
+	jacp_[110] = 0; /* [5, 15] */
+	jacp_[129] = 0; /* [6, 15] */
+	jacp_[148] = 0; /* [7, 15] */
+/* column 17 (df/dp_16) */
+	jacp_[16] = 0; /* [0, 16] */
+	jacp_[35] = 0; /* [1, 16] */
+	jacp_[54] = 0; /* [2, 16] */
+	jacp_[73] = 0; /* [3, 16] */
+	jacp_[92] = 0; /* [4, 16] */
+	jacp_[111] = 0; /* [5, 16] */
+	jacp_[130] = 0; /* [6, 16] */
+	jacp_[149] = 0; /* [7, 16] */
+/* column 18 (df/dp_17) */
+	jacp_[17] = -1/taug; /* [0, 17] */
+	jacp_[36] = 0; /* [1, 17] */
+	jacp_[55] = (Cag*Vdh*k2f)/gsl_pow_2(Cag0)-(Cag*Np*k1f)/gsl_pow_2(Cag0); /* [2, 17] */
+	jacp_[74] = (Cag*Vdl*k2f)/gsl_pow_2(Cag0)-(Cag*Np*k1f)/gsl_pow_2(Cag0); /* [3, 17] */
+	jacp_[93] = -(Cag*Vdh*k2f)/gsl_pow_2(Cag0); /* [4, 17] */
+	jacp_[112] = -(Cag*Vdl*k2f)/gsl_pow_2(Cag0); /* [5, 17] */
+	jacp_[131] = (2*Cag*Np*k1f)/gsl_pow_2(Cag0)-(Cag*Nu*k5f)/gsl_pow_2(Cag0); /* [6, 17] */
+	jacp_[150] = (Cag*Nu*k5f)/gsl_pow_2(Cag0); /* [7, 17] */
+/* column 19 (df/dp_18) */
+	jacp_[18] = 0; /* [0, 18] */
+	jacp_[37] = -1/taul; /* [1, 18] */
+	jacp_[56] = 0; /* [2, 18] */
+	jacp_[75] = 0; /* [3, 18] */
+	jacp_[94] = 0; /* [4, 18] */
+	jacp_[113] = 0; /* [5, 18] */
+	jacp_[132] = 0; /* [6, 18] */
+	jacp_[151] = 0; /* [7, 18] */
+	return GSL_SUCCESS;
 }
-# output function Jacobian dF(t,y;p)/dp
-vesicularFusogenicity_funcJac<-function(t, state, parameters)
+/* ode Functions F(t,y;p) */
+int vesicularFusogenicity_func(double t, const double y_[], double *func_, void *par)
 {
-	k1f <- parameters[1]
-	k1b <- parameters[2]
-	k2f <- parameters[3]
-	k2b <- parameters[4]
-	k3f <- parameters[5]
-	k4f <- parameters[6]
-	k5f <- parameters[7]
-	Cag0 <- parameters[8]
-	Cal0 <- parameters[9]
-	taug <- parameters[10]
-	taul <- parameters[11]
-	dCag <- parameters[12]
-	dCal <- parameters[13]
-	Kh <- parameters[14]
-	c <- parameters[15]
-	p3 <- parameters[16]
-	p4 <- parameters[17]
-	Ntot <- parameters[18]
-	kf <- parameters[19]
-	Cag <- parameters[20]
-	Cal <- parameters[21]
-	Vdh <- state[1]
-	Vdl <- state[2]
-	Vph <- state[3]
-	Vpl <- state[4]
-	Np <- state[5]
-	Nu <- state[6]
-	pl<-kf*p3*Cal^c/(Cal^c+Kh^c)
-	ph<-kf*p4*Cal^c/(Cal^c+Kh^c)
-	k1f_Ca<-k1f*(Cag/Cag0)
-	k2f_Ca<-k2f*(Cag/Cag0)
-	k5f_Ca<-k5f*(Cag/Cag0)
-	ReactionFlux1<--1/taug*Cag+Cag0/taug
-	ReactionFlux2<--1/taul*Cal+Cal0/taul
-	ReactionFlux3<-k1f_Ca*Np-k1b*Vdh
-	ReactionFlux4<-k2f_Ca*Vdh-k2b*Vph
-	ReactionFlux5<-k4f*Vph
-	ReactionFlux6<-k5f_Ca*Nu
-	ReactionFlux7<-k1f_Ca*Np-k1b*Vdl
-	ReactionFlux8<-k2f_Ca*Vdl-k2b*Vpl
-	ReactionFlux9<-k3f*Vpl
-	fjac_ <- matrix(NA,3,6)
-# column 1
-	fjac_[1,1] <- 0
-	fjac_[2,1] <- 0
-	fjac_[3,1] <- 0
-# column 2
-	fjac_[1,2] <- 0
-	fjac_[2,2] <- 0
-	fjac_[3,2] <- 0
-# column 3
-	fjac_[1,3] <- (kf*p4)/2
-	fjac_[2,3] <- 1
-	fjac_[3,3] <- (kf^2*p4^2)/(2*Vph)-(kf*((Vph*kf*p4^2)/2+(Vpl*kf*p3^2)/2))/Vph^2
-# column 4
-	fjac_[1,4] <- (kf*p3)/2
-	fjac_[2,4] <- 1
-	fjac_[3,4] <- (kf^2*p3^2)/(2*Vph)+1
-# column 5
-	fjac_[1,5] <- 0
-	fjac_[2,5] <- 0
-	fjac_[3,5] <- 0
-# column 6
-	fjac_[1,6] <- 0
-	fjac_[2,6] <- 0
-	fjac_[3,6] <- 0
-	rownames(fjac_) <- c("EPSC", "RRP", "PvR")
-	colnames(fjac_) <- c("Vdh", "Vdl", "Vph", "Vpl", "Np", "Nu")
-	return(fjac_)
+	double *p_=par;
+	if (!y_ || !func_) return 3;
+	double k1f=p_[0];
+	double k1b=p_[1];
+	double k2f=p_[2];
+	double k2b=p_[3];
+	double k3f=p_[4];
+	double k4f=p_[5];
+	double k5f=p_[6];
+	double taug=p_[7];
+	double taul=p_[8];
+	double dCag=p_[9];
+	double dCal=p_[10];
+	double Kh=p_[11];
+	double c=p_[12];
+	double p3=p_[13];
+	double p4=p_[14];
+	double Ntot=p_[15];
+	double kf=p_[16];
+	double Cag0=p_[17];
+	double Cal0=p_[18];
+	double Cag=y_[0];
+	double Cal=y_[1];
+	double Vdh=y_[2];
+	double Vdl=y_[3];
+	double Vph=y_[4];
+	double Vpl=y_[5];
+	double Np=y_[6];
+	double Nu=y_[7];
+	double pl=kf*p3*pow(Cal,c)/(pow(Cal,c)+pow(Kh,c));
+	double ph=kf*p4*pow(Cal,c)/(pow(Cal,c)+pow(Kh,c));
+	double k1f_Ca=k1f*(Cag/Cag0);
+	double k2f_Ca=k2f*(Cag/Cag0);
+	double k5f_Ca=k5f*(Cag/Cag0);
+	double ReactionFlux1=-1/taug*Cag+Cag0/taug;
+	double ReactionFlux2=-1/taul*Cal+Cal0/taul;
+	double ReactionFlux3=k1f_Ca*Np-k1b*Vdh;
+	double ReactionFlux4=k2f_Ca*Vdh-k2b*Vph;
+	double ReactionFlux5=k4f*Vph;
+	double ReactionFlux6=k5f_Ca*Nu;
+	double ReactionFlux7=k1f_Ca*Np-k1b*Vdl;
+	double ReactionFlux8=k2f_Ca*Vdl-k2b*Vpl;
+	double ReactionFlux9=k3f*Vpl;
+	func_[0] = ph*Vph+pl*Vpl; /* EPSC */
+	func_[1] = Vph+Vpl; /* RRP */
+	func_[2] = kf*(p4*ph*Vph+p3*pl*Vpl)/Vph+Vpl; /* PvR */
+	return GSL_SUCCESS;
 }
-# output function parameter Jacobian dF(t,y;p)/dp
-vesicularFusogenicity_funcJacp<-function(t, state, parameters)
+/* Function Jacobian dF(t,y;p)/dy */
+int vesicularFusogenicity_funcJac(double t, const double y_[], double *funcJac_, void *par)
 {
-	k1f <- parameters[1]
-	k1b <- parameters[2]
-	k2f <- parameters[3]
-	k2b <- parameters[4]
-	k3f <- parameters[5]
-	k4f <- parameters[6]
-	k5f <- parameters[7]
-	Cag0 <- parameters[8]
-	Cal0 <- parameters[9]
-	taug <- parameters[10]
-	taul <- parameters[11]
-	dCag <- parameters[12]
-	dCal <- parameters[13]
-	Kh <- parameters[14]
-	c <- parameters[15]
-	p3 <- parameters[16]
-	p4 <- parameters[17]
-	Ntot <- parameters[18]
-	kf <- parameters[19]
-	Cag <- parameters[20]
-	Cal <- parameters[21]
-	Vdh <- state[1]
-	Vdl <- state[2]
-	Vph <- state[3]
-	Vpl <- state[4]
-	Np <- state[5]
-	Nu <- state[6]
-	pl<-kf*p3*Cal^c/(Cal^c+Kh^c)
-	ph<-kf*p4*Cal^c/(Cal^c+Kh^c)
-	k1f_Ca<-k1f*(Cag/Cag0)
-	k2f_Ca<-k2f*(Cag/Cag0)
-	k5f_Ca<-k5f*(Cag/Cag0)
-	ReactionFlux1<--1/taug*Cag+Cag0/taug
-	ReactionFlux2<--1/taul*Cal+Cal0/taul
-	ReactionFlux3<-k1f_Ca*Np-k1b*Vdh
-	ReactionFlux4<-k2f_Ca*Vdh-k2b*Vph
-	ReactionFlux5<-k4f*Vph
-	ReactionFlux6<-k5f_Ca*Nu
-	ReactionFlux7<-k1f_Ca*Np-k1b*Vdl
-	ReactionFlux8<-k2f_Ca*Vdl-k2b*Vpl
-	ReactionFlux9<-k3f*Vpl
-	fjacp_ <- matrix(NA,3,21)
-# column 1
-	fjacp_[1,1] <- 0
-	fjacp_[2,1] <- 0
-	fjacp_[3,1] <- 0
-# column 2
-	fjacp_[1,2] <- 0
-	fjacp_[2,2] <- 0
-	fjacp_[3,2] <- 0
-# column 3
-	fjacp_[1,3] <- 0
-	fjacp_[2,3] <- 0
-	fjacp_[3,3] <- 0
-# column 4
-	fjacp_[1,4] <- 0
-	fjacp_[2,4] <- 0
-	fjacp_[3,4] <- 0
-# column 5
-	fjacp_[1,5] <- 0
-	fjacp_[2,5] <- 0
-	fjacp_[3,5] <- 0
-# column 6
-	fjacp_[1,6] <- 0
-	fjacp_[2,6] <- 0
-	fjacp_[3,6] <- 0
-# column 7
-	fjacp_[1,7] <- 0
-	fjacp_[2,7] <- 0
-	fjacp_[3,7] <- 0
-# column 8
-	fjacp_[1,8] <- 0
-	fjacp_[2,8] <- 0
-	fjacp_[3,8] <- 0
-# column 9
-	fjacp_[1,9] <- 0
-	fjacp_[2,9] <- 0
-	fjacp_[3,9] <- 0
-# column 10
-	fjacp_[1,10] <- 0
-	fjacp_[2,10] <- 0
-	fjacp_[3,10] <- 0
-# column 11
-	fjacp_[1,11] <- 0
-	fjacp_[2,11] <- 0
-	fjacp_[3,11] <- 0
-# column 12
-	fjacp_[1,12] <- 0
-	fjacp_[2,12] <- 0
-	fjacp_[3,12] <- 0
-# column 13
-	fjacp_[1,13] <- 0
-	fjacp_[2,13] <- 0
-	fjacp_[3,13] <- 0
-# column 14
-	fjacp_[1,14] <- 0
-	fjacp_[2,14] <- 0
-	fjacp_[3,14] <- 0
-# column 15
-	fjacp_[1,15] <- 0
-	fjacp_[2,15] <- 0
-	fjacp_[3,15] <- 0
-# column 16
-	fjacp_[1,16] <- (Vpl*kf)/2
-	fjacp_[2,16] <- 0
-	fjacp_[3,16] <- (Vpl*kf^2*p3)/Vph
-# column 17
-	fjacp_[1,17] <- (Vph*kf)/2
-	fjacp_[2,17] <- 0
-	fjacp_[3,17] <- kf^2*p4
-# column 18
-	fjacp_[1,18] <- 0
-	fjacp_[2,18] <- 0
-	fjacp_[3,18] <- 0
-# column 19
-	fjacp_[1,19] <- (Vph*p4)/2+(Vpl*p3)/2
-	fjacp_[2,19] <- 0
-	fjacp_[3,19] <- ((Vph*kf*p4^2)/2+(Vpl*kf*p3^2)/2)/Vph+(kf*((Vph*p4^2)/2+(Vpl*p3^2)/2))/Vph
-# column 20
-	fjacp_[1,20] <- 0
-	fjacp_[2,20] <- 0
-	fjacp_[3,20] <- 0
-# column 21
-	fjacp_[1,21] <- 0
-	fjacp_[2,21] <- 0
-	fjacp_[3,21] <- 0
-	rownames(fjacp_) <- c("EPSC", "RRP", "PvR")
-	colnames(fjacp_) <- c("k1f", "k1b", "k2f", "k2b", "k3f", "k4f", "k5f", "Cag0", "Cal0", "taug", "taul", "dCag", "dCal", "Kh", "c", "p3", "p4", "Ntot", "kf", "Cag", "Cal")
-	return(fjacp_)
+	double *p_=par;
+	if (!y_ || !funcJac_) return 24;
+	double k1f=p_[0];
+	double k1b=p_[1];
+	double k2f=p_[2];
+	double k2b=p_[3];
+	double k3f=p_[4];
+	double k4f=p_[5];
+	double k5f=p_[6];
+	double taug=p_[7];
+	double taul=p_[8];
+	double dCag=p_[9];
+	double dCal=p_[10];
+	double Kh=p_[11];
+	double c=p_[12];
+	double p3=p_[13];
+	double p4=p_[14];
+	double Ntot=p_[15];
+	double kf=p_[16];
+	double Cag0=p_[17];
+	double Cal0=p_[18];
+	double Cag=y_[0];
+	double Cal=y_[1];
+	double Vdh=y_[2];
+	double Vdl=y_[3];
+	double Vph=y_[4];
+	double Vpl=y_[5];
+	double Np=y_[6];
+	double Nu=y_[7];
+	double pl=kf*p3*pow(Cal,c)/(pow(Cal,c)+pow(Kh,c));
+	double ph=kf*p4*pow(Cal,c)/(pow(Cal,c)+pow(Kh,c));
+	double k1f_Ca=k1f*(Cag/Cag0);
+	double k2f_Ca=k2f*(Cag/Cag0);
+	double k5f_Ca=k5f*(Cag/Cag0);
+	double ReactionFlux1=-1/taug*Cag+Cag0/taug;
+	double ReactionFlux2=-1/taul*Cal+Cal0/taul;
+	double ReactionFlux3=k1f_Ca*Np-k1b*Vdh;
+	double ReactionFlux4=k2f_Ca*Vdh-k2b*Vph;
+	double ReactionFlux5=k4f*Vph;
+	double ReactionFlux6=k5f_Ca*Nu;
+	double ReactionFlux7=k1f_Ca*Np-k1b*Vdl;
+	double ReactionFlux8=k2f_Ca*Vdl-k2b*Vpl;
+	double ReactionFlux9=k3f*Vpl;
+/* column 1 (dF/dy_0) */
+	funcJac_[0] = 0; /* [0, 0] */
+	funcJac_[8] = 0; /* [1, 0] */
+	funcJac_[16] = 0; /* [2, 0] */
+/* column 2 (dF/dy_1) */
+	funcJac_[1] = 0; /* [0, 1] */
+	funcJac_[9] = 0; /* [1, 1] */
+	funcJac_[17] = 0; /* [2, 1] */
+/* column 3 (dF/dy_2) */
+	funcJac_[2] = 0; /* [0, 2] */
+	funcJac_[10] = 0; /* [1, 2] */
+	funcJac_[18] = 0; /* [2, 2] */
+/* column 4 (dF/dy_3) */
+	funcJac_[3] = 0; /* [0, 3] */
+	funcJac_[11] = 0; /* [1, 3] */
+	funcJac_[19] = 0; /* [2, 3] */
+/* column 5 (dF/dy_4) */
+	funcJac_[4] = (kf*p4)/2; /* [0, 4] */
+	funcJac_[12] = 1; /* [1, 4] */
+	funcJac_[20] = (gsl_pow_2(kf)*gsl_pow_2(p4))/(2*Vph)-(kf*((Vph*kf*gsl_pow_2(p4))/2+(Vpl*kf*gsl_pow_2(p3))/2))/gsl_pow_2(Vph); /* [2, 4] */
+/* column 6 (dF/dy_5) */
+	funcJac_[5] = (kf*p3)/2; /* [0, 5] */
+	funcJac_[13] = 1; /* [1, 5] */
+	funcJac_[21] = (gsl_pow_2(kf)*gsl_pow_2(p3))/(2*Vph)+1; /* [2, 5] */
+/* column 7 (dF/dy_6) */
+	funcJac_[6] = 0; /* [0, 6] */
+	funcJac_[14] = 0; /* [1, 6] */
+	funcJac_[22] = 0; /* [2, 6] */
+/* column 8 (dF/dy_7) */
+	funcJac_[7] = 0; /* [0, 7] */
+	funcJac_[15] = 0; /* [1, 7] */
+	funcJac_[23] = 0; /* [2, 7] */
+	return GSL_SUCCESS;
 }
-# ode default parameters; can depend on constants, and time  of initialization
-vesicularFusogenicity_default<-function(t=0.0)
+/* Function parameter Jacobian dF(t,y;p)/dp */
+int vesicularFusogenicity_funcJacp(double t, const double y_[], double *funcJacp_, void *par)
 {
-	parameters <- vector(mode='numeric',len=21)
-	parameters[1] <- 0.15
-	parameters[2] <- 0.002
-	parameters[3] <- 0.05
-	parameters[4] <- 0.05
-	parameters[5] <- 7e-04
-	parameters[6] <- 0.001
-	parameters[7] <- 0.09
-	parameters[8] <- 0.1
-	parameters[9] <- 0.2
-	parameters[10] <- 0.1
-	parameters[11] <- 0.1
-	parameters[12] <- 0.5
-	parameters[13] <- 20
-	parameters[14] <- 42.5
-	parameters[15] <- 4
-	parameters[16] <- 0.1
-	parameters[17] <- 0.9
-	parameters[18] <- 8000
-	parameters[19] <- 1
-	parameters[20] <- 0.1
-	parameters[21] <- 0.1
-	names(parameters) <- c("k1f", "k1b", "k2f", "k2b", "k3f", "k4f", "k5f", "Cag0", "Cal0", "taug", "taul", "dCag", "dCal", "Kh", "c", "p3", "p4", "Ntot", "kf", "Cag", "Cal")
-	return(parameters);
+	double *p_=par;
+	if (!y_ || !funcJacp_) return 57;
+	double k1f=p_[0];
+	double k1b=p_[1];
+	double k2f=p_[2];
+	double k2b=p_[3];
+	double k3f=p_[4];
+	double k4f=p_[5];
+	double k5f=p_[6];
+	double taug=p_[7];
+	double taul=p_[8];
+	double dCag=p_[9];
+	double dCal=p_[10];
+	double Kh=p_[11];
+	double c=p_[12];
+	double p3=p_[13];
+	double p4=p_[14];
+	double Ntot=p_[15];
+	double kf=p_[16];
+	double Cag0=p_[17];
+	double Cal0=p_[18];
+	double Cag=y_[0];
+	double Cal=y_[1];
+	double Vdh=y_[2];
+	double Vdl=y_[3];
+	double Vph=y_[4];
+	double Vpl=y_[5];
+	double Np=y_[6];
+	double Nu=y_[7];
+	double pl=kf*p3*pow(Cal,c)/(pow(Cal,c)+pow(Kh,c));
+	double ph=kf*p4*pow(Cal,c)/(pow(Cal,c)+pow(Kh,c));
+	double k1f_Ca=k1f*(Cag/Cag0);
+	double k2f_Ca=k2f*(Cag/Cag0);
+	double k5f_Ca=k5f*(Cag/Cag0);
+	double ReactionFlux1=-1/taug*Cag+Cag0/taug;
+	double ReactionFlux2=-1/taul*Cal+Cal0/taul;
+	double ReactionFlux3=k1f_Ca*Np-k1b*Vdh;
+	double ReactionFlux4=k2f_Ca*Vdh-k2b*Vph;
+	double ReactionFlux5=k4f*Vph;
+	double ReactionFlux6=k5f_Ca*Nu;
+	double ReactionFlux7=k1f_Ca*Np-k1b*Vdl;
+	double ReactionFlux8=k2f_Ca*Vdl-k2b*Vpl;
+	double ReactionFlux9=k3f*Vpl;
+/* column 1 (dF/dp_0) */
+	funcJacp_[0] = 0; /* [0, 0] */
+	funcJacp_[19] = 0; /* [1, 0] */
+	funcJacp_[38] = 0; /* [2, 0] */
+/* column 2 (dF/dp_1) */
+	funcJacp_[1] = 0; /* [0, 1] */
+	funcJacp_[20] = 0; /* [1, 1] */
+	funcJacp_[39] = 0; /* [2, 1] */
+/* column 3 (dF/dp_2) */
+	funcJacp_[2] = 0; /* [0, 2] */
+	funcJacp_[21] = 0; /* [1, 2] */
+	funcJacp_[40] = 0; /* [2, 2] */
+/* column 4 (dF/dp_3) */
+	funcJacp_[3] = 0; /* [0, 3] */
+	funcJacp_[22] = 0; /* [1, 3] */
+	funcJacp_[41] = 0; /* [2, 3] */
+/* column 5 (dF/dp_4) */
+	funcJacp_[4] = 0; /* [0, 4] */
+	funcJacp_[23] = 0; /* [1, 4] */
+	funcJacp_[42] = 0; /* [2, 4] */
+/* column 6 (dF/dp_5) */
+	funcJacp_[5] = 0; /* [0, 5] */
+	funcJacp_[24] = 0; /* [1, 5] */
+	funcJacp_[43] = 0; /* [2, 5] */
+/* column 7 (dF/dp_6) */
+	funcJacp_[6] = 0; /* [0, 6] */
+	funcJacp_[25] = 0; /* [1, 6] */
+	funcJacp_[44] = 0; /* [2, 6] */
+/* column 8 (dF/dp_7) */
+	funcJacp_[7] = 0; /* [0, 7] */
+	funcJacp_[26] = 0; /* [1, 7] */
+	funcJacp_[45] = 0; /* [2, 7] */
+	return GSL_SUCCESS;
 }
-# ode initial values
-vesicularFusogenicity_init<-function(t=0.0, parameters=NA)
+/* ode default parameters */
+int vesicularFusogenicity_default(double t, void *par)
 {
-	k1f <- parameters[1]
-	k1b <- parameters[2]
-	k2f <- parameters[3]
-	k2b <- parameters[4]
-	k3f <- parameters[5]
-	k4f <- parameters[6]
-	k5f <- parameters[7]
-	Cag0 <- parameters[8]
-	Cal0 <- parameters[9]
-	taug <- parameters[10]
-	taul <- parameters[11]
-	dCag <- parameters[12]
-	dCal <- parameters[13]
-	Kh <- parameters[14]
-	c <- parameters[15]
-	p3 <- parameters[16]
-	p4 <- parameters[17]
-	Ntot <- parameters[18]
-	kf <- parameters[19]
-	Cag <- parameters[20]
-	Cal <- parameters[21]
-	# the initial value may depend on the parameters. 
-	state<-vector(mode='numeric',len=6)
-	state[1] <- 0
-	state[2] <- 0
-	state[3] <- 0
-	state[4] <- 0
-	state[5] <- 0
-	state[6] <- Ntot
-	names(state) <- c("Vdh", "Vdl", "Vph", "Vpl", "Np", "Nu")
-	return(state)
+	double *p_=par;
+	if (!p_) return 19;
+	p_[0] = 0.15;
+	p_[1] = 0.002;
+	p_[2] = 0.05;
+	p_[3] = 0.05;
+	p_[4] = 7e-04;
+	p_[5] = 0.001;
+	p_[6] = 0.09;
+	p_[7] = 0.1;
+	p_[8] = 0.1;
+	p_[9] = 0.5;
+	p_[10] = 20;
+	p_[11] = 42.5;
+	p_[12] = 4;
+	p_[13] = 0.1;
+	p_[14] = 0.9;
+	p_[15] = 8000;
+	p_[16] = 1;
+	p_[17] = 0.1;
+	p_[18] = 0.1;
+	return GSL_SUCCESS;
 }
-model<-list(vf=vesicularFusogenicity_vf, jac=vesicularFusogenicity_jac, jacp=vesicularFusogenicity_jacp, func=vesicularFusogenicity_func, funcJac=vesicularFusogenicity_funcJac, funcJacp=vesicularFusogenicity_funcJacp, init=vesicularFusogenicity_init, par=vesicularFusogenicity_default, name="vesicularFusogenicity")
+/* ode initial values */
+int vesicularFusogenicity_init(double t, double *y_, void *par)
+{
+	double *p_=par;
+	if (!y_) return 8;
+	double k1f=p_[0];
+	double k1b=p_[1];
+	double k2f=p_[2];
+	double k2b=p_[3];
+	double k3f=p_[4];
+	double k4f=p_[5];
+	double k5f=p_[6];
+	double taug=p_[7];
+	double taul=p_[8];
+	double dCag=p_[9];
+	double dCal=p_[10];
+	double Kh=p_[11];
+	double c=p_[12];
+	double p3=p_[13];
+	double p4=p_[14];
+	double Ntot=p_[15];
+	double kf=p_[16];
+	double Cag0=p_[17];
+	double Cal0=p_[18];
+	/* the initial value of y may depend on the parameters. */
+	y_[0] = 0.1;
+	y_[1] = 0.1;
+	y_[2] = 0;
+	y_[3] = 0;
+	y_[4] = 0;
+	y_[5] = 0;
+	y_[6] = 0;
+	y_[7] = Ntot;
+	return GSL_SUCCESS;
+}
