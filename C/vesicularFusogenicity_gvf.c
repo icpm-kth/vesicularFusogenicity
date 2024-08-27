@@ -48,8 +48,8 @@ int vesicularFusogenicity_vf(double t, const double y_[], double f_[], void *par
 	double k1f_Ca=k1f*(Cag/Cag0);
 	double k2f_Ca=k2f*(Cag/Cag0);
 	double k5f_Ca=k5f*(Cag/Cag0);
-	double ReactionFlux1=-1/taug*Cag+Cag0/taug;
-	double ReactionFlux2=-1/taul*Cal+Cal0/taul;
+	double ReactionFlux1=Cag0/taug-Cag/taug;
+	double ReactionFlux2=Cal0/taul-Cal/taul;
 	double ReactionFlux3=k1f_Ca*Np-k1b*Vdh;
 	double ReactionFlux4=k2f_Ca*Vdh-k2b*Vph;
 	double ReactionFlux5=k4f*Vph;
@@ -57,8 +57,8 @@ int vesicularFusogenicity_vf(double t, const double y_[], double f_[], void *par
 	double ReactionFlux7=k1f_Ca*Np-k1b*Vdl;
 	double ReactionFlux8=k2f_Ca*Vdl-k2b*Vpl;
 	double ReactionFlux9=k3f*Vpl;
-	f_[0] = -ReactionFlux1;
-	f_[1] = -ReactionFlux2;
+	f_[0] = +ReactionFlux1;
+	f_[1] = +ReactionFlux2;
 	f_[2] = +ReactionFlux3-ReactionFlux4;
 	f_[3] = +ReactionFlux7-ReactionFlux8;
 	f_[4] = +ReactionFlux4-ReactionFlux5;
@@ -109,8 +109,8 @@ int vesicularFusogenicity_event(double t, double y_[], void *par, int EventLabel
 	double k1f_Ca=k1f*(Cag/Cag0);
 	double k2f_Ca=k2f*(Cag/Cag0);
 	double k5f_Ca=k5f*(Cag/Cag0);
-	double ReactionFlux1=-1/taug*Cag+Cag0/taug;
-	double ReactionFlux2=-1/taul*Cal+Cal0/taul;
+	double ReactionFlux1=Cag0/taug-Cag/taug;
+	double ReactionFlux2=Cal0/taul-Cal/taul;
 	double ReactionFlux3=k1f_Ca*Np-k1b*Vdh;
 	double ReactionFlux4=k2f_Ca*Vdh-k2b*Vph;
 	double ReactionFlux5=k4f*Vph;
@@ -167,8 +167,8 @@ int vesicularFusogenicity_jac(double t, const double y_[], double *jac_, double 
 	double k1f_Ca=k1f*(Cag/Cag0);
 	double k2f_Ca=k2f*(Cag/Cag0);
 	double k5f_Ca=k5f*(Cag/Cag0);
-	double ReactionFlux1=-1/taug*Cag+Cag0/taug;
-	double ReactionFlux2=-1/taul*Cal+Cal0/taul;
+	double ReactionFlux1=Cag0/taug-Cag/taug;
+	double ReactionFlux2=Cal0/taul-Cal/taul;
 	double ReactionFlux3=k1f_Ca*Np-k1b*Vdh;
 	double ReactionFlux4=k2f_Ca*Vdh-k2b*Vph;
 	double ReactionFlux5=k4f*Vph;
@@ -177,7 +177,7 @@ int vesicularFusogenicity_jac(double t, const double y_[], double *jac_, double 
 	double ReactionFlux8=k2f_Ca*Vdl-k2b*Vpl;
 	double ReactionFlux9=k3f*Vpl;
 /* column 1 (df/dy_0) */
-	jac_[0] = 1/taug; /* [0, 0] */
+	jac_[0] = -1/taug; /* [0, 0] */
 	jac_[8] = 0; /* [1, 0] */
 	jac_[16] = (Np*k1f)/Cag0-(Vdh*k2f)/Cag0; /* [2, 0] */
 	jac_[24] = (Np*k1f)/Cag0-(Vdl*k2f)/Cag0; /* [3, 0] */
@@ -187,7 +187,7 @@ int vesicularFusogenicity_jac(double t, const double y_[], double *jac_, double 
 	jac_[56] = -(Nu*k5f)/Cag0; /* [7, 0] */
 /* column 2 (df/dy_1) */
 	jac_[1] = 0; /* [0, 1] */
-	jac_[9] = 1/taul; /* [1, 1] */
+	jac_[9] = -1/taul; /* [1, 1] */
 	jac_[17] = 0; /* [2, 1] */
 	jac_[25] = 0; /* [3, 1] */
 	jac_[33] = 0; /* [4, 1] */
@@ -287,8 +287,8 @@ int vesicularFusogenicity_jacp(double t, const double y_[], double *jacp_, doubl
 	double k1f_Ca=k1f*(Cag/Cag0);
 	double k2f_Ca=k2f*(Cag/Cag0);
 	double k5f_Ca=k5f*(Cag/Cag0);
-	double ReactionFlux1=-1/taug*Cag+Cag0/taug;
-	double ReactionFlux2=-1/taul*Cal+Cal0/taul;
+	double ReactionFlux1=Cag0/taug-Cag/taug;
+	double ReactionFlux2=Cal0/taul-Cal/taul;
 	double ReactionFlux3=k1f_Ca*Np-k1b*Vdh;
 	double ReactionFlux4=k2f_Ca*Vdh-k2b*Vph;
 	double ReactionFlux5=k4f*Vph;
@@ -360,7 +360,7 @@ int vesicularFusogenicity_jacp(double t, const double y_[], double *jacp_, doubl
 	jacp_[120] = (Cag*Nu)/Cag0; /* [6, 6] */
 	jacp_[139] = -(Cag*Nu)/Cag0; /* [7, 6] */
 /* column 8 (df/dp_7) */
-	jacp_[7] = Cag0/gsl_pow_2(taug)-Cag/gsl_pow_2(taug); /* [0, 7] */
+	jacp_[7] = Cag/gsl_pow_2(taug)-Cag0/gsl_pow_2(taug); /* [0, 7] */
 	jacp_[26] = 0; /* [1, 7] */
 	jacp_[45] = 0; /* [2, 7] */
 	jacp_[64] = 0; /* [3, 7] */
@@ -370,7 +370,7 @@ int vesicularFusogenicity_jacp(double t, const double y_[], double *jacp_, doubl
 	jacp_[140] = 0; /* [7, 7] */
 /* column 9 (df/dp_8) */
 	jacp_[8] = 0; /* [0, 8] */
-	jacp_[27] = Cal0/gsl_pow_2(taul)-Cal/gsl_pow_2(taul); /* [1, 8] */
+	jacp_[27] = Cal/gsl_pow_2(taul)-Cal0/gsl_pow_2(taul); /* [1, 8] */
 	jacp_[46] = 0; /* [2, 8] */
 	jacp_[65] = 0; /* [3, 8] */
 	jacp_[84] = 0; /* [4, 8] */
@@ -450,7 +450,7 @@ int vesicularFusogenicity_jacp(double t, const double y_[], double *jacp_, doubl
 	jacp_[130] = 0; /* [6, 16] */
 	jacp_[149] = 0; /* [7, 16] */
 /* column 18 (df/dp_17) */
-	jacp_[17] = -1/taug; /* [0, 17] */
+	jacp_[17] = 1/taug; /* [0, 17] */
 	jacp_[36] = 0; /* [1, 17] */
 	jacp_[55] = (Cag*Vdh*k2f)/gsl_pow_2(Cag0)-(Cag*Np*k1f)/gsl_pow_2(Cag0); /* [2, 17] */
 	jacp_[74] = (Cag*Vdl*k2f)/gsl_pow_2(Cag0)-(Cag*Np*k1f)/gsl_pow_2(Cag0); /* [3, 17] */
@@ -460,7 +460,7 @@ int vesicularFusogenicity_jacp(double t, const double y_[], double *jacp_, doubl
 	jacp_[150] = (Cag*Nu*k5f)/gsl_pow_2(Cag0); /* [7, 17] */
 /* column 19 (df/dp_18) */
 	jacp_[18] = 0; /* [0, 18] */
-	jacp_[37] = -1/taul; /* [1, 18] */
+	jacp_[37] = 1/taul; /* [1, 18] */
 	jacp_[56] = 0; /* [2, 18] */
 	jacp_[75] = 0; /* [3, 18] */
 	jacp_[94] = 0; /* [4, 18] */
@@ -506,8 +506,8 @@ int vesicularFusogenicity_func(double t, const double y_[], double *func_, void 
 	double k1f_Ca=k1f*(Cag/Cag0);
 	double k2f_Ca=k2f*(Cag/Cag0);
 	double k5f_Ca=k5f*(Cag/Cag0);
-	double ReactionFlux1=-1/taug*Cag+Cag0/taug;
-	double ReactionFlux2=-1/taul*Cal+Cal0/taul;
+	double ReactionFlux1=Cag0/taug-Cag/taug;
+	double ReactionFlux2=Cal0/taul-Cal/taul;
 	double ReactionFlux3=k1f_Ca*Np-k1b*Vdh;
 	double ReactionFlux4=k2f_Ca*Vdh-k2b*Vph;
 	double ReactionFlux5=k4f*Vph;
@@ -557,8 +557,8 @@ int vesicularFusogenicity_funcJac(double t, const double y_[], double *funcJac_,
 	double k1f_Ca=k1f*(Cag/Cag0);
 	double k2f_Ca=k2f*(Cag/Cag0);
 	double k5f_Ca=k5f*(Cag/Cag0);
-	double ReactionFlux1=-1/taug*Cag+Cag0/taug;
-	double ReactionFlux2=-1/taul*Cal+Cal0/taul;
+	double ReactionFlux1=Cag0/taug-Cag/taug;
+	double ReactionFlux2=Cal0/taul-Cal/taul;
 	double ReactionFlux3=k1f_Ca*Np-k1b*Vdh;
 	double ReactionFlux4=k2f_Ca*Vdh-k2b*Vph;
 	double ReactionFlux5=k4f*Vph;
@@ -637,8 +637,8 @@ int vesicularFusogenicity_funcJacp(double t, const double y_[], double *funcJacp
 	double k1f_Ca=k1f*(Cag/Cag0);
 	double k2f_Ca=k2f*(Cag/Cag0);
 	double k5f_Ca=k5f*(Cag/Cag0);
-	double ReactionFlux1=-1/taug*Cag+Cag0/taug;
-	double ReactionFlux2=-1/taul*Cal+Cal0/taul;
+	double ReactionFlux1=Cag0/taug-Cag/taug;
+	double ReactionFlux2=Cal0/taul-Cal/taul;
 	double ReactionFlux3=k1f_Ca*Np-k1b*Vdh;
 	double ReactionFlux4=k2f_Ca*Vdh-k2b*Vph;
 	double ReactionFlux5=k4f*Vph;

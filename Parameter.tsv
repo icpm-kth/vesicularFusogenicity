@@ -7,8 +7,6 @@ k2b	k2b	0.05		1
 k3f	k3f	0.0007		1/s	
 k4f	k4f	0.001		1/s	
 k5f	k5f	0.09		1/s	
-Cag0	Cag0	0.1		microM	
-Cal0	Cal0	0.2		microM	
 taug	taug	0.1		s	
 taul	taul	0.1		s	
 dCag	dCag	0.5		microM	

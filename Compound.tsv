@@ -1,5 +1,7 @@
 !!SBtab	Document='vesicularFusogenicity' TableName='Compound'				
 !ID	!Name	!InitialValue	!Unit	!Location	!Comment
+Cag	Cag	0.1	microM	presynaptic spine	Initial value should be similar to input Cag0 (for a short relaxation period)
+Cal	Cal	0.1	microM	presynaptic spine	Initial value should be similar to input Cal0 (for a short relaxation period) 
 Vdh	Vdh	0	1	presynaptic spine	
 Vdl	Vdl	0	1	presynaptic spine	
 Vph	Vph	0	1	presynaptic spine	

@@ -24,8 +24,8 @@
  <Expression Name="k1f_Ca" Description="defined expression" Formula="k1f*(Cag/Cag0)"/>
  <Expression Name="k2f_Ca" Description="defined expression" Formula="k2f*(Cag/Cag0)"/>
  <Expression Name="k5f_Ca" Description="defined expression" Formula="k5f*(Cag/Cag0)"/>
- <Expression Name="ReactionFlux1" Description="flux" Formula="-1/taug*Cag+Cag0/taug"/>
- <Expression Name="ReactionFlux2" Description="flux" Formula="-1/taul*Cal+Cal0/taul"/>
+ <Expression Name="ReactionFlux1" Description="flux" Formula="Cag0/taug-Cag/taug"/>
+ <Expression Name="ReactionFlux2" Description="flux" Formula="Cal0/taul-Cal/taul"/>
  <Expression Name="ReactionFlux3" Description="flux" Formula="k1f_Ca*Np-k1b*Vdh"/>
  <Expression Name="ReactionFlux4" Description="flux" Formula="k2f_Ca*Vdh-k2b*Vph"/>
  <Expression Name="ReactionFlux5" Description="flux" Formula="k4f*Vph"/>
@@ -33,8 +33,8 @@
  <Expression Name="ReactionFlux7" Description="flux" Formula="k1f_Ca*Np-k1b*Vdl"/>
  <Expression Name="ReactionFlux8" Description="flux" Formula="k2f_Ca*Vdl-k2b*Vpl"/>
  <Expression Name="ReactionFlux9" Description="flux" Formula="k3f*Vpl"/>
- <StateVariable Name="Cag" Description="compound" DefaultInitialCondition="0.1" Formula="-ReactionFlux1"/>
- <StateVariable Name="Cal" Description="compound" DefaultInitialCondition="0.1" Formula="-ReactionFlux2"/>
+ <StateVariable Name="Cag" Description="compound" DefaultInitialCondition="0.1" Formula="+ReactionFlux1"/>
+ <StateVariable Name="Cal" Description="compound" DefaultInitialCondition="0.1" Formula="+ReactionFlux2"/>
  <StateVariable Name="Vdh" Description="compound" DefaultInitialCondition="0" Formula="+ReactionFlux3-ReactionFlux4"/>
  <StateVariable Name="Vdl" Description="compound" DefaultInitialCondition="0" Formula="+ReactionFlux7-ReactionFlux8"/>
  <StateVariable Name="Vph" Description="compound" DefaultInitialCondition="0" Formula="+ReactionFlux4-ReactionFlux5"/>

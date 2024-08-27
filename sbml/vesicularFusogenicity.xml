@@ -1,0 +1,483 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<sbml xmlns="http://www.sbml.org/sbml/level2/version4" level="2" version="4">
+  <model id="vesicularFusogenicity">
+    <listOfUnitDefinitions>
+      <unitDefinition id="substance">
+        <listOfUnits>
+          <unit kind="dimensionless" exponent="1" scale="0" multiplier="1"/>
+        </listOfUnits>
+      </unitDefinition>
+      <unitDefinition id="time">
+        <listOfUnits>
+          <unit kind="second" exponent="1" scale="0" multiplier="1"/>
+        </listOfUnits>
+      </unitDefinition>
+      <unitDefinition id="volume">
+        <listOfUnits>
+          <unit kind="litre" exponent="1" scale="0" multiplier="1"/>
+        </listOfUnits>
+      </unitDefinition>
+      <unitDefinition id="area">
+        <listOfUnits>
+          <unit kind="metre" exponent="2" scale="-6" multiplier="1"/>
+        </listOfUnits>
+      </unitDefinition>
+      <unitDefinition id="length">
+        <listOfUnits>
+          <unit kind="metre" exponent="1" scale="-6" multiplier="1"/>
+        </listOfUnits>
+      </unitDefinition>
+      <unitDefinition id="one_over_s">
+        <listOfUnits>
+          <unit kind="dimensionless" exponent="1" scale="0" multiplier="1"/>
+          <unit kind="second" exponent="-1" scale="0" multiplier="1"/>
+        </listOfUnits>
+      </unitDefinition>
+      <unitDefinition id="microM">
+        <listOfUnits>
+          <unit kind="mole" exponent="1" scale="-6" multiplier="1"/>
+          <unit kind="litre" exponent="-1" scale="0" multiplier="1"/>
+        </listOfUnits>
+      </unitDefinition>
+      <unitDefinition id="dimensionless">
+        <listOfUnits>
+          <unit kind="dimensionless" exponent="1" scale="0" multiplier="1"/>
+        </listOfUnits>
+      </unitDefinition>
+      <unitDefinition id="s">
+        <listOfUnits>
+          <unit kind="second" exponent="1" scale="0" multiplier="1"/>
+        </listOfUnits>
+      </unitDefinition>
+      <unitDefinition id="liter">
+        <listOfUnits>
+          <unit kind="litre" exponent="1" scale="0" multiplier="1"/>
+        </listOfUnits>
+      </unitDefinition>
+    </listOfUnitDefinitions>
+    <listOfCompartments>
+      <compartment id="Compartment" name="Compartment" size="1" units="liter"/>
+    </listOfCompartments>
+    <listOfSpecies>
+      <species id="Cag" name="Cag" compartment="Compartment" initialConcentration="0.1" substanceUnits="substance" hasOnlySubstanceUnits="false"/>
+      <species id="Cal" name="Cal" compartment="Compartment" initialConcentration="0.1" substanceUnits="substance" hasOnlySubstanceUnits="false"/>
+      <species id="Vdh" name="Vdh" compartment="Compartment" initialConcentration="0" substanceUnits="substance" hasOnlySubstanceUnits="false"/>
+      <species id="Vdl" name="Vdl" compartment="Compartment" initialConcentration="0" substanceUnits="substance" hasOnlySubstanceUnits="false"/>
+      <species id="Vph" name="Vph" compartment="Compartment" initialConcentration="0" substanceUnits="substance" hasOnlySubstanceUnits="false"/>
+      <species id="Vpl" name="Vpl" compartment="Compartment" initialConcentration="0" substanceUnits="substance" hasOnlySubstanceUnits="false"/>
+      <species id="Np" name="Np" compartment="Compartment" initialConcentration="0" substanceUnits="substance" hasOnlySubstanceUnits="false"/>
+      <species id="Nu" name="Nu" compartment="Compartment" initialConcentration="0" substanceUnits="substance" hasOnlySubstanceUnits="false"/>
+      <species id="pl" name="pl" compartment="Compartment" boundaryCondition="true"/>
+      <species id="ph" name="ph" compartment="Compartment" boundaryCondition="true"/>
+      <species id="k1f_Ca" name="k1f_Ca" compartment="Compartment" boundaryCondition="true"/>
+      <species id="k2f_Ca" name="k2f_Ca" compartment="Compartment" boundaryCondition="true"/>
+      <species id="k5f_Ca" name="k5f_Ca" compartment="Compartment" boundaryCondition="true"/>
+      <species id="EPSC" name="EPSC" compartment="Compartment" initialConcentration="0" substanceUnits="substance" boundaryCondition="true"/>
+      <species id="RRP" name="RRP" compartment="Compartment" initialConcentration="0" substanceUnits="substance" boundaryCondition="true"/>
+      <species id="PvR" name="PvR" compartment="Compartment" initialConcentration="0" substanceUnits="substance" boundaryCondition="true"/>
+    </listOfSpecies>
+    <listOfParameters>
+      <parameter id="k1f" name="k1f" value="0.15" units="one_over_s"/>
+      <parameter id="k1b" name="k1b" value="0.002" units="one_over_s"/>
+      <parameter id="k2f" name="k2f" value="0.05" units="one_over_s"/>
+      <parameter id="k2b" name="k2b" value="0.05" units="dimensionless"/>
+      <parameter id="k3f" name="k3f" value="0.0007" units="one_over_s"/>
+      <parameter id="k4f" name="k4f" value="0.001" units="one_over_s"/>
+      <parameter id="k5f" name="k5f" value="0.09" units="one_over_s"/>
+      <parameter id="taug" name="taug" value="0.1" units="s"/>
+      <parameter id="taul" name="taul" value="0.1" units="s"/>
+      <parameter id="dCag" name="dCag" value="0.5" units="microM"/>
+      <parameter id="dCal" name="dCal" value="20" units="microM"/>
+      <parameter id="Kh" name="Kh" value="42.5" units="microM"/>
+      <parameter id="c" name="c" value="4" units="dimensionless"/>
+      <parameter id="p3" name="p3" value="0.1" units="dimensionless"/>
+      <parameter id="p4" name="p4" value="0.9" units="dimensionless"/>
+      <parameter id="Ntot" name="Ntot" value="8000" units="dimensionless"/>
+      <parameter id="kf" name="kf" value="1" units="dimensionless"/>
+      <parameter id="Cag0" name="Cag0" value="0.1" units="microM"/>
+      <parameter id="Cal0" name="Cal0" value="0.1" units="microM"/>
+    </listOfParameters>
+    <listOfRules>
+      <assignmentRule variable="pl">
+        <math xmlns="http://www.w3.org/1998/Math/MathML">
+          <apply>
+            <divide/>
+            <apply>
+              <times/>
+              <ci> kf </ci>
+              <ci> p3 </ci>
+              <apply>
+                <power/>
+                <ci> Cal </ci>
+                <ci> c </ci>
+              </apply>
+            </apply>
+            <apply>
+              <plus/>
+              <apply>
+                <power/>
+                <ci> Cal </ci>
+                <ci> c </ci>
+              </apply>
+              <apply>
+                <power/>
+                <ci> Kh </ci>
+                <ci> c </ci>
+              </apply>
+            </apply>
+          </apply>
+        </math>
+      </assignmentRule>
+      <assignmentRule variable="ph">
+        <math xmlns="http://www.w3.org/1998/Math/MathML">
+          <apply>
+            <divide/>
+            <apply>
+              <times/>
+              <ci> kf </ci>
+              <ci> p4 </ci>
+              <apply>
+                <power/>
+                <ci> Cal </ci>
+                <ci> c </ci>
+              </apply>
+            </apply>
+            <apply>
+              <plus/>
+              <apply>
+                <power/>
+                <ci> Cal </ci>
+                <ci> c </ci>
+              </apply>
+              <apply>
+                <power/>
+                <ci> Kh </ci>
+                <ci> c </ci>
+              </apply>
+            </apply>
+          </apply>
+        </math>
+      </assignmentRule>
+      <assignmentRule variable="k1f_Ca">
+        <math xmlns="http://www.w3.org/1998/Math/MathML">
+          <apply>
+            <times/>
+            <ci> k1f </ci>
+            <apply>
+              <divide/>
+              <ci> Cag </ci>
+              <ci> Cag0 </ci>
+            </apply>
+          </apply>
+        </math>
+      </assignmentRule>
+      <assignmentRule variable="k2f_Ca">
+        <math xmlns="http://www.w3.org/1998/Math/MathML">
+          <apply>
+            <times/>
+            <ci> k2f </ci>
+            <apply>
+              <divide/>
+              <ci> Cag </ci>
+              <ci> Cag0 </ci>
+            </apply>
+          </apply>
+        </math>
+      </assignmentRule>
+      <assignmentRule variable="k5f_Ca">
+        <math xmlns="http://www.w3.org/1998/Math/MathML">
+          <apply>
+            <times/>
+            <ci> k5f </ci>
+            <apply>
+              <divide/>
+              <ci> Cag </ci>
+              <ci> Cag0 </ci>
+            </apply>
+          </apply>
+        </math>
+      </assignmentRule>
+      <assignmentRule variable="EPSC">
+        <math xmlns="http://www.w3.org/1998/Math/MathML">
+          <apply>
+            <plus/>
+            <apply>
+              <times/>
+              <ci> ph </ci>
+              <ci> Vph </ci>
+            </apply>
+            <apply>
+              <times/>
+              <ci> pl </ci>
+              <ci> Vpl </ci>
+            </apply>
+          </apply>
+        </math>
+      </assignmentRule>
+      <assignmentRule variable="RRP">
+        <math xmlns="http://www.w3.org/1998/Math/MathML">
+          <apply>
+            <plus/>
+            <ci> Vph </ci>
+            <ci> Vpl </ci>
+          </apply>
+        </math>
+      </assignmentRule>
+      <assignmentRule variable="PvR">
+        <math xmlns="http://www.w3.org/1998/Math/MathML">
+          <apply>
+            <plus/>
+            <apply>
+              <divide/>
+              <apply>
+                <times/>
+                <ci> kf </ci>
+                <apply>
+                  <plus/>
+                  <apply>
+                    <times/>
+                    <ci> p4 </ci>
+                    <ci> ph </ci>
+                    <ci> Vph </ci>
+                  </apply>
+                  <apply>
+                    <times/>
+                    <ci> p3 </ci>
+                    <ci> pl </ci>
+                    <ci> Vpl </ci>
+                  </apply>
+                </apply>
+              </apply>
+              <ci> Vph </ci>
+            </apply>
+            <ci> Vpl </ci>
+          </apply>
+        </math>
+      </assignmentRule>
+    </listOfRules>
+    <listOfReactions>
+      <reaction id="ReactionFlux1" name="ReactionFlux1" reversible="false">
+        <listOfProducts>
+          <speciesReference species="Cag"/>
+        </listOfProducts>
+        <kineticLaw>
+          <math xmlns="http://www.w3.org/1998/Math/MathML">
+            <apply>
+              <times/>
+              <apply>
+                <minus/>
+                <apply>
+                  <divide/>
+                  <ci> Cag0 </ci>
+                  <ci> taug </ci>
+                </apply>
+                <apply>
+                  <divide/>
+                  <ci> Cag </ci>
+                  <ci> taug </ci>
+                </apply>
+              </apply>
+              <ci> Compartment </ci>
+            </apply>
+          </math>
+        </kineticLaw>
+      </reaction>
+      <reaction id="ReactionFlux2" name="ReactionFlux2" reversible="false">
+        <listOfProducts>
+          <speciesReference species="Cal"/>
+        </listOfProducts>
+        <kineticLaw>
+          <math xmlns="http://www.w3.org/1998/Math/MathML">
+            <apply>
+              <times/>
+              <apply>
+                <minus/>
+                <apply>
+                  <divide/>
+                  <ci> Cal0 </ci>
+                  <ci> taul </ci>
+                </apply>
+                <apply>
+                  <divide/>
+                  <ci> Cal </ci>
+                  <ci> taul </ci>
+                </apply>
+              </apply>
+              <ci> Compartment </ci>
+            </apply>
+          </math>
+        </kineticLaw>
+      </reaction>
+      <reaction id="ReactionFlux3" name="ReactionFlux3" reversible="true">
+        <listOfReactants>
+          <speciesReference species="Np"/>
+        </listOfReactants>
+        <listOfProducts>
+          <speciesReference species="Vdh"/>
+        </listOfProducts>
+        <kineticLaw>
+          <math xmlns="http://www.w3.org/1998/Math/MathML">
+            <apply>
+              <times/>
+              <apply>
+                <minus/>
+                <apply>
+                  <times/>
+                  <ci> k1f_Ca </ci>
+                  <ci> Np </ci>
+                </apply>
+                <apply>
+                  <times/>
+                  <ci> k1b </ci>
+                  <ci> Vdh </ci>
+                </apply>
+              </apply>
+              <ci> Compartment </ci>
+            </apply>
+          </math>
+        </kineticLaw>
+      </reaction>
+      <reaction id="ReactionFlux4" name="ReactionFlux4" reversible="true">
+        <listOfReactants>
+          <speciesReference species="Vdh"/>
+        </listOfReactants>
+        <listOfProducts>
+          <speciesReference species="Vph"/>
+        </listOfProducts>
+        <kineticLaw>
+          <math xmlns="http://www.w3.org/1998/Math/MathML">
+            <apply>
+              <times/>
+              <apply>
+                <minus/>
+                <apply>
+                  <times/>
+                  <ci> k2f_Ca </ci>
+                  <ci> Vdh </ci>
+                </apply>
+                <apply>
+                  <times/>
+                  <ci> k2b </ci>
+                  <ci> Vph </ci>
+                </apply>
+              </apply>
+              <ci> Compartment </ci>
+            </apply>
+          </math>
+        </kineticLaw>
+      </reaction>
+      <reaction id="ReactionFlux5" name="ReactionFlux5" reversible="false">
+        <listOfReactants>
+          <speciesReference species="Vph"/>
+        </listOfReactants>
+        <listOfProducts>
+          <speciesReference species="Nu"/>
+        </listOfProducts>
+        <kineticLaw>
+          <math xmlns="http://www.w3.org/1998/Math/MathML">
+            <apply>
+              <times/>
+              <ci> k4f </ci>
+              <ci> Vph </ci>
+              <ci> Compartment </ci>
+            </apply>
+          </math>
+        </kineticLaw>
+      </reaction>
+      <reaction id="ReactionFlux6" name="ReactionFlux6" reversible="false">
+        <listOfReactants>
+          <speciesReference species="Nu"/>
+        </listOfReactants>
+        <listOfProducts>
+          <speciesReference species="Np"/>
+        </listOfProducts>
+        <kineticLaw>
+          <math xmlns="http://www.w3.org/1998/Math/MathML">
+            <apply>
+              <times/>
+              <ci> k5f_Ca </ci>
+              <ci> Nu </ci>
+              <ci> Compartment </ci>
+            </apply>
+          </math>
+        </kineticLaw>
+      </reaction>
+      <reaction id="ReactionFlux7" name="ReactionFlux7" reversible="true">
+        <listOfReactants>
+          <speciesReference species="Np"/>
+        </listOfReactants>
+        <listOfProducts>
+          <speciesReference species="Vdl"/>
+        </listOfProducts>
+        <kineticLaw>
+          <math xmlns="http://www.w3.org/1998/Math/MathML">
+            <apply>
+              <times/>
+              <apply>
+                <minus/>
+                <apply>
+                  <times/>
+                  <ci> k1f_Ca </ci>
+                  <ci> Np </ci>
+                </apply>
+                <apply>
+                  <times/>
+                  <ci> k1b </ci>
+                  <ci> Vdl </ci>
+                </apply>
+              </apply>
+              <ci> Compartment </ci>
+            </apply>
+          </math>
+        </kineticLaw>
+      </reaction>
+      <reaction id="ReactionFlux8" name="ReactionFlux8" reversible="true">
+        <listOfReactants>
+          <speciesReference species="Vdl"/>
+        </listOfReactants>
+        <listOfProducts>
+          <speciesReference species="Vpl"/>
+        </listOfProducts>
+        <kineticLaw>
+          <math xmlns="http://www.w3.org/1998/Math/MathML">
+            <apply>
+              <times/>
+              <apply>
+                <minus/>
+                <apply>
+                  <times/>
+                  <ci> k2f_Ca </ci>
+                  <ci> Vdl </ci>
+                </apply>
+                <apply>
+                  <times/>
+                  <ci> k2b </ci>
+                  <ci> Vpl </ci>
+                </apply>
+              </apply>
+              <ci> Compartment </ci>
+            </apply>
+          </math>
+        </kineticLaw>
+      </reaction>
+      <reaction id="ReactionFlux9" name="ReactionFlux9" reversible="false">
+        <listOfReactants>
+          <speciesReference species="Vpl"/>
+        </listOfReactants>
+        <listOfProducts>
+          <speciesReference species="Nu"/>
+        </listOfProducts>
+        <kineticLaw>
+          <math xmlns="http://www.w3.org/1998/Math/MathML">
+            <apply>
+              <times/>
+              <ci> k3f </ci>
+              <ci> Vpl </ci>
+              <ci> Compartment </ci>
+            </apply>
+          </math>
+        </kineticLaw>
+      </reaction>
+    </listOfReactions>
+  </model>
+</sbml>

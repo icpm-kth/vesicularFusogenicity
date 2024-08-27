@@ -1,5 +1,5 @@
 !!SBtab	Document='vesicularFusogenicity' TableName='Input'			
 !ID	!Name	!DefaultValue	!Unit	!Comment
 kf	kf	1	1	used to mimic global fuogenicity mutation
-Cag	Cag	0.1	1	
-Cal	Cal	0.1	1	
+Cag0	Cag0	0.1	microM	
+Cal0	Cal0	0.1	microM	
