@@ -1,3 +1,25 @@
+#########################################################################
+#     This file needs two symlinks (or hard links):
+#
+# 1) ln -s /path/to/SBtabVFGEN/sbtab_to_vfgen sbtab_to_vfgen
+# 2) ln -s /path/to/RPN-derivative/sh/ode.sh ode
+#
+# These commands need to be run in a place, that is in your PATH:
+#
+# ${HOME}/.local/bin
+#
+# the could be one of those places, if not, add it like this:
+# export PATH=${HOME}/.local/bin:$PATH
+#
+# If you don't want to do this, then define variables called ode and
+# sbtab_to_vfgen here, in this file and write out the full path to the
+# scipts as their values:
+#
+# ode = /full/path/to/sh/ode.sh
+#
+# and replace all following occurrences of ode with $(ode)
+########################################################################
+
 .PHONY: all
 
 model = vesicularFusogenicity
