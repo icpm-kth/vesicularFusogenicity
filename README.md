@@ -29,13 +29,20 @@ Experiment table.
 
 ## Language specific files
 
-All files in sub-directories are derived from these tables and can be re-made if deleted.
+Many of the files in sub-directories are derived from these tables and
+can be re-made if deleted. The provided Makefile does this, but needs
+symlinks to the scipts `sbtab_to_vfgen` and `ode.sh` to be in the
+user's `PATH`. The scripts come from the packages
+[icpm-kth/SBtabVFGEN] and [icpm-kth/RPN-derivative]. These files are
+the results of these scripts:
 
 - [C](./C) contains plain C files intended for solvers in the [GNU
   Scientific Library](https://www.gnu.org/software/gsl/)
     + we use custom error codes, not GSL provided macros, other than
       GSL_SUCCESS
 - [R](./R) contains code for [R](https://www.r-project.org/)
+
+Parsing the SBtab files requires R.
 
 ### Events
 
