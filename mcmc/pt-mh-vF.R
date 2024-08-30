@@ -19,8 +19,8 @@ pbdMPI::init()
 attr(comm,"rank") <- r
 attr(comm,"size") <- cs
 
-N <- 10000
-h <- 1e-5
+N <- 7200000
+h <- 5e-3
 beta <- (1.0 - (r/cs))^2
 
 cat(sprintf("rank %i of %i workers will sample %i points.\n",r,cs,N))
@@ -43,13 +43,14 @@ if (file.exists("../ConservationLaws.RData")){
 }
 ##print(ConLaw$Text)
 experiments <- sbtab.data(SBtab)
-
-
 ## ----default------------------------------------------------------------------
 n <- length(experiments[[1]]$input)
-stopifnot(n>0)
-parMCMC <- log10(head(vesicularFusogenicity_default(),-n))
 
+if (n>0){
+	parMCMC <- log10(head(vesicularFusogenicity_default(),-n))
+} else {
+	parMCMC <- log10(vesicularFusogenicity_default())
+}
 ## ----range--------------------------------------------------------------------
 defRange <- 2 # log-10 space
 dprior <- dNormalPrior(mean=parMCMC,sd=rep(defRange,length(parMCMC)))
@@ -63,30 +64,17 @@ stopifnot(all(c("state","func") %in% names(y[[1]])))
 
 ## ----likelihood---------------------------------------------------------------
 
-customLogLikelihood <- function(experiments){
-	N <- length(experiments)
-	llf <- function(parMCMC){
-		simulations <- attr(parMCMC,"simulations")
-		dimFunc <- dim(simulations[[1]]$func)
-		n <- dimFunc[3]
-		m <- head(dimFunc,2)
-		L <- rep(-0.5*prod(m)*N*log(2*pi),n)
-		for (i in seq(N)){
-			y <- t(experiments[[i]]$outputValues)
-			stdv <- t(experiments[[i]]$errorValues)
-			for (k in seq(n)){
-				h <- simulations[[i]]$func[,,k]/simulations[[i]]$func[,1,k]
-				dim(h) <- m
-				stopifnot(all(dim(h)==dim(y)) && all(dim(y)==dim(stdv)))
-				L[k] <- L[k] - 0.5*sum(((y - h)/stdv)^2,na.rm=TRUE) - sum(log(stdv),na.rm=TRUE)
-			}
-		}
-		return(L)
-	}
-	return(llf)
+logLH <- function(y,h,stdv){
+ n <- sum(!is.na(stdv))
+ llf_const <- sum(log(stdv),na.rm=TRUE) + 0.5*log(2*pi)*n
+ h1 <- as.numeric(h[,1])
+ h <- h/h1 # matrix/vector should work out fine
+ llf_sq <- 0.5*sum(((y - h)/stdv)^2,na.rm=TRUE)
+
+ return(-llf_const-llf_sq)
 }
 
-llf <- customLogLikelihood(experiments)
+llf <- logLikelihoodFunc(experiments,simpleUserLLF=logLH)
 
 ## ----update-------------------------------------------------------------------
 metropolis <- mcmcUpdate(simulate=simulate,

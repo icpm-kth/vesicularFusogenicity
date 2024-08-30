@@ -1,21 +1,21 @@
 <?xml version="1.0" ?>
 <VectorField Name="vesicularFusogenicity" Description="model created by an R script «sbtab_to_vfgen.R» (https://github.com/a-kramer/SBtabVFGEN)">
- <Parameter Name="k1f" Description="independent parameter" DefaultValue="0.15"/>
- <Parameter Name="k1b" Description="independent parameter" DefaultValue="0.002"/>
- <Parameter Name="k2f" Description="independent parameter" DefaultValue="0.05"/>
- <Parameter Name="k2b" Description="independent parameter" DefaultValue="0.05"/>
- <Parameter Name="k3f" Description="independent parameter" DefaultValue="0.0007"/>
- <Parameter Name="k4f" Description="independent parameter" DefaultValue="0.001"/>
- <Parameter Name="k5f" Description="independent parameter" DefaultValue="0.09"/>
- <Parameter Name="taug" Description="independent parameter" DefaultValue="0.1"/>
- <Parameter Name="taul" Description="independent parameter" DefaultValue="0.1"/>
- <Parameter Name="dCag" Description="independent parameter" DefaultValue="0.5"/>
- <Parameter Name="dCal" Description="independent parameter" DefaultValue="20"/>
- <Parameter Name="Kh" Description="independent parameter" DefaultValue="42.5"/>
- <Parameter Name="c" Description="independent parameter" DefaultValue="4"/>
- <Parameter Name="p3" Description="independent parameter" DefaultValue="0.1"/>
- <Parameter Name="p4" Description="independent parameter" DefaultValue="0.9"/>
- <Parameter Name="Ntot" Description="independent parameter" DefaultValue="8000"/>
+ <Parameter Name="k1f" Description="independent parameter" DefaultValue="0.774597"/>
+ <Parameter Name="k1b" Description="independent parameter" DefaultValue="0.0144914"/>
+ <Parameter Name="k2f" Description="independent parameter" DefaultValue="0.774597"/>
+ <Parameter Name="k2b" Description="independent parameter" DefaultValue="0.0144914"/>
+ <Parameter Name="k3f" Description="independent parameter" DefaultValue="0.00178885"/>
+ <Parameter Name="k4f" Description="independent parameter" DefaultValue="0.00178885"/>
+ <Parameter Name="k5f" Description="independent parameter" DefaultValue="0.774597"/>
+ <Parameter Name="taug" Description="independent parameter" DefaultValue="0.158114"/>
+ <Parameter Name="taul" Description="independent parameter" DefaultValue="0.0547723"/>
+ <Parameter Name="dCag" Description="independent parameter" DefaultValue="0.438634"/>
+ <Parameter Name="dCal" Description="independent parameter" DefaultValue="7.07107"/>
+ <Parameter Name="Kh" Description="independent parameter" DefaultValue="0.0316228"/>
+ <Parameter Name="c" Description="independent parameter" DefaultValue="3.87298"/>
+ <Parameter Name="p3" Description="independent parameter" DefaultValue="0.00316228"/>
+ <Parameter Name="p4" Description="independent parameter" DefaultValue="0.00316228"/>
+ <Parameter Name="Ntot" Description="independent parameter" DefaultValue="5477.23"/>
  <Parameter Name="kf" Description="input parameter" DefaultValue="1"/>
  <Parameter Name="Cag0" Description="input parameter" DefaultValue="0.1"/>
  <Parameter Name="Cal0" Description="input parameter" DefaultValue="0.1"/>

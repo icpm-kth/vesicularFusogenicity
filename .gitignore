@@ -1,3 +1,16 @@
+# R files
+*.RData
+
+# secondary SBtab files
+*.xlsx
+
+# compressed model files
+*.zip
+*.tar.gz
+
+# uncompressed ODE files
+*.txt
+
 # Prerequisites
 *.d
 

@@ -659,22 +659,22 @@ vesicularFusogenicity_funcJacp<-function(t, state, parameters)
 vesicularFusogenicity_default<-function(t=0.0)
 {
 	parameters <- vector(mode='numeric',len=19)
-	parameters[1] <- 0.15
-	parameters[2] <- 0.002
-	parameters[3] <- 0.05
-	parameters[4] <- 0.05
-	parameters[5] <- 7e-04
-	parameters[6] <- 0.001
-	parameters[7] <- 0.09
-	parameters[8] <- 0.1
-	parameters[9] <- 0.1
-	parameters[10] <- 0.5
-	parameters[11] <- 20
-	parameters[12] <- 42.5
-	parameters[13] <- 4
-	parameters[14] <- 0.1
-	parameters[15] <- 0.9
-	parameters[16] <- 8000
+	parameters[1] <- 0.774596669241484
+	parameters[2] <- 0.0144913767461895
+	parameters[3] <- 0.774596669241484
+	parameters[4] <- 0.0144913767461895
+	parameters[5] <- 0.00178885438199982
+	parameters[6] <- 0.00178885438199982
+	parameters[7] <- 0.774596669241484
+	parameters[8] <- 0.158113883008419
+	parameters[9] <- 0.0547722557505165
+	parameters[10] <- 0.438634243989226
+	parameters[11] <- 7.07106781186547
+	parameters[12] <- 0.0316227766016838
+	parameters[13] <- 3.87298334620742
+	parameters[14] <- 0.00316227766016838
+	parameters[15] <- 0.00316227766016838
+	parameters[16] <- 5477.22557505165
 	parameters[17] <- 1
 	parameters[18] <- 0.1
 	parameters[19] <- 0.1

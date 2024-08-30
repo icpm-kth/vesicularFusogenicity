@@ -77,22 +77,22 @@
       <species id="PvR" name="PvR" compartment="Compartment" initialConcentration="0" substanceUnits="substance" boundaryCondition="true"/>
     </listOfSpecies>
     <listOfParameters>
-      <parameter id="k1f" name="k1f" value="0.15" units="one_over_s"/>
-      <parameter id="k1b" name="k1b" value="0.002" units="one_over_s"/>
-      <parameter id="k2f" name="k2f" value="0.05" units="one_over_s"/>
-      <parameter id="k2b" name="k2b" value="0.05" units="dimensionless"/>
-      <parameter id="k3f" name="k3f" value="0.0007" units="one_over_s"/>
-      <parameter id="k4f" name="k4f" value="0.001" units="one_over_s"/>
-      <parameter id="k5f" name="k5f" value="0.09" units="one_over_s"/>
-      <parameter id="taug" name="taug" value="0.1" units="s"/>
-      <parameter id="taul" name="taul" value="0.1" units="s"/>
-      <parameter id="dCag" name="dCag" value="0.5" units="microM"/>
-      <parameter id="dCal" name="dCal" value="20" units="microM"/>
-      <parameter id="Kh" name="Kh" value="42.5" units="microM"/>
-      <parameter id="c" name="c" value="4" units="dimensionless"/>
-      <parameter id="p3" name="p3" value="0.1" units="dimensionless"/>
-      <parameter id="p4" name="p4" value="0.9" units="dimensionless"/>
-      <parameter id="Ntot" name="Ntot" value="8000" units="dimensionless"/>
+      <parameter id="k1f" name="k1f" value="0.774596669241484" units="one_over_s"/>
+      <parameter id="k1b" name="k1b" value="0.0144913767461895" units="one_over_s"/>
+      <parameter id="k2f" name="k2f" value="0.774596669241484" units="one_over_s"/>
+      <parameter id="k2b" name="k2b" value="0.0144913767461895" units="dimensionless"/>
+      <parameter id="k3f" name="k3f" value="0.00178885438199982" units="one_over_s"/>
+      <parameter id="k4f" name="k4f" value="0.00178885438199982" units="one_over_s"/>
+      <parameter id="k5f" name="k5f" value="0.774596669241484" units="one_over_s"/>
+      <parameter id="taug" name="taug" value="0.158113883008419" units="s"/>
+      <parameter id="taul" name="taul" value="0.0547722557505165" units="s"/>
+      <parameter id="dCag" name="dCag" value="0.438634243989226" units="microM"/>
+      <parameter id="dCal" name="dCal" value="7.07106781186547" units="microM"/>
+      <parameter id="Kh" name="Kh" value="0.0316227766016838" units="microM"/>
+      <parameter id="c" name="c" value="3.87298334620742" units="dimensionless"/>
+      <parameter id="p3" name="p3" value="0.00316227766016838" units="dimensionless"/>
+      <parameter id="p4" name="p4" value="0.00316227766016838" units="dimensionless"/>
+      <parameter id="Ntot" name="Ntot" value="5477.22557505165" units="dimensionless"/>
       <parameter id="kf" name="kf" value="1" units="dimensionless"/>
       <parameter id="Cag0" name="Cag0" value="0.1" units="microM"/>
       <parameter id="Cal0" name="Cal0" value="0.1" units="microM"/>
@@ -256,7 +256,7 @@
       </assignmentRule>
     </listOfRules>
     <listOfReactions>
-      <reaction id="ReactionFlux1" name="ReactionFlux1" reversible="false">
+      <reaction id="ReactionFlux1" name="ReactionFlux1" reversible="true">
         <listOfProducts>
           <speciesReference species="Cag"/>
         </listOfProducts>
@@ -282,7 +282,7 @@
           </math>
         </kineticLaw>
       </reaction>
-      <reaction id="ReactionFlux2" name="ReactionFlux2" reversible="false">
+      <reaction id="ReactionFlux2" name="ReactionFlux2" reversible="true">
         <listOfProducts>
           <speciesReference species="Cal"/>
         </listOfProducts>
