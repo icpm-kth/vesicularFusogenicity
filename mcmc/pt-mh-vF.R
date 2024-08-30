@@ -46,15 +46,17 @@ experiments <- sbtab.data(SBtab)
 ## ----default------------------------------------------------------------------
 n <- length(experiments[[1]]$input)
 
-if (n>0){
-	parMCMC <- log10(head(vesicularFusogenicity_default(),-n))
-} else {
-	parMCMC <- log10(vesicularFusogenicity_default())
-}
+## if (n>0){
+## 	parMCMC <- log10(head(vesicularFusogenicity_default(),-n))
+## } else {
+## 	parMCMC <- log10(vesicularFusogenicity_default())
+## }
 ## ----range--------------------------------------------------------------------
-defRange <- 2 # log-10 space
-dprior <- dNormalPrior(mean=parMCMC,sd=rep(defRange,length(parMCMC)))
-rprior <- rNormalPrior(mean=parMCMC,sd=rep(defRange,length(parMCMC)))
+stopifnot(all(startsWith(trimws(sb$Parameter[["!Scale"]]),"log10")))
+parMCMC <- sb$Parameter[["!DefaultValue"]]  # this already is in log10-space
+stdv <- sb$Parameter[["!Std"]]              # this as well
+dprior <- dNormalPrior(mean=parMCMC,sd=stdv)
+rprior <- rNormalPrior(mean=parMCMC,sd=stdv)
 ## ----simulate-----------------------------------------------------------------
 simulate <- simcf(experiments,modelName,log10ParMap) # no sensitivities
 

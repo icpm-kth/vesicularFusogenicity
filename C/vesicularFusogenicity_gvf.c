@@ -73,8 +73,8 @@ int vesicularFusogenicity_vf(double t, const double y_[], double f_[], void *par
 int vesicularFusogenicity_event(double t, double y_[], void *par, int EventLabel, double dose)
 {
 	double *p_=par;
-	if (!y_ || !par || EventLabel<0) return 1;
-	enum eventLabel { AP, numEvents }; /* event name indexes */
+	if (!y_ || !par || EventLabel<0) return 2;
+	enum eventLabel { APCa,APV, numEvents }; /* event name indexes */
 	enum stateVariable { var_Cag,var_Cal,var_Vdh,var_Vdl,var_Vph,var_Vpl,var_Np,var_Nu, numStateVar }; /* state variable indexes  */
 	enum param { par_k1f,par_k1b,par_k2f,par_k2b,par_k3f,par_k4f,par_k5f,par_taug,par_taul,par_dCag,par_dCal,par_Kh,par_c,par_p3,par_p4,par_Ntot,par_kf,par_Cag0,par_Cal0, numParam }; /* parameter indexes  */
 	double k1f=p_[0];
@@ -119,9 +119,11 @@ int vesicularFusogenicity_event(double t, double y_[], void *par, int EventLabel
 	double ReactionFlux8=k2f_Ca*Vdl-k2b*Vpl;
 	double ReactionFlux9=k3f*Vpl;
 	switch(EventLabel){
-	case AP:
+	case APCa:
 		y_[var_Cag] = Cag+dCag; /* state variable transformation */
 		y_[var_Cal] = Cal+dCal; /* state variable transformation */
+	break;
+	case APV:
 		y_[var_Vph] = Vph-ph*Vph; /* state variable transformation */
 		y_[var_Vpl] = Vpl-pl*Vpl; /* state variable transformation */
 		y_[var_Nu] = Nu+ph*Vph+pl*Vpl; /* state variable transformation */
@@ -685,22 +687,22 @@ int vesicularFusogenicity_default(double t, void *par)
 {
 	double *p_=par;
 	if (!p_) return 19;
-	p_[0] = 0.15;
-	p_[1] = 0.002;
-	p_[2] = 0.05;
-	p_[3] = 0.05;
-	p_[4] = 7e-04;
-	p_[5] = 0.001;
-	p_[6] = 0.09;
-	p_[7] = 0.1;
-	p_[8] = 0.1;
-	p_[9] = 0.5;
-	p_[10] = 20;
-	p_[11] = 42.5;
-	p_[12] = 4;
-	p_[13] = 0.1;
-	p_[14] = 0.9;
-	p_[15] = 8000;
+	p_[0] = 0.774596669241484;
+	p_[1] = 0.0144913767461895;
+	p_[2] = 0.774596669241484;
+	p_[3] = 0.0144913767461895;
+	p_[4] = 0.00178885438199982;
+	p_[5] = 0.00178885438199982;
+	p_[6] = 0.774596669241484;
+	p_[7] = 0.158113883008419;
+	p_[8] = 0.0547722557505165;
+	p_[9] = 0.438634243989226;
+	p_[10] = 7.07106781186547;
+	p_[11] = 0.0316227766016838;
+	p_[12] = 3.87298334620742;
+	p_[13] = 0.00316227766016838;
+	p_[14] = 0.00316227766016838;
+	p_[15] = 5477.22557505165;
 	p_[16] = 1;
 	p_[17] = 0.1;
 	p_[18] = 0.1;
