@@ -26,7 +26,7 @@ beta <- (1.0 - (r/cs))^2
 cat(sprintf("rank %i of %i workers will sample %i points.\n",r,cs,N))
 ## ----label="SBtab content"----------------------------------------------------
 modelFiles <- dir("..",pattern="[.]tsv$",full.names=TRUE)
-SBtab <- SBtabVFGEN::sbtab_from_tsv(modelFiles)
+sb <- SBtabVFGEN::sbtab_from_tsv(modelFiles)
 
 ## ----R-model------------------------------------------------------------------
 r_model_file <- dir("../R",pattern="^vesi[a-z]*Fus[a-z]*[.]R$",full.names=TRUE)
@@ -42,7 +42,7 @@ if (file.exists("../ConservationLaws.RData")){
 	ConLaw <- NULL
 }
 ##print(ConLaw$Text)
-experiments <- sbtab.data(SBtab)
+experiments <- sbtab.data(sb)
 ## ----default------------------------------------------------------------------
 n <- length(experiments[[1]]$input)
 
