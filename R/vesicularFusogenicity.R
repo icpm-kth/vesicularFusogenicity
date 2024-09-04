@@ -442,11 +442,14 @@ vesicularFusogenicity_func<-function(t, state, parameters)
 	ReactionFlux7 <- k1f_Ca*Np-k1b*Vdl
 	ReactionFlux8 <- k2f_Ca*Vdl-k2b*Vpl
 	ReactionFlux9 <- k3f*Vpl
-	func_ <- vector(mode='numeric',len=3)
+	func_ <- vector(mode='numeric',len=6)
 	func_[1] <- ph*Vph+pl*Vpl # EPSC
 	func_[2] <- Vph+Vpl # RRP
-	func_[3] <- kf*(p4*ph*Vph+p3*pl*Vpl)/Vph+Vpl # PvR
-	names(func_) <- c("EPSC", "RRP", "PvR")
+	func_[3] <- (p4*ph*Vph+p3*pl*Vpl)/Vph+Vpl # PvR
+	func_[4] <- Vph+Vpl+Vdh+Vdl+Nu+Np # Ntot_rec
+	func_[5] <- k3f<k4f # k3f_lt_k4f
+	func_[6] <- p3<p4 # p3_lt_p4
+	names(func_) <- c("EPSC", "RRP", "PvR", "Ntot_rec", "k3f_lt_k4f", "p3_lt_p4")
 	return(func_)
 }
 # output function Jacobian dF(t,y;p)/dp
@@ -493,40 +496,64 @@ vesicularFusogenicity_funcJac<-function(t, state, parameters)
 	ReactionFlux7<-k1f_Ca*Np-k1b*Vdl
 	ReactionFlux8<-k2f_Ca*Vdl-k2b*Vpl
 	ReactionFlux9<-k3f*Vpl
-	fjac_ <- matrix(NA,3,8)
+	fjac_ <- matrix(NA,6,8)
 # column 1
 	fjac_[1,1] <- 0
 	fjac_[2,1] <- 0
 	fjac_[3,1] <- 0
+	fjac_[4,1] <- 0
+	fjac_[5,1] <- 0
+	fjac_[6,1] <- 0
 # column 2
 	fjac_[1,2] <- 0
 	fjac_[2,2] <- 0
 	fjac_[3,2] <- 0
+	fjac_[4,2] <- 0
+	fjac_[5,2] <- 0
+	fjac_[6,2] <- 0
 # column 3
 	fjac_[1,3] <- 0
 	fjac_[2,3] <- 0
 	fjac_[3,3] <- 0
+	fjac_[4,3] <- 1
+	fjac_[5,3] <- 0
+	fjac_[6,3] <- 0
 # column 4
 	fjac_[1,4] <- 0
 	fjac_[2,4] <- 0
 	fjac_[3,4] <- 0
+	fjac_[4,4] <- 1
+	fjac_[5,4] <- 0
+	fjac_[6,4] <- 0
 # column 5
 	fjac_[1,5] <- (kf*p4)/2
 	fjac_[2,5] <- 1
-	fjac_[3,5] <- (kf^2*p4^2)/(2*Vph)-(kf*((Vph*kf*p4^2)/2+(Vpl*kf*p3^2)/2))/Vph^2
+	fjac_[3,5] <- (kf*p4^2)/(2*Vph)-((Vph*kf*p4^2)/2+(Vpl*kf*p3^2)/2)/Vph^2
+	fjac_[4,5] <- 1
+	fjac_[5,5] <- 0
+	fjac_[6,5] <- 0
 # column 6
 	fjac_[1,6] <- (kf*p3)/2
 	fjac_[2,6] <- 1
-	fjac_[3,6] <- (kf^2*p3^2)/(2*Vph)+1
+	fjac_[3,6] <- (kf*p3^2)/(2*Vph)+1
+	fjac_[4,6] <- 1
+	fjac_[5,6] <- 0
+	fjac_[6,6] <- 0
 # column 7
 	fjac_[1,7] <- 0
 	fjac_[2,7] <- 0
 	fjac_[3,7] <- 0
+	fjac_[4,7] <- 1
+	fjac_[5,7] <- 0
+	fjac_[6,7] <- 0
 # column 8
 	fjac_[1,8] <- 0
 	fjac_[2,8] <- 0
 	fjac_[3,8] <- 0
-	rownames(fjac_) <- c("EPSC", "RRP", "PvR")
+	fjac_[4,8] <- 1
+	fjac_[5,8] <- 0
+	fjac_[6,8] <- 0
+	rownames(fjac_) <- c("EPSC", "RRP", "PvR", "Ntot_rec", "k3f_lt_k4f", "p3_lt_p4")
 	colnames(fjac_) <- c("Cag", "Cal", "Vdh", "Vdl", "Vph", "Vpl", "Np", "Nu")
 	return(fjac_)
 }
@@ -574,84 +601,141 @@ vesicularFusogenicity_funcJacp<-function(t, state, parameters)
 	ReactionFlux7<-k1f_Ca*Np-k1b*Vdl
 	ReactionFlux8<-k2f_Ca*Vdl-k2b*Vpl
 	ReactionFlux9<-k3f*Vpl
-	fjacp_ <- matrix(NA,3,19)
+	fjacp_ <- matrix(NA,6,19)
 # column 1
 	fjacp_[1,1] <- 0
 	fjacp_[2,1] <- 0
 	fjacp_[3,1] <- 0
+	fjacp_[4,1] <- 0
+	fjacp_[5,1] <- 0
+	fjacp_[6,1] <- 0
 # column 2
 	fjacp_[1,2] <- 0
 	fjacp_[2,2] <- 0
 	fjacp_[3,2] <- 0
+	fjacp_[4,2] <- 0
+	fjacp_[5,2] <- 0
+	fjacp_[6,2] <- 0
 # column 3
 	fjacp_[1,3] <- 0
 	fjacp_[2,3] <- 0
 	fjacp_[3,3] <- 0
+	fjacp_[4,3] <- 0
+	fjacp_[5,3] <- 0
+	fjacp_[6,3] <- 0
 # column 4
 	fjacp_[1,4] <- 0
 	fjacp_[2,4] <- 0
 	fjacp_[3,4] <- 0
+	fjacp_[4,4] <- 0
+	fjacp_[5,4] <- 0
+	fjacp_[6,4] <- 0
 # column 5
 	fjacp_[1,5] <- 0
 	fjacp_[2,5] <- 0
 	fjacp_[3,5] <- 0
+	fjacp_[4,5] <- 0
+	fjacp_[5,5] <- 0
+	fjacp_[6,5] <- 0
 # column 6
 	fjacp_[1,6] <- 0
 	fjacp_[2,6] <- 0
 	fjacp_[3,6] <- 0
+	fjacp_[4,6] <- 0
+	fjacp_[5,6] <- 0
+	fjacp_[6,6] <- 0
 # column 7
 	fjacp_[1,7] <- 0
 	fjacp_[2,7] <- 0
 	fjacp_[3,7] <- 0
+	fjacp_[4,7] <- 0
+	fjacp_[5,7] <- 0
+	fjacp_[6,7] <- 0
 # column 8
 	fjacp_[1,8] <- 0
 	fjacp_[2,8] <- 0
 	fjacp_[3,8] <- 0
+	fjacp_[4,8] <- 0
+	fjacp_[5,8] <- 0
+	fjacp_[6,8] <- 0
 # column 9
 	fjacp_[1,9] <- 0
 	fjacp_[2,9] <- 0
 	fjacp_[3,9] <- 0
+	fjacp_[4,9] <- 0
+	fjacp_[5,9] <- 0
+	fjacp_[6,9] <- 0
 # column 10
 	fjacp_[1,10] <- 0
 	fjacp_[2,10] <- 0
 	fjacp_[3,10] <- 0
+	fjacp_[4,10] <- 0
+	fjacp_[5,10] <- 0
+	fjacp_[6,10] <- 0
 # column 11
 	fjacp_[1,11] <- 0
 	fjacp_[2,11] <- 0
 	fjacp_[3,11] <- 0
+	fjacp_[4,11] <- 0
+	fjacp_[5,11] <- 0
+	fjacp_[6,11] <- 0
 # column 12
 	fjacp_[1,12] <- 0
 	fjacp_[2,12] <- 0
 	fjacp_[3,12] <- 0
+	fjacp_[4,12] <- 0
+	fjacp_[5,12] <- 0
+	fjacp_[6,12] <- 0
 # column 13
 	fjacp_[1,13] <- 0
 	fjacp_[2,13] <- 0
 	fjacp_[3,13] <- 0
+	fjacp_[4,13] <- 0
+	fjacp_[5,13] <- 0
+	fjacp_[6,13] <- 0
 # column 14
 	fjacp_[1,14] <- (Vpl*kf)/2
 	fjacp_[2,14] <- 0
-	fjacp_[3,14] <- (Vpl*kf^2*p3)/Vph
+	fjacp_[3,14] <- (Vpl*kf*p3)/Vph
+	fjacp_[4,14] <- 0
+	fjacp_[5,14] <- 0
+	fjacp_[6,14] <- 0
 # column 15
 	fjacp_[1,15] <- (Vph*kf)/2
 	fjacp_[2,15] <- 0
-	fjacp_[3,15] <- kf^2*p4
+	fjacp_[3,15] <- kf*p4
+	fjacp_[4,15] <- 0
+	fjacp_[5,15] <- 0
+	fjacp_[6,15] <- 0
 # column 16
 	fjacp_[1,16] <- 0
 	fjacp_[2,16] <- 0
 	fjacp_[3,16] <- 0
+	fjacp_[4,16] <- 0
+	fjacp_[5,16] <- 0
+	fjacp_[6,16] <- 0
 # column 17
 	fjacp_[1,17] <- (Vph*p4)/2+(Vpl*p3)/2
 	fjacp_[2,17] <- 0
-	fjacp_[3,17] <- ((Vph*kf*p4^2)/2+(Vpl*kf*p3^2)/2)/Vph+(kf*((Vph*p4^2)/2+(Vpl*p3^2)/2))/Vph
+	fjacp_[3,17] <- ((Vph*p4^2)/2+(Vpl*p3^2)/2)/Vph
+	fjacp_[4,17] <- 0
+	fjacp_[5,17] <- 0
+	fjacp_[6,17] <- 0
 # column 18
 	fjacp_[1,18] <- 0
 	fjacp_[2,18] <- 0
 	fjacp_[3,18] <- 0
+	fjacp_[4,18] <- 0
+	fjacp_[5,18] <- 0
+	fjacp_[6,18] <- 0
 # column 19
 	fjacp_[1,19] <- 0
 	fjacp_[2,19] <- 0
 	fjacp_[3,19] <- 0
-	rownames(fjacp_) <- c("EPSC", "RRP", "PvR")
+	fjacp_[4,19] <- 0
+	fjacp_[5,19] <- 0
+	fjacp_[6,19] <- 0
+	rownames(fjacp_) <- c("EPSC", "RRP", "PvR", "Ntot_rec", "k3f_lt_k4f", "p3_lt_p4")
 	colnames(fjacp_) <- c("k1f", "k1b", "k2f", "k2b", "k3f", "k4f", "k5f", "taug", "taul", "dCag", "dCal", "Kh", "c", "p3", "p4", "Ntot", "kf", "Cag0", "Cal0")
 	return(fjacp_)
 }

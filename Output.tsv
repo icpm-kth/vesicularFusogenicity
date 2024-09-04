@@ -2,4 +2,7 @@
 !ID	!Name	!Formula	!Unit	!Comment
 EPSC	EPSC	ph*Vph+pl*Vpl	1	Note: unnormalized expression, has to be normilized to compare with data
 RRP	RRP	Vph+Vpl	1	
-PvR	PvR	kf*(p4*ph*Vph+p3*pl*Vpl)/Vph+Vpl	1	
+PvR	PvR	(p4*ph*Vph+p3*pl*Vpl)/Vph+Vpl	1	
+Ntot_rec	Ntot_rec	Vph+Vpl+Vdh+Vdl+Nu+Np	1	
+k3f_lt_k4f	k3f_less_than_k4f	k3f<k4f	1	
+p3_lt_p4	p3_less_than_p4	p3<p4	1	

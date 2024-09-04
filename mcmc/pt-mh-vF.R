@@ -69,10 +69,9 @@ stopifnot(all(c("state","func") %in% names(y[[1]])))
 logLH <- function(y,h,stdv){
  n <- sum(!is.na(stdv))
  llf_const <- sum(log(stdv),na.rm=TRUE) + 0.5*log(2*pi)*n
- h1 <- as.numeric(h[,1])
- h <- h/h1 # matrix/vector should work out fine
+ h1 <- as.numeric(h['EPSC',1])
+ h['EPSC',] <- h['EPSC',]/h1 # matrix/vector should work out fine
  llf_sq <- 0.5*sum(((y - h)/stdv)^2,na.rm=TRUE)
-
  return(-llf_const-llf_sq)
 }
 

@@ -75,6 +75,9 @@
       <species id="EPSC" name="EPSC" compartment="Compartment" initialConcentration="0" substanceUnits="substance" boundaryCondition="true"/>
       <species id="RRP" name="RRP" compartment="Compartment" initialConcentration="0" substanceUnits="substance" boundaryCondition="true"/>
       <species id="PvR" name="PvR" compartment="Compartment" initialConcentration="0" substanceUnits="substance" boundaryCondition="true"/>
+      <species id="Ntot_rec" name="Ntot_rec" compartment="Compartment" initialConcentration="0" substanceUnits="substance" boundaryCondition="true"/>
+      <species id="k3f_lt_k4f" name="k3f_lt_k4f" compartment="Compartment" initialConcentration="0" substanceUnits="substance" boundaryCondition="true"/>
+      <species id="p3_lt_p4" name="p3_lt_p4" compartment="Compartment" initialConcentration="0" substanceUnits="substance" boundaryCondition="true"/>
     </listOfSpecies>
     <listOfParameters>
       <parameter id="k1f" name="k1f" value="0.774596669241484" units="one_over_s"/>
@@ -230,27 +233,54 @@
             <apply>
               <divide/>
               <apply>
-                <times/>
-                <ci> kf </ci>
+                <plus/>
                 <apply>
-                  <plus/>
-                  <apply>
-                    <times/>
-                    <ci> p4 </ci>
-                    <ci> ph </ci>
-                    <ci> Vph </ci>
-                  </apply>
-                  <apply>
-                    <times/>
-                    <ci> p3 </ci>
-                    <ci> pl </ci>
-                    <ci> Vpl </ci>
-                  </apply>
+                  <times/>
+                  <ci> p4 </ci>
+                  <ci> ph </ci>
+                  <ci> Vph </ci>
+                </apply>
+                <apply>
+                  <times/>
+                  <ci> p3 </ci>
+                  <ci> pl </ci>
+                  <ci> Vpl </ci>
                 </apply>
               </apply>
               <ci> Vph </ci>
             </apply>
             <ci> Vpl </ci>
+          </apply>
+        </math>
+      </assignmentRule>
+      <assignmentRule variable="Ntot_rec">
+        <math xmlns="http://www.w3.org/1998/Math/MathML">
+          <apply>
+            <plus/>
+            <ci> Vph </ci>
+            <ci> Vpl </ci>
+            <ci> Vdh </ci>
+            <ci> Vdl </ci>
+            <ci> Nu </ci>
+            <ci> Np </ci>
+          </apply>
+        </math>
+      </assignmentRule>
+      <assignmentRule variable="k3f_lt_k4f">
+        <math xmlns="http://www.w3.org/1998/Math/MathML">
+          <apply>
+            <lt/>
+            <ci> k3f </ci>
+            <ci> k4f </ci>
+          </apply>
+        </math>
+      </assignmentRule>
+      <assignmentRule variable="p3_lt_p4">
+        <math xmlns="http://www.w3.org/1998/Math/MathML">
+          <apply>
+            <lt/>
+            <ci> p3 </ci>
+            <ci> p4 </ci>
           </apply>
         </math>
       </assignmentRule>

@@ -1,4 +1,5 @@
-!!SBtab	Document='vesicularFusogenicity' TableName='Experiment'					
-!ID	!Name	!Event	!T0	>a	>b	>c
-DuttaRoy1Hz	DuttaRoy1Hz	AP1Hz	-40	0	1	1
-DuttaRoy20Hz	DuttaRoy20Hz	AP20Hz	-40	12	200	212
+!!SBtab	Document='vesicularFusogenicity' TableName='Experiment'		
+!ID	!Name	!Event	!T0
+DuttaRoy1Hz	DuttaRoy1Hz	AP1Hz	-200
+DuttaRoy20Hz	DuttaRoy20Hz	AP20Hz	-200
+DataSucrose	DataSucrose	EventsSucrose	-200
