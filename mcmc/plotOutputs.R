@@ -1,11 +1,12 @@
 #!/usr/bin/env Rscript
 library(uqsa)
 library(SBtabVFGEN)
+library(ggplot2)
 modelName <- "vesicularFusogenicity"
 comment(modelName) <- "./vesicularFusogenicity.so"
 sz <- 1e2
 cat(sprintf("Loading sample of size: %i, this can take a few seconds.\n",sz))
-x<-loadSubSample_mpi(dir(pattern="Sample.*RData$"),selection=c(1))
+x<-loadSubSample_mpi(dir(pattern="Sample.*RData$"),size=sz,selection=c(1))
 b<-attr(x,"beta")
 cat("Selected temperatures: ",b,"\n")
 sb <- sbtab_from_ods(sprintf("../%s.ods",modelName))
@@ -19,18 +20,14 @@ y0 <- vesicularFusogenicity_init(t0,p0)
 C <- NCOL(x)
 dimnames(x) <- list(NULL,names(p0[seq(C)]),sprintf("beta = %g",b))
 
-## ---- binning of the distribution:
-png("subSample.png",width=C*480,height=C*480)
-hexbin::hexplom(x[,,1])
-dev.off()
-
 ## ---- override time-points for plotting
 for (i in seq_along(ex)){
 	t_ <- ex[[i]]$outputTimes
+	ex[[i]]$measurementTimes <- t_
 	mx_ <- max(t_)
 	mn_ <- min(t_)
 	r <- abs(mx_ - mn_)
-	L <- 100.0 + 1000.0*r*r/(100.0**2+r*r)
+	L <- round(500.0 + 1000.0*r*r/(100.0**2+r*r))
 	cat(sprintf("Experiment %i gets %i time points for plotting.\n",i,L))
 	ex[[i]]$outputTimes <- sort(unique(c(t_,seq(mn_,mx_,length.out=L))))
 }
@@ -42,16 +39,20 @@ T0 <- Sys.time()
 y <- simulate(t(x[,,1]))
 print(difftime(Sys.time(),T0))
 
+normalization <- function(a){
+	a[c(1,2),] <- a[c(1,2),]/(1e-3 + abs(a[c(1,2),1]));
+	return(a)
+}
+
 ## ---- Normalize the output function values, log10-transform the state variables:
 for (i in seq_along(y)){
 	d <- dim(y[[i]]$func)
 	y[[i]]$state <- log10(y[[i]]$state)
-	y[[i]]$func <- array(apply(y[[i]]$func,MARGIN=3,FUN=function(a){a[c(1,2),]/a[c(1,2),1]}),dim=d)
+	y[[i]]$func <- array(apply(y[[i]]$func,MARGIN=3,FUN=normalization),dim=d)
 	rownames(y[[i]]$state) <- names(y0)
 }
 
 ## ---- plot the function values and log10-state-variables:
-png(file="sample-simulations.png",width=length(ex)*1080,height=12*1080)
-ggplotTimeSeriesStates(y,ex,type="lines")
+png(file="sample-simulations-lines.png",width=length(ex)*1080,height=12*1080)
+print(ggplotTimeSeriesStates(y,ex,type="lines"))
 dev.off()
-#print(p1)
