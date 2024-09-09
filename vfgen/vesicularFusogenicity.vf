@@ -43,5 +43,8 @@
  <StateVariable Name="Nu" Description="compound" DefaultInitialCondition="Ntot" Formula="+ReactionFlux5-ReactionFlux6+ReactionFlux9"/>
  <Function Name="EPSC" Description="output" Formula="ph*Vph+pl*Vpl"/>
  <Function Name="RRP" Description="output" Formula="Vph+Vpl"/>
- <Function Name="PvR" Description="output" Formula="kf*(p4*ph*Vph+p3*pl*Vpl)/Vph+Vpl"/>
+ <Function Name="PvR" Description="output" Formula="(p4*ph*Vph+p3*pl*Vpl)/Vph+Vpl"/>
+ <Function Name="Ntot_rec" Description="output" Formula="Vph+Vpl+Vdh+Vdl+Nu+Np"/>
+ <Function Name="k3f_lt_k4f" Description="output" Formula="k3f<k4f"/>
+ <Function Name="p3_lt_p4" Description="output" Formula="p3<p4"/>
 </VectorField>

@@ -1,0 +1,16 @@
+!!SBtab	Document='vesicularFusogenicity' TableName='EventsSucrose'			
+!ID	!Pairings	!Time	!Transformation	!Dose
+SucP11	0	0.0001	Tsucr	0
+SucP12	1	1.0001	Tsucr	0
+SucP21	0	61.0001	Tsucr	0
+SucP22	4	65.0001	Tsucr	0
+SucP31	0	125.0001	Tsucr	0
+SucP32	7	132.0001	Tsucr	0
+SucP41	0	192.0001	Tsucr	0
+SucP42	10	202.0001	Tsucr	0
+SucP51	0	262.0001	Tsucr	0
+SucP52	13	275.0001	Tsucr	0
+SucP61	0	335.0001	Tsucr	0
+SucP62	16	351.0001	Tsucr	0
+SucP71	0	411.0001	Tsucr	0
+SucP72	60	471.0001	Tsucr	0

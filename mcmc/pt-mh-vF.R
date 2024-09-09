@@ -19,8 +19,8 @@ pbdMPI::init()
 attr(comm,"rank") <- r
 attr(comm,"size") <- cs
 
-N <- 7200000
-h <- 5e-3
+N <- 100000 #7200000
+h <- 2e-2
 beta <- (1.0 - (r/cs))^2
 
 cat(sprintf("rank %i of %i workers will sample %i points.\n",r,cs,N))
@@ -28,11 +28,7 @@ cat(sprintf("rank %i of %i workers will sample %i points.\n",r,cs,N))
 modelFiles <- dir("..",pattern="[.]tsv$",full.names=TRUE)
 sb <- SBtabVFGEN::sbtab_from_tsv(modelFiles)
 
-## ----R-model------------------------------------------------------------------
-r_model_file <- dir("../R",pattern="^vesi[a-z]*Fus[a-z]*[.]R$",full.names=TRUE)
-source(r_model_file)
-print(model$name)
-modelName <- checkModel(model$name,sprintf("./%s.so",model$name))
+modelName <- checkModel(comment(sb),sprintf("./%s.so",comment(sb)))
 
 ## ----ConservationLaws---------------------------------------------------------
 if (file.exists("../ConservationLaws.RData")){
@@ -69,7 +65,8 @@ stopifnot(all(c("state","func") %in% names(y[[1]])))
 logLH <- function(y,h,stdv){
  n <- sum(!is.na(stdv))
  llf_const <- sum(log(stdv),na.rm=TRUE) + 0.5*log(2*pi)*n
- h[1,] <- h[1,]/h[1,1] # matrix/vector should work out fine
+ h[1,] <- h[1,]/h[1,1]
+ h[2,] <- h[2,]/h[2,1]
  llf_sq <- 0.5*sum(((y - h)/stdv)^2,na.rm=TRUE)
  return(-llf_const-llf_sq)
 }
