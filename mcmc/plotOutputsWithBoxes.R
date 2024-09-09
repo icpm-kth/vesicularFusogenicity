@@ -42,5 +42,5 @@ for (i in seq_along(y)){
 
 ## ---- plot the function values and log10-state-variables:
 png(file="sample-simulations-boxes.png",width=length(ex)*1080,height=12*1080)
-print(ggplotTimeSeriesStates(y,ex,type="boxes"))
+print(ggplotTimeSeriesStates(y,ex,type="boxes",ttf=seq_along))
 dev.off()
