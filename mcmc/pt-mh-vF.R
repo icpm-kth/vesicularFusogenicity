@@ -18,9 +18,17 @@ cs <- pbdMPI::comm.size(comm=comm)
 pbdMPI::init()
 attr(comm,"rank") <- r
 attr(comm,"size") <- cs
-
-N <- 100000 #7200000
+N <- 10000
 h <- 2e-2
+## possibly adjust sampling-settings
+a <- commandArgs(trailingOnly=TRUE)
+for (i in seq(1,length(a),by=2)){
+	key = a[i]
+	val = a[i+1]
+	switch(key,
+				 "-N"={N<-as.integer(val)},
+				 "-h"={h<-as.double(val)})
+}
 beta <- (1.0 - (r/cs))^2
 
 cat(sprintf("rank %i of %i workers will sample %i points.\n",r,cs,N))
