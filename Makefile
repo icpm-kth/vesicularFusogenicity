@@ -4,7 +4,7 @@
 # 1) ln -s /path/to/SBtabVFGEN/sbtab_to_vfgen sbtab_to_vfgen
 # 2) ln -s /path/to/RPN-derivative/sh/ode.sh ode
 #
-# These commands need to be run in a place, that is in your PATH:
+# These ls commands need to be run in a place, that is in your PATH:
 #
 # ${HOME}/.local/bin
 #
@@ -33,8 +33,8 @@ R/%.R: %.tar.gz
 C/%_gvf.c: %.tar.gz
 	ode -C --maxima $^ > $@
 
-vfgen/%.vf: *.tsv
-	sbtab_to_vfgen $^ && mv *.vf vfgen/ && mv *.mod neuron/
+vfgen/%.vf %.tar.gz %.zip: *.tsv
+	sbtab_to_vfgen $^ && mv *.vf vfgen/ && mv *.mod neuron/ && mv *.xml sbml/
 
 
 

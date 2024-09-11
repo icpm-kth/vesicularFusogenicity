@@ -27,26 +27,27 @@ for (i in seq(1,length(a),by=2)){
 	val = a[i+1]
 	switch(key,
 				 "-N"={N<-as.integer(val)},
-				 "-h"={h<-as.double(val)})
+				 "-h"={h<-as.double(val)},
+				 {sprintf("unknown option %s %s",key,val)})
 }
 beta <- (1.0 - (r/cs))^2
 
-cat(sprintf("rank %i of %i workers will sample %i points.\n",r,cs,N))
+cat(sprintf("rank %i of %i will sample %i points.\n",r,cs,N))
 ## ----label="SBtab content"----------------------------------------------------
 modelFiles <- dir("..",pattern="[.]tsv$",full.names=TRUE)
 sb <- SBtabVFGEN::sbtab_from_tsv(modelFiles)
 
 modelName <- checkModel(comment(sb),sprintf("./%s.so",comment(sb)))
 
-## ----ConservationLaws---------------------------------------------------------
-if (file.exists("../ConservationLaws.RData")){
-	load(uqsa_example("AKAP79",pat="^ConservationLaws[.]RData$"))
-	if (any(is.na(ConLaw))) ConLaw <- NULL
-} else {
-	ConLaw <- NULL
-}
-##print(ConLaw$Text)
+## ----ConservationLaws-none-present------deactivated---------------------------
+## if (file.exists("../ConservationLaws.RData")){
+## 	load(uqsa_example("AKAP79",pat="^ConservationLaws[.]RData$"))
+## 	if (any(is.na(ConLaw))) ConLaw <- NULL
+## } else {
+## 	ConLaw <- NULL
+## }
 experiments <- sbtab.data(sb)
+
 ## ----default------------------------------------------------------------------
 n <- length(experiments[[1]]$input)
 
@@ -70,13 +71,15 @@ stopifnot(all(c("state","func") %in% names(y[[1]])))
 
 ## ----likelihood---------------------------------------------------------------
 
-logLH <- function(y,h,stdv){
- n <- sum(!is.na(stdv))
- llf_const <- sum(log(stdv),na.rm=TRUE) + 0.5*log(2*pi)*n
- h[1,] <- h[1,]/h[1,1]
- h[2,] <- h[2,]/h[2,1]
- llf_sq <- 0.5*sum(((y - h)/stdv)^2,na.rm=TRUE)
- return(-llf_const-llf_sq)
+logLH <- function(y,h,stdv,name){
+	n <- sum(!is.na(stdv))
+	llf_const <- sum(log(stdv),na.rm=TRUE) + 0.5*log(2*pi)*n
+	h[1,] <- h[1,]/h[1,1]
+	if (endsWith(name,"Sucrose")) {
+		h[2,] <- h[2,]/h[2,1]
+	}
+	llf_sq <- 0.5*sum(((y - h)/stdv)^2,na.rm=TRUE)
+	return(-llf_const-llf_sq)
 }
 
 llf <- logLikelihoodFunc(experiments,simpleUserLLF=logLH)

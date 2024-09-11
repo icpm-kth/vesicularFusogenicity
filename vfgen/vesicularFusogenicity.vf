@@ -5,7 +5,7 @@
  <Parameter Name="k2f" Description="independent parameter" DefaultValue="0.774597"/>
  <Parameter Name="k2b" Description="independent parameter" DefaultValue="0.0144914"/>
  <Parameter Name="k3f" Description="independent parameter" DefaultValue="0.00178885"/>
- <Parameter Name="k4f" Description="independent parameter" DefaultValue="0.00178885"/>
+ <Parameter Name="k4f" Description="independent parameter" DefaultValue="0.00179165"/>
  <Parameter Name="k5f" Description="independent parameter" DefaultValue="0.774597"/>
  <Parameter Name="taug" Description="independent parameter" DefaultValue="0.158114"/>
  <Parameter Name="taul" Description="independent parameter" DefaultValue="0.0547723"/>
@@ -14,7 +14,7 @@
  <Parameter Name="Kh" Description="independent parameter" DefaultValue="0.0316228"/>
  <Parameter Name="c" Description="independent parameter" DefaultValue="3.87298"/>
  <Parameter Name="p3" Description="independent parameter" DefaultValue="0.00316228"/>
- <Parameter Name="p4" Description="independent parameter" DefaultValue="0.00316228"/>
+ <Parameter Name="p4" Description="independent parameter" DefaultValue="0.00331662"/>
  <Parameter Name="Ntot" Description="independent parameter" DefaultValue="5477.23"/>
  <Parameter Name="kf" Description="input parameter" DefaultValue="1"/>
  <Parameter Name="Cag0" Description="input parameter" DefaultValue="0.1"/>
@@ -43,8 +43,9 @@
  <StateVariable Name="Nu" Description="compound" DefaultInitialCondition="Ntot" Formula="+ReactionFlux5-ReactionFlux6+ReactionFlux9"/>
  <Function Name="EPSC" Description="output" Formula="ph*Vph+pl*Vpl"/>
  <Function Name="RRP" Description="output" Formula="Vph+Vpl"/>
- <Function Name="PvR" Description="output" Formula="(p4*ph*Vph+p3*pl*Vpl)/Vph+Vpl"/>
+ <Function Name="PvR" Description="output" Formula="(ph*Vph+pl*Vpl)/(Vph+Vpl)"/>
  <Function Name="Ntot_rec" Description="output" Formula="Vph+Vpl+Vdh+Vdl+Nu+Np"/>
  <Function Name="k3f_lt_k4f" Description="output" Formula="k3f<k4f"/>
  <Function Name="p3_lt_p4" Description="output" Formula="p3<p4"/>
+ <Function Name="p3_and_p4_are_probabilities" Description="output" Formula="(p3<=1.0)*(p4<=1.0)*(p3>=0.0)*(p4>=0.0)"/>
 </VectorField>

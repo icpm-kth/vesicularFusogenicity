@@ -480,7 +480,7 @@ int vesicularFusogenicity_jacp(double t, const double y_[], double *jacp_, doubl
 int vesicularFusogenicity_func(double t, const double y_[], double *func_, void *par)
 {
 	double *p_=par;
-	if (!y_ || !func_) return 6;
+	if (!y_ || !func_) return 7;
 	double k1f=p_[0];
 	double k1b=p_[1];
 	double k2f=p_[2];
@@ -524,17 +524,18 @@ int vesicularFusogenicity_func(double t, const double y_[], double *func_, void 
 	double ReactionFlux9=k3f*Vpl;
 	func_[0] = ph*Vph+pl*Vpl; /* EPSC */
 	func_[1] = Vph+Vpl; /* RRP */
-	func_[2] = (p4*ph*Vph+p3*pl*Vpl)/Vph+Vpl; /* PvR */
+	func_[2] = (ph*Vph+pl*Vpl)/(Vph+Vpl); /* PvR */
 	func_[3] = Vph+Vpl+Vdh+Vdl+Nu+Np; /* Ntot_rec */
 	func_[4] = k3f<k4f; /* k3f_lt_k4f */
 	func_[5] = p3<p4; /* p3_lt_p4 */
+	func_[6] = (p3<=1.0)*(p4<=1.0)*(p3>=0.0)*(p4>=0.0); /* p3_and_p4_are_probabilities */
 	return GSL_SUCCESS;
 }
 /* Function Jacobian dF(t,y;p)/dy */
 int vesicularFusogenicity_funcJac(double t, const double y_[], double *funcJac_, void *par)
 {
 	double *p_=par;
-	if (!y_ || !funcJac_) return 48;
+	if (!y_ || !funcJac_) return 56;
 	double k1f=p_[0];
 	double k1b=p_[1];
 	double k2f=p_[2];
@@ -583,6 +584,7 @@ int vesicularFusogenicity_funcJac(double t, const double y_[], double *funcJac_,
 	funcJac_[24] = 0; /* [3, 0] */
 	funcJac_[32] = 0; /* [4, 0] */
 	funcJac_[40] = 0; /* [5, 0] */
+	funcJac_[48] = 0; /* [6, 0] */
 /* column 2 (dF/dy_1) */
 	funcJac_[1] = 0; /* [0, 1] */
 	funcJac_[9] = 0; /* [1, 1] */
@@ -590,6 +592,7 @@ int vesicularFusogenicity_funcJac(double t, const double y_[], double *funcJac_,
 	funcJac_[25] = 0; /* [3, 1] */
 	funcJac_[33] = 0; /* [4, 1] */
 	funcJac_[41] = 0; /* [5, 1] */
+	funcJac_[49] = 0; /* [6, 1] */
 /* column 3 (dF/dy_2) */
 	funcJac_[2] = 0; /* [0, 2] */
 	funcJac_[10] = 0; /* [1, 2] */
@@ -597,6 +600,7 @@ int vesicularFusogenicity_funcJac(double t, const double y_[], double *funcJac_,
 	funcJac_[26] = 1; /* [3, 2] */
 	funcJac_[34] = 0; /* [4, 2] */
 	funcJac_[42] = 0; /* [5, 2] */
+	funcJac_[50] = 0; /* [6, 2] */
 /* column 4 (dF/dy_3) */
 	funcJac_[3] = 0; /* [0, 3] */
 	funcJac_[11] = 0; /* [1, 3] */
@@ -604,20 +608,23 @@ int vesicularFusogenicity_funcJac(double t, const double y_[], double *funcJac_,
 	funcJac_[27] = 1; /* [3, 3] */
 	funcJac_[35] = 0; /* [4, 3] */
 	funcJac_[43] = 0; /* [5, 3] */
+	funcJac_[51] = 0; /* [6, 3] */
 /* column 5 (dF/dy_4) */
 	funcJac_[4] = (kf*p4)/2; /* [0, 4] */
 	funcJac_[12] = 1; /* [1, 4] */
-	funcJac_[20] = (kf*gsl_pow_2(p4))/(2*Vph)-((Vph*kf*gsl_pow_2(p4))/2+(Vpl*kf*gsl_pow_2(p3))/2)/gsl_pow_2(Vph); /* [2, 4] */
+	funcJac_[20] = (kf*p4)/(2*(Vpl+Vph))-((Vph*kf*p4)/2+(Vpl*kf*p3)/2)/gsl_pow_2(Vpl+Vph); /* [2, 4] */
 	funcJac_[28] = 1; /* [3, 4] */
 	funcJac_[36] = 0; /* [4, 4] */
 	funcJac_[44] = 0; /* [5, 4] */
+	funcJac_[52] = 0; /* [6, 4] */
 /* column 6 (dF/dy_5) */
 	funcJac_[5] = (kf*p3)/2; /* [0, 5] */
 	funcJac_[13] = 1; /* [1, 5] */
-	funcJac_[21] = (kf*gsl_pow_2(p3))/(2*Vph)+1; /* [2, 5] */
+	funcJac_[21] = (kf*p3)/(2*(Vpl+Vph))-((Vph*kf*p4)/2+(Vpl*kf*p3)/2)/gsl_pow_2(Vpl+Vph); /* [2, 5] */
 	funcJac_[29] = 1; /* [3, 5] */
 	funcJac_[37] = 0; /* [4, 5] */
 	funcJac_[45] = 0; /* [5, 5] */
+	funcJac_[53] = 0; /* [6, 5] */
 /* column 7 (dF/dy_6) */
 	funcJac_[6] = 0; /* [0, 6] */
 	funcJac_[14] = 0; /* [1, 6] */
@@ -625,6 +632,7 @@ int vesicularFusogenicity_funcJac(double t, const double y_[], double *funcJac_,
 	funcJac_[30] = 1; /* [3, 6] */
 	funcJac_[38] = 0; /* [4, 6] */
 	funcJac_[46] = 0; /* [5, 6] */
+	funcJac_[54] = 0; /* [6, 6] */
 /* column 8 (dF/dy_7) */
 	funcJac_[7] = 0; /* [0, 7] */
 	funcJac_[15] = 0; /* [1, 7] */
@@ -632,13 +640,14 @@ int vesicularFusogenicity_funcJac(double t, const double y_[], double *funcJac_,
 	funcJac_[31] = 1; /* [3, 7] */
 	funcJac_[39] = 0; /* [4, 7] */
 	funcJac_[47] = 0; /* [5, 7] */
+	funcJac_[55] = 0; /* [6, 7] */
 	return GSL_SUCCESS;
 }
 /* Function parameter Jacobian dF(t,y;p)/dp */
 int vesicularFusogenicity_funcJacp(double t, const double y_[], double *funcJacp_, void *par)
 {
 	double *p_=par;
-	if (!y_ || !funcJacp_) return 114;
+	if (!y_ || !funcJacp_) return 133;
 	double k1f=p_[0];
 	double k1b=p_[1];
 	double k2f=p_[2];
@@ -687,6 +696,7 @@ int vesicularFusogenicity_funcJacp(double t, const double y_[], double *funcJacp
 	funcJacp_[57] = 0; /* [3, 0] */
 	funcJacp_[76] = 0; /* [4, 0] */
 	funcJacp_[95] = 0; /* [5, 0] */
+	funcJacp_[114] = 0; /* [6, 0] */
 /* column 2 (dF/dp_1) */
 	funcJacp_[1] = 0; /* [0, 1] */
 	funcJacp_[20] = 0; /* [1, 1] */
@@ -694,6 +704,7 @@ int vesicularFusogenicity_funcJacp(double t, const double y_[], double *funcJacp
 	funcJacp_[58] = 0; /* [3, 1] */
 	funcJacp_[77] = 0; /* [4, 1] */
 	funcJacp_[96] = 0; /* [5, 1] */
+	funcJacp_[115] = 0; /* [6, 1] */
 /* column 3 (dF/dp_2) */
 	funcJacp_[2] = 0; /* [0, 2] */
 	funcJacp_[21] = 0; /* [1, 2] */
@@ -701,6 +712,7 @@ int vesicularFusogenicity_funcJacp(double t, const double y_[], double *funcJacp
 	funcJacp_[59] = 0; /* [3, 2] */
 	funcJacp_[78] = 0; /* [4, 2] */
 	funcJacp_[97] = 0; /* [5, 2] */
+	funcJacp_[116] = 0; /* [6, 2] */
 /* column 4 (dF/dp_3) */
 	funcJacp_[3] = 0; /* [0, 3] */
 	funcJacp_[22] = 0; /* [1, 3] */
@@ -708,6 +720,7 @@ int vesicularFusogenicity_funcJacp(double t, const double y_[], double *funcJacp
 	funcJacp_[60] = 0; /* [3, 3] */
 	funcJacp_[79] = 0; /* [4, 3] */
 	funcJacp_[98] = 0; /* [5, 3] */
+	funcJacp_[117] = 0; /* [6, 3] */
 /* column 5 (dF/dp_4) */
 	funcJacp_[4] = 0; /* [0, 4] */
 	funcJacp_[23] = 0; /* [1, 4] */
@@ -715,6 +728,7 @@ int vesicularFusogenicity_funcJacp(double t, const double y_[], double *funcJacp
 	funcJacp_[61] = 0; /* [3, 4] */
 	funcJacp_[80] = 0; /* [4, 4] */
 	funcJacp_[99] = 0; /* [5, 4] */
+	funcJacp_[118] = 0; /* [6, 4] */
 /* column 6 (dF/dp_5) */
 	funcJacp_[5] = 0; /* [0, 5] */
 	funcJacp_[24] = 0; /* [1, 5] */
@@ -722,6 +736,7 @@ int vesicularFusogenicity_funcJacp(double t, const double y_[], double *funcJacp
 	funcJacp_[62] = 0; /* [3, 5] */
 	funcJacp_[81] = 0; /* [4, 5] */
 	funcJacp_[100] = 0; /* [5, 5] */
+	funcJacp_[119] = 0; /* [6, 5] */
 /* column 7 (dF/dp_6) */
 	funcJacp_[6] = 0; /* [0, 6] */
 	funcJacp_[25] = 0; /* [1, 6] */
@@ -729,6 +744,7 @@ int vesicularFusogenicity_funcJacp(double t, const double y_[], double *funcJacp
 	funcJacp_[63] = 0; /* [3, 6] */
 	funcJacp_[82] = 0; /* [4, 6] */
 	funcJacp_[101] = 0; /* [5, 6] */
+	funcJacp_[120] = 0; /* [6, 6] */
 /* column 8 (dF/dp_7) */
 	funcJacp_[7] = 0; /* [0, 7] */
 	funcJacp_[26] = 0; /* [1, 7] */
@@ -736,6 +752,7 @@ int vesicularFusogenicity_funcJacp(double t, const double y_[], double *funcJacp
 	funcJacp_[64] = 0; /* [3, 7] */
 	funcJacp_[83] = 0; /* [4, 7] */
 	funcJacp_[102] = 0; /* [5, 7] */
+	funcJacp_[121] = 0; /* [6, 7] */
 	return GSL_SUCCESS;
 }
 /* ode default parameters */
@@ -743,22 +760,22 @@ int vesicularFusogenicity_default(double t, void *par)
 {
 	double *p_=par;
 	if (!p_) return 19;
-	p_[0] = 0.774596669241484;
-	p_[1] = 0.0144913767461895;
-	p_[2] = 0.774596669241484;
-	p_[3] = 0.0144913767461895;
-	p_[4] = 0.00178885438199982;
-	p_[5] = 0.00178885438199982;
-	p_[6] = 0.774596669241484;
+	p_[0] = 0.774596669241483;
+	p_[1] = 0.0144913767461894;
+	p_[2] = 0.774596669241483;
+	p_[3] = 0.0144913767461894;
+	p_[4] = 0.00178885438199983;
+	p_[5] = 0.00179164728671689;
+	p_[6] = 0.774596669241483;
 	p_[7] = 0.158113883008419;
-	p_[8] = 0.0547722557505165;
+	p_[8] = 0.0547722557505166;
 	p_[9] = 0.438634243989226;
 	p_[10] = 7.07106781186547;
 	p_[11] = 0.0316227766016838;
 	p_[12] = 3.87298334620742;
 	p_[13] = 0.00316227766016838;
-	p_[14] = 0.00316227766016838;
-	p_[15] = 5477.22557505165;
+	p_[14] = 0.0033166247903554;
+	p_[15] = 5477.22557505166;
 	p_[16] = 1;
 	p_[17] = 0.1;
 	p_[18] = 0.1;

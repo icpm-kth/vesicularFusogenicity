@@ -78,24 +78,25 @@
       <species id="Ntot_rec" name="Ntot_rec" compartment="Compartment" initialConcentration="0" substanceUnits="substance" boundaryCondition="true"/>
       <species id="k3f_lt_k4f" name="k3f_lt_k4f" compartment="Compartment" initialConcentration="0" substanceUnits="substance" boundaryCondition="true"/>
       <species id="p3_lt_p4" name="p3_lt_p4" compartment="Compartment" initialConcentration="0" substanceUnits="substance" boundaryCondition="true"/>
+      <species id="p3_and_p4_are_probabilities" name="p3_and_p4_are_probabilities" compartment="Compartment" initialConcentration="0" substanceUnits="substance" boundaryCondition="true"/>
     </listOfSpecies>
     <listOfParameters>
-      <parameter id="k1f" name="k1f" value="0.774596669241484" units="one_over_s"/>
-      <parameter id="k1b" name="k1b" value="0.0144913767461895" units="one_over_s"/>
-      <parameter id="k2f" name="k2f" value="0.774596669241484" units="one_over_s"/>
-      <parameter id="k2b" name="k2b" value="0.0144913767461895" units="dimensionless"/>
-      <parameter id="k3f" name="k3f" value="0.00178885438199982" units="one_over_s"/>
-      <parameter id="k4f" name="k4f" value="0.00178885438199982" units="one_over_s"/>
-      <parameter id="k5f" name="k5f" value="0.774596669241484" units="one_over_s"/>
+      <parameter id="k1f" name="k1f" value="0.774596669241483" units="one_over_s"/>
+      <parameter id="k1b" name="k1b" value="0.0144913767461894" units="one_over_s"/>
+      <parameter id="k2f" name="k2f" value="0.774596669241483" units="one_over_s"/>
+      <parameter id="k2b" name="k2b" value="0.0144913767461894" units="dimensionless"/>
+      <parameter id="k3f" name="k3f" value="0.00178885438199983" units="one_over_s"/>
+      <parameter id="k4f" name="k4f" value="0.00179164728671689" units="one_over_s"/>
+      <parameter id="k5f" name="k5f" value="0.774596669241483" units="one_over_s"/>
       <parameter id="taug" name="taug" value="0.158113883008419" units="s"/>
-      <parameter id="taul" name="taul" value="0.0547722557505165" units="s"/>
+      <parameter id="taul" name="taul" value="0.0547722557505166" units="s"/>
       <parameter id="dCag" name="dCag" value="0.438634243989226" units="microM"/>
       <parameter id="dCal" name="dCal" value="7.07106781186547" units="microM"/>
       <parameter id="Kh" name="Kh" value="0.0316227766016838" units="microM"/>
       <parameter id="c" name="c" value="3.87298334620742" units="dimensionless"/>
       <parameter id="p3" name="p3" value="0.00316227766016838" units="dimensionless"/>
-      <parameter id="p4" name="p4" value="0.00316227766016838" units="dimensionless"/>
-      <parameter id="Ntot" name="Ntot" value="5477.22557505165" units="dimensionless"/>
+      <parameter id="p4" name="p4" value="0.0033166247903554" units="dimensionless"/>
+      <parameter id="Ntot" name="Ntot" value="5477.22557505166" units="dimensionless"/>
       <parameter id="kf" name="kf" value="1" units="dimensionless"/>
       <parameter id="Cag0" name="Cag0" value="0.1" units="microM"/>
       <parameter id="Cal0" name="Cal0" value="0.1" units="microM"/>
@@ -229,27 +230,25 @@
       <assignmentRule variable="PvR">
         <math xmlns="http://www.w3.org/1998/Math/MathML">
           <apply>
-            <plus/>
+            <divide/>
             <apply>
-              <divide/>
+              <plus/>
               <apply>
-                <plus/>
-                <apply>
-                  <times/>
-                  <ci> p4 </ci>
-                  <ci> ph </ci>
-                  <ci> Vph </ci>
-                </apply>
-                <apply>
-                  <times/>
-                  <ci> p3 </ci>
-                  <ci> pl </ci>
-                  <ci> Vpl </ci>
-                </apply>
+                <times/>
+                <ci> ph </ci>
+                <ci> Vph </ci>
               </apply>
-              <ci> Vph </ci>
+              <apply>
+                <times/>
+                <ci> pl </ci>
+                <ci> Vpl </ci>
+              </apply>
             </apply>
-            <ci> Vpl </ci>
+            <apply>
+              <plus/>
+              <ci> Vph </ci>
+              <ci> Vpl </ci>
+            </apply>
           </apply>
         </math>
       </assignmentRule>
@@ -281,6 +280,33 @@
             <lt/>
             <ci> p3 </ci>
             <ci> p4 </ci>
+          </apply>
+        </math>
+      </assignmentRule>
+      <assignmentRule variable="p3_and_p4_are_probabilities">
+        <math xmlns="http://www.w3.org/1998/Math/MathML">
+          <apply>
+            <times/>
+            <apply>
+              <leq/>
+              <ci> p3 </ci>
+              <cn> 1 </cn>
+            </apply>
+            <apply>
+              <leq/>
+              <ci> p4 </ci>
+              <cn> 1 </cn>
+            </apply>
+            <apply>
+              <geq/>
+              <ci> p3 </ci>
+              <cn> 0 </cn>
+            </apply>
+            <apply>
+              <geq/>
+              <ci> p4 </ci>
+              <cn> 0 </cn>
+            </apply>
           </apply>
         </math>
       </assignmentRule>
