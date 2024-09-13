@@ -19,7 +19,7 @@ pbdMPI::init()
 attr(comm,"rank") <- r
 attr(comm,"size") <- cs
 N <- 10000
-h <- 2e-2
+h <- 5e-2
 ## possibly adjust sampling-settings
 a <- commandArgs(trailingOnly=TRUE)
 for (i in seq(1,length(a),by=2)){
