@@ -1,0 +1,49 @@
+x<-uqsa::loadSubSample_mpi(dir(pattern="Sample.*RData$"),selection=c(1,16))
+b<-attr(x,"beta")
+cat("Selected Temperatures: ",b,"\n")
+## ---- R functions for this model:
+modelName <- "vesicularFusogenicity"
+source(sprintf("../R/%s.R",modelName))
+t0 <- -1
+p0 <- vesicularFusogenicity_default(t0)
+y0 <- vesicularFusogenicity_init(t0,p0)
+C <- NCOL(x)
+dimnames(x) <- list(NULL,names(p0[seq(C)]),sprintf("beta = %g",b))
+
+
+n <- NROW(x)
+m <- NCOL(x)
+## k<-MASS::kde2d(head(x[,1],n),head(x[,2],n),n=500)
+## contourplot(k$x,k$y,k$z)
+## up <- function(x,y,num=10,...){
+## 	panel.hexbinplot(head(x,num),head(y,num))
+## }
+## dev.new()
+
+up <- function(x,y,num=10,subscripts,...){
+	LIM <- c(range(x),range(y))
+	k1 <- MASS::kde2d(head(x,num),head(y,num),n=500,lims=LIM)
+	k2 <- MASS::kde2d(tail(x,num),tail(y,num),n=500,lims=LIM)
+	C <- contourLines(k2)
+	colPatch <- c("#FFFFFF",colorspace::sequential_hcl(length(C),rev=TRUE,palette="Blues 3"))
+	colContour <- colorspace::sequential_hcl(length(C),rev=FALSE,palette="Blues 3")
+	image(k1$x,k1$y,k1$z,add=TRUE,col=colPatch)
+	for (i in seq_along(C)){
+		lines(C[[i]],col=colContour[i])
+	}
+}
+
+
+lp <- function(x,y,num=10,...){
+	rx <- range(x)
+	ry <- range(y)
+	C <- cor(head(x,num),head(y,num))
+	i <- ceiling(100*C)
+	col <- colorspace::diverging_hcl(100,rev=FALSE,palette="Blue Red")
+	polygon(c(rx,rev(rx)),rep(ry,each=2),col=col[i])
+	text(mean(rx),mean(ry),sprintf("%.3f",C),cex=3+round(C*2))
+}
+
+png(file="posterior-pairs-and-correlations.png",width=m*360,height=m*360)
+print(pairs(rbind(x[,,1],x[,,2]),upper.panel=up,lower.panel=lp,num=NROW(x),cex.axis=2))
+dev.off()
