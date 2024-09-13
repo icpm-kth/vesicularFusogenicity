@@ -37,13 +37,13 @@ up <- function(x,y,num=10,subscripts,...){
 lp <- function(x,y,num=10,...){
 	rx <- range(x)
 	ry <- range(y)
-	C <- cor(head(x,num),head(y,num))
-	i <- ceiling(100*C)
-	col <- colorspace::diverging_hcl(100,rev=FALSE,palette="Blue Red")
+	C <- cor(head(x,num),head(y,num)) # in [-1,1]
+	i <- 1+round((1+C)*50)            # 1+C in [0,2], (1+C)*50 in [0,100], 1+round((1+C)*50) in [1,101]
+	col <- colorspace::diverging_hcl(101,rev=FALSE,palette="Blue Red") # maps to possible correlation values
 	polygon(c(rx,rev(rx)),rep(ry,each=2),col=col[i])
 	text(mean(rx),mean(ry),sprintf("%.3f",C),cex=3+round(C*2))
 }
 
 png(file="posterior-pairs-and-correlations.png",width=m*360,height=m*360)
-print(pairs(rbind(x[,,1],x[,,2]),upper.panel=up,lower.panel=lp,num=NROW(x),cex.axis=2))
+print(pairs(rbind(x[,,1],x[,,2]),upper.panel=up,lower.panel=lp,num=NROW(x),cex.labels=3,cex.axis=3, main=modelName))
 dev.off()
