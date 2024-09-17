@@ -1,0 +1,4 @@
+!!SBtab	Document='vesicularFusogenicity' TableName='OneAP'		
+!ID	!Time	!Transformation	!Dose
+Freq1AP00	0	APCa	0
+Freq1APv01	1E-06	APV	0

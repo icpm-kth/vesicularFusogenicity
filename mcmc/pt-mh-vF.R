@@ -19,16 +19,18 @@ pbdMPI::init()
 attr(comm,"rank") <- r
 attr(comm,"size") <- cs
 N <- 10000
-h <- 5e-2
+h <- 8e-2
 ## possibly adjust sampling-settings
 a <- commandArgs(trailingOnly=TRUE)
-for (i in seq(1,length(a),by=2)){
-	key = a[i]
-	val = a[i+1]
-	switch(key,
-				 "-N"={N<-as.integer(val)},
-				 "-h"={h<-as.double(val)},
-				 {sprintf("unknown option %s %s",key,val)})
+if (!is.null(a) && length(a)>0 && length(a) %% 2 == 0){
+	for (i in seq(1,length(a),by=2)){
+		key = a[i]
+		val = a[i+1]
+		switch(key,
+					 "-N"={N<-as.integer(val)},
+					 "-h"={h<-as.double(val)},
+					 {cat(sprintf("unknown option %s %s",key,val))})
+	}
 }
 beta <- (1.0 - (r/cs))^2
 
@@ -63,14 +65,14 @@ stdv <- sb$Parameter[["!Std"]]              # this as well
 dprior <- dNormalPrior(mean=parMCMC,sd=stdv)
 rprior <- rNormalPrior(mean=parMCMC,sd=stdv)
 ## ----simulate-----------------------------------------------------------------
-simulate <- simcf(experiments,modelName,log10ParMap) # no sensitivities
+sim1 <- simcf(experiments[1],modelName,log10ParMap) # just PvR and inequalities
+simAll <- simcf(experiments,modelName,log10ParMap)           # all other experiments
 
-y <- simulate(parMCMC) ## little test
+y <- simAll(parMCMC) ## little test
 stopifnot(is.list(y) && length(y)==length(experiments))
 stopifnot(all(c("state","func") %in% names(y[[1]])))
 
 ## ----likelihood---------------------------------------------------------------
-
 logLH <- function(y,h,stdv,name){
 	n <- sum(!is.na(stdv))
 	llf_const <- sum(log(stdv),na.rm=TRUE) + 0.5*log(2*pi)*n
@@ -82,11 +84,15 @@ logLH <- function(y,h,stdv,name){
 	return(-llf_const-llf_sq)
 }
 
-llf <- logLikelihoodFunc(experiments,simpleUserLLF=logLH)
+llf <- logLikelihoodFunc(experiments[1],simpleUserLLF=logLH)
+
+##
+## Round 1: PvR
+##
 
 ## ----update-------------------------------------------------------------------
-metropolis <- mcmcUpdate(simulate=simulate,
-		          experiments=experiments,
+metropolis <- mcmcUpdate(simulate=sim1,
+		          experiments=experiments[1],
 		          model=model,
 		          logLikelihood=llf,
 		          dprior=dprior)
@@ -97,18 +103,58 @@ ptMetropolis <- mcmc_mpi(metropolis,comm=comm,swapDelay=0,swapFunc=pbdMPI_bcast_
 x <- mcmcInit(
        beta,
        parMCMC,
-       simulate,
+       sim1,
        logLikelihood=llf,
        dprior)
 
 s <- ptMetropolis(x,N,h) # the main amount of work is done here
 colnames(s) <- names(parMCMC)
-saveRDS(s,file=sprintf("pbdMPI-Sample-rank%i-of%i.RData",r,cs))
+saveRDS(s,file=sprintf("pbdMPI-PvR-only-Sample-rank-%i-of-%i.RDS",r,cs))
 x <- attr(s,"lastPoint")
 beta <- attr(x,"beta")
 h <- attr(x,"stepSize")
-saveRDS(x,file=sprintf("pbdMPI-lastPoint-rank%i-of%i.RData",r,cs))
-cat(sprintf("rank %02i/%02i finished with acceptance rate of %02i %% and swap rate of %02i %%.\n",r,cs,round(100*attr(s,"acceptanceRate")),round(100*attr(s,"swapRate"))))
+cat(sprintf("rank %02i/%02i finished Round 1 with acceptance rate of %02i %% and swap rate of %02i %%.\n",r,cs,round(100*attr(s,"acceptanceRate")),round(100*attr(s,"swapRate"))))
+pbdMPI::barrier()
+##
+## Round 2: all experiments
+##
+f <- dir(pattern='PvR-only-Sample.*RDS$')
+stopifnot(length(f) == cs)                                          # MPI comm size
+X <- uqsa::loadSubSample_mpi(f)
+print(dim(X))
+##dimnames(X) <- list(NULL,names(parMCMC),sprintf("beta = %g",beta))
+Copula <- fitCopula(X[,,r+1])                                         # MPI rank
+dprior <- dCopulaPrior(Copula)
+rprior <- rCopulaPrior(Copula)
+saveRDS(Copula,file=sprintf("PvR-only-Copula-rank-%i-of-%i.RDS",r,cs))
+## ----update-------------------------------------------------------------------
+llf <- logLikelihoodFunc(experiments,simpleUserLLF=logLH)
+metropolis <- mcmcUpdate(simulate=simAll,
+		          experiments=experiments,
+		          model=model,
+		          logLikelihood=llf,
+		          dprior=dprior)
+## ----init---------------------------------------------------------------------
+ptMetropolis <- mcmc_mpi(metropolis,comm=comm,swapDelay=0,swapFunc=pbdMPI_bcast_reduce_temperatures)# MPI aware function, passes messages on "comm"
+## ----adjust-------------------------------------------------------------------
+## ----sample-------------------------------------------------------------------
+
+x <- mcmcInit(
+       beta,
+       X[N,,r+1],
+       simAll,
+       logLikelihood=llf,
+       dprior)
+
+s <- ptMetropolis(x,N,h) # the main amount of work is done here
+colnames(s) <- names(parMCMC)
+saveRDS(s,file=sprintf("pbdMPI-full-Sample-rank-%i-of-%i.RData",r,cs))
+x <- attr(s,"lastPoint")
+beta <- attr(x,"beta")
+h <- attr(x,"stepSize")
+
+saveRDS(x,file=sprintf("pbdMPI-lastPoint-rank-%i-of-%i.RData",r,cs))
+cat(sprintf("rank %02i/%02i finished Round 2 with acceptance rate of %02i %% and swap rate of %02i %%.\n",r,cs,round(100*attr(s,"acceptanceRate")),round(100*attr(s,"swapRate"))))
 time_ <- difftime(Sys.time(),start_time,units="min")
 print(time_)
 #print(warnings())
