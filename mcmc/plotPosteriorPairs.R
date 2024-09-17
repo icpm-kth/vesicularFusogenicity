@@ -1,4 +1,4 @@
-x<-uqsa::loadSubSample_mpi(dir(pattern="Sample.*RData$"),selection=c(1,16))
+x<-uqsa::loadSubSample_mpi(dir(pattern="Sample.*RData$"),size=10000,selection=c(1,16))
 b<-attr(x,"beta")
 cat("Selected Temperatures: ",b,"\n")
 ## ---- R functions for this model:
@@ -44,6 +44,14 @@ lp <- function(x,y,num=10,...){
 	text(mean(rx),mean(ry),sprintf("%.3f",C),cex=3+round(C*2))
 }
 
-png(file="posterior-pairs-and-correlations.png",width=m*360,height=m*360)
-print(pairs(rbind(x[,,1],x[,,2]),upper.panel=up,lower.panel=lp,num=NROW(x),cex.labels=3,cex.axis=3, main=modelName))
+#png(file="posterior-pairs-and-correlations.png",width=m*360,height=m*360)
+#print(pairs(rbind(x[,,1],x[,,2]),upper.panel=up,lower.panel=lp,num=NROW(x),cex.labels=3,cex.axis=3, main=modelName))
+#dev.off()
+
+## ---- interesting pairs:
+
+i <- c(1,3,4,5,6,9,11,12,14,15)
+png(file="posterior-subset-pairs-and-correlations.png",width=m*360,height=m*360)
+print(pairs(rbind(x[,i,1],x[,i,2]),upper.panel=up,lower.panel=lp,num=NROW(x),cex.labels=3,cex.axis=3, main=modelName))
 dev.off()
+
