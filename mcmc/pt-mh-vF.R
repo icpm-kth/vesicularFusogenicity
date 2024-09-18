@@ -117,14 +117,15 @@ for (j in seq_along(sim)){
 	         logLikelihood=llf[[j]],
 	         dprior)
 		s <- ptMetropolis[[j]](x,N,h) # the main amount of work is done here
+		cat(sprintf("rank %02i/%02i finished Round %i with acceptance rate of %02i %% and swap rate of %02i %%.\n",r,cs,j,round(100*attr(s,"acceptanceRate")),round(100*attr(s,"swapRate"))))
 		saveRDS(s,file=sampleFile[j])
 		rm(s)
 		gc()
-		cat(sprintf("rank %02i/%02i finished Round 1 with acceptance rate of %02i %% and swap rate of %02i %%.\n",r,cs,round(100*attr(s,"acceptanceRate")),round(100*attr(s,"swapRate"))))
+		# ---- when all are done, we load the sampled points from the files but only for the right temperature:
 		pbdMPI::barrier()
 		f <- dir(pattern=sprintf('%s-.*-%s-Sample.*RDS$',PREFIX,SET[j]))
-		stopifnot(length(f) >= cs)                                          # MPI comm size
-		X <- uqsa::gatherSample_mpi(f,beta,size=N/2)
+		stopifnot(length(f) == cs)                                          # MPI comm size
+		X <- uqsa::gatherSample(f,beta,size=N/2)
 		Copula <- fitCopula(X)
 		dprior <- dCopulaPrior(Copula)
 		rprior <- rCopulaPrior(Copula)

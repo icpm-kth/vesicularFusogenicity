@@ -53,9 +53,10 @@ normalization <- function(a,out=1){
 for (i in seq_along(y)){
 	d <- dim(y[[i]]$func)
 	y[[i]]$func <- array(apply(y[[i]]$func,MARGIN=3,FUN=normalization),dim=d)
-	if (i==3) 	y[[i]]$func <- array(apply(y[[i]]$func,MARGIN=3,FUN=normalization,out=2),dim=d)
 	rownames(y[[i]]$state) <- names(y0)
 }
+
+y$DataSucrose$func <- array(apply(y[[i]]$func,MARGIN=3,FUN=normalization,out=2),dim=d)
 
 ## ---- plot the function values and log10-state-variables:
 png(file="sample-simulations-lines.png",width=length(ex)*1920,height=(NROW(y[[1]]$state)+NROW(y[[1]]$func))*1080)
