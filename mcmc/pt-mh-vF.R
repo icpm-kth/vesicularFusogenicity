@@ -20,6 +20,7 @@ attr(comm,"rank") <- r
 attr(comm,"size") <- cs
 N <- 10000
 h <- 8e-2
+PREFIX="uqsa"
 ## possibly adjust sampling-settings
 a <- commandArgs(trailingOnly=TRUE)
 if (!is.null(a) && length(a)>0 && length(a) %% 2 == 0){
@@ -29,6 +30,7 @@ if (!is.null(a) && length(a)>0 && length(a) %% 2 == 0){
 		switch(key,
 					 "-N"={N<-as.integer(val)},
 					 "-h"={h<-as.double(val)},
+					 "--prefix"={PREFIX=as.character(val)},
 					 {cat(sprintf("unknown option %s %s",key,val))})
 	}
 }
@@ -66,7 +68,7 @@ dprior <- dNormalPrior(mean=parMCMC,sd=stdv)
 rprior <- rNormalPrior(mean=parMCMC,sd=stdv)
 ## ----simulate-----------------------------------------------------------------
 sim <- list(PvR=simcf(experiments[1],modelName,log10ParMap), # just PvR and inequalities
-            All=simcf(experiments,modelName,log10ParMap)    # all other experiments
+            All=simcf(experiments,modelName,log10ParMap))    # all other experiments
 
 y <- sim$All(parMCMC) ## little test
 stopifnot(is.list(y) && length(y)==length(experiments))
@@ -97,34 +99,36 @@ metropolis <- list(PvR=mcmcUpdate(simulate=sim$PvR,
 		          experiments=experiments,
 		          model=model,
 		          logLikelihood=llf$All,
-		          dprior=dprior)
+		          dprior=dprior))
 ## ----init---------------------------------------------------------------------
 ptMetropolis <- list(PvR=mcmc_mpi(metropolis$PvR,comm=comm,swapDelay=0,swapFunc=pbdMPI_bcast_reduce_temperatures),# MPI aware function, passes messages on "comm"
 										 All=mcmc_mpi(metropolis$All,comm=comm,swapDelay=0,swapFunc=pbdMPI_bcast_reduce_temperatures))
 ## ----adjust-------------------------------------------------------------------
 ## ----sample-------------------------------------------------------------------
 SET <- c("PvR-only","--full--")
-sampleFile=sprintf("uqsa-pbdMPI-%s-Sample-rank-%02i-of-%02i.RDS",SET,r,cs)
+sampleFile=sprintf("%s-pbdMPI-%s-Sample-rank-%02i-of-%02i.RDS",PREFIX,SET,r,cs)
+if (r==0) print(sampleFile)
 
 for (j in seq_along(sim)){
 		x <- mcmcInit(
 	         beta,
 	         parMCMC,
-	         sim[j],
-	         logLikelihood=llf[j],
+	         simulate=sim[[j]],
+	         logLikelihood=llf[[j]],
 	         dprior)
-		s <- ptMetropolis(x,N,h) # the main amount of work is done here
-		colnames(s) <- names(parMCMC)
+		s <- ptMetropolis[[j]](x,N,h) # the main amount of work is done here
 		saveRDS(s,file=sampleFile[j])
+		rm(s)
+		gc()
 		cat(sprintf("rank %02i/%02i finished Round 1 with acceptance rate of %02i %% and swap rate of %02i %%.\n",r,cs,round(100*attr(s,"acceptanceRate")),round(100*attr(s,"swapRate"))))
 		pbdMPI::barrier()
-		f <- dir(pattern=sprintf('-%s-Sample.*RDS$',SET[j]))
+		f <- dir(pattern=sprintf('%s-.*-%s-Sample.*RDS$',PREFIX,SET[j]))
 		stopifnot(length(f) >= cs)                                          # MPI comm size
-		X <- uqsa::loadSubSample_mpi(f)
-		Copula <- fitCopula(X[,,r+1])                                         # MPI rank
+		X <- uqsa::gatherSample_mpi(f,beta,size=N/2)
+		Copula <- fitCopula(X)
 		dprior <- dCopulaPrior(Copula)
 		rprior <- rCopulaPrior(Copula)
-		parMCMC <- X[NROW(X),,r+1]
+		parMCMC <- as.numeric(tail(X,1))
 		saveRDS(Copula,file=sprintf("mcmc-%s-Copula-rank-%i-of-%i.RDS",SET[j],r,cs))
 }
 

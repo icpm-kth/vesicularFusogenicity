@@ -1,5 +1,9 @@
 # R files
 *.RData
+*.RDS
+
+# images
+*.png
 
 # secondary SBtab files
 *.xlsx

@@ -2,11 +2,16 @@
 library(uqsa)
 library(SBtabVFGEN)
 library(ggplot2)
+
+a <- commandArgs(trailingOnly=TRUE)
+PREFIX <- a[1]
+SET <- a[2]
+
 modelName <- "vesicularFusogenicity"
 comment(modelName) <- "./vesicularFusogenicity.so"
-sz <- 1e2
+sz <- 1e3
 cat(sprintf("Loading sample of size: %i, this can take a few seconds.\n",sz))
-x<-loadSubSample_mpi(dir(pattern="Sample.*RData$"),size=sz,selection=c(1))
+x<-loadSubSample_mpi(dir(pattern=sprintf("%s-.*-%s-.*Sample.*RDS$",PREFIX,SET)),size=sz,selection=c(1))
 b<-attr(x,"beta")
 cat("Selected temperatures: ",b,"\n")
 sb <- sbtab_from_ods(sprintf("../%s.ods",modelName))

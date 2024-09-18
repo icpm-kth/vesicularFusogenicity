@@ -1,4 +1,14 @@
-x<-uqsa::loadSubSample_mpi(dir(pattern="Sample.*RData$"),size=10000,selection=c(1,16))
+#!/usr/bin/env Rscript
+library(uqsa)
+library(SBtabVFGEN)
+library(ggplot2)
+
+a <- commandArgs(trailingOnly=TRUE)
+PREFIX <- a[1]
+SET <- a[2]
+files <- dir(pattern=sprintf("%s-.*-%s-.*Sample.*RDS$",PREFIX,SET))
+print(files)
+x <- loadSubSample_mpi(files,selection=c(1,16))
 b<-attr(x,"beta")
 cat("Selected Temperatures: ",b,"\n")
 ## ---- R functions for this model:
