@@ -3,9 +3,15 @@ library(uqsa)
 library(SBtabVFGEN)
 library(ggplot2)
 
+PREFIX <- "uqsa"
+SET <- "--full--"
+
 a <- commandArgs(trailingOnly=TRUE)
-PREFIX <- a[1]
-SET <- a[2]
+if (length(a) > 1){
+	PREFIX <- a[1]
+	SET <- a[2]
+}
+
 files <- dir(pattern=sprintf("%s-.*-%s-.*Sample.*RDS$",PREFIX,SET))
 print(files)
 x <- loadSubSample_mpi(files,selection=c(1,16))

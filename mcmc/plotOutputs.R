@@ -3,15 +3,22 @@ library(uqsa)
 library(SBtabVFGEN)
 library(ggplot2)
 
+PREFIX <- "uqsa"
+SET <- "--full--"
+
 a <- commandArgs(trailingOnly=TRUE)
-PREFIX <- a[1]
-SET <- a[2]
+if (length(a) > 1){
+	PREFIX <- a[1]
+	SET <- a[2]
+}
 
 modelName <- "vesicularFusogenicity"
 comment(modelName) <- "./vesicularFusogenicity.so"
 sz <- 1e3
 cat(sprintf("Loading sample of size: %i, this can take a few seconds.\n",sz))
-x<-loadSubSample_mpi(dir(pattern=sprintf("%s-.*-%s-.*Sample.*RDS$",PREFIX,SET)),size=sz,selection=c(1))
+
+files <-dir(pattern=sprintf("%s-.*-%s-.*Sample.*RDS$",PREFIX,SET))
+x<-loadSubSample_mpi(files,size=sz,selection=c(1))
 b<-attr(x,"beta")
 cat("Selected temperatures: ",b,"\n")
 sb <- sbtab_from_ods(sprintf("../%s.ods",modelName))
@@ -55,8 +62,7 @@ for (i in seq_along(y)){
 	y[[i]]$func <- array(apply(y[[i]]$func,MARGIN=3,FUN=normalization),dim=d)
 	rownames(y[[i]]$state) <- names(y0)
 }
-
-y$DataSucrose$func <- array(apply(y[[i]]$func,MARGIN=3,FUN=normalization,out=2),dim=d)
+y$DataSucrose$func <- array(apply(y$DataSucrose$func,MARGIN=3,FUN=normalization,out=2),dim=dim(y$DataSucrose$func))
 
 ## ---- plot the function values and log10-state-variables:
 png(file="sample-simulations-lines.png",width=length(ex)*1920,height=(NROW(y[[1]]$state)+NROW(y[[1]]$func))*1080)
