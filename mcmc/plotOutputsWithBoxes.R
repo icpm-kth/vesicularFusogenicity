@@ -65,7 +65,7 @@ yl.func <- list(EPSC=ggplot2::ylim(0.0,1.2),
 
 ## ---- plot the function values and log10-state-variables:
 T <- "boxes"
-png(file=sprintf("sample-simulations-%s.png",T),width=length(ex)*1920,height=(NROW(y[[1]]$state)+NROW(y[[1]]$func))*1080)
+png(file=sprintf("sample-simulations-%s.png",T),width=length(ex)*1920,height=(NROW(y[[1]]$state)+NROW(y[[1]]$func))*1080,pointsize=100)
 print(ggplotTimeSeriesStates(y,ex,type=T,ttf=seq_along,yl.func=yl.func))
 dev.off()
 
@@ -74,7 +74,7 @@ for (i in seq_along(y)){
 	y[[i]]$state <- log10(y[[i]]$state)
 }
 
-png(file=sprintf("sample-simulations-log10-%s.png",T),width=length(ex)*1920,height=(NROW(y[[1]]$state)+NROW(y[[1]]$func))*1080)
+png(file=sprintf("sample-simulations-log10-%s.png",T),width=length(ex)*1920,height=(NROW(y[[1]]$state)+NROW(y[[1]]$func))*1080,pointsize=20)
 print(ggplotTimeSeriesStates(y,ex,type=T,ttf=seq_along,yl.func=yl.func))
 dev.off()
 

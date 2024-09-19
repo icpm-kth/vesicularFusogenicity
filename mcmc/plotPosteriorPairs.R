@@ -47,6 +47,7 @@ up <- function(x,y,num=10,subscripts,...){
 	for (i in seq_along(C)){
 		lines(C[[i]],col=colContour[i])
 	}
+	polygon(LIM[c(1,2,2)],LIM[c(1,1,2)],col=rgb(0.2,1,0.2,0.05))
 }
 
 
@@ -60,14 +61,18 @@ lp <- function(x,y,num=10,...){
 	text(mean(rx),mean(ry),sprintf("%.3f",C),cex=3+round(C*2))
 }
 
-#png(file="posterior-pairs-and-correlations.png",width=m*360,height=m*360)
-#print(pairs(rbind(x[,,1],x[,,2]),upper.panel=up,lower.panel=lp,num=NROW(x),cex.labels=3,cex.axis=3, main=modelName))
-#dev.off()
+png(file="posterior-all-pairs-and-correlations.png",width=m*360,height=m*360)
+print(pairs(rbind(x[,,1],x[,,2]),upper.panel=up,lower.panel=lp,num=NROW(x),cex.labels=5,cex.axis=5, main=modelName))
+dev.off()
 
 ## ---- interesting pairs:
 
 i <- c(1,3,4,5,6,9,11,12,14,15)
 png(file="posterior-subset-pairs-and-correlations.png",width=m*360,height=m*360)
-print(pairs(rbind(x[,i,1],x[,i,2]),upper.panel=up,lower.panel=lp,num=NROW(x),cex.labels=3,cex.axis=3, main=modelName))
+print(pairs(rbind(x[,i,1],x[,i,2]),upper.panel=up,lower.panel=lp,num=NROW(x),cex.labels=5,cex.axis=5, main=modelName))
 dev.off()
 
+i <- c(5,6,14,15)
+png(file="posterior-inequalities-pairs-and-correlations.png",width=m*480,height=m*480)
+print(pairs(rbind(x[,i,1],x[,i,2]),upper.panel=up,lower.panel=lp,num=NROW(x),cex.labels=6,cex.axis=6, main=modelName))
+dev.off()
