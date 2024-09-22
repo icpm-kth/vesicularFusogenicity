@@ -65,6 +65,6 @@ for (i in seq_along(y)){
 y$DataSucrose$func <- array(apply(y$DataSucrose$func,MARGIN=3,FUN=normalization,out=2),dim=dim(y$DataSucrose$func))
 
 ## ---- plot the function values and log10-state-variables:
-png(file="sample-simulations-lines.png",width=length(ex)*1920,height=(NROW(y[[1]]$state)+NROW(y[[1]]$func))*1080)
+png(file="sample-simulations-lines.png",width=length(ex)*1920,height=(NROW(y[[1]]$state)+NROW(y[[1]]$func))*1080,res=100)
 print(ggplotTimeSeriesStates(y,ex,type="lines"))
 dev.off()
