@@ -14,8 +14,8 @@ if (length(a) > 1){
 
 files <- dir(pattern=sprintf("%s-.*-%s-.*Sample.*RDS$",PREFIX,SET))
 print(files)
-x <- loadSubSample_mpi(files,selection=c(1,16))
-b<-attr(x,"beta")
+x <- loadSubSample_mpi(files,selection=c(1,length(files)))
+b <- attr(x,"beta")
 cat("Selected Temperatures: ",b,"\n")
 ## ---- R functions for this model:
 modelName <- "vesicularFusogenicity"

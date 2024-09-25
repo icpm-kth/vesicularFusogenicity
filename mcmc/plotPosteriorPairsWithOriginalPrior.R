@@ -13,14 +13,16 @@ if (length(a) >= 3) SET$prior <- a[3]
 
 files <- dir(pattern=sprintf("%s-.*-%s-.*Sample.*RDS$",PREFIX,SET$posterior))
 print(files)
-x <- loadSubSample_mpi(files,selection=c(1,16))
-b<-attr(x,"beta")
+nf <- length(files)
+x <- loadSubSample_mpi(files,selection=c(1,nf))
+b <- attr(x,"beta")
 cat("Selected Temperatures: ",b,"\n")
 
 
 files <- dir(pattern=sprintf("%s-.*-%s-.*Sample.*RDS$",PREFIX,SET$prior))
 print(files)
-prior <- loadSubSample_mpi(files,selection=c(1,16))
+nf <- length(files)
+prior <- loadSubSample_mpi(files,selection=c(1,nf))
 b<-attr(x,"beta")
 
 ## ---- R functions for this model:
