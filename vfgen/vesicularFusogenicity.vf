@@ -5,25 +5,35 @@
  <Parameter Name="k2f" Description="independent parameter" DefaultValue="0.774597"/>
  <Parameter Name="k2b" Description="independent parameter" DefaultValue="0.0144914"/>
  <Parameter Name="k3f" Description="independent parameter" DefaultValue="0.00178885"/>
- <Parameter Name="k4f" Description="independent parameter" DefaultValue="0.00179165"/>
+ <Parameter Name="k4f" Description="independent parameter" DefaultValue="0.00178885"/>
  <Parameter Name="k5f" Description="independent parameter" DefaultValue="0.774597"/>
  <Parameter Name="taug" Description="independent parameter" DefaultValue="0.158114"/>
  <Parameter Name="taul" Description="independent parameter" DefaultValue="0.0547723"/>
- <Parameter Name="dCag" Description="independent parameter" DefaultValue="0.438634"/>
- <Parameter Name="dCal" Description="independent parameter" DefaultValue="7.07107"/>
+ <Parameter Name="dCagDef" Description="independent parameter" DefaultValue="0.438634"/>
+ <Parameter Name="dCalDef" Description="independent parameter" DefaultValue="7.07107"/>
  <Parameter Name="Kh" Description="independent parameter" DefaultValue="0.0316228"/>
  <Parameter Name="c" Description="independent parameter" DefaultValue="3.87298"/>
- <Parameter Name="p3" Description="independent parameter" DefaultValue="0.00316228"/>
- <Parameter Name="p4" Description="independent parameter" DefaultValue="0.00331662"/>
+ <Parameter Name="p3Def" Description="independent parameter" DefaultValue="0.00316228"/>
+ <Parameter Name="p4" Description="independent parameter" DefaultValue="0.00316228"/>
  <Parameter Name="Ntot" Description="independent parameter" DefaultValue="5477.23"/>
- <Parameter Name="kf" Description="input parameter" DefaultValue="1"/>
- <Parameter Name="Cag0" Description="input parameter" DefaultValue="0.1"/>
- <Parameter Name="Cal0" Description="input parameter" DefaultValue="0.1"/>
- <Expression Name="pl" Description="defined expression" Formula="kf*p3*Cal^c/(Cal^c+Kh^c)"/>
- <Expression Name="ph" Description="defined expression" Formula="kf*p4*Cal^c/(Cal^c+Kh^c)"/>
+ <Parameter Name="cMutE" Description="independent parameter" DefaultValue="0.433013"/>
+ <Parameter Name="BasuE" Description="independent parameter" DefaultValue="0.00447214"/>
+ <Parameter Name="cMutB" Description="input parameter" DefaultValue="0"/>
+ <Parameter Name="BasuB" Description="input parameter" DefaultValue="0"/>
+ <Parameter Name="BasuKIB" Description="input parameter" DefaultValue="1"/>
+ <Parameter Name="Cag0Def" Description="input parameter" DefaultValue="0.1"/>
+ <Parameter Name="Cal0Def" Description="input parameter" DefaultValue="0.1"/>
+ <Expression Name="kf" Description="defined expression" Formula="(1-cMutB*cMutE)*(cMutE<1)"/>
+ <Expression Name="Cag0" Description="defined expression" Formula="Cag0Def*(1+BasuB*BasuE)"/>
+ <Expression Name="Cal0" Description="defined expression" Formula="Cal0Def*(1+BasuB*BasuE)"/>
+ <Expression Name="dCag" Description="defined expression" Formula="dCagDef*(1+BasuB*BasuE)"/>
+ <Expression Name="dCal" Description="defined expression" Formula="dCalDef*(1+BasuB*BasuE)"/>
+ <Expression Name="p3" Description="defined expression" Formula="p3Def*BasuKIB"/>
  <Expression Name="k1f_Ca" Description="defined expression" Formula="k1f*(Cag/Cag0)"/>
  <Expression Name="k2f_Ca" Description="defined expression" Formula="k2f*(Cag/Cag0)"/>
  <Expression Name="k5f_Ca" Description="defined expression" Formula="k5f*(Cag/Cag0)"/>
+ <Expression Name="pl" Description="defined expression" Formula="kf*p3*Cal^c/(Cal^c+Kh^c)"/>
+ <Expression Name="ph" Description="defined expression" Formula="kf*p4*Cal^c/(Cal^c+Kh^c)"/>
  <Expression Name="ReactionFlux1" Description="flux" Formula="Cag0/taug-Cag/taug"/>
  <Expression Name="ReactionFlux2" Description="flux" Formula="Cal0/taul-Cal/taul"/>
  <Expression Name="ReactionFlux3" Description="flux" Formula="k1f_Ca*Np-k1b*Vdh"/>

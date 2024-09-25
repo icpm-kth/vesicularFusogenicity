@@ -2,6 +2,10 @@
 *.RData
 *.RDS
 
+# model spreadsheets
+*.ods
+*.xlsx
+
 # images
 *.png
 
