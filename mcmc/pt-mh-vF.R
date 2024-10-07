@@ -67,8 +67,11 @@ stdv <- sb$Parameter[["!Std"]]              # this as well
 dprior <- dNormalPrior(mean=parMCMC,sd=stdv)
 rprior <- rNormalPrior(mean=parMCMC,sd=stdv)
 ## ----simulate-----------------------------------------------------------------
-sim <- list(PvR=simcf(experiments[1],modelName,log10ParMap), # just PvR and inequalities
-            All=simcf(experiments,modelName,log10ParMap))    # all other experiments
+SUB <- list(PvR=1,All=seq_along(experiments))
+SET <- c("PvR-only","--full--")
+
+sim <- list(PvR=simcf(experiments[SUB$PvR],modelName,log10ParMap), # just PvR and inequalities
+            All=simcf(experiments[SUB$All],modelName,log10ParMap)) # all other experiments
 
 y <- sim$All(parMCMC) ## little test
 stopifnot(is.list(y) && length(y)==length(experiments))
@@ -86,51 +89,50 @@ logLH <- function(y,h,stdv,name){
 	return(-llf_const-llf_sq)
 }
 
-llf <- list(PvR=logLikelihoodFunc(experiments[1],simpleUserLLF=logLH),
-            All=logLikelihoodFunc(experiments,simpleUserLLF=logLH))
+llf <- list(PvR=logLikelihoodFunc(experiments[SUB$PvR],simpleUserLLF=logLH),
+            All=logLikelihoodFunc(experiments[SUB$All],simpleUserLLF=logLH))
 
-## ----update-------------------------------------------------------------------
-metropolis <- list(PvR=mcmcUpdate(simulate=sim$PvR,
-		          experiments=experiments[1],
-		          model=model,
-		          logLikelihood=llf$PvR,
-		          dprior=dprior),
-							All=mcmcUpdate(simulate=sim$All,
-		          experiments=experiments,
-		          model=model,
-		          logLikelihood=llf$All,
-		          dprior=dprior))
-## ----init---------------------------------------------------------------------
-ptMetropolis <- list(PvR=mcmc_mpi(metropolis$PvR,comm=comm,swapDelay=0,swapFunc=pbdMPI_bcast_reduce_temperatures),# MPI aware function, passes messages on "comm"
-										 All=mcmc_mpi(metropolis$All,comm=comm,swapDelay=0,swapFunc=pbdMPI_bcast_reduce_temperatures))
-## ----adjust-------------------------------------------------------------------
 ## ----sample-------------------------------------------------------------------
-SET <- c("PvR-only","--full--")
 sampleFile=sprintf("%s-pbdMPI-%s-Sample-rank-%02i-of-%02i.RDS",PREFIX,SET,r,cs)
 if (r==0) print(sampleFile)
 
-for (j in seq_along(sim)){
-		x <- mcmcInit(
-	         beta,
-	         parMCMC,
-	         simulate=sim[[j]],
-	         logLikelihood=llf[[j]],
-	         dprior)
-		s <- ptMetropolis[[j]](x,N,h) # the main amount of work is done here
-		cat(sprintf("rank %02i/%02i finished Round %i with acceptance rate of %02i %% and swap rate of %02i %%.\n",r,cs,j,round(100*attr(s,"acceptanceRate")),round(100*attr(s,"swapRate"))))
-		saveRDS(s,file=sampleFile[j])
-		rm(s)
-		gc()
+for (j in seq_along(SET)){
+	x <- mcmcInit(
+		beta,
+		parMCMC,
+		simulate=sim[[j]],
+		logLikelihood=llf[[j]],
+		dprior
+	)
+	metropolis <- mcmcUpdate(
+		simulate=sim[[j]],
+		experiments=experiments[SUB[[j]]],
+		model=model,
+		logLikelihood=llf[[j]],
+		dprior=dprior
+	)
+	ptMetropolis <- mcmc_mpi(
+		metropolis,
+		comm=comm,
+		swapDelay=0,
+		swapFunc=pbdMPI_bcast_reduce_temperatures
+	)
+	s <- ptMetropolis(x,N,h) # the main amount of work is done here
+	cat(sprintf("rank %02i/%02i finished Round %i with acceptance rate of %02i %% and swap rate of %02i %%.\n",r,cs,j,round(100*attr(s,"acceptanceRate")),round(100*attr(s,"swapRate"))))
+	saveRDS(s,file=sampleFile[j])
+	rm(s)
+	gc()
 		# ---- when all are done, we load the sampled points from the files but only for the right temperature:
-		pbdMPI::barrier()
-		f <- dir(pattern=sprintf('%s-.*-%s-Sample.*RDS$',PREFIX,SET[j]))
-		stopifnot(length(f) == cs)                                          # MPI comm size
-		X <- uqsa::gatherSample(f,beta,size=N/2)
-		Copula <- fitCopula(X)
-		dprior <- dCopulaPrior(Copula)
-		rprior <- rCopulaPrior(Copula)
-		parMCMC <- as.numeric(tail(X,1))
-		saveRDS(Copula,file=sprintf("mcmc-%s-Copula-rank-%i-of-%i.RDS",SET[j],r,cs))
+	pbdMPI::barrier()
+	f <- dir(pattern=sprintf('%s-.*-%s-Sample.*RDS$',PREFIX,SET[j]))
+	stopifnot(length(f) == cs)                                          # MPI comm size
+	X <- uqsa::gatherSample(f,beta,size=round(N/2))
+	Copula <- fitCopula(X)
+	dprior <- dCopulaPrior(Copula)
+	rprior <- rCopulaPrior(Copula)
+	parMCMC <- as.numeric(tail(X,1))
+	if (r==0) print(parMCMC)
+	saveRDS(Copula,file=sprintf("mcmc-%s-Copula-rank-%i-of-%i.RDS",SET[j],r,cs))
 }
 
 time_ <- difftime(Sys.time(),start_time,units="min")
