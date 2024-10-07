@@ -1,5 +1,7 @@
 !!SBtab	Document='vesicularFusogenicity' TableName='Input'			
 !ID	!Name	!DefaultValue	!Unit	!Comment
-kf	kf	1	1	used to mimic global fuogenicity mutation
-Cag0	Cag0	0.1	microM	
-Cal0	Cal0	0.1	microM	
+cMutB	cMutB	0	1	used to turn global fuogenicity (complexin) mutation on (1) or off (0) 
+BasuB	BasuB	0	1	used to change Ca parameters to the increased external Ca in the Basu paper
+BasuKIB	BasuKIB	1	1	used to turn off p3 in Basu KI mutation
+Cag0Def	Cag0	0.1	microM	
+Cal0Def	Cal0	0.1	microM	

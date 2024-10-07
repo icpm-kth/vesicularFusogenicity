@@ -1,5 +1,6 @@
-!!SBtab	Document='vesicularFusogenicity' TableName='Experiment'				
-!ID	!Name	!Event	!T0	>kf	!Comment
-XuePvR	XuePvR	OneAP	-200	1	to make sure that PvR has a good value
-DataXue10HzWT	DataXue10HzWT	EventsXue10Hz	-200	1	
-DataXue10HzTKO	DataXue10HzTKO	EventsXue10Hz	-200	0.5	
+!!SBtab	Document='vesicularFusogenicity' TableName='Experiment'					
+!ID	!Name	!Event	!T0	>cMutB	>BasuB	>BasuKIB
+XuePvR	XuePvR	OneAP	-200	0	0	1
+DataSucrose	DataSucrose	EventsSucrose	-200	0	0	1
+DataXue10HzWT	DataXueWT	EventsXue10Hz	-200	0	0	1
+DataXue10HzTKO	DataXueTKO	EventsXue10Hz	-200	1	0	1

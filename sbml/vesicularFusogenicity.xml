@@ -67,11 +67,18 @@
       <species id="Vpl" name="Vpl" compartment="Compartment" initialConcentration="0" substanceUnits="substance" hasOnlySubstanceUnits="false"/>
       <species id="Np" name="Np" compartment="Compartment" initialConcentration="0" substanceUnits="substance" hasOnlySubstanceUnits="false"/>
       <species id="Nu" name="Nu" compartment="Compartment" initialConcentration="0" substanceUnits="substance" hasOnlySubstanceUnits="false"/>
-      <species id="pl" name="pl" compartment="Compartment" boundaryCondition="true"/>
-      <species id="ph" name="ph" compartment="Compartment" boundaryCondition="true"/>
+      <species id="kf" name="kf" compartment="Compartment" boundaryCondition="true"/>
+      <species id="Kh" name="Kh" compartment="Compartment" boundaryCondition="true"/>
+      <species id="Cag0" name="Cag0" compartment="Compartment" boundaryCondition="true"/>
+      <species id="Cal0" name="Cal0" compartment="Compartment" boundaryCondition="true"/>
+      <species id="dCag" name="dCag" compartment="Compartment" boundaryCondition="true"/>
+      <species id="dCal" name="dCal" compartment="Compartment" boundaryCondition="true"/>
+      <species id="p3" name="p3" compartment="Compartment" boundaryCondition="true"/>
       <species id="k1f_Ca" name="k1f_Ca" compartment="Compartment" boundaryCondition="true"/>
       <species id="k2f_Ca" name="k2f_Ca" compartment="Compartment" boundaryCondition="true"/>
       <species id="k5f_Ca" name="k5f_Ca" compartment="Compartment" boundaryCondition="true"/>
+      <species id="pl" name="pl" compartment="Compartment" boundaryCondition="true"/>
+      <species id="ph" name="ph" compartment="Compartment" boundaryCondition="true"/>
       <species id="EPSC" name="EPSC" compartment="Compartment" initialConcentration="0" substanceUnits="substance" boundaryCondition="true"/>
       <species id="RRP" name="RRP" compartment="Compartment" initialConcentration="0" substanceUnits="substance" boundaryCondition="true"/>
       <species id="PvR" name="PvR" compartment="Compartment" initialConcentration="0" substanceUnits="substance" boundaryCondition="true"/>
@@ -79,6 +86,7 @@
       <species id="k3f_lt_k4f" name="k3f_lt_k4f" compartment="Compartment" initialConcentration="0" substanceUnits="substance" boundaryCondition="true"/>
       <species id="p3_lt_p4" name="p3_lt_p4" compartment="Compartment" initialConcentration="0" substanceUnits="substance" boundaryCondition="true"/>
       <species id="p3_and_p4_are_probabilities" name="p3_and_p4_are_probabilities" compartment="Compartment" initialConcentration="0" substanceUnits="substance" boundaryCondition="true"/>
+      <species id="cMutE_is_small" name="cMutE_is_small" compartment="Compartment" initialConcentration="0" substanceUnits="substance" boundaryCondition="true"/>
     </listOfSpecies>
     <listOfParameters>
       <parameter id="k1f" name="k1f" value="0.774596669241483" units="one_over_s"/>
@@ -86,22 +94,169 @@
       <parameter id="k2f" name="k2f" value="0.774596669241483" units="one_over_s"/>
       <parameter id="k2b" name="k2b" value="0.0144913767461894" units="dimensionless"/>
       <parameter id="k3f" name="k3f" value="0.00178885438199983" units="one_over_s"/>
-      <parameter id="k4f" name="k4f" value="0.00179164728671689" units="one_over_s"/>
+      <parameter id="k4f" name="k4f" value="0.00178885438199983" units="one_over_s"/>
       <parameter id="k5f" name="k5f" value="0.774596669241483" units="one_over_s"/>
       <parameter id="taug" name="taug" value="0.158113883008419" units="s"/>
       <parameter id="taul" name="taul" value="0.0547722557505166" units="s"/>
-      <parameter id="dCag" name="dCag" value="0.438634243989226" units="microM"/>
-      <parameter id="dCal" name="dCal" value="7.07106781186547" units="microM"/>
-      <parameter id="Kh" name="Kh" value="0.0316227766016838" units="microM"/>
+      <parameter id="dCagDef" name="dCagDef" value="0.438634243989226" units="microM"/>
+      <parameter id="dCalDef" name="dCalDef" value="7.07106781186547" units="microM"/>
+      <parameter id="KhDef" name="KhDef" value="0.0316227766016838" units="microM"/>
+      <parameter id="cMutE_Kh" name="cMutE_Kh" value="0.0316227766016838" units="microM"/>
       <parameter id="c" name="c" value="3.87298334620742" units="dimensionless"/>
-      <parameter id="p3" name="p3" value="0.00316227766016838" units="dimensionless"/>
-      <parameter id="p4" name="p4" value="0.0033166247903554" units="dimensionless"/>
+      <parameter id="p3Def" name="p3Def" value="0.00316227766016838" units="dimensionless"/>
+      <parameter id="p4" name="p4" value="0.00316227766016838" units="dimensionless"/>
       <parameter id="Ntot" name="Ntot" value="5477.22557505166" units="dimensionless"/>
-      <parameter id="kf" name="kf" value="1" units="dimensionless"/>
-      <parameter id="Cag0" name="Cag0" value="0.1" units="microM"/>
-      <parameter id="Cal0" name="Cal0" value="0.1" units="microM"/>
+      <parameter id="cMutE" name="cMutE" value="0.433012701892219" units="one_over_s"/>
+      <parameter id="BasuE" name="BasuE" value="0.00447213595499958" units="dimensionless"/>
+      <parameter id="cMutB" name="cMutB" value="0" units="dimensionless"/>
+      <parameter id="BasuB" name="BasuB" value="0" units="dimensionless"/>
+      <parameter id="BasuKIB" name="BasuKIB" value="1" units="dimensionless"/>
+      <parameter id="Cag0Def" name="Cag0Def" value="0.1" units="microM"/>
+      <parameter id="Cal0Def" name="Cal0Def" value="0.1" units="microM"/>
     </listOfParameters>
     <listOfRules>
+      <assignmentRule variable="kf">
+        <math xmlns="http://www.w3.org/1998/Math/MathML">
+          <apply>
+            <minus/>
+            <cn type="integer"> 1 </cn>
+            <apply>
+              <times/>
+              <ci> cMutB </ci>
+              <ci> cMutE </ci>
+            </apply>
+          </apply>
+        </math>
+      </assignmentRule>
+      <assignmentRule variable="Kh">
+        <math xmlns="http://www.w3.org/1998/Math/MathML">
+          <apply>
+            <plus/>
+            <ci> KhDef </ci>
+            <apply>
+              <times/>
+              <ci> cMutB </ci>
+              <ci> cMutE_Kh </ci>
+            </apply>
+          </apply>
+        </math>
+      </assignmentRule>
+      <assignmentRule variable="Cag0">
+        <math xmlns="http://www.w3.org/1998/Math/MathML">
+          <apply>
+            <times/>
+            <ci> Cag0Def </ci>
+            <apply>
+              <plus/>
+              <cn type="integer"> 1 </cn>
+              <apply>
+                <times/>
+                <ci> BasuB </ci>
+                <ci> BasuE </ci>
+              </apply>
+            </apply>
+          </apply>
+        </math>
+      </assignmentRule>
+      <assignmentRule variable="Cal0">
+        <math xmlns="http://www.w3.org/1998/Math/MathML">
+          <apply>
+            <times/>
+            <ci> Cal0Def </ci>
+            <apply>
+              <plus/>
+              <cn type="integer"> 1 </cn>
+              <apply>
+                <times/>
+                <ci> BasuB </ci>
+                <ci> BasuE </ci>
+              </apply>
+            </apply>
+          </apply>
+        </math>
+      </assignmentRule>
+      <assignmentRule variable="dCag">
+        <math xmlns="http://www.w3.org/1998/Math/MathML">
+          <apply>
+            <times/>
+            <ci> dCagDef </ci>
+            <apply>
+              <plus/>
+              <cn type="integer"> 1 </cn>
+              <apply>
+                <times/>
+                <ci> BasuB </ci>
+                <ci> BasuE </ci>
+              </apply>
+            </apply>
+          </apply>
+        </math>
+      </assignmentRule>
+      <assignmentRule variable="dCal">
+        <math xmlns="http://www.w3.org/1998/Math/MathML">
+          <apply>
+            <times/>
+            <ci> dCalDef </ci>
+            <apply>
+              <plus/>
+              <cn type="integer"> 1 </cn>
+              <apply>
+                <times/>
+                <ci> BasuB </ci>
+                <ci> BasuE </ci>
+              </apply>
+            </apply>
+          </apply>
+        </math>
+      </assignmentRule>
+      <assignmentRule variable="p3">
+        <math xmlns="http://www.w3.org/1998/Math/MathML">
+          <apply>
+            <times/>
+            <ci> p3Def </ci>
+            <ci> BasuKIB </ci>
+          </apply>
+        </math>
+      </assignmentRule>
+      <assignmentRule variable="k1f_Ca">
+        <math xmlns="http://www.w3.org/1998/Math/MathML">
+          <apply>
+            <times/>
+            <ci> k1f </ci>
+            <apply>
+              <divide/>
+              <ci> Cag </ci>
+              <ci> Cag0 </ci>
+            </apply>
+          </apply>
+        </math>
+      </assignmentRule>
+      <assignmentRule variable="k2f_Ca">
+        <math xmlns="http://www.w3.org/1998/Math/MathML">
+          <apply>
+            <times/>
+            <ci> k2f </ci>
+            <apply>
+              <divide/>
+              <ci> Cag </ci>
+              <ci> Cag0 </ci>
+            </apply>
+          </apply>
+        </math>
+      </assignmentRule>
+      <assignmentRule variable="k5f_Ca">
+        <math xmlns="http://www.w3.org/1998/Math/MathML">
+          <apply>
+            <times/>
+            <ci> k5f </ci>
+            <apply>
+              <divide/>
+              <ci> Cag </ci>
+              <ci> Cag0 </ci>
+            </apply>
+          </apply>
+        </math>
+      </assignmentRule>
       <assignmentRule variable="pl">
         <math xmlns="http://www.w3.org/1998/Math/MathML">
           <apply>
@@ -158,45 +313,6 @@
                 <ci> Kh </ci>
                 <ci> c </ci>
               </apply>
-            </apply>
-          </apply>
-        </math>
-      </assignmentRule>
-      <assignmentRule variable="k1f_Ca">
-        <math xmlns="http://www.w3.org/1998/Math/MathML">
-          <apply>
-            <times/>
-            <ci> k1f </ci>
-            <apply>
-              <divide/>
-              <ci> Cag </ci>
-              <ci> Cag0 </ci>
-            </apply>
-          </apply>
-        </math>
-      </assignmentRule>
-      <assignmentRule variable="k2f_Ca">
-        <math xmlns="http://www.w3.org/1998/Math/MathML">
-          <apply>
-            <times/>
-            <ci> k2f </ci>
-            <apply>
-              <divide/>
-              <ci> Cag </ci>
-              <ci> Cag0 </ci>
-            </apply>
-          </apply>
-        </math>
-      </assignmentRule>
-      <assignmentRule variable="k5f_Ca">
-        <math xmlns="http://www.w3.org/1998/Math/MathML">
-          <apply>
-            <times/>
-            <ci> k5f </ci>
-            <apply>
-              <divide/>
-              <ci> Cag </ci>
-              <ci> Cag0 </ci>
             </apply>
           </apply>
         </math>
@@ -307,6 +423,15 @@
               <ci> p4 </ci>
               <cn> 0 </cn>
             </apply>
+          </apply>
+        </math>
+      </assignmentRule>
+      <assignmentRule variable="cMutE_is_small">
+        <math xmlns="http://www.w3.org/1998/Math/MathML">
+          <apply>
+            <lt/>
+            <ci> cMutE </ci>
+            <cn> 0.9 </cn>
           </apply>
         </math>
       </assignmentRule>
