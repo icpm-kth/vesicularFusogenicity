@@ -14,14 +14,14 @@ if (length(a) > 1){
 
 modelName <- "vesicularFusogenicity"
 comment(modelName) <- "./vesicularFusogenicity.so"
-sz <- 1e3
+sz <- 1e2
 cat(sprintf("Loading sample of size: %i, this can take a few seconds.\n",sz))
 
 files <-dir(pattern=sprintf("%s-.*-%s-.*Sample.*RDS$",PREFIX,SET))
 x <- loadSubSample_mpi(files,size=sz,selection=c(1))
 b <- attr(x,"beta")
 cat("Selected temperatures: ",b,"\n")
-sb <- sbtab_from_ods(sprintf("../%s.ods",modelName))
+sb <- sbtab_from_tsv(dir("..",pattern="tsv$",full.names=TRUE))
 ex <- sbtab.data(sb)
 
 ## ---- R functions for this model:
@@ -61,7 +61,8 @@ yl.func <- list(EPSC=ggplot2::ylim(0.0,1.2),
 		Ntot_rec = NULL,
 		k3f_lt_k4f = ggplot2::ylim(0.0,1.1),
 		p3_lt_p4 = ggplot2::ylim(0.0,1.1),
-		p3_and_p4_are_probabilities=ggplot2::ylim(0.0,1.1))
+		p3_and_p4_are_probabilities=ggplot2::ylim(0.0,1.1),
+		cMutE_is_small=ggplot2::ylim(0.0,1.1))
 
 ## ---- plot the function values and log10-state-variables:
 T <- "boxes"
