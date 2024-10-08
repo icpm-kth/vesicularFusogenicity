@@ -28,10 +28,11 @@ if (!is.null(a) && length(a)>0 && length(a) %% 2 == 0){
 		key = a[i]
 		val = a[i+1]
 		switch(key,
-					 "-N"={N<-as.integer(val)},
-					 "-h"={h<-as.double(val)},
-					 "--prefix"={PREFIX=as.character(val)},
-					 {cat(sprintf("unknown option %s %s",key,val))})
+			"-N"={N<-as.integer(val)},
+			"-h"={h<-as.double(val)},
+			"--prefix"={PREFIX=as.character(val)},
+			{warning(sprintf("unknown option %s %s",key,val))}
+		)
 	}
 }
 beta <- (1.0 - (r/cs))^2
@@ -51,7 +52,7 @@ modelName <- checkModel(comment(sb),sprintf("./%s.so",comment(sb)))
 ## 	ConLaw <- NULL
 ## }
 experiments <- sbtab.data(sb)
-
+options(mc.cores = length(experiments))
 ## ----default------------------------------------------------------------------
 n <- length(experiments[[1]]$input)
 
@@ -63,15 +64,15 @@ n <- length(experiments[[1]]$input)
 ## ----range--------------------------------------------------------------------
 stopifnot(all(startsWith(trimws(sb$Parameter[["!Scale"]]),"log10")))
 parMCMC <- sb$Parameter[["!DefaultValue"]]  # this already is in log10-space
-stdv <- sb$Parameter[["!Std"]]              # this as well
+stdv <- sb$Parameter[["!Stxd"]]              # this as well
 dprior <- dNormalPrior(mean=parMCMC,sd=stdv)
 rprior <- rNormalPrior(mean=parMCMC,sd=stdv)
 ## ----simulate-----------------------------------------------------------------
 SUB <- list(PvR=1,All=seq_along(experiments))
 SET <- c("PvR-only","--full--")
 
-sim <- list(PvR=simcf(experiments[SUB$PvR],modelName,log10ParMap), # just PvR and inequalities
-            All=simcf(experiments[SUB$All],modelName,log10ParMap)) # all other experiments
+sim <- list(PvR=simulator.c(experiments[SUB$PvR],modelName,log10ParMap), # just PvR and inequalities
+            All=simulator.c(experiments[SUB$All],modelName,log10ParMap)) # all other experiments
 
 y <- sim$All(parMCMC) ## little test
 stopifnot(is.list(y) && length(y)==length(experiments))
@@ -79,7 +80,7 @@ stopifnot(all(c("state","func") %in% names(y[[1]])))
 
 ## ----likelihood---------------------------------------------------------------
 logLH <- function(y,h,stdv,name){
-	n <- sum(!is.na(stdv))
+	n <- sum(is.finite(stdv))
 	llf_const <- sum(log(stdv),na.rm=TRUE) + 0.5*log(2*pi)*n
 	h[1,] <- h[1,]/h[1,1]
 	if (endsWith(name,"Sucrose")) {
@@ -94,9 +95,12 @@ llf <- list(PvR=logLikelihoodFunc(experiments[SUB$PvR],simpleUserLLF=logLH),
 
 ## ----sample-------------------------------------------------------------------
 sampleFile=sprintf("%s-pbdMPI-%s-Sample-rank-%02i-of-%02i.RDS",PREFIX,SET,r,cs)
-if (r==0) print(sampleFile)
+if (r==0) {
+   print(sampleFile)
+}
 
 for (j in seq_along(SET)){
+	if (r==0) print(parMCMC)
 	x <- mcmcInit(
 		beta,
 		parMCMC,
@@ -122,16 +126,16 @@ for (j in seq_along(SET)){
 	saveRDS(s,file=sampleFile[j])
 	rm(s)
 	gc()
-		# ---- when all are done, we load the sampled points from the files but only for the right temperature:
+	## ---- when all are done, we load the sampled points from the files but only for the right temperature:
 	pbdMPI::barrier()
 	f <- dir(pattern=sprintf('%s-.*-%s-Sample.*RDS$',PREFIX,SET[j]))
-	stopifnot(length(f) == cs)                                          # MPI comm size
+	stopifnot(length(f) == cs)                                          # cs is MPI /c/omm /s/ize
 	X <- uqsa::gatherSample(f,beta,size=round(N/2))
 	Copula <- fitCopula(X)
 	dprior <- dCopulaPrior(Copula)
 	rprior <- rCopulaPrior(Copula)
 	parMCMC <- as.numeric(tail(X,1))
-	if (r==0) print(parMCMC)
+
 	saveRDS(Copula,file=sprintf("mcmc-%s-Copula-rank-%i-of-%i.RDS",SET[j],r,cs))
 }
 
