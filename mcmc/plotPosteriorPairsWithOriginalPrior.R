@@ -91,3 +91,8 @@ i <- c(5,6,14,15)
 png(file=sprintf("%s-%s-and-%s-posterior-only-inequalities.png",PREFIX,SET[[1]],SET[[2]]),width=m*480,height=m*480,res=600)
 print(pairs(rbind(x[,i,1],prior[,i,2]),upper.panel=up,lower.panel=lp,num=NROW(x),main=modelName))
 dev.off()
+
+i <- seq(13,18)
+png(file=sprintf("%s-%s-and-%s-posterior-mutation-effects.png",PREFIX,SET[[1]],SET[[2]]),width=m*480,height=m*480,res=600)
+print(pairs(rbind(x[,i,1],prior[,i,2]),upper.panel=up,lower.panel=lp,num=NROW(x),main=modelName))
+dev.off()

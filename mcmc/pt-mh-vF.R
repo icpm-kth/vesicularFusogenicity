@@ -64,7 +64,7 @@ n <- length(experiments[[1]]$input)
 ## ----range--------------------------------------------------------------------
 stopifnot(all(startsWith(trimws(sb$Parameter[["!Scale"]]),"log10")))
 parMCMC <- sb$Parameter[["!DefaultValue"]]  # this already is in log10-space
-stdv <- sb$Parameter[["!Stxd"]]              # this as well
+stdv <- sb$Parameter[["!Std"]]              # this as well
 dprior <- dNormalPrior(mean=parMCMC,sd=stdv)
 rprior <- rNormalPrior(mean=parMCMC,sd=stdv)
 ## ----simulate-----------------------------------------------------------------

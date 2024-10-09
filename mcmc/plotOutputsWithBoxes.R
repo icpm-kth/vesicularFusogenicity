@@ -55,7 +55,7 @@ for (i in seq_along(y)){
 y$DataSucrose$func <- array(apply(y$DataSucrose$func,MARGIN=3,FUN=normalization,out=2),dim=dim(y$DataSucrose$func))
 
 ## ---- plot limits ---- functions ---- y-axis:
-yl.func <- list(EPSC=ggplot2::ylim(0.0,1.2),
+yl.func <- list(EPSC=ggplot2::ylim(0.0,1.8),
 		RRP = NA,
 		PvR = ggplot2::ylim(0.0,0.1),
 		Ntot_rec = NULL,
