@@ -13,7 +13,7 @@
  <Parameter Name="dCalDef" Description="independent parameter" DefaultValue="7.07107"/>
  <Parameter Name="KhDef" Description="independent parameter" DefaultValue="0.0316228"/>
  <Parameter Name="cMutE_Kh" Description="independent parameter" DefaultValue="0.0316228"/>
- <Parameter Name="c" Description="independent parameter" DefaultValue="3.87298"/>
+ <Parameter Name="c_" Description="independent parameter" DefaultValue="3.87298"/>
  <Parameter Name="p3Def" Description="independent parameter" DefaultValue="0.00316228"/>
  <Parameter Name="p4" Description="independent parameter" DefaultValue="0.00316228"/>
  <Parameter Name="Ntot" Description="independent parameter" DefaultValue="5477.23"/>
@@ -34,8 +34,8 @@
  <Expression Name="k1f_Ca" Description="defined expression" Formula="k1f*(Cag/Cag0)"/>
  <Expression Name="k2f_Ca" Description="defined expression" Formula="k2f*(Cag/Cag0)"/>
  <Expression Name="k5f_Ca" Description="defined expression" Formula="k5f*(Cag/Cag0)"/>
- <Expression Name="pl" Description="defined expression" Formula="kf*p3*Cal^c/(Cal^c+Kh^c)"/>
- <Expression Name="ph" Description="defined expression" Formula="kf*p4*Cal^c/(Cal^c+Kh^c)"/>
+ <Expression Name="pl" Description="defined expression" Formula="kf*p3*Cal^c_/(Cal^c_+Kh^c_)"/>
+ <Expression Name="ph" Description="defined expression" Formula="kf*p4*Cal^c_/(Cal^c_+Kh^c_)"/>
  <Expression Name="ReactionFlux1" Description="flux" Formula="Cag0/taug-Cag/taug"/>
  <Expression Name="ReactionFlux2" Description="flux" Formula="Cal0/taul-Cal/taul"/>
  <Expression Name="ReactionFlux3" Description="flux" Formula="k1f_Ca*Np-k1b*Vdh"/>
@@ -62,3 +62,20 @@
  <Function Name="p3_and_p4_are_probabilities" Description="output" Formula="(p3<=1.0)*(p4<=1.0)*(p3>=0.0)*(p4>=0.0)"/>
  <Function Name="cMutE_is_small" Description="output" Formula="cMutE<0.9"/>
 </VectorField>
+<!-- VFGEN doesn't have a Transformation mechanism, the following matter will not be parsed by the vfgen tool -->
+<Appendix>
+ <Transformation Name="APCa">
+  <Assign Name="Cag" Type="var" Formula="Cag+dCag"/>
+  <Assign Name="Cal" Type="var" Formula="Cal+dCal"/>
+ </Transformation>
+ <Transformation Name="APV">
+  <Assign Name="Vph" Type="var" Formula="Vph-ph*Vph"/>
+  <Assign Name="Vpl" Type="var" Formula="Vpl-pl*Vpl"/>
+  <Assign Name="Nu" Type="var" Formula="Nu+ph*Vph+pl*Vpl"/>
+ </Transformation>
+ <Transformation Name="Tsucr">
+  <Assign Name="Vph" Type="var" Formula="0"/>
+  <Assign Name="Vpl" Type="var" Formula="0"/>
+  <Assign Name="Nu" Type="var" Formula="Nu+Vph+Vpl"/>
+ </Transformation>
+</Appendix>

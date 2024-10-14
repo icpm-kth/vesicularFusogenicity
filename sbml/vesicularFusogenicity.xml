@@ -102,7 +102,7 @@
       <parameter id="dCalDef" name="dCalDef" value="7.07106781186547" units="microM"/>
       <parameter id="KhDef" name="KhDef" value="0.0316227766016838" units="microM"/>
       <parameter id="cMutE_Kh" name="cMutE_Kh" value="0.0316227766016838" units="microM"/>
-      <parameter id="c" name="c" value="3.87298334620742" units="dimensionless"/>
+      <parameter id="c_" name="c_" value="3.87298334620742" units="dimensionless"/>
       <parameter id="p3Def" name="p3Def" value="0.00316227766016838" units="dimensionless"/>
       <parameter id="p4" name="p4" value="0.00316227766016838" units="dimensionless"/>
       <parameter id="Ntot" name="Ntot" value="5477.22557505166" units="dimensionless"/>
@@ -268,7 +268,7 @@
               <apply>
                 <power/>
                 <ci> Cal </ci>
-                <ci> c </ci>
+                <ci> c_ </ci>
               </apply>
             </apply>
             <apply>
@@ -276,12 +276,12 @@
               <apply>
                 <power/>
                 <ci> Cal </ci>
-                <ci> c </ci>
+                <ci> c_ </ci>
               </apply>
               <apply>
                 <power/>
                 <ci> Kh </ci>
-                <ci> c </ci>
+                <ci> c_ </ci>
               </apply>
             </apply>
           </apply>
@@ -298,7 +298,7 @@
               <apply>
                 <power/>
                 <ci> Cal </ci>
-                <ci> c </ci>
+                <ci> c_ </ci>
               </apply>
             </apply>
             <apply>
@@ -306,12 +306,12 @@
               <apply>
                 <power/>
                 <ci> Cal </ci>
-                <ci> c </ci>
+                <ci> c_ </ci>
               </apply>
               <apply>
                 <power/>
                 <ci> Kh </ci>
-                <ci> c </ci>
+                <ci> c_ </ci>
               </apply>
             </apply>
           </apply>
