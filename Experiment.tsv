@@ -5,3 +5,5 @@ XuePvRandRRPtko	OneAP	-200	1	0	1
 DataSucrose	EventsSucrose	-200	0	0	1
 DataXue10HzWT	EventsXue10Hz	-200	0	0	1
 DataXue10HzTKO	EventsXue10Hz	-200	1	0	1
+DataBasuWT	EventsXue10Hz	-400	0	1	1
+DataBasuKI	EventsXue10Hz	-400	0	1	0

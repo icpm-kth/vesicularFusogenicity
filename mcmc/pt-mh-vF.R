@@ -44,32 +44,23 @@ sb <- SBtabVFGEN::sbtab_from_tsv(modelFiles)
 
 modelName <- checkModel(comment(sb),sprintf("./%s.so",comment(sb)))
 
-## ----ConservationLaws-none-present------deactivated---------------------------
-## if (file.exists("../ConservationLaws.RData")){
-## 	load(uqsa_example("AKAP79",pat="^ConservationLaws[.]RData$"))
-## 	if (any(is.na(ConLaw))) ConLaw <- NULL
-## } else {
-## 	ConLaw <- NULL
-## }
 experiments <- sbtab.data(sb)
 options(mc.cores = length(experiments))
 ## ----default------------------------------------------------------------------
 n <- length(experiments[[1]]$input)
 
-## if (n>0){
-## 	parMCMC <- log10(head(vesicularFusogenicity_default(),-n))
-## } else {
-## 	parMCMC <- log10(vesicularFusogenicity_default())
-## }
-## ----range--------------------------------------------------------------------
 stopifnot(all(startsWith(trimws(sb$Parameter[["!Scale"]]),"log10")))
 parMCMC <- sb$Parameter[["!DefaultValue"]]  # this already is in log10-space
 stdv <- sb$Parameter[["!Std"]]              # this as well
+if (is.null(stdv) || !is.numeric(stdv) || any(is.na(stdv))) {
+	warning("no standard error («!Std» field) in 'SBtab$Parameter'")
+	stdv <- parMCMC*0.5 + 0.5 + 0.5*max(parMCMC)
+}
 dprior <- dNormalPrior(mean=parMCMC,sd=stdv)
 rprior <- rNormalPrior(mean=parMCMC,sd=stdv)
 ## ----simulate-----------------------------------------------------------------
 SUB <- list(PvR=c(1,2),All=seq_along(experiments))
-SET <- c("PvR-only","--full--")
+SET <- c("PvR-RRP","--ALL--")
 
 sim <- list(PvR=simulator.c(experiments[SUB$PvR],modelName,log10ParMap), # just PvR and inequalities
             All=simulator.c(experiments[SUB$All],modelName,log10ParMap)) # all other experiments

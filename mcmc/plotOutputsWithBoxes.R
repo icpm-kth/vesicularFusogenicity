@@ -18,7 +18,7 @@ sz <- 1e2
 cat(sprintf("Loading sample of size: %i, this can take a few seconds.\n",sz))
 
 files <-dir(pattern=sprintf("%s-.*-%s-.*Sample.*RDS$",PREFIX,SET))
-x <- loadSubSample_mpi(files,size=sz,selection=c(1))
+x <- gatherSample(files,beta=1.0,size=sz)
 b <- attr(x,"beta")
 cat("Selected temperatures: ",b,"\n")
 sb <- sbtab_from_tsv(dir("..",pattern="tsv$",full.names=TRUE))
@@ -31,13 +31,13 @@ p0 <- vesicularFusogenicity_default(t0)
 y0 <- vesicularFusogenicity_init(t0,p0)
 print(names(y0))
 C <- NCOL(x)
-dimnames(x) <- list(NULL,names(p0[seq(C)]),sprintf("beta = %g",b))
+colnames(x) <- names(p0[seq(C)])
 
 ## ---- Simulations:
 simulate <- simulator.c(ex,modelName,parMap=uqsa::log10ParMap)
 cat(sprintf("Simulating %i x %i trajectories, this will take a while.\n",length(ex),sz))
 T0 <- Sys.time()
-y <- simulate(t(x[,,1]))
+y <- simulate(t(x))
 print(difftime(Sys.time(),T0))
 
 normalization <- function(a,out=1){
@@ -67,7 +67,7 @@ yl.func <- list(EPSC=ggplot2::ylim(0.0,1.8),
 ## ---- plot the function values and log10-state-variables:
 T <- "boxes"
 png(file=sprintf("%s-%s-sample-simulations-%s.png",PREFIX,SET,T),width=length(ex)*1920,height=(NROW(y[[1]]$state)+NROW(y[[1]]$func))*1080,res=150)
-print(ggplotTimeSeriesStates(y,ex,type=T,ttf=seq_along,yl.func=yl.func))
+print(ggplotTimeSeriesStates(y,ex,type=T,ttf=seq_along,yl.func=yl.func,par=x))
 dev.off()
 
 ## ---- log10-transform the state variables:
