@@ -1,3 +1,0 @@
-!!SBtab	Document='vesicularFusogenicity' TableName='XuePvR'												
-!ID	!Time	>PvR	~PvR	>RRP	~RRP	>k3f_lt_k4f	~k3f_lt_k4f	>p3_lt_p4	~p3_lt_p4	>p3_and_p4_are_probabilities	~p3_and_p4_are_probabilities	>cMutE_is_small	~cMutE_is_small
-PvRT01	0	0.07732	0.004654	6000	4000	TRUE	0.1	TRUE	0.1	TRUE	0.1	1	0.1
