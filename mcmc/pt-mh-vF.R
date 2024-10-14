@@ -68,7 +68,7 @@ stdv <- sb$Parameter[["!Std"]]              # this as well
 dprior <- dNormalPrior(mean=parMCMC,sd=stdv)
 rprior <- rNormalPrior(mean=parMCMC,sd=stdv)
 ## ----simulate-----------------------------------------------------------------
-SUB <- list(PvR=1,All=seq_along(experiments))
+SUB <- list(PvR=c(1,2),All=seq_along(experiments))
 SET <- c("PvR-only","--full--")
 
 sim <- list(PvR=simulator.c(experiments[SUB$PvR],modelName,log10ParMap), # just PvR and inequalities
