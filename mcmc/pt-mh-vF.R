@@ -86,7 +86,7 @@ logLH <- function(y,h,stdv,name){
 
 llf <- list(PvR=logLikelihoodFunc(experiments[SUB$PvR],simpleUserLLF=logLH),
             All=logLikelihoodFunc(experiments[SUB$All],simpleUserLLF=logLH))
-
+X<-NULL
 ## ----sample-------------------------------------------------------------------
 for (j in seq_along(SET)){
 	if (r==0) print(parMCMC)
@@ -104,6 +104,7 @@ for (j in seq_along(SET)){
 		swapFunc=pbdMPI_bcast_reduce_temperatures
 	)
 	for (i in seq(cycl)){
+		rm(X)
 		sampleFile=sprintf("%s-%s-Sample-cycle-%i-rank-%02i-of-%02i.RDS",PREFIX,SET,cycl,r,cs)
 		x <- mcmcInit(
 			beta,
@@ -117,7 +118,6 @@ for (j in seq_along(SET)){
 		saveRDS(s,file=sampleFile[j])
 		rm(s)
 		gc()
-	## ---- when all are done, we load the sampled points from the files but only for the right temperature:
 		pbdMPI::barrier()
 		f <- dir(pattern=sprintf('^%s-%s-Sample-cycle-%i.*RDS$',PREFIX,SET[j],cycl))
 		stopifnot(length(f) == cs)
