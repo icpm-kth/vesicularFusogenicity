@@ -20,6 +20,7 @@ attr(comm,"rank") <- r
 attr(comm,"size") <- cs
 N <- 10000
 h <- 8e-2
+cycl <- 2
 PREFIX="uqsa"
 ## possibly adjust sampling-settings
 a <- commandArgs(trailingOnly=TRUE)
@@ -28,14 +29,16 @@ if (!is.null(a) && length(a)>0 && length(a) %% 2 == 0){
 		key = a[i]
 		val = a[i+1]
 		switch(key,
-			"-N"={N<-as.integer(val)},
-			"-h"={h<-as.double(val)},
+			"-N"={N <- as.integer(val)},
+			"-h"={h <- as.double(val)},
+			"-c"={cycl <- as.integer(val)},
 			"--prefix"={PREFIX=as.character(val)},
 			{warning(sprintf("unknown option %s %s",key,val))}
 		)
 	}
 }
 beta <- (1.0 - (r/cs))^2
+if (N %% 4 != 0) N <- floor(N/4) * 4
 
 cat(sprintf("rank %i of %i will sample %i points.\n",r,cs,N))
 ## ----label="SBtab content"----------------------------------------------------
@@ -85,20 +88,8 @@ llf <- list(PvR=logLikelihoodFunc(experiments[SUB$PvR],simpleUserLLF=logLH),
             All=logLikelihoodFunc(experiments[SUB$All],simpleUserLLF=logLH))
 
 ## ----sample-------------------------------------------------------------------
-sampleFile=sprintf("%s-pbdMPI-%s-Sample-rank-%02i-of-%02i.RDS",PREFIX,SET,r,cs)
-if (r==0) {
-   print(sampleFile)
-}
-
 for (j in seq_along(SET)){
 	if (r==0) print(parMCMC)
-	x <- mcmcInit(
-		beta,
-		parMCMC,
-		simulate=sim[[j]],
-		logLikelihood=llf[[j]],
-		dprior
-	)
 	metropolis <- mcmcUpdate(
 		simulate=sim[[j]],
 		experiments=experiments[SUB[[j]]],
@@ -112,27 +103,34 @@ for (j in seq_along(SET)){
 		swapDelay=0,
 		swapFunc=pbdMPI_bcast_reduce_temperatures
 	)
-	s <- ptMetropolis(x,N,h) # the main amount of work is done here
-	cat(sprintf("rank %02i/%02i finished Round %i with acceptance rate of %02i %% and swap rate of %02i %%.\n",r,cs,j,round(100*attr(s,"acceptanceRate")),round(100*attr(s,"swapRate"))))
-	saveRDS(s,file=sampleFile[j])
-	rm(s)
-	gc()
+	for (i in seq(cycl)){
+		sampleFile=sprintf("%s-%s-Sample-cycle-%i-rank-%02i-of-%02i.RDS",PREFIX,SET,cycl,r,cs)
+		x <- mcmcInit(
+			beta,
+			parMCMC,
+			simulate=sim[[j]],
+			logLikelihood=llf[[j]],
+			dprior
+		)
+		s <- ptMetropolis(x,N,h) # the main amount of work is done here
+		cat(sprintf("rank %02i/%02i finished SET %i (%s) cycle %i with acceptance rate of %02i %% and swap rate of %02i %%.\n",r,cs,j,SET[j],i,round(100*attr(s,"acceptanceRate")),round(100*attr(s,"swapRate"))))
+		saveRDS(s,file=sampleFile[j])
+		rm(s)
+		gc()
 	## ---- when all are done, we load the sampled points from the files but only for the right temperature:
-	pbdMPI::barrier()
-	f <- dir(pattern=sprintf('%s-.*-%s-Sample.*RDS$',PREFIX,SET[j]))
-	stopifnot(length(f) == cs)                                          # cs is MPI /c/omm /s/ize
-	X <- uqsa::gatherSample(f,beta,size=round(N/2))
+		pbdMPI::barrier()
+		f <- dir(pattern=sprintf('^%s-%s-Sample-cycle-%i.*RDS$',PREFIX,SET[j],cycl))
+		stopifnot(length(f) == cs)
+		X <- uqsa::gatherSample(f,beta,size=round(N/4))
+		parMCMC <- as.numeric(tail(X,1))
+	}
 	Copula <- fitCopula(X)
 	dprior <- dCopulaPrior(Copula)
 	rprior <- rCopulaPrior(Copula)
-	parMCMC <- as.numeric(tail(X,1))
-
 	saveRDS(Copula,file=sprintf("mcmc-%s-Copula-rank-%i-of-%i.RDS",SET[j],r,cs))
 }
 
 time_ <- difftime(Sys.time(),start_time,units="min")
 print(time_)
-#print(warnings())
-
 finalize()
-
+print(warnings())
