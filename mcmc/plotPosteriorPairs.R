@@ -7,16 +7,21 @@ PREFIX <- "uqsa"
 SET <- "--full--"
 
 a <- commandArgs(trailingOnly=TRUE)
-if (length(a) > 1){
-	PREFIX <- a[1]
-	SET <- a[2]
+if (!is.null(a) && length(a)>0 && length(a) %% 2 == 0){
+	for (i in seq(1,length(a),by=2)){
+		key = a[i]
+		val = a[i+1]
+		switch(key,
+			"--set"={SET <- as.character(val)},
+			"--prefix"={PREFIX <- as.character(val)},
+			{warning(sprintf("unknown option %s %s",key,val))}
+		)
+	}
 }
 
 files <- dir(pattern=sprintf("%s-.*-%s-.*Sample.*RDS$",PREFIX,SET))
 print(files)
-x <- loadSubSample_mpi(files,selection=c(1,16))
-b<-attr(x,"beta")
-cat("Selected Temperatures: ",b,"\n")
+x <- loadSubSample_mpi(files,size=1e4,selection=c(1,length(files)))
 ## ---- R functions for this model:
 modelName <- "vesicularFusogenicity"
 source(sprintf("../R/%s.R",modelName))

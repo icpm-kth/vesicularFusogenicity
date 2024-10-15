@@ -21,7 +21,7 @@ attr(comm,"size") <- cs
 N <- 10000
 h <- 8e-2
 cycl <- 2
-PREFIX="uqsa"
+PREFIX <- "uqsa"
 ## possibly adjust sampling-settings
 a <- commandArgs(trailingOnly=TRUE)
 if (!is.null(a) && length(a)>0 && length(a) %% 2 == 0){
@@ -62,11 +62,16 @@ if (is.null(stdv) || !is.numeric(stdv) || any(is.na(stdv))) {
 dprior <- dNormalPrior(mean=parMCMC,sd=stdv)
 rprior <- rNormalPrior(mean=parMCMC,sd=stdv)
 ## ----simulate-----------------------------------------------------------------
-SUB <- list(PvR=c(1,2),All=seq_along(experiments))
-SET <- c("PvR-RRP","--ALL--")
+SUB <- list(
+	PvR=c(1,2),
+	Xue=which(startsWith(names(experiments),"DataXue")),
+	All=seq_along(experiments))
+SET <- c("PvR","Xue","All")
 
-sim <- list(PvR=simulator.c(experiments[SUB$PvR],modelName,log10ParMap), # just PvR and inequalities
-            All=simulator.c(experiments[SUB$All],modelName,log10ParMap)) # all other experiments
+sim <- list(
+	PvR=simulator.c(experiments[SUB$PvR],modelName,log10ParMap), # just PvR and inequalities
+	Xue=simulator.c(experiments[SUB$Xue],modelName,log10ParMap), # just Xue experiments
+	All=simulator.c(experiments[SUB$All],modelName,log10ParMap)) # all other experiments
 
 y <- sim$All(parMCMC) ## little test
 stopifnot(is.list(y) && length(y)==length(experiments))
@@ -84,9 +89,13 @@ logLH <- function(y,h,stdv,name){
 	return(-llf_const-llf_sq)
 }
 
-llf <- list(PvR=logLikelihoodFunc(experiments[SUB$PvR],simpleUserLLF=logLH),
-            All=logLikelihoodFunc(experiments[SUB$All],simpleUserLLF=logLH))
-X<-NULL
+llf <- list(
+	PvR=logLikelihoodFunc(experiments[SUB$PvR],simpleUserLLF=logLH),
+	Xue=logLikelihoodFunc(experiments[SUB$Xue],simpleUserLLF=logLH),
+  All=logLikelihoodFunc(experiments[SUB$All],simpleUserLLF=logLH))
+
+X <- NULL
+
 ## ----sample-------------------------------------------------------------------
 for (j in seq_along(SET)){
 	if (r==0) print(parMCMC)
@@ -105,7 +114,7 @@ for (j in seq_along(SET)){
 	)
 	for (i in seq(cycl)){
 		rm(X)
-		sampleFile=sprintf("%s-%s-Sample-cycle-%i-rank-%02i-of-%02i.RDS",PREFIX,SET,cycl,r,cs)
+		sampleFile=sprintf("%s-%s-Sample-cycle-%i-rank-%02i-of-%02i.RDS",PREFIX,SET[j],cycl,r,cs)
 		x <- mcmcInit(
 			beta,
 			parMCMC,
@@ -115,7 +124,7 @@ for (j in seq_along(SET)){
 		)
 		s <- ptMetropolis(x,N,h) # the main amount of work is done here
 		cat(sprintf("rank %02i/%02i finished SET %i (%s) cycle %i with acceptance rate of %02i %% and swap rate of %02i %%.\n",r,cs,j,SET[j],i,round(100*attr(s,"acceptanceRate")),round(100*attr(s,"swapRate"))))
-		saveRDS(s,file=sampleFile[j])
+		saveRDS(s,file=sampleFile)
 		rm(s)
 		gc()
 		pbdMPI::barrier()
