@@ -114,7 +114,7 @@ for (j in seq_along(SET)){
 	)
 	for (i in seq(cycl)){
 		rm(X)
-		sampleFile=sprintf("%s-%s-Sample-cycle-%i-rank-%02i-of-%02i.RDS",PREFIX,SET[j],cycl,r,cs)
+		sampleFile=sprintf("%s-%s-Sample-cycle-%i-rank-%02i-of-%02i.RDS",PREFIX,SET[j],i,r,cs)
 		x <- mcmcInit(
 			beta,
 			parMCMC,
@@ -128,7 +128,7 @@ for (j in seq_along(SET)){
 		rm(s)
 		gc()
 		pbdMPI::barrier()
-		f <- dir(pattern=sprintf('^%s-%s-Sample-cycle-%i.*RDS$',PREFIX,SET[j],cycl))
+		f <- dir(pattern=sprintf('^%s-%s-Sample-cycle-%i.*RDS$',PREFIX,SET[j],i))
 		stopifnot(length(f) == cs)
 		X <- uqsa::gatherSample(f,beta,size=round(N/4))
 		parMCMC <- as.numeric(tail(X,1))
