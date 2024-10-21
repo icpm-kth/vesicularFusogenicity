@@ -34,7 +34,7 @@ C/%_gvf.c: %.tar.gz
 	ode -C --maxima $^ > $@
 
 vfgen/%.vf %.tar.gz %.zip: *.tsv
-	sbtab_to_vfgen $^ && mv *.vf vfgen/ && mv *.mod neuron/ && mv *.xml sbml/
+	sbtab_to_vfgen $^ && mv *.vf vfgen/ && mv *.mod neuron/ && [ -f "$(model).xml" ] && mv $(model).xml sbml/
 
 
 

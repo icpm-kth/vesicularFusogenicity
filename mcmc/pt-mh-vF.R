@@ -92,7 +92,7 @@ logLH <- function(y,h,stdv,name){
 llf <- list(
 	PvR=logLikelihoodFunc(experiments[SUB$PvR],simpleUserLLF=logLH),
 	Xue=logLikelihoodFunc(experiments[SUB$Xue],simpleUserLLF=logLH),
-  All=logLikelihoodFunc(experiments[SUB$All],simpleUserLLF=logLH))
+	All=logLikelihoodFunc(experiments[SUB$All],simpleUserLLF=logLH))
 
 X <- NULL
 
