@@ -84,11 +84,11 @@ dev.off()
 ## ---- interesting pairs:
 
 i <- seq(1,7)
-png(file=sprintf("%s-%s-and-%s-posterior-subset-pairs-and-correlations.png",PREFIX,SET[[1]],SET[[2]]),width=m*360,height=m*360,res=300)
+png(file=sprintf("%s-%s-and-%s-posterior-p-1-7.png",PREFIX,SET[[1]],SET[[2]]),width=m*360,height=m*360,res=300)
 print(pairs(rbind(x[,i,1],prior[,i,2]),upper.panel=up,lower.panel=lp,num=NROW(x),main=modelName))
 dev.off()
 
 i <- seq(8,19)
-png(file=sprintf("%s-%s-and-%s-posterior-mutation-effects.png",PREFIX,SET[[1]],SET[[2]]),width=m*480,height=m*480,res=600)
+png(file=sprintf("%s-%s-and-%s-posterior-p-8-19.png",PREFIX,SET[[1]],SET[[2]]),width=m*480,height=m*480,res=600)
 print(pairs(rbind(x[,i,1],prior[,i,2]),upper.panel=up,lower.panel=lp,num=NROW(x),main=modelName))
 dev.off()

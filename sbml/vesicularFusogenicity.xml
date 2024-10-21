@@ -110,7 +110,7 @@
       <parameter id="BasuE" name="BasuE" value="0.00447213595499958" units="dimensionless"/>
       <parameter id="cMutB" name="cMutB" value="0" units="dimensionless"/>
       <parameter id="BasuB" name="BasuB" value="0" units="dimensionless"/>
-      <parameter id="BasuKIB" name="BasuKIB" value="1" units="dimensionless"/>
+      <parameter id="BasuKIB" name="BasuKIB" value="0" units="dimensionless"/>
       <parameter id="Cag0Def" name="Cag0Def" value="0.1" units="microM"/>
       <parameter id="Cal0Def" name="Cal0Def" value="0.1" units="microM"/>
     </listOfParameters>
@@ -212,9 +212,21 @@
       <assignmentRule variable="p3">
         <math xmlns="http://www.w3.org/1998/Math/MathML">
           <apply>
-            <times/>
-            <ci> p3Def </ci>
-            <ci> BasuKIB </ci>
+            <plus/>
+            <apply>
+              <times/>
+              <ci> p3Def </ci>
+              <apply>
+                <minus/>
+                <cn type="integer"> 1 </cn>
+                <ci> BasuKIB </ci>
+              </apply>
+            </apply>
+            <apply>
+              <times/>
+              <ci> p4 </ci>
+              <ci> BasuKIB </ci>
+            </apply>
           </apply>
         </math>
       </assignmentRule>
@@ -393,7 +405,7 @@
       <assignmentRule variable="p3_lt_p4">
         <math xmlns="http://www.w3.org/1998/Math/MathML">
           <apply>
-            <lt/>
+            <leq/>
             <ci> p3 </ci>
             <ci> p4 </ci>
           </apply>
