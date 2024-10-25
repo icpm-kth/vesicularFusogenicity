@@ -98,7 +98,7 @@ X <- NULL
 
 ## ----sample-------------------------------------------------------------------
 for (j in seq_along(SET)){
-	if (r==0) print(parMCMC)
+	if (r==0) print(as.numeric(parMCMC))
 	metropolis <- mcmcUpdate(
 		simulate=sim[[j]],
 		experiments=experiments[SUB[[j]]],

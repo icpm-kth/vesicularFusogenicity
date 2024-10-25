@@ -3,31 +3,23 @@ library(uqsa)
 library(SBtabVFGEN)
 library(ggplot2)
 
-PREFIX <- "uqsa"
-SET <- "--ALL--"
 showBestHalf <- TRUE
-
-a <- commandArgs(trailingOnly=TRUE)
-if (!is.null(a) && length(a)>0 && length(a) %% 2 == 0){
-	for (i in seq(1,length(a),by=2)){
-		key = a[i]
-		val = a[i+1]
-		switch(key,
-			"-b"={showBestHalf <- as.logical(val)},
-			"--best"={showBestHalf <- as.logical(val)},
-			"--set"={SET <- as.character(val)},
-			"--prefix"={PREFIX <- as.character(val)},
-			{warning(sprintf("unknown option %s %s",key,val))}
-		)
-	}
-}
-
+files <- commandArgs(trailingOnly=TRUE)
 modelName <- "vesicularFusogenicity"
 comment(modelName) <- "./vesicularFusogenicity.so"
 sz <- 1e3
 cat(sprintf("Loading sample of size: %i, this can take a few seconds.\n",sz))
+PREFIX <- paste(
+	Reduce(
+	function(a,b) {
+		m<-seq(min(length(a),length(b)));
+		a<-a[m]; b<-b[m];
+		i<-which(unlist(mapply(identical,a,b)));
+		return(a[i])},
+	strsplit(sub("[.]RDS$",'',files),'-')),
+collapse='-')
+print(PREFIX)
 
-files <-dir(pattern=sprintf("%s-.*-%s-.*Sample.*RDS$",PREFIX,SET),full.names=TRUE)
 x <- gatherSample(files,beta=1.0,size=sz)
 l <- attr(x,"logLikelihood")
 I <- order(l,decreasing=TRUE)[seq(round(length(l)/2))]
@@ -95,7 +87,7 @@ for (i in seq_along(y)){
 y$DataSucrose$func <- array(apply(y$DataSucrose$func,MARGIN=3,FUN=normalization,out=2),dim=dim(y$DataSucrose$func))
 
 ## ---- plot the function values and log10-state-variables:
-pngFile <- sprintf("%s-%s-sample-simulations-lines.png",PREFIX,SET)
+pngFile <- sprintf("%s-sample-simulations-lines.png",PREFIX)
 png(file=pngFile,width=length(ex)*1920,height=(NROW(y[[1]]$state)+NROW(y[[1]]$func))*1080,res=100)
 print(ggplotTimeSeriesStates(y,ex,type="lines",yl.func=yl.func,MLE=MLE))
 dev.off()

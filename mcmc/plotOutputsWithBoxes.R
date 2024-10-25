@@ -3,32 +3,28 @@ library(uqsa)
 library(SBtabVFGEN)
 library(ggplot2)
 
-PREFIX <- "uqsa"
-SET <- "--full--"
 showBestHalf <- TRUE
 
-a <- commandArgs(trailingOnly=TRUE)
-if (!is.null(a) && length(a)>0 && length(a) %% 2 == 0){
-	for (i in seq(1,length(a),by=2)){
-		key = a[i]
-		val = a[i+1]
-		switch(key,
-			"-b"={showBestHalf <- as.logical(val)},
-			"--best"={showBestHalf <- as.logical(val)},
-			"--set"={SET <- as.character(val)},
-			"--prefix"={PREFIX <- as.character(val)},
-			{warning(sprintf("unknown option %s %s",key,val))}
-		)
-	}
-}
-
+files <- commandArgs(trailingOnly=TRUE)
 modelName <- "vesicularFusogenicity"
 comment(modelName) <- "./vesicularFusogenicity.so"
 sz <- 1e4
 cat(sprintf("Loading sample of size: %i, this can take a few seconds.\n",sz))
+print(files)
 
-files <-dir(pattern=sprintf("%s-.*-%s-.*Sample.*RDS$",PREFIX,SET),full.names=TRUE)
+PREFIX <- paste(
+	Reduce(
+	function(a,b) {
+		m<-seq(min(length(a),length(b)));
+		a<-a[m]; b<-b[m];
+		i<-which(unlist(mapply(identical,a,b)));
+		return(a[i])},
+	strsplit(sub("[.]RDS$",'',files),'-')),
+collapse='-')
+print(PREFIX)
+
 x <- gatherSample(files,beta=1.0,size=sz)
+cat("dim(x): ",paste(dim(x)),"\n")
 l <- attr(x,"logLikelihood")
 I <- order(l,decreasing=TRUE)[seq(round(length(l)/2))]
 MLE <- I[1]
@@ -83,7 +79,7 @@ yl.func <- list(EPSC=ggplot2::ylim(0.0,1.8),
 
 ## ---- plot the function values and log10-state-variables:
 T <- "boxes"
-png(file=sprintf("%s-%s-sample-simulations-%s.png",PREFIX,SET,T),width=length(ex)*1920,height=(NROW(y[[1]]$state)+NROW(y[[1]]$func))*1080,res=150)
+png(file=sprintf("%s-sample-simulations-%s.png",PREFIX,T),width=length(ex)*1920,height=(NROW(y[[1]]$state)+NROW(y[[1]]$func))*1080,res=150)
 print(ggplotTimeSeriesStates(y,ex,type=T,ttf=seq_along,yl.func=yl.func,MLE=MLE))
 dev.off()
 
@@ -92,7 +88,7 @@ for (i in seq_along(y)){
 	y[[i]]$state <- log10(y[[i]]$state)
 }
 
-png(file=sprintf("%s-%s-sample-simulations-log10-%s.png",PREFIX,SET,T),width=length(ex)*1920,height=(NROW(y[[1]]$state)+NROW(y[[1]]$func))*1080,res=150)
+png(file=sprintf("%s-sample-simulations-log10-%s.png",PREFIX,T),width=length(ex)*1920,height=(NROW(y[[1]]$state)+NROW(y[[1]]$func))*1080,res=150)
 print(ggplotTimeSeriesStates(y,ex,type=T,ttf=seq_along,yl.func=yl.func,MLE=MLE))
 dev.off()
 
