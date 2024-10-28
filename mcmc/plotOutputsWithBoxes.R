@@ -68,10 +68,10 @@ for (i in seq_along(y)){
 y$DataSucrose$func <- array(apply(y$DataSucrose$func,MARGIN=3,FUN=normalization,out=2),dim=dim(y$DataSucrose$func))
 
 ## ---- plot limits ---- functions ---- y-axis:
-yl.func <- list(EPSC=ggplot2::ylim(0.0,1.8),
+yl.func <- list(EPSC=ggplot2::ylim(0.0,2.0),
 	RRP = NA,
 	PvR = ggplot2::ylim(0.0,0.1),
-	Ntot_rec = NULL,
+	Ntot_rec = NA,
 	k3f_lt_k4f = ggplot2::ylim(0.0,1.1),
 	p3_lt_p4 = ggplot2::ylim(0.0,1.1),
 	p3_and_p4_are_probabilities=ggplot2::ylim(0.0,1.1),

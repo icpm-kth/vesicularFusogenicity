@@ -122,15 +122,19 @@ for (j in seq_along(SET)){
 			logLikelihood=llf[[j]],
 			dprior
 		)
+
 		s <- ptMetropolis(x,N,h) # the main amount of work is done here
-		cat(sprintf("rank %02i/%02i finished SET %i (%s) cycle %i with acceptance rate of %02i %% and swap rate of %02i %%.\n",r,cs,j,SET[j],i,round(100*attr(s,"acceptanceRate")),round(100*attr(s,"swapRate"))))
+                ar <- attr(s,"acceptanceRate")
+                h <- h * (0.5 + ar^4/(0.25^4 + ar^4))
+		cat(sprintf("rank %02i/%02i finished SET %i (%s) cycle %i with acceptance rate of %02i %% and swap rate of %02i %% (h <- %f).\n",r,cs,j,SET[j],i,round(100*attr(s,"acceptanceRate")),round(100*attr(s,"swapRate")),h))
 		saveRDS(s,file=sampleFile)
 		rm(s)
 		gc()
 		pbdMPI::barrier()
 		f <- dir(pattern=sprintf('^%s-%s-Sample-cycle-%i.*RDS$',PREFIX,SET[j],i))
 		stopifnot(length(f) == cs)
-		X <- uqsa::gatherSample(f,beta,size=round(N/4))
+		X <- uqsa::gatherSample(f,beta)
+                attr(X,"beta") <- beta
 		parMCMC <- as.numeric(tail(X,1))
 	}
 	Copula <- fitCopula(X)
@@ -138,7 +142,7 @@ for (j in seq_along(SET)){
 	rprior <- rCopulaPrior(Copula)
 	saveRDS(Copula,file=sprintf("mcmc-%s-Copula-rank-%i-of-%i.RDS",SET[j],r,cs))
 }
-
+saveRDS(X,file="%s-final-sample-%i-%i-lb100-%i.RDS",PREFIX,r,cs,round(log(beta)*100))
 time_ <- difftime(Sys.time(),start_time,units="min")
 print(time_)
 finalize()
