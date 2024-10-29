@@ -19,10 +19,14 @@ pbdMPI::init()
 attr(comm,"rank") <- r
 attr(comm,"size") <- cs
 
+# random number seed:
+
+set.seed(137*r + 1337*cs)
+
 N <- 10000
-h <- 8e-2
+h <- 2e-2
 cycl <- 7
-PREFIX <- "uqsa"
+PREFIX <- "main"
 ## possibly adjust sampling-settings
 a <- commandArgs(trailingOnly=TRUE)
 if (!is.null(a) && length(a)>0 && length(a) %% 2 == 0){
@@ -39,7 +43,7 @@ if (!is.null(a) && length(a)>0 && length(a) %% 2 == 0){
 	}
 }
 beta <- (1.0 - (r/cs))^2
-if (N %% 4 != 0) N <- floor(N/4) * 4
+if (N %% 4 != 0) N <- round(N/4) * 4
 
 cat(sprintf("rank %i of %i will sample %i points.\n",r,cs,N))
 ## ----label="SBtab content"----------------------------------------------------
@@ -65,13 +69,13 @@ rprior <- rNormalPrior(mean=parMCMC,sd=stdv)
 ## ----simulate-----------------------------------------------------------------
 SUB <- list(
 	PvR=c(1,2),
-	Xue=which(startsWith(names(experiments),"DataXue")),
+	WT=grep("wt",tolower(names(experiments))),
 	All=seq_along(experiments))
-SET <- c("PvR","Xue","All")
+SET <- c("PvR","WT","All")
 
 sim <- list(
 	PvR=simulator.c(experiments[SUB$PvR],modelName,log10ParMap), # just PvR and inequalities
-	Xue=simulator.c(experiments[SUB$Xue],modelName,log10ParMap), # just Xue experiments
+	WT=simulator.c(experiments[SUB$WT],modelName,log10ParMap), # just wild-type experiments
 	All=simulator.c(experiments[SUB$All],modelName,log10ParMap)) # all other experiments
 
 y <- sim$All(parMCMC) ## little test
@@ -83,16 +87,14 @@ logLH <- function(y,h,stdv,name){
 	n <- sum(is.finite(stdv))
 	llf_const <- sum(log(stdv),na.rm=TRUE) + 0.5*log(2*pi)*n
 	h[1,] <- h[1,]/h[1,1]
-	if (endsWith(name,"Sucrose")) {
-		h[2,] <- h[2,]/h[2,1]
-	}
+	h[3,] <- h[3,]/h[3,1]
 	llf_sq <- 0.5*sum(((y - h)/stdv)^2,na.rm=TRUE)
 	return(-llf_const-llf_sq)
 }
 
 llf <- list(
 	PvR=logLikelihoodFunc(experiments[SUB$PvR],simpleUserLLF=logLH),
-	Xue=logLikelihoodFunc(experiments[SUB$Xue],simpleUserLLF=logLH),
+	WT=logLikelihoodFunc(experiments[SUB$WT],simpleUserLLF=logLH),
 	All=logLikelihoodFunc(experiments[SUB$All],simpleUserLLF=logLH))
 
 X <- NULL
@@ -109,6 +111,7 @@ for (j in seq_along(SET)){
 		logLikelihood=llf[[j]],
 		dprior=dprior
 	)
+	mhmcmc <- mcmc(metropolis) # no-swap version for step-size tuning
 	ptMetropolis <- mcmc_mpi(
 		metropolis,
 		comm=comm,
@@ -127,7 +130,7 @@ for (j in seq_along(SET)){
 		)
 		if (i < round(cycl/2)){
 			for (k in seq(5)){
-				s<-ptMetropolis(x,300,h)
+				s <- mhmcmc(x,300,h)
 				ar <- attr(s,"acceptanceRate")
 				h <- h * (0.5 + ar^4/(0.25^4 + ar^4))
 			}

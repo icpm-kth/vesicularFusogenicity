@@ -1,13 +1,14 @@
 TITLE vesicularFusogenicity
 COMMENT
 	automatically generated from an SBtab file
-	date: Wed Oct 23 18:14:40 2024
+	date: Tue Oct 29 15:32:43 2024
 ENDCOMMENT
 NEURON {
 	SUFFIX vesicularFusogenicity : OR perhaps POINT_PROCESS ?
 	RANGE cMutB, BasuB, BasuKIB, Cag0Def, Cal0Def : input
 	RANGE EPSC : output
 	RANGE RRP : output
+	RANGE RRP1 : output
 	RANGE PvR : output
 	RANGE Ntot_rec : output
 	RANGE k3f_lt_k4f : output
@@ -82,6 +83,7 @@ ASSIGNED {
 	ReactionFlux9 : a flux, for use in DERIVATIVE mechanism
 	EPSC : an observable
 	RRP : an observable
+	RRP1 : an observable
 	PvR : an observable
 	Ntot_rec : an observable
 	k3f_lt_k4f : an observable
@@ -150,6 +152,7 @@ DERIVATIVE ode {
 PROCEDURE observables_func() {
 	EPSC = ph*Vph+pl*Vpl : Output ID EPSC
 	RRP = Vph+Vpl : Output ID RRP
+	RRP1 = Vph+Vpl : Output ID RRP1
 	PvR = (ph*Vph+pl*Vpl)/(Vph+Vpl) : Output ID PvR
 	Ntot_rec = Vph+Vpl+Vdh+Vdl+Nu+Np : Output ID Ntot_rec
 	k3f_lt_k4f = k3f<k4f : Output ID k3f_lt_k4f

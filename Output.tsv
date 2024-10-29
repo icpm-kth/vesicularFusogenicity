@@ -1,7 +1,8 @@
 !!SBtab	Document='vesicularFusogenicity' TableName='Output'			
 !ID	!Name	!Formula	!Unit	!Comment
 EPSC	EPSC	ph*Vph+pl*Vpl	1	Note: unnormalized expression, has to be normilized to compare with data
-RRP	RRP	Vph+Vpl	1	
+RRP	RRP	Vph+Vpl	1	absolute value, shall not be normalized
+RRP1	RRP1	Vph+Vpl	1	this will be normalized to [0,1] by RRP[t==0], at first action potential
 PvR	PvR	(ph*Vph+pl*Vpl)/(Vph+Vpl)	1	
 Ntot_rec	Ntot_rec	Vph+Vpl+Vdh+Vdl+Nu+Np	1	
 k3f_lt_k4f	k3f_less_than_k4f	k3f<k4f	1	inequality constraint

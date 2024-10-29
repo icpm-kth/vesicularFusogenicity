@@ -1,5 +1,5 @@
 !!SBtab	Document='vesicularFusogenicity' TableName='DataSucrose'										
-!ID	!Pairings	!Time	>RRP	~RRP	>k3f_lt_k4f	~k3f_lt_k4f	>p3_lt_p4	~p3_lt_p4	>p3_and_p4_are_probabilities	~p3_and_p4_are_probabilities	!Comment
+!ID	!Pairings	!Time	>RRP1	~RRP1	>k3f_lt_k4f	~k3f_lt_k4f	>p3_lt_p4	~p3_lt_p4	>p3_and_p4_are_probabilities	~p3_and_p4_are_probabilities	!Comment
 DSP11	0	0	1	0.1	TRUE	0.5	TRUE	0.5	TRUE	0.1	RRP(DSP11) <-modelRRP(DSP11)/modelRRP(DSP11)
 DSP12	1	1	0.28	0.064	TRUE	0.5	TRUE	0.5	TRUE	0.1	RRP(i) <- RRP(i)/RRP(DSP11)
 DSP21	0	61	1	0.1	TRUE	0.5	TRUE	0.5	TRUE	0.1	RRP(i) <- RRP(i)/RRP(DSP11)
