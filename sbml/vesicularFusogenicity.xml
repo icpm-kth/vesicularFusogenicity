@@ -68,6 +68,7 @@
       <species id="Np" name="Np" compartment="Compartment" initialConcentration="0" substanceUnits="substance" hasOnlySubstanceUnits="false"/>
       <species id="Nu" name="Nu" compartment="Compartment" initialConcentration="0" substanceUnits="substance" hasOnlySubstanceUnits="false"/>
       <species id="kf" name="kf" compartment="Compartment" boundaryCondition="true"/>
+      <species id="Kh" name="Kh" compartment="Compartment" boundaryCondition="true"/>
       <species id="Cag0" name="Cag0" compartment="Compartment" boundaryCondition="true"/>
       <species id="Cal0" name="Cal0" compartment="Compartment" boundaryCondition="true"/>
       <species id="dCag" name="dCag" compartment="Compartment" boundaryCondition="true"/>
@@ -85,6 +86,7 @@
       <species id="k3f_lt_k4f" name="k3f_lt_k4f" compartment="Compartment" initialConcentration="0" substanceUnits="substance" boundaryCondition="true"/>
       <species id="p3_lt_p4" name="p3_lt_p4" compartment="Compartment" initialConcentration="0" substanceUnits="substance" boundaryCondition="true"/>
       <species id="p3_and_p4_are_probabilities" name="p3_and_p4_are_probabilities" compartment="Compartment" initialConcentration="0" substanceUnits="substance" boundaryCondition="true"/>
+      <species id="cMutE_is_small" name="cMutE_is_small" compartment="Compartment" initialConcentration="0" substanceUnits="substance" boundaryCondition="true"/>
     </listOfSpecies>
     <listOfParameters>
       <parameter id="k1f" name="k1f" value="0.774596669241483" units="one_over_s"/>
@@ -98,8 +100,9 @@
       <parameter id="taul" name="taul" value="0.0547722557505166" units="s"/>
       <parameter id="dCagDef" name="dCagDef" value="0.438634243989226" units="microM"/>
       <parameter id="dCalDef" name="dCalDef" value="7.07106781186547" units="microM"/>
-      <parameter id="Kh" name="Kh" value="0.0316227766016838" units="microM"/>
-      <parameter id="c" name="c" value="3.87298334620742" units="dimensionless"/>
+      <parameter id="KhDef" name="KhDef" value="0.0316227766016838" units="microM"/>
+      <parameter id="cMutE_Kh" name="cMutE_Kh" value="0.0316227766016838" units="microM"/>
+      <parameter id="c_" name="c_" value="3.87298334620742" units="dimensionless"/>
       <parameter id="p3Def" name="p3Def" value="0.00316227766016838" units="dimensionless"/>
       <parameter id="p4" name="p4" value="0.00316227766016838" units="dimensionless"/>
       <parameter id="Ntot" name="Ntot" value="5477.22557505166" units="dimensionless"/>
@@ -107,7 +110,7 @@
       <parameter id="BasuE" name="BasuE" value="0.00447213595499958" units="dimensionless"/>
       <parameter id="cMutB" name="cMutB" value="0" units="dimensionless"/>
       <parameter id="BasuB" name="BasuB" value="0" units="dimensionless"/>
-      <parameter id="BasuKIB" name="BasuKIB" value="1" units="dimensionless"/>
+      <parameter id="BasuKIB" name="BasuKIB" value="0" units="dimensionless"/>
       <parameter id="Cag0Def" name="Cag0Def" value="0.1" units="microM"/>
       <parameter id="Cal0Def" name="Cal0Def" value="0.1" units="microM"/>
     </listOfParameters>
@@ -115,20 +118,25 @@
       <assignmentRule variable="kf">
         <math xmlns="http://www.w3.org/1998/Math/MathML">
           <apply>
-            <times/>
+            <minus/>
+            <cn type="integer"> 1 </cn>
             <apply>
-              <minus/>
-              <cn type="integer"> 1 </cn>
-              <apply>
-                <times/>
-                <ci> cMutB </ci>
-                <ci> cMutE </ci>
-              </apply>
-            </apply>
-            <apply>
-              <lt/>
+              <times/>
+              <ci> cMutB </ci>
               <ci> cMutE </ci>
-              <cn type="integer"> 1 </cn>
+            </apply>
+          </apply>
+        </math>
+      </assignmentRule>
+      <assignmentRule variable="Kh">
+        <math xmlns="http://www.w3.org/1998/Math/MathML">
+          <apply>
+            <plus/>
+            <ci> KhDef </ci>
+            <apply>
+              <times/>
+              <ci> cMutB </ci>
+              <ci> cMutE_Kh </ci>
             </apply>
           </apply>
         </math>
@@ -204,9 +212,21 @@
       <assignmentRule variable="p3">
         <math xmlns="http://www.w3.org/1998/Math/MathML">
           <apply>
-            <times/>
-            <ci> p3Def </ci>
-            <ci> BasuKIB </ci>
+            <plus/>
+            <apply>
+              <times/>
+              <ci> p3Def </ci>
+              <apply>
+                <minus/>
+                <cn type="integer"> 1 </cn>
+                <ci> BasuKIB </ci>
+              </apply>
+            </apply>
+            <apply>
+              <times/>
+              <ci> p4 </ci>
+              <ci> BasuKIB </ci>
+            </apply>
           </apply>
         </math>
       </assignmentRule>
@@ -260,7 +280,7 @@
               <apply>
                 <power/>
                 <ci> Cal </ci>
-                <ci> c </ci>
+                <ci> c_ </ci>
               </apply>
             </apply>
             <apply>
@@ -268,12 +288,12 @@
               <apply>
                 <power/>
                 <ci> Cal </ci>
-                <ci> c </ci>
+                <ci> c_ </ci>
               </apply>
               <apply>
                 <power/>
                 <ci> Kh </ci>
-                <ci> c </ci>
+                <ci> c_ </ci>
               </apply>
             </apply>
           </apply>
@@ -290,7 +310,7 @@
               <apply>
                 <power/>
                 <ci> Cal </ci>
-                <ci> c </ci>
+                <ci> c_ </ci>
               </apply>
             </apply>
             <apply>
@@ -298,12 +318,12 @@
               <apply>
                 <power/>
                 <ci> Cal </ci>
-                <ci> c </ci>
+                <ci> c_ </ci>
               </apply>
               <apply>
                 <power/>
                 <ci> Kh </ci>
-                <ci> c </ci>
+                <ci> c_ </ci>
               </apply>
             </apply>
           </apply>
@@ -385,7 +405,7 @@
       <assignmentRule variable="p3_lt_p4">
         <math xmlns="http://www.w3.org/1998/Math/MathML">
           <apply>
-            <lt/>
+            <leq/>
             <ci> p3 </ci>
             <ci> p4 </ci>
           </apply>
@@ -415,6 +435,15 @@
               <ci> p4 </ci>
               <cn> 0 </cn>
             </apply>
+          </apply>
+        </math>
+      </assignmentRule>
+      <assignmentRule variable="cMutE_is_small">
+        <math xmlns="http://www.w3.org/1998/Math/MathML">
+          <apply>
+            <lt/>
+            <ci> cMutE </ci>
+            <cn> 0.9 </cn>
           </apply>
         </math>
       </assignmentRule>

@@ -3,25 +3,38 @@ library(uqsa)
 library(SBtabVFGEN)
 library(ggplot2)
 
-PREFIX <- "uqsa"
-SET <- "--full--"
+showBestHalf <- TRUE
 
-a <- commandArgs(trailingOnly=TRUE)
-if (length(a) > 1){
-	PREFIX <- a[1]
-	SET <- a[2]
-}
-
+files <- commandArgs(trailingOnly=TRUE)
 modelName <- "vesicularFusogenicity"
 comment(modelName) <- "./vesicularFusogenicity.so"
-sz <- 1e3
+sz <- 1e4
 cat(sprintf("Loading sample of size: %i, this can take a few seconds.\n",sz))
+print(files)
 
-files <-dir(pattern=sprintf("%s-.*-%s-.*Sample.*RDS$",PREFIX,SET))
-x <- loadSubSample_mpi(files,size=sz,selection=c(1))
-b <- attr(x,"beta")
-cat("Selected temperatures: ",b,"\n")
-sb <- sbtab_from_ods(sprintf("../%s.ods",modelName))
+PREFIX <- paste(
+	Reduce(
+	function(a,b) {
+		m<-seq(min(length(a),length(b)));
+		a<-a[m]; b<-b[m];
+		i<-which(unlist(mapply(identical,a,b)));
+		return(a[i])},
+	strsplit(sub("[.]RDS$",'',files),'-')),
+collapse='-')
+print(PREFIX)
+
+x <- gatherSample(files,beta=1.0,size=sz)
+cat("dim(x): ",paste(dim(x)),"\n")
+l <- attr(x,"logLikelihood")
+I <- order(l,decreasing=TRUE)[seq(round(length(l)/2))]
+MLE <- I[1]
+if (showBestHalf) {
+	x <- x[I,]
+	l <- l[I]
+	attr(x,"logLikelihood") <- l
+	MLE <- 1
+}
+sb <- sbtab_from_tsv(dir("..",pattern="tsv$",full.names=TRUE))
 ex <- sbtab.data(sb)
 
 ## ---- R functions for this model:
@@ -31,13 +44,13 @@ p0 <- vesicularFusogenicity_default(t0)
 y0 <- vesicularFusogenicity_init(t0,p0)
 print(names(y0))
 C <- NCOL(x)
-dimnames(x) <- list(NULL,names(p0[seq(C)]),sprintf("beta = %g",b))
+colnames(x) <- names(p0[seq(C)])
 
 ## ---- Simulations:
 simulate <- simulator.c(ex,modelName,parMap=uqsa::log10ParMap)
 cat(sprintf("Simulating %i x %i trajectories, this will take a while.\n",length(ex),sz))
 T0 <- Sys.time()
-y <- simulate(t(x[,,1]))
+y <- simulate(t(x))
 print(difftime(Sys.time(),T0))
 
 normalization <- function(a,out=1){
@@ -55,18 +68,27 @@ for (i in seq_along(y)){
 y$DataSucrose$func <- array(apply(y$DataSucrose$func,MARGIN=3,FUN=normalization,out=2),dim=dim(y$DataSucrose$func))
 
 ## ---- plot limits ---- functions ---- y-axis:
-yl.func <- list(EPSC=ggplot2::ylim(0.0,1.2),
-		RRP = NA,
-		PvR = ggplot2::ylim(0.0,0.1),
-		Ntot_rec = NULL,
-		k3f_lt_k4f = ggplot2::ylim(0.0,1.1),
-		p3_lt_p4 = ggplot2::ylim(0.0,1.1),
-		p3_and_p4_are_probabilities=ggplot2::ylim(0.0,1.1))
+yl.func <- list(EPSC=ggplot2::ylim(0.0,2.0),
+	RRP = NA,
+	PvR = ggplot2::ylim(0.0,0.1),
+	Ntot_rec = NA,
+	k3f_lt_k4f = ggplot2::ylim(0.0,1.1),
+	p3_lt_p4 = ggplot2::ylim(0.0,1.1),
+	p3_and_p4_are_probabilities=ggplot2::ylim(0.0,1.1),
+	cMutE_is_small=ggplot2::ylim(0.0,1.1))
+yl.state <- list(Cag=NA,
+Cal=NA,
+Vdh=NA,
+Vdl=NA,
+Vph=NA,
+Vpl=NA,
+Np=NA,
+Nu=NA)
 
 ## ---- plot the function values and log10-state-variables:
 T <- "boxes"
-png(file=sprintf("%s-%s-sample-simulations-%s.png",PREFIX,SET,T),width=length(ex)*1920,height=(NROW(y[[1]]$state)+NROW(y[[1]]$func))*1080,res=150)
-print(ggplotTimeSeriesStates(y,ex,type=T,ttf=seq_along,yl.func=yl.func))
+png(file=sprintf("%s-sample-simulations-%s.png",PREFIX,T),width=length(ex)*1920,height=(NROW(y[[1]]$state)+NROW(y[[1]]$func))*1080,res=150)
+print(ggplotTimeSeriesStates(y,ex,type=T,ttf=seq_along,yl.func=yl.func,yl.state=yl.state,MLE=MLE))
 dev.off()
 
 ## ---- log10-transform the state variables:
@@ -74,7 +96,7 @@ for (i in seq_along(y)){
 	y[[i]]$state <- log10(y[[i]]$state)
 }
 
-png(file=sprintf("%s-%s-sample-simulations-log10-%s.png",PREFIX,SET,T),width=length(ex)*1920,height=(NROW(y[[1]]$state)+NROW(y[[1]]$func))*1080,res=150)
-print(ggplotTimeSeriesStates(y,ex,type=T,ttf=seq_along,yl.func=yl.func))
+png(file=sprintf("%s-sample-simulations-log10-%s.png",PREFIX,T),width=length(ex)*1920,height=(NROW(y[[1]]$state)+NROW(y[[1]]$func))*1080,res=150)
+print(ggplotTimeSeriesStates(y,ex,type=T,ttf=seq_along,yl.func=yl.func,yl.state=yl.state,MLE=MLE))
 dev.off()
 

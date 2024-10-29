@@ -3,20 +3,20 @@ library(uqsa)
 library(SBtabVFGEN)
 library(ggplot2)
 
-PREFIX <- "uqsa"
-SET <- "--full--"
-
-a <- commandArgs(trailingOnly=TRUE)
-if (length(a) > 1){
-	PREFIX <- a[1]
-	SET <- a[2]
-}
-
-files <- dir(pattern=sprintf("%s-.*-%s-.*Sample.*RDS$",PREFIX,SET))
+files <- commandArgs(trailingOnly=TRUE)
 print(files)
-x <- loadSubSample_mpi(files,selection=c(1,length(files)))
-b <- attr(x,"beta")
-cat("Selected Temperatures: ",b,"\n")
+PREFIX <- paste(
+	Reduce(
+	function(a,b) {
+		m<-seq(min(length(a),length(b)));
+		a<-a[m]; b<-b[m];
+		i<-which(unlist(mapply(identical,a,b)));
+		return(a[i])},
+	strsplit(sub("[.]RDS$",'',files),'-')),
+collapse='-')
+print(PREFIX)
+
+x <- loadSubSample_mpi(files,size=1e4,selection=c(1,length(files)))
 ## ---- R functions for this model:
 modelName <- "vesicularFusogenicity"
 source(sprintf("../R/%s.R",modelName))
@@ -61,18 +61,18 @@ lp <- function(x,y,num=10,...){
 	text(mean(rx),mean(ry),sprintf("%.3f",C),cex=3+round(C*2))
 }
 
-png(file=sprintf("%s-%s-posterior-all-pairs-and-correlations.png",PREFIX,SET),width=m*360,height=m*360)
+png(file=sprintf("%s-posterior-all-pairs-and-correlations.png",PREFIX),width=m*360,height=m*360)
 print(pairs(rbind(x[,,1],x[,,2]),upper.panel=up,lower.panel=lp,num=NROW(x),cex.labels=5,cex.axis=5, main=modelName))
 dev.off()
 
 ## ---- interesting pairs:
 
 i <- c(1,3,4,5,6,9,11,12,14,15)
-png(file=sprintf("%s-%s-posterior-subset-pairs-and-correlations.png",PREFIX,SET),width=m*360,height=m*360)
+png(file=sprintf("%s-posterior-subset-pairs-and-correlations.png",PREFIX),width=m*360,height=m*360)
 print(pairs(rbind(x[,i,1],x[,i,2]),upper.panel=up,lower.panel=lp,num=NROW(x),cex.labels=5,cex.axis=5, main=modelName))
 dev.off()
 
 i <- c(5,6,14,15)
-png(file=sprintf("%s-%s-posterior-inequalities-pairs-and-correlations.png",PREFIX,SET),width=m*480,height=m*480)
+png(file=sprintf("%s-posterior-inequalities-pairs-and-correlations.png",PREFIX),width=m*480,height=m*480)
 print(pairs(rbind(x[,i,1],x[,i,2]),upper.panel=up,lower.panel=lp,num=NROW(x),cex.labels=6,cex.axis=6, main=modelName))
 dev.off()
