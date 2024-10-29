@@ -76,11 +76,19 @@ yl.func <- list(EPSC=ggplot2::ylim(0.0,2.0),
 	p3_lt_p4 = ggplot2::ylim(0.0,1.1),
 	p3_and_p4_are_probabilities=ggplot2::ylim(0.0,1.1),
 	cMutE_is_small=ggplot2::ylim(0.0,1.1))
+yl.state <- list(Cag=NA,
+Cal=NA,
+Vdh=NA,
+Vdl=NA,
+Vph=NA,
+Vpl=NA,
+Np=NA,
+Nu=NA)
 
 ## ---- plot the function values and log10-state-variables:
 T <- "boxes"
 png(file=sprintf("%s-sample-simulations-%s.png",PREFIX,T),width=length(ex)*1920,height=(NROW(y[[1]]$state)+NROW(y[[1]]$func))*1080,res=150)
-print(ggplotTimeSeriesStates(y,ex,type=T,ttf=seq_along,yl.func=yl.func,MLE=MLE))
+print(ggplotTimeSeriesStates(y,ex,type=T,ttf=seq_along,yl.func=yl.func,yl.state=yl.state,MLE=MLE))
 dev.off()
 
 ## ---- log10-transform the state variables:
@@ -89,6 +97,6 @@ for (i in seq_along(y)){
 }
 
 png(file=sprintf("%s-sample-simulations-log10-%s.png",PREFIX,T),width=length(ex)*1920,height=(NROW(y[[1]]$state)+NROW(y[[1]]$func))*1080,res=150)
-print(ggplotTimeSeriesStates(y,ex,type=T,ttf=seq_along,yl.func=yl.func,MLE=MLE))
+print(ggplotTimeSeriesStates(y,ex,type=T,ttf=seq_along,yl.func=yl.func,yl.state=yl.state,MLE=MLE))
 dev.off()
 

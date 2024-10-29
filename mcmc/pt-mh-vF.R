@@ -18,9 +18,10 @@ cs <- pbdMPI::comm.size(comm=comm)
 pbdMPI::init()
 attr(comm,"rank") <- r
 attr(comm,"size") <- cs
+
 N <- 10000
 h <- 8e-2
-cycl <- 2
+cycl <- 7
 PREFIX <- "uqsa"
 ## possibly adjust sampling-settings
 a <- commandArgs(trailingOnly=TRUE)
@@ -96,6 +97,8 @@ llf <- list(
 
 X <- NULL
 
+sampleSize <- round(exp(seq(log(100),log(N),length.out=cycl)))
+
 ## ----sample-------------------------------------------------------------------
 for (j in seq_along(SET)){
 	if (r==0) print(as.numeric(parMCMC))
@@ -122,19 +125,22 @@ for (j in seq_along(SET)){
 			logLikelihood=llf[[j]],
 			dprior
 		)
-
-		s <- ptMetropolis(x,N,h) # the main amount of work is done here
-                ar <- attr(s,"acceptanceRate")
-                h <- h * (0.5 + ar^4/(0.25^4 + ar^4))
+		if (i < round(cycl/2)){
+			for (k in seq(5)){
+				s<-ptMetropolis(x,300,h)
+				ar <- attr(s,"acceptanceRate")
+				h <- h * (0.5 + ar^4/(0.25^4 + ar^4))
+			}
+		}
+		s <- ptMetropolis(x,sampleSize[i],h) # the main amount of work is done here
 		cat(sprintf("rank %02i/%02i finished SET %i (%s) cycle %i with acceptance rate of %02i %% and swap rate of %02i %% (h <- %f).\n",r,cs,j,SET[j],i,round(100*attr(s,"acceptanceRate")),round(100*attr(s,"swapRate")),h))
 		saveRDS(s,file=sampleFile)
 		rm(s)
 		gc()
 		pbdMPI::barrier()
-		f <- dir(pattern=sprintf('^%s-%s-Sample-cycle-%i.*RDS$',PREFIX,SET[j],i))
-		stopifnot(length(f) == cs)
-		X <- uqsa::gatherSample(f,beta)
-                attr(X,"beta") <- beta
+		f <- dir(pattern=sprintf('^%s-%s-Sample-.*RDS$',PREFIX,SET[j],i))
+		X <- uqsa::gatherSample(f,beta,size=min(sampleSize[i],40000))
+		attr(X,"beta") <- beta
 		parMCMC <- as.numeric(tail(X,1))
 	}
 	Copula <- fitCopula(X)
