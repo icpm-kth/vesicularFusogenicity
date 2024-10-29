@@ -1,0 +1,159 @@
+TITLE vesicularFusogenicity
+COMMENT
+	automatically generated from an SBtab file
+	date: Wed Oct 23 18:14:40 2024
+ENDCOMMENT
+NEURON {
+	SUFFIX vesicularFusogenicity : OR perhaps POINT_PROCESS ?
+	RANGE cMutB, BasuB, BasuKIB, Cag0Def, Cal0Def : input
+	RANGE EPSC : output
+	RANGE RRP : output
+	RANGE PvR : output
+	RANGE Ntot_rec : output
+	RANGE k3f_lt_k4f : output
+	RANGE p3_lt_p4 : output
+	RANGE p3_and_p4_are_probabilities : output
+	RANGE cMutE_is_small : output
+	RANGE kf : assigned
+	RANGE Kh : assigned
+	RANGE Cag0 : assigned
+	RANGE Cal0 : assigned
+	RANGE dCag : assigned
+	RANGE dCal : assigned
+	RANGE p3 : assigned
+	RANGE k1f_Ca : assigned
+	RANGE k2f_Ca : assigned
+	RANGE k5f_Ca : assigned
+	RANGE pl : assigned
+	RANGE ph : assigned
+	RANGE Cag, Cal, Vdh, Vdl, Vph, Vpl, Np, Nu : compound
+: USEION ca READ cai VALENCE 2 : sth. like this may be needed for ions you have in your model
+}
+CONSTANT {
+}
+PARAMETER {
+	k1f = 0.774597 (/s): a kinetic parameter
+	k1b = 0.0144914 (/s): a kinetic parameter
+	k2f = 0.774597 (/s): a kinetic parameter
+	k2b = 0.0144914 (1): a kinetic parameter
+	k3f = 0.00178885 (/s): a kinetic parameter
+	k4f = 0.00178885 (/s): a kinetic parameter
+	k5f = 0.774597 (/s): a kinetic parameter
+	taug = 0.158114 (s): a kinetic parameter
+	taul = 0.0547723 (s): a kinetic parameter
+	dCagDef = 0.438634 (microM): a kinetic parameter
+	dCalDef = 7.07107 (microM): a kinetic parameter
+	KhDef = 0.0316228 (microM): a kinetic parameter
+	cMutE_Kh = 0.0316228 (microM): a kinetic parameter
+	c_ = 3.87298 (1): a kinetic parameter
+	p3Def = 0.00316228 (1): a kinetic parameter
+	p4 = 0.00316228 (1): a kinetic parameter
+	Ntot = 5477.23 (1): a kinetic parameter
+	cMutE = 0.433013 (/s): a kinetic parameter
+	BasuE = 0.00447214 (1): a kinetic parameter
+	cMutB  = 0 (1) : an input
+	BasuB  = 0 (1) : an input
+	BasuKIB  = 0 (1) : an input
+	Cag0Def  = 0.1 (microM) : an input
+	Cal0Def  = 0.1 (microM) : an input
+}
+ASSIGNED {
+	time (millisecond) : alias for t
+	kf : a pre-defined algebraic expression
+	Kh : a pre-defined algebraic expression
+	Cag0 : a pre-defined algebraic expression
+	Cal0 : a pre-defined algebraic expression
+	dCag : a pre-defined algebraic expression
+	dCal : a pre-defined algebraic expression
+	p3 : a pre-defined algebraic expression
+	k1f_Ca : a pre-defined algebraic expression
+	k2f_Ca : a pre-defined algebraic expression
+	k5f_Ca : a pre-defined algebraic expression
+	pl : a pre-defined algebraic expression
+	ph : a pre-defined algebraic expression
+	ReactionFlux1 : a flux, for use in DERIVATIVE mechanism
+	ReactionFlux2 : a flux, for use in DERIVATIVE mechanism
+	ReactionFlux3 : a flux, for use in DERIVATIVE mechanism
+	ReactionFlux4 : a flux, for use in DERIVATIVE mechanism
+	ReactionFlux5 : a flux, for use in DERIVATIVE mechanism
+	ReactionFlux6 : a flux, for use in DERIVATIVE mechanism
+	ReactionFlux7 : a flux, for use in DERIVATIVE mechanism
+	ReactionFlux8 : a flux, for use in DERIVATIVE mechanism
+	ReactionFlux9 : a flux, for use in DERIVATIVE mechanism
+	EPSC : an observable
+	RRP : an observable
+	PvR : an observable
+	Ntot_rec : an observable
+	k3f_lt_k4f : an observable
+	p3_lt_p4 : an observable
+	p3_and_p4_are_probabilities : an observable
+	cMutE_is_small : an observable
+}
+PROCEDURE assign_calculated_values() {
+	time = t : an alias for the time variable, if needed.
+	kf = (1-cMutB*cMutE) : assignment for expression kf
+	Kh = (KhDef+cMutB*cMutE_Kh) : assignment for expression Kh
+	Cag0 = Cag0Def*(1+BasuB*BasuE) : assignment for expression Cag0
+	Cal0 = Cal0Def*(1+BasuB*BasuE) : assignment for expression Cal0
+	dCag = dCagDef*(1+BasuB*BasuE) : assignment for expression dCag
+	dCal = dCalDef*(1+BasuB*BasuE) : assignment for expression dCal
+	p3 = p3Def*(1-BasuKIB) + p4*BasuKIB : assignment for expression p3
+	k1f_Ca = k1f*(Cag/Cag0) : assignment for expression k1f_Ca
+	k2f_Ca = k2f*(Cag/Cag0) : assignment for expression k2f_Ca
+	k5f_Ca = k5f*(Cag/Cag0) : assignment for expression k5f_Ca
+	pl = kf*p3*Cal^c_/(Cal^c_+Kh^c_) : assignment for expression pl
+	ph = kf*p4*Cal^c_/(Cal^c_+Kh^c_) : assignment for expression ph
+	ReactionFlux1 = Cag0/taug-Cag/taug : flux expression ReactionFlux1
+	ReactionFlux2 = Cal0/taul-Cal/taul : flux expression ReactionFlux2
+	ReactionFlux3 = k1f_Ca*Np-k1b*Vdh : flux expression ReactionFlux3
+	ReactionFlux4 = k2f_Ca*Vdh-k2b*Vph : flux expression ReactionFlux4
+	ReactionFlux5 = k4f*Vph : flux expression ReactionFlux5
+	ReactionFlux6 = k5f_Ca*Nu : flux expression ReactionFlux6
+	ReactionFlux7 = k1f_Ca*Np-k1b*Vdl : flux expression ReactionFlux7
+	ReactionFlux8 = k2f_Ca*Vdl-k2b*Vpl : flux expression ReactionFlux8
+	ReactionFlux9 = k3f*Vpl : flux expression ReactionFlux9
+}
+STATE {
+	Cag (microM) : a state variable
+	Cal (microM) : a state variable
+	Vdh (1) : a state variable
+	Vdl (1) : a state variable
+	Vph (1) : a state variable
+	Vpl (1) : a state variable
+	Np (1) : a state variable
+	Nu (1) : a state variable
+}
+INITIAL {
+	 Cag = 0.1 : initial condition
+	 Cal = 0.1 : initial condition
+	 Vdh = 0 : initial condition
+	 Vdl = 0 : initial condition
+	 Vph = 0 : initial condition
+	 Vpl = 0 : initial condition
+	 Np = 0 : initial condition
+	 Nu = Ntot : initial condition
+}
+BREAKPOINT {
+	SOLVE ode METHOD cnexp
+	assign_calculated_values() : procedure
+}
+DERIVATIVE ode {
+	Cag' = ReactionFlux1 : affects compound Cag
+	Cal' = ReactionFlux2 : affects compound Cal
+	Vdh' = ReactionFlux3-ReactionFlux4 : affects compound Vdh
+	Vdl' = ReactionFlux7-ReactionFlux8 : affects compound Vdl
+	Vph' = ReactionFlux4-ReactionFlux5 : affects compound Vph
+	Vpl' = ReactionFlux8-ReactionFlux9 : affects compound Vpl
+	Np' = -ReactionFlux3+ReactionFlux6-ReactionFlux7 : affects compound Np
+	Nu' = ReactionFlux5-ReactionFlux6+ReactionFlux9 : affects compound Nu
+}
+PROCEDURE observables_func() {
+	EPSC = ph*Vph+pl*Vpl : Output ID EPSC
+	RRP = Vph+Vpl : Output ID RRP
+	PvR = (ph*Vph+pl*Vpl)/(Vph+Vpl) : Output ID PvR
+	Ntot_rec = Vph+Vpl+Vdh+Vdl+Nu+Np : Output ID Ntot_rec
+	k3f_lt_k4f = k3f<k4f : Output ID k3f_lt_k4f
+	p3_lt_p4 = p3<=p4 : Output ID p3_lt_p4
+	p3_and_p4_are_probabilities = (p3<=1.0)*(p4<=1.0)*(p3>=0.0)*(p4>=0.0) : Output ID p3_and_p4_are_probabilities
+	cMutE_is_small = cMutE<0.9 : Output ID cMutE_is_small
+}

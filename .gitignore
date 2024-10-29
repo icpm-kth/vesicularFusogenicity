@@ -2,6 +2,12 @@
 *.RData
 *.RDS
 
+# merge remnants
+*.orig
+
+# emacs buffer files
+\#*\#
+
 # model spreadsheets
 *.ods
 *.xlsx
@@ -63,11 +69,3 @@
 *.idb
 *.pdb
 
-# Kernel Module Compile Results
-*.mod*
-*.cmd
-.tmp_versions/
-modules.order
-Module.symvers
-Mkfile.old
-dkms.conf
