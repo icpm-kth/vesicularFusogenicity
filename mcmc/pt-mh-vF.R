@@ -71,7 +71,7 @@ SUB <- list(
 	PvR=c(1,2),
 	WT=grep("wt",tolower(names(experiments))),
 	All=seq_along(experiments))
-print(SUB)
+if (r==0) print(SUB)
 SET <- c("PvR","WT","All")
 
 sim <- list(
@@ -134,7 +134,7 @@ for (j in seq_along(SET)){
 				s <- mhmcmc(x,300,h)
 				ar <- attr(s,"acceptanceRate")
 				h <- h * (0.5 + ar^4/(0.25^4 + ar^4))
-				message(sprintf("[r%ic%i] h=%g, a=%i",r,h,ar))
+				message(sprintf("[r%ic%i] h=%g, a=%g",as.integer(r),as.integer(i),h,ar))
 			}
 		}
 		s <- ptMetropolis(x,sampleSize[i],h) # the main amount of work is done here
