@@ -45,7 +45,7 @@ if (!is.null(a) && length(a)>0 && length(a) %% 2 == 0){
 beta <- (1.0 - (r/cs))^2
 if (N %% 4 != 0) N <- round(N/4) * 4
 
-cat(sprintf("rank %i of %i will sample %i points.\n",r,cs,N))
+message(sprintf("rank %i of %i will sample %i points.\n",r,cs,N))
 ## ----label="SBtab content"----------------------------------------------------
 modelFiles <- dir("..",pattern="[.]tsv$",full.names=TRUE)
 sb <- SBtabVFGEN::sbtab_from_tsv(modelFiles)
@@ -71,6 +71,7 @@ SUB <- list(
 	PvR=c(1,2),
 	WT=grep("wt",tolower(names(experiments))),
 	All=seq_along(experiments))
+print(SUB)
 SET <- c("PvR","WT","All")
 
 sim <- list(
@@ -133,10 +134,11 @@ for (j in seq_along(SET)){
 				s <- mhmcmc(x,300,h)
 				ar <- attr(s,"acceptanceRate")
 				h <- h * (0.5 + ar^4/(0.25^4 + ar^4))
+				message(sprintf("[r%ic%i] h=%g, a=%i",r,h,ar))
 			}
 		}
 		s <- ptMetropolis(x,sampleSize[i],h) # the main amount of work is done here
-		cat(sprintf("rank %02i/%02i finished SET %i (%s) cycle %i with acceptance rate of %02i %% and swap rate of %02i %% (h <- %f).\n",r,cs,j,SET[j],i,round(100*attr(s,"acceptanceRate")),round(100*attr(s,"swapRate")),h))
+		cat(sprintf("rank %02i/%02i finished %i iterations for SET %i (%s) cycle %i with acceptance rate of %02i %% and swap rate of %02i %% (step-size is %g).\n",r,cs,sampleSize[i],j,SET[j],i,round(100*attr(s,"acceptanceRate")),round(100*attr(s,"swapRate")),h))
 		saveRDS(s,file=sampleFile)
 		rm(s)
 		gc()
