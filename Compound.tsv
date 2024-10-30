@@ -1,10 +1,10 @@
-!!SBtab	Document='vesicularFusogenicity' TableName='Compound'				
-!ID	!Name	!InitialValue	!Unit	!Location	!Comment
-Cag	Cag	0.1	microM	presynaptic spine	Initial value should be similar to input Cag0 (for a short relaxation period), OBS Cag0 is different for Basu
-Cal	Cal	0.1	microM	presynaptic spine	Initial value should be similar to input Cal0 (for a short relaxation period), , OBS Cal0 is different for Basu
-Vdh	Vdh	0	1	presynaptic spine	
-Vdl	Vdl	0	1	presynaptic spine	
-Vph	Vph	0	1	presynaptic spine	
-Vpl	Vpl	0	1	presynaptic spine	
-Np	Np	0	1	presynaptic spine	Nprimed (earlier Nfree)
-Nu	Nu	Ntot	1	presynaptic spine	Nunprimed
+!!SBtab	Document='vesicularFusogenicity' TableName='Compound'			
+!ID	!InitialValue	!Unit	!Location	!Comment
+Cag	0.1	microM	presynaptic spine	Initial value should be similar to input Cag0 (for a short relaxation period), OBS Cag0 is different for Basu
+Cal	0.1	microM	presynaptic spine	Initial value should be similar to input Cal0 (for a short relaxation period), , OBS Cal0 is different for Basu
+Vdh	0	1	presynaptic spine	
+Vdl	0	1	presynaptic spine	
+Vph	0	1	presynaptic spine	
+Vpl	0	1	presynaptic spine	
+Np	0	1	presynaptic spine	Nprimed (earlier Nfree)
+Nu	Ntot	1	presynaptic spine	Nunprimed

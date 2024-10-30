@@ -1,7 +1,7 @@
-!!SBtab	Document='vesicularFusogenicity' TableName='Input'			
-!ID	!Name	!DefaultValue	!Unit	!Comment
-cMutB	cMutB	0	1	used to turn global fusogenicity (complexin) mutation on (1) or off (0)
-BasuB	BasuB	0	1	used to change Ca parameters to the increased external Ca in the Basu paper
-BasuKIB	BasuKIB	0	1	used to turn off p3 in Basu KI mutation
-Cag0Def	Cag0	0.1	microM	
-Cal0Def	Cal0	0.1	microM	
+!!SBtab	Document='vesicularFusogenicity' TableName='Input'		
+!ID	!DefaultValue	!Unit	!Comment
+cMutB	0	1	used to turn global fusogenicity (complexin) mutation on (1) or off (0)
+BasuB	0	1	used to change Ca parameters to the increased external Ca in the Basu paper
+BasuKIB	0	1	used to turn off p3 in Basu KI mutation
+Cag0Def	0.1	microM	
+Cal0Def	0.1	microM	

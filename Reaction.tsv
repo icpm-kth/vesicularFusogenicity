@@ -1,11 +1,11 @@
-!!SBtab	Document='vesicularFusogenicity' TableName='Reaction'					
-!ID	!Name	!KineticLaw	!IsReversible	!Location	!ReactionFormula	!Comment
-ReactionFlux1	ReactionFlux1	Cag0/taug-Cag/taug	TRUE		NULL <=>Cag	
-ReactionFlux2	ReactionFlux2	Cal0/taul-Cal/taul	TRUE		NULL <=>Cal	
-ReactionFlux3	ReactionFlux3	k1f_Ca*Np-k1b*Vdh	TRUE		Np<=>Vdh	
-ReactionFlux4	ReactionFlux4	k2f_Ca*Vdh-k2b*Vph	TRUE		Vdh<=>Vph	
-ReactionFlux5	ReactionFlux5	k4f*Vph	FALSE		Vph<=>Nu	
-ReactionFlux6	ReactionFlux6	k5f_Ca*Nu	FALSE		Nu<=>Np	
-ReactionFlux7	ReactionFlux7	k1f_Ca*Np-k1b*Vdl	TRUE		Np<=>Vdl	
-ReactionFlux8	ReactionFlux8	k2f_Ca*Vdl-k2b*Vpl	TRUE		Vdl<=>Vpl	
-ReactionFlux9	ReactionFlux9	k3f*Vpl	FALSE		Vpl<=>Nu	
+!!SBtab	Document='vesicularFusogenicity' TableName='Reaction'				
+!ID	!KineticLaw	!IsReversible	!Location	!ReactionFormula	!Comment
+ReactionFlux1	Cag0/taug-Cag/taug	TRUE		NULL <=>Cag	
+ReactionFlux2	Cal0/taul-Cal/taul	TRUE		NULL <=>Cal	
+ReactionFlux3	k1f_Ca*Np-k1b*Vdh	TRUE		Np<=>Vdh	
+ReactionFlux4	k2f_Ca*Vdh-k2b*Vph	TRUE		Vdh<=>Vph	
+ReactionFlux5	k4f*Vph	FALSE		Vph<=>Nu	
+ReactionFlux6	k5f_Ca*Nu	FALSE		Nu<=>Np	
+ReactionFlux7	k1f_Ca*Np-k1b*Vdl	TRUE		Np<=>Vdl	
+ReactionFlux8	k2f_Ca*Vdl-k2b*Vpl	TRUE		Vdl<=>Vpl	
+ReactionFlux9	k3f*Vpl	FALSE		Vpl<=>Nu	

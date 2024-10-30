@@ -1,14 +1,14 @@
-!!SBtab	Document='vesicularFusogenicity' TableName='Expression'			
-!ID	!Name	!Formula	!Unit	!Comment
-kf	kf	(1-cMutB*cMutE)	1/s	
-Kh	Kh	(KhDef+cMutB*cMutE_Kh)	microM	
-Cag0	Cag0	Cag0Def*(1+BasuB*BasuEffectCag0)	microM	
-Cal0	Cal0	Cal0Def*(1+BasuB*BasuEffectCal0)	microM	
-dCag	dCag	dCagDef*(1+BasuB*BasuEffectdCag)	microM	
-dCal	dCal	dCalDef*(1+BasuB*BasuEffectdCal)	microM	
-p3	p3	p3Def*(1-BasuKIB) + p4*BasuKIB	1/s	
-k1f_Ca	k1f_Ca	k1f*(Cag/Cag0)	1/s	
-k2f_Ca	k2f_Ca	k2f*(Cag/Cag0)	1/s	
-k5f_Ca	k5f_Ca	k5f*(Cag/Cag0)	1/s	
-pl	pl	kf*p3*Cal^c_/(Cal^c_+Kh^c_)	1/s	
-ph	ph	kf*p4*Cal^c_/(Cal^c_+Kh^c_)	1/s	
+!!SBtab	Document='vesicularFusogenicity' TableName='Expression'		
+!ID	!Formula	!Unit	!Comment
+kf	(1-cMutB*cMutE)	1/s	
+Kh	(KhDef+cMutB*cMutE_Kh)	microM	
+Cag0	Cag0Def*(1+BasuB*BasuEffectCag0)	microM	
+Cal0	Cal0Def*(1+BasuB*BasuEffectCal0)	microM	
+dCag	dCagDef*(1+BasuB*BasuEffectdCag)	microM	
+dCal	dCalDef*(1+BasuB*BasuEffectdCal)	microM	
+p3	p3Def*(1-BasuKIB) + p4*BasuKIB	1/s	
+k1f_Ca	k1f*(Cag/Cag0)	1/s	
+k2f_Ca	k2f*(Cag/Cag0)	1/s	
+k5f_Ca	k5f*(Cag/Cag0)	1/s	
+pl	kf*p3*Cal^c_/(Cal^c_+Kh^c_)	1/s	
+ph	kf*p4*Cal^c_/(Cal^c_+Kh^c_)	1/s	
