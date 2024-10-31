@@ -1,7 +1,7 @@
 TITLE vesicularFusogenicity
 COMMENT
 	automatically generated from an SBtab file
-	date: Tue Oct 29 15:32:43 2024
+	date: Wed Oct 30 08:43:06 2024
 ENDCOMMENT
 NEURON {
 	SUFFIX vesicularFusogenicity : OR perhaps POINT_PROCESS ?
@@ -51,7 +51,10 @@ PARAMETER {
 	p4 = 0.00316228 (1): a kinetic parameter
 	Ntot = 5477.23 (1): a kinetic parameter
 	cMutE = 0.433013 (/s): a kinetic parameter
-	BasuE = 0.00447214 (1): a kinetic parameter
+	BasuEffectCag0 = 0.00447214 (1): a kinetic parameter
+	BasuEffectCal0 = 0.00447214 (1): a kinetic parameter
+	BasuEffectdCag = 0.00447214 (1): a kinetic parameter
+	BasuEffectdCal = 0.00447214 (1): a kinetic parameter
 	cMutB  = 0 (1) : an input
 	BasuB  = 0 (1) : an input
 	BasuKIB  = 0 (1) : an input
@@ -95,10 +98,10 @@ PROCEDURE assign_calculated_values() {
 	time = t : an alias for the time variable, if needed.
 	kf = (1-cMutB*cMutE) : assignment for expression kf
 	Kh = (KhDef+cMutB*cMutE_Kh) : assignment for expression Kh
-	Cag0 = Cag0Def*(1+BasuB*BasuE) : assignment for expression Cag0
-	Cal0 = Cal0Def*(1+BasuB*BasuE) : assignment for expression Cal0
-	dCag = dCagDef*(1+BasuB*BasuE) : assignment for expression dCag
-	dCal = dCalDef*(1+BasuB*BasuE) : assignment for expression dCal
+	Cag0 = Cag0Def*(1+BasuB*BasuEffectCag0) : assignment for expression Cag0
+	Cal0 = Cal0Def*(1+BasuB*BasuEffectCal0) : assignment for expression Cal0
+	dCag = dCagDef*(1+BasuB*BasuEffectdCag) : assignment for expression dCag
+	dCal = dCalDef*(1+BasuB*BasuEffectdCal) : assignment for expression dCal
 	p3 = p3Def*(1-BasuKIB) + p4*BasuKIB : assignment for expression p3
 	k1f_Ca = k1f*(Cag/Cag0) : assignment for expression k1f_Ca
 	k2f_Ca = k2f*(Cag/Cag0) : assignment for expression k2f_Ca

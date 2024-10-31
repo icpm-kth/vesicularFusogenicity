@@ -21,12 +21,15 @@ vesicularFusogenicity_vf <- function(t, state, parameters)
 	p4 <- parameters[16]
 	Ntot <- parameters[17]
 	cMutE <- parameters[18]
-	BasuE <- parameters[19]
-	cMutB <- parameters[20]
-	BasuB <- parameters[21]
-	BasuKIB <- parameters[22]
-	Cag0Def <- parameters[23]
-	Cal0Def <- parameters[24]
+	BasuEffectCag0 <- parameters[19]
+	BasuEffectCal0 <- parameters[20]
+	BasuEffectdCag <- parameters[21]
+	BasuEffectdCal <- parameters[22]
+	cMutB <- parameters[23]
+	BasuB <- parameters[24]
+	BasuKIB <- parameters[25]
+	Cag0Def <- parameters[26]
+	Cal0Def <- parameters[27]
 	Cag <- state[1]
 	Cal <- state[2]
 	Vdh <- state[3]
@@ -37,10 +40,10 @@ vesicularFusogenicity_vf <- function(t, state, parameters)
 	Nu <- state[8]
 	kf <- (1-cMutB*cMutE)
 	Kh <- (KhDef+cMutB*cMutE_Kh)
-	Cag0 <- Cag0Def*(1+BasuB*BasuE)
-	Cal0 <- Cal0Def*(1+BasuB*BasuE)
-	dCag <- dCagDef*(1+BasuB*BasuE)
-	dCal <- dCalDef*(1+BasuB*BasuE)
+	Cag0 <- Cag0Def*(1+BasuB*BasuEffectCag0)
+	Cal0 <- Cal0Def*(1+BasuB*BasuEffectCal0)
+	dCag <- dCagDef*(1+BasuB*BasuEffectdCag)
+	dCal <- dCalDef*(1+BasuB*BasuEffectdCal)
 	p3 <- p3Def*(1-BasuKIB) + p4*BasuKIB
 	k1f_Ca <- k1f*(Cag/Cag0)
 	k2f_Ca <- k2f*(Cag/Cag0)
@@ -90,12 +93,15 @@ vesicularFusogenicity_jac<-function(t, state, parameters)
 	p4 <- parameters[16]
 	Ntot <- parameters[17]
 	cMutE <- parameters[18]
-	BasuE <- parameters[19]
-	cMutB <- parameters[20]
-	BasuB <- parameters[21]
-	BasuKIB <- parameters[22]
-	Cag0Def <- parameters[23]
-	Cal0Def <- parameters[24]
+	BasuEffectCag0 <- parameters[19]
+	BasuEffectCal0 <- parameters[20]
+	BasuEffectdCag <- parameters[21]
+	BasuEffectdCal <- parameters[22]
+	cMutB <- parameters[23]
+	BasuB <- parameters[24]
+	BasuKIB <- parameters[25]
+	Cag0Def <- parameters[26]
+	Cal0Def <- parameters[27]
 	Cag <- state[1]
 	Cal <- state[2]
 	Vdh <- state[3]
@@ -106,10 +112,10 @@ vesicularFusogenicity_jac<-function(t, state, parameters)
 	Nu <- state[8]
 	kf <- (1-cMutB*cMutE)
 	Kh <- (KhDef+cMutB*cMutE_Kh)
-	Cag0 <- Cag0Def*(1+BasuB*BasuE)
-	Cal0 <- Cal0Def*(1+BasuB*BasuE)
-	dCag <- dCagDef*(1+BasuB*BasuE)
-	dCal <- dCalDef*(1+BasuB*BasuE)
+	Cag0 <- Cag0Def*(1+BasuB*BasuEffectCag0)
+	Cal0 <- Cal0Def*(1+BasuB*BasuEffectCal0)
+	dCag <- dCagDef*(1+BasuB*BasuEffectdCag)
+	dCal <- dCalDef*(1+BasuB*BasuEffectdCal)
 	p3 <- p3Def*(1-BasuKIB) + p4*BasuKIB
 	k1f_Ca <- k1f*(Cag/Cag0)
 	k2f_Ca <- k2f*(Cag/Cag0)
@@ -223,12 +229,15 @@ vesicularFusogenicity_jacp<-function(t, state, parameters)
 	p4 <- parameters[16]
 	Ntot <- parameters[17]
 	cMutE <- parameters[18]
-	BasuE <- parameters[19]
-	cMutB <- parameters[20]
-	BasuB <- parameters[21]
-	BasuKIB <- parameters[22]
-	Cag0Def <- parameters[23]
-	Cal0Def <- parameters[24]
+	BasuEffectCag0 <- parameters[19]
+	BasuEffectCal0 <- parameters[20]
+	BasuEffectdCag <- parameters[21]
+	BasuEffectdCal <- parameters[22]
+	cMutB <- parameters[23]
+	BasuB <- parameters[24]
+	BasuKIB <- parameters[25]
+	Cag0Def <- parameters[26]
+	Cal0Def <- parameters[27]
 	Cag <- state[1]
 	Cal <- state[2]
 	Vdh <- state[3]
@@ -239,10 +248,10 @@ vesicularFusogenicity_jacp<-function(t, state, parameters)
 	Nu <- state[8]
 	kf<-(1-cMutB*cMutE)
 	Kh<-(KhDef+cMutB*cMutE_Kh)
-	Cag0<-Cag0Def*(1+BasuB*BasuE)
-	Cal0<-Cal0Def*(1+BasuB*BasuE)
-	dCag<-dCagDef*(1+BasuB*BasuE)
-	dCal<-dCalDef*(1+BasuB*BasuE)
+	Cag0<-Cag0Def*(1+BasuB*BasuEffectCag0)
+	Cal0<-Cal0Def*(1+BasuB*BasuEffectCal0)
+	dCag<-dCagDef*(1+BasuB*BasuEffectdCag)
+	dCal<-dCalDef*(1+BasuB*BasuEffectdCal)
 	p3<-p3Def*(1-BasuKIB) + p4*BasuKIB
 	k1f_Ca<-k1f*(Cag/Cag0)
 	k2f_Ca<-k2f*(Cag/Cag0)
@@ -258,7 +267,7 @@ vesicularFusogenicity_jacp<-function(t, state, parameters)
 	ReactionFlux7<-k1f_Ca*Np-k1b*Vdl
 	ReactionFlux8<-k2f_Ca*Vdl-k2b*Vpl
 	ReactionFlux9<-k3f*Vpl
-	jacp_ <- matrix(NA,8,24)
+	jacp_ <- matrix(NA,8,27)
 # column 1
 	jacp_[1,1] <- 0
 	jacp_[2,1] <- 0
@@ -475,8 +484,35 @@ vesicularFusogenicity_jacp<-function(t, state, parameters)
 	jacp_[6,24] <- 0
 	jacp_[7,24] <- 0
 	jacp_[8,24] <- 0
+# column 25
+	jacp_[1,25] <- 0
+	jacp_[2,25] <- 0
+	jacp_[3,25] <- 0
+	jacp_[4,25] <- 0
+	jacp_[5,25] <- 0
+	jacp_[6,25] <- 0
+	jacp_[7,25] <- 0
+	jacp_[8,25] <- 0
+# column 26
+	jacp_[1,26] <- 0
+	jacp_[2,26] <- 0
+	jacp_[3,26] <- 0
+	jacp_[4,26] <- 0
+	jacp_[5,26] <- 0
+	jacp_[6,26] <- 0
+	jacp_[7,26] <- 0
+	jacp_[8,26] <- 0
+# column 27
+	jacp_[1,27] <- 0
+	jacp_[2,27] <- 0
+	jacp_[3,27] <- 0
+	jacp_[4,27] <- 0
+	jacp_[5,27] <- 0
+	jacp_[6,27] <- 0
+	jacp_[7,27] <- 0
+	jacp_[8,27] <- 0
 	rownames(jacp_) <- c("Cag", "Cal", "Vdh", "Vdl", "Vph", "Vpl", "Np", "Nu")
-	colnames(jacp_) <- c("k1f", "k1b", "k2f", "k2b", "k3f", "k4f", "k5f", "taug", "taul", "dCagDef", "dCalDef", "KhDef", "cMutE_Kh", "c_", "p3Def", "p4", "Ntot", "cMutE", "BasuE", "cMutB", "BasuB", "BasuKIB", "Cag0Def", "Cal0Def")
+	colnames(jacp_) <- c("k1f", "k1b", "k2f", "k2b", "k3f", "k4f", "k5f", "taug", "taul", "dCagDef", "dCalDef", "KhDef", "cMutE_Kh", "c_", "p3Def", "p4", "Ntot", "cMutE", "BasuEffectCag0", "BasuEffectCal0", "BasuEffectdCag", "BasuEffectdCal", "cMutB", "BasuB", "BasuKIB", "Cag0Def", "Cal0Def")
 	return(jacp_)
 }
 # ode Functions F(t,y;p)
@@ -500,12 +536,15 @@ vesicularFusogenicity_func<-function(t, state, parameters)
 	p4 <- parameters[16]
 	Ntot <- parameters[17]
 	cMutE <- parameters[18]
-	BasuE <- parameters[19]
-	cMutB <- parameters[20]
-	BasuB <- parameters[21]
-	BasuKIB <- parameters[22]
-	Cag0Def <- parameters[23]
-	Cal0Def <- parameters[24]
+	BasuEffectCag0 <- parameters[19]
+	BasuEffectCal0 <- parameters[20]
+	BasuEffectdCag <- parameters[21]
+	BasuEffectdCal <- parameters[22]
+	cMutB <- parameters[23]
+	BasuB <- parameters[24]
+	BasuKIB <- parameters[25]
+	Cag0Def <- parameters[26]
+	Cal0Def <- parameters[27]
 	Cag <- state[1]
 	Cal <- state[2]
 	Vdh <- state[3]
@@ -516,10 +555,10 @@ vesicularFusogenicity_func<-function(t, state, parameters)
 	Nu <- state[8]
 	kf <- (1-cMutB*cMutE)
 	Kh <- (KhDef+cMutB*cMutE_Kh)
-	Cag0 <- Cag0Def*(1+BasuB*BasuE)
-	Cal0 <- Cal0Def*(1+BasuB*BasuE)
-	dCag <- dCagDef*(1+BasuB*BasuE)
-	dCal <- dCalDef*(1+BasuB*BasuE)
+	Cag0 <- Cag0Def*(1+BasuB*BasuEffectCag0)
+	Cal0 <- Cal0Def*(1+BasuB*BasuEffectCal0)
+	dCag <- dCagDef*(1+BasuB*BasuEffectdCag)
+	dCal <- dCalDef*(1+BasuB*BasuEffectdCal)
 	p3 <- p3Def*(1-BasuKIB) + p4*BasuKIB
 	k1f_Ca <- k1f*(Cag/Cag0)
 	k2f_Ca <- k2f*(Cag/Cag0)
@@ -569,12 +608,15 @@ vesicularFusogenicity_funcJac<-function(t, state, parameters)
 	p4 <- parameters[16]
 	Ntot <- parameters[17]
 	cMutE <- parameters[18]
-	BasuE <- parameters[19]
-	cMutB <- parameters[20]
-	BasuB <- parameters[21]
-	BasuKIB <- parameters[22]
-	Cag0Def <- parameters[23]
-	Cal0Def <- parameters[24]
+	BasuEffectCag0 <- parameters[19]
+	BasuEffectCal0 <- parameters[20]
+	BasuEffectdCag <- parameters[21]
+	BasuEffectdCal <- parameters[22]
+	cMutB <- parameters[23]
+	BasuB <- parameters[24]
+	BasuKIB <- parameters[25]
+	Cag0Def <- parameters[26]
+	Cal0Def <- parameters[27]
 	Cag <- state[1]
 	Cal <- state[2]
 	Vdh <- state[3]
@@ -585,10 +627,10 @@ vesicularFusogenicity_funcJac<-function(t, state, parameters)
 	Nu <- state[8]
 	kf<-(1-cMutB*cMutE)
 	Kh<-(KhDef+cMutB*cMutE_Kh)
-	Cag0<-Cag0Def*(1+BasuB*BasuE)
-	Cal0<-Cal0Def*(1+BasuB*BasuE)
-	dCag<-dCagDef*(1+BasuB*BasuE)
-	dCal<-dCalDef*(1+BasuB*BasuE)
+	Cag0<-Cag0Def*(1+BasuB*BasuEffectCag0)
+	Cal0<-Cal0Def*(1+BasuB*BasuEffectCal0)
+	dCag<-dCagDef*(1+BasuB*BasuEffectdCag)
+	dCal<-dCalDef*(1+BasuB*BasuEffectdCal)
 	p3<-p3Def*(1-BasuKIB) + p4*BasuKIB
 	k1f_Ca<-k1f*(Cag/Cag0)
 	k2f_Ca<-k2f*(Cag/Cag0)
@@ -710,12 +752,15 @@ vesicularFusogenicity_funcJacp<-function(t, state, parameters)
 	p4 <- parameters[16]
 	Ntot <- parameters[17]
 	cMutE <- parameters[18]
-	BasuE <- parameters[19]
-	cMutB <- parameters[20]
-	BasuB <- parameters[21]
-	BasuKIB <- parameters[22]
-	Cag0Def <- parameters[23]
-	Cal0Def <- parameters[24]
+	BasuEffectCag0 <- parameters[19]
+	BasuEffectCal0 <- parameters[20]
+	BasuEffectdCag <- parameters[21]
+	BasuEffectdCal <- parameters[22]
+	cMutB <- parameters[23]
+	BasuB <- parameters[24]
+	BasuKIB <- parameters[25]
+	Cag0Def <- parameters[26]
+	Cal0Def <- parameters[27]
 	Cag <- state[1]
 	Cal <- state[2]
 	Vdh <- state[3]
@@ -726,10 +771,10 @@ vesicularFusogenicity_funcJacp<-function(t, state, parameters)
 	Nu <- state[8]
 	kf<-(1-cMutB*cMutE)
 	Kh<-(KhDef+cMutB*cMutE_Kh)
-	Cag0<-Cag0Def*(1+BasuB*BasuE)
-	Cal0<-Cal0Def*(1+BasuB*BasuE)
-	dCag<-dCagDef*(1+BasuB*BasuE)
-	dCal<-dCalDef*(1+BasuB*BasuE)
+	Cag0<-Cag0Def*(1+BasuB*BasuEffectCag0)
+	Cal0<-Cal0Def*(1+BasuB*BasuEffectCal0)
+	dCag<-dCagDef*(1+BasuB*BasuEffectdCag)
+	dCal<-dCalDef*(1+BasuB*BasuEffectdCal)
 	p3<-p3Def*(1-BasuKIB) + p4*BasuKIB
 	k1f_Ca<-k1f*(Cag/Cag0)
 	k2f_Ca<-k2f*(Cag/Cag0)
@@ -745,7 +790,7 @@ vesicularFusogenicity_funcJacp<-function(t, state, parameters)
 	ReactionFlux7<-k1f_Ca*Np-k1b*Vdl
 	ReactionFlux8<-k2f_Ca*Vdl-k2b*Vpl
 	ReactionFlux9<-k3f*Vpl
-	fjacp_ <- matrix(NA,9,24)
+	fjacp_ <- matrix(NA,9,27)
 # column 1
 	fjacp_[1,1] <- 0
 	fjacp_[2,1] <- 0
@@ -986,14 +1031,44 @@ vesicularFusogenicity_funcJacp<-function(t, state, parameters)
 	fjacp_[7,24] <- 0
 	fjacp_[8,24] <- 0
 	fjacp_[9,24] <- 0
+# column 25
+	fjacp_[1,25] <- 0
+	fjacp_[2,25] <- 0
+	fjacp_[3,25] <- 0
+	fjacp_[4,25] <- 0
+	fjacp_[5,25] <- 0
+	fjacp_[6,25] <- 0
+	fjacp_[7,25] <- 0
+	fjacp_[8,25] <- 0
+	fjacp_[9,25] <- 0
+# column 26
+	fjacp_[1,26] <- 0
+	fjacp_[2,26] <- 0
+	fjacp_[3,26] <- 0
+	fjacp_[4,26] <- 0
+	fjacp_[5,26] <- 0
+	fjacp_[6,26] <- 0
+	fjacp_[7,26] <- 0
+	fjacp_[8,26] <- 0
+	fjacp_[9,26] <- 0
+# column 27
+	fjacp_[1,27] <- 0
+	fjacp_[2,27] <- 0
+	fjacp_[3,27] <- 0
+	fjacp_[4,27] <- 0
+	fjacp_[5,27] <- 0
+	fjacp_[6,27] <- 0
+	fjacp_[7,27] <- 0
+	fjacp_[8,27] <- 0
+	fjacp_[9,27] <- 0
 	rownames(fjacp_) <- c("EPSC", "RRP", "RRP1", "PvR", "Ntot_rec", "k3f_lt_k4f", "p3_lt_p4", "p3_and_p4_are_probabilities", "cMutE_is_small")
-	colnames(fjacp_) <- c("k1f", "k1b", "k2f", "k2b", "k3f", "k4f", "k5f", "taug", "taul", "dCagDef", "dCalDef", "KhDef", "cMutE_Kh", "c_", "p3Def", "p4", "Ntot", "cMutE", "BasuE", "cMutB", "BasuB", "BasuKIB", "Cag0Def", "Cal0Def")
+	colnames(fjacp_) <- c("k1f", "k1b", "k2f", "k2b", "k3f", "k4f", "k5f", "taug", "taul", "dCagDef", "dCalDef", "KhDef", "cMutE_Kh", "c_", "p3Def", "p4", "Ntot", "cMutE", "BasuEffectCag0", "BasuEffectCal0", "BasuEffectdCag", "BasuEffectdCal", "cMutB", "BasuB", "BasuKIB", "Cag0Def", "Cal0Def")
 	return(fjacp_)
 }
 # ode default parameters; can depend on constants, and time  of initialization
 vesicularFusogenicity_default<-function(t=0.0)
 {
-	parameters <- vector(mode='numeric',len=24)
+	parameters <- vector(mode='numeric',len=27)
 	parameters[1] <- 0.774596669241483
 	parameters[2] <- 0.0144913767461894
 	parameters[3] <- 0.774596669241483
@@ -1013,12 +1088,15 @@ vesicularFusogenicity_default<-function(t=0.0)
 	parameters[17] <- 5477.22557505166
 	parameters[18] <- 0.433012701892219
 	parameters[19] <- 0.00447213595499958
-	parameters[20] <- 0
-	parameters[21] <- 0
-	parameters[22] <- 0
-	parameters[23] <- 0.1
-	parameters[24] <- 0.1
-	names(parameters) <- c("k1f", "k1b", "k2f", "k2b", "k3f", "k4f", "k5f", "taug", "taul", "dCagDef", "dCalDef", "KhDef", "cMutE_Kh", "c_", "p3Def", "p4", "Ntot", "cMutE", "BasuE", "cMutB", "BasuB", "BasuKIB", "Cag0Def", "Cal0Def")
+	parameters[20] <- 0.00447213595499958
+	parameters[21] <- 0.00447213595499958
+	parameters[22] <- 0.00447213595499958
+	parameters[23] <- 0
+	parameters[24] <- 0
+	parameters[25] <- 0
+	parameters[26] <- 0.1
+	parameters[27] <- 0.1
+	names(parameters) <- c("k1f", "k1b", "k2f", "k2b", "k3f", "k4f", "k5f", "taug", "taul", "dCagDef", "dCalDef", "KhDef", "cMutE_Kh", "c_", "p3Def", "p4", "Ntot", "cMutE", "BasuEffectCag0", "BasuEffectCal0", "BasuEffectdCag", "BasuEffectdCal", "cMutB", "BasuB", "BasuKIB", "Cag0Def", "Cal0Def")
 	return(parameters);
 }
 # ode initial values
@@ -1042,12 +1120,15 @@ vesicularFusogenicity_init<-function(t=0.0, parameters=NA)
 	p4 <- parameters[16]
 	Ntot <- parameters[17]
 	cMutE <- parameters[18]
-	BasuE <- parameters[19]
-	cMutB <- parameters[20]
-	BasuB <- parameters[21]
-	BasuKIB <- parameters[22]
-	Cag0Def <- parameters[23]
-	Cal0Def <- parameters[24]
+	BasuEffectCag0 <- parameters[19]
+	BasuEffectCal0 <- parameters[20]
+	BasuEffectdCag <- parameters[21]
+	BasuEffectdCal <- parameters[22]
+	cMutB <- parameters[23]
+	BasuB <- parameters[24]
+	BasuKIB <- parameters[25]
+	Cag0Def <- parameters[26]
+	Cal0Def <- parameters[27]
 	# the initial value may depend on the parameters. 
 	state<-vector(mode='numeric',len=8)
 	state[1] <- 0.1

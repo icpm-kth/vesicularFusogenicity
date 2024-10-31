@@ -7,7 +7,7 @@
 
 /* string.h for memset() */
 enum stateVariable { _Cag,_Cal,_Vdh,_Vdl,_Vph,_Vpl,_Np,_Nu, numStateVar }; /* state variable indexes  */
-enum param { _k1f,_k1b,_k2f,_k2b,_k3f,_k4f,_k5f,_taug,_taul,_dCagDef,_dCalDef,_KhDef,_cMutE_Kh,_c_,_p3Def,_p4,_Ntot,_cMutE,_BasuE,_cMutB,_BasuB,_BasuKIB,_Cag0Def,_Cal0Def, numParam }; /* parameter indexes  */
+enum param { _k1f,_k1b,_k2f,_k2b,_k3f,_k4f,_k5f,_taug,_taul,_dCagDef,_dCalDef,_KhDef,_cMutE_Kh,_c_,_p3Def,_p4,_Ntot,_cMutE,_BasuEffectCag0,_BasuEffectCal0,_BasuEffectdCag,_BasuEffectdCal,_cMutB,_BasuB,_BasuKIB,_Cag0Def,_Cal0Def, numParam }; /* parameter indexes  */
 enum eventLabel { APCa,APV,Tsucr, numEvents }; /* event name indexes */
 enum func { _EPSC,_RRP,_RRP1,_PvR,_Ntot_rec,_k3f_lt_k4f,_p3_lt_p4,_p3_and_p4_are_probabilities,_cMutE_is_small, numFunc }; /* parameter indexes  */
 
@@ -41,12 +41,15 @@ int vesicularFusogenicity_vf(double t, const double y_[], double f_[], void *par
 	double p4=p_[15];
 	double Ntot=p_[16];
 	double cMutE=p_[17];
-	double BasuE=p_[18];
-	double cMutB=p_[19];
-	double BasuB=p_[20];
-	double BasuKIB=p_[21];
-	double Cag0Def=p_[22];
-	double Cal0Def=p_[23];
+	double BasuEffectCag0=p_[18];
+	double BasuEffectCal0=p_[19];
+	double BasuEffectdCag=p_[20];
+	double BasuEffectdCal=p_[21];
+	double cMutB=p_[22];
+	double BasuB=p_[23];
+	double BasuKIB=p_[24];
+	double Cag0Def=p_[25];
+	double Cal0Def=p_[26];
 	double Cag=y_[0];
 	double Cal=y_[1];
 	double Vdh=y_[2];
@@ -57,10 +60,10 @@ int vesicularFusogenicity_vf(double t, const double y_[], double f_[], void *par
 	double Nu=y_[7];
 	double kf=(1-cMutB*cMutE);
 	double Kh=(KhDef+cMutB*cMutE_Kh);
-	double Cag0=Cag0Def*(1+BasuB*BasuE);
-	double Cal0=Cal0Def*(1+BasuB*BasuE);
-	double dCag=dCagDef*(1+BasuB*BasuE);
-	double dCal=dCalDef*(1+BasuB*BasuE);
+	double Cag0=Cag0Def*(1+BasuB*BasuEffectCag0);
+	double Cal0=Cal0Def*(1+BasuB*BasuEffectCal0);
+	double dCag=dCagDef*(1+BasuB*BasuEffectdCag);
+	double dCal=dCalDef*(1+BasuB*BasuEffectdCal);
 	double p3=p3Def*(1-BasuKIB) + p4*BasuKIB;
 	double k1f_Ca=k1f*(Cag/Cag0);
 	double k2f_Ca=k2f*(Cag/Cag0);
@@ -111,12 +114,15 @@ int vesicularFusogenicity_event(double t, double y_[], void *par, int EventLabel
 	double p4=p_[15];
 	double Ntot=p_[16];
 	double cMutE=p_[17];
-	double BasuE=p_[18];
-	double cMutB=p_[19];
-	double BasuB=p_[20];
-	double BasuKIB=p_[21];
-	double Cag0Def=p_[22];
-	double Cal0Def=p_[23];
+	double BasuEffectCag0=p_[18];
+	double BasuEffectCal0=p_[19];
+	double BasuEffectdCag=p_[20];
+	double BasuEffectdCal=p_[21];
+	double cMutB=p_[22];
+	double BasuB=p_[23];
+	double BasuKIB=p_[24];
+	double Cag0Def=p_[25];
+	double Cal0Def=p_[26];
 	double Cag=y_[0];
 	double Cal=y_[1];
 	double Vdh=y_[2];
@@ -127,10 +133,10 @@ int vesicularFusogenicity_event(double t, double y_[], void *par, int EventLabel
 	double Nu=y_[7];
 	double kf=(1-cMutB*cMutE);
 	double Kh=(KhDef+cMutB*cMutE_Kh);
-	double Cag0=Cag0Def*(1+BasuB*BasuE);
-	double Cal0=Cal0Def*(1+BasuB*BasuE);
-	double dCag=dCagDef*(1+BasuB*BasuE);
-	double dCal=dCalDef*(1+BasuB*BasuE);
+	double Cag0=Cag0Def*(1+BasuB*BasuEffectCag0);
+	double Cal0=Cal0Def*(1+BasuB*BasuEffectCal0);
+	double dCag=dCagDef*(1+BasuB*BasuEffectdCag);
+	double dCal=dCalDef*(1+BasuB*BasuEffectdCal);
 	double p3=p3Def*(1-BasuKIB) + p4*BasuKIB;
 	double k1f_Ca=k1f*(Cag/Cag0);
 	double k2f_Ca=k2f*(Cag/Cag0);
@@ -188,12 +194,15 @@ int vesicularFusogenicity_jac(double t, const double y_[], double *jac_, double 
 	double p4=p_[15];
 	double Ntot=p_[16];
 	double cMutE=p_[17];
-	double BasuE=p_[18];
-	double cMutB=p_[19];
-	double BasuB=p_[20];
-	double BasuKIB=p_[21];
-	double Cag0Def=p_[22];
-	double Cal0Def=p_[23];
+	double BasuEffectCag0=p_[18];
+	double BasuEffectCal0=p_[19];
+	double BasuEffectdCag=p_[20];
+	double BasuEffectdCal=p_[21];
+	double cMutB=p_[22];
+	double BasuB=p_[23];
+	double BasuKIB=p_[24];
+	double Cag0Def=p_[25];
+	double Cal0Def=p_[26];
 	double Cag=y_[0];
 	double Cal=y_[1];
 	double Vdh=y_[2];
@@ -204,10 +213,10 @@ int vesicularFusogenicity_jac(double t, const double y_[], double *jac_, double 
 	double Nu=y_[7];
 	double kf=(1-cMutB*cMutE);
 	double Kh=(KhDef+cMutB*cMutE_Kh);
-	double Cag0=Cag0Def*(1+BasuB*BasuE);
-	double Cal0=Cal0Def*(1+BasuB*BasuE);
-	double dCag=dCagDef*(1+BasuB*BasuE);
-	double dCal=dCalDef*(1+BasuB*BasuE);
+	double Cag0=Cag0Def*(1+BasuB*BasuEffectCag0);
+	double Cal0=Cal0Def*(1+BasuB*BasuEffectCal0);
+	double dCag=dCagDef*(1+BasuB*BasuEffectdCag);
+	double dCal=dCalDef*(1+BasuB*BasuEffectdCal);
 	double p3=p3Def*(1-BasuKIB) + p4*BasuKIB;
 	double k1f_Ca=k1f*(Cag/Cag0);
 	double k2f_Ca=k2f*(Cag/Cag0);
@@ -257,7 +266,7 @@ int vesicularFusogenicity_jac(double t, const double y_[], double *jac_, double 
 int vesicularFusogenicity_jacp(double t, const double y_[], double *jacp_, double *dfdt_, void *par)
 {
 	double *p_=par;
-	if (!y_ || !jacp_) return 8*24;
+	if (!y_ || !jacp_) return 8*27;
 	double k1f=p_[0];
 	double k1b=p_[1];
 	double k2f=p_[2];
@@ -276,12 +285,15 @@ int vesicularFusogenicity_jacp(double t, const double y_[], double *jacp_, doubl
 	double p4=p_[15];
 	double Ntot=p_[16];
 	double cMutE=p_[17];
-	double BasuE=p_[18];
-	double cMutB=p_[19];
-	double BasuB=p_[20];
-	double BasuKIB=p_[21];
-	double Cag0Def=p_[22];
-	double Cal0Def=p_[23];
+	double BasuEffectCag0=p_[18];
+	double BasuEffectCal0=p_[19];
+	double BasuEffectdCag=p_[20];
+	double BasuEffectdCal=p_[21];
+	double cMutB=p_[22];
+	double BasuB=p_[23];
+	double BasuKIB=p_[24];
+	double Cag0Def=p_[25];
+	double Cal0Def=p_[26];
 	double Cag=y_[0];
 	double Cal=y_[1];
 	double Vdh=y_[2];
@@ -292,10 +304,10 @@ int vesicularFusogenicity_jacp(double t, const double y_[], double *jacp_, doubl
 	double Nu=y_[7];
 	double kf=(1-cMutB*cMutE);
 	double Kh=(KhDef+cMutB*cMutE_Kh);
-	double Cag0=Cag0Def*(1+BasuB*BasuE);
-	double Cal0=Cal0Def*(1+BasuB*BasuE);
-	double dCag=dCagDef*(1+BasuB*BasuE);
-	double dCal=dCalDef*(1+BasuB*BasuE);
+	double Cag0=Cag0Def*(1+BasuB*BasuEffectCag0);
+	double Cal0=Cal0Def*(1+BasuB*BasuEffectCal0);
+	double dCag=dCagDef*(1+BasuB*BasuEffectdCag);
+	double dCal=dCalDef*(1+BasuB*BasuEffectdCal);
 	double p3=p3Def*(1-BasuKIB) + p4*BasuKIB;
 	double k1f_Ca=k1f*(Cag/Cag0);
 	double k2f_Ca=k2f*(Cag/Cag0);
@@ -311,29 +323,29 @@ int vesicularFusogenicity_jacp(double t, const double y_[], double *jacp_, doubl
 	double ReactionFlux7=k1f_Ca*Np-k1b*Vdl;
 	double ReactionFlux8=k2f_Ca*Vdl-k2b*Vpl;
 	double ReactionFlux9=k3f*Vpl;
-	memset(jacp_,0,sizeof(double)*numStateVar*numParam); /* 192 */
+	memset(jacp_,0,sizeof(double)*numStateVar*numParam); /* 216 */
 /* column 1 (df/dp_0) */
 /* column 2 (df/dp_1) */
-	jacp_[49] = -Vdh; /* [2, 1] */
-	jacp_[73] = -Vdl; /* [3, 1] */
-	jacp_[145] = Vdl+Vdh; /* [6, 1] */
+	jacp_[55] = -Vdh; /* [2, 1] */
+	jacp_[82] = -Vdl; /* [3, 1] */
+	jacp_[163] = Vdl+Vdh; /* [6, 1] */
 /* column 3 (df/dp_2) */
 /* column 4 (df/dp_3) */
-	jacp_[51] = Vph; /* [2, 3] */
-	jacp_[75] = Vpl; /* [3, 3] */
-	jacp_[99] = -Vph; /* [4, 3] */
-	jacp_[123] = -Vpl; /* [5, 3] */
+	jacp_[57] = Vph; /* [2, 3] */
+	jacp_[84] = Vpl; /* [3, 3] */
+	jacp_[111] = -Vph; /* [4, 3] */
+	jacp_[138] = -Vpl; /* [5, 3] */
 /* column 5 (df/dp_4) */
-	jacp_[124] = -Vpl; /* [5, 4] */
-	jacp_[172] = Vpl; /* [7, 4] */
+	jacp_[139] = -Vpl; /* [5, 4] */
+	jacp_[193] = Vpl; /* [7, 4] */
 /* column 6 (df/dp_5) */
-	jacp_[101] = -Vph; /* [4, 5] */
-	jacp_[173] = Vph; /* [7, 5] */
+	jacp_[113] = -Vph; /* [4, 5] */
+	jacp_[194] = Vph; /* [7, 5] */
 /* column 7 (df/dp_6) */
 /* column 8 (df/dp_7) */
 	jacp_[7] = Cag/gsl_pow_2(taug)-Cag0/gsl_pow_2(taug); /* [0, 7] */
 /* column 9 (df/dp_8) */
-	jacp_[32] = Cal/gsl_pow_2(taul)-Cal0/gsl_pow_2(taul); /* [1, 8] */
+	jacp_[35] = Cal/gsl_pow_2(taul)-Cal0/gsl_pow_2(taul); /* [1, 8] */
 /* column 10 (df/dp_9) */
 /* column 11 (df/dp_10) */
 /* column 12 (df/dp_11) */
@@ -349,6 +361,9 @@ int vesicularFusogenicity_jacp(double t, const double y_[], double *jacp_, doubl
 /* column 22 (df/dp_21) */
 /* column 23 (df/dp_22) */
 /* column 24 (df/dp_23) */
+/* column 25 (df/dp_24) */
+/* column 26 (df/dp_25) */
+/* column 27 (df/dp_26) */
 	return GSL_SUCCESS;
 }
 /* ode Functions F(t,y;p) */
@@ -374,12 +389,15 @@ int vesicularFusogenicity_func(double t, const double y_[], double *func_, void 
 	double p4=p_[15];
 	double Ntot=p_[16];
 	double cMutE=p_[17];
-	double BasuE=p_[18];
-	double cMutB=p_[19];
-	double BasuB=p_[20];
-	double BasuKIB=p_[21];
-	double Cag0Def=p_[22];
-	double Cal0Def=p_[23];
+	double BasuEffectCag0=p_[18];
+	double BasuEffectCal0=p_[19];
+	double BasuEffectdCag=p_[20];
+	double BasuEffectdCal=p_[21];
+	double cMutB=p_[22];
+	double BasuB=p_[23];
+	double BasuKIB=p_[24];
+	double Cag0Def=p_[25];
+	double Cal0Def=p_[26];
 	double Cag=y_[0];
 	double Cal=y_[1];
 	double Vdh=y_[2];
@@ -390,10 +408,10 @@ int vesicularFusogenicity_func(double t, const double y_[], double *func_, void 
 	double Nu=y_[7];
 	double kf=(1-cMutB*cMutE);
 	double Kh=(KhDef+cMutB*cMutE_Kh);
-	double Cag0=Cag0Def*(1+BasuB*BasuE);
-	double Cal0=Cal0Def*(1+BasuB*BasuE);
-	double dCag=dCagDef*(1+BasuB*BasuE);
-	double dCal=dCalDef*(1+BasuB*BasuE);
+	double Cag0=Cag0Def*(1+BasuB*BasuEffectCag0);
+	double Cal0=Cal0Def*(1+BasuB*BasuEffectCal0);
+	double dCag=dCagDef*(1+BasuB*BasuEffectdCag);
+	double dCal=dCalDef*(1+BasuB*BasuEffectdCal);
 	double p3=p3Def*(1-BasuKIB) + p4*BasuKIB;
 	double k1f_Ca=k1f*(Cag/Cag0);
 	double k2f_Ca=k2f*(Cag/Cag0);
@@ -443,12 +461,15 @@ int vesicularFusogenicity_funcJac(double t, const double y_[], double *funcJac_,
 	double p4=p_[15];
 	double Ntot=p_[16];
 	double cMutE=p_[17];
-	double BasuE=p_[18];
-	double cMutB=p_[19];
-	double BasuB=p_[20];
-	double BasuKIB=p_[21];
-	double Cag0Def=p_[22];
-	double Cal0Def=p_[23];
+	double BasuEffectCag0=p_[18];
+	double BasuEffectCal0=p_[19];
+	double BasuEffectdCag=p_[20];
+	double BasuEffectdCal=p_[21];
+	double cMutB=p_[22];
+	double BasuB=p_[23];
+	double BasuKIB=p_[24];
+	double Cag0Def=p_[25];
+	double Cal0Def=p_[26];
 	double Cag=y_[0];
 	double Cal=y_[1];
 	double Vdh=y_[2];
@@ -459,10 +480,10 @@ int vesicularFusogenicity_funcJac(double t, const double y_[], double *funcJac_,
 	double Nu=y_[7];
 	double kf=(1-cMutB*cMutE);
 	double Kh=(KhDef+cMutB*cMutE_Kh);
-	double Cag0=Cag0Def*(1+BasuB*BasuE);
-	double Cal0=Cal0Def*(1+BasuB*BasuE);
-	double dCag=dCagDef*(1+BasuB*BasuE);
-	double dCal=dCalDef*(1+BasuB*BasuE);
+	double Cag0=Cag0Def*(1+BasuB*BasuEffectCag0);
+	double Cal0=Cal0Def*(1+BasuB*BasuEffectCal0);
+	double dCag=dCagDef*(1+BasuB*BasuEffectdCag);
+	double dCal=dCalDef*(1+BasuB*BasuEffectdCal);
 	double p3=p3Def*(1-BasuKIB) + p4*BasuKIB;
 	double k1f_Ca=k1f*(Cag/Cag0);
 	double k2f_Ca=k2f*(Cag/Cag0);
@@ -509,7 +530,7 @@ int vesicularFusogenicity_funcJac(double t, const double y_[], double *funcJac_,
 int vesicularFusogenicity_funcJacp(double t, const double y_[], double *funcJacp_, void *par)
 {
 	double *p_=par;
-	if (!y_ || !funcJacp_) return 216;
+	if (!y_ || !funcJacp_) return 243;
 	double k1f=p_[0];
 	double k1b=p_[1];
 	double k2f=p_[2];
@@ -528,12 +549,15 @@ int vesicularFusogenicity_funcJacp(double t, const double y_[], double *funcJacp
 	double p4=p_[15];
 	double Ntot=p_[16];
 	double cMutE=p_[17];
-	double BasuE=p_[18];
-	double cMutB=p_[19];
-	double BasuB=p_[20];
-	double BasuKIB=p_[21];
-	double Cag0Def=p_[22];
-	double Cal0Def=p_[23];
+	double BasuEffectCag0=p_[18];
+	double BasuEffectCal0=p_[19];
+	double BasuEffectdCag=p_[20];
+	double BasuEffectdCal=p_[21];
+	double cMutB=p_[22];
+	double BasuB=p_[23];
+	double BasuKIB=p_[24];
+	double Cag0Def=p_[25];
+	double Cal0Def=p_[26];
 	double Cag=y_[0];
 	double Cal=y_[1];
 	double Vdh=y_[2];
@@ -544,10 +568,10 @@ int vesicularFusogenicity_funcJacp(double t, const double y_[], double *funcJacp
 	double Nu=y_[7];
 	double kf=(1-cMutB*cMutE);
 	double Kh=(KhDef+cMutB*cMutE_Kh);
-	double Cag0=Cag0Def*(1+BasuB*BasuE);
-	double Cal0=Cal0Def*(1+BasuB*BasuE);
-	double dCag=dCagDef*(1+BasuB*BasuE);
-	double dCal=dCalDef*(1+BasuB*BasuE);
+	double Cag0=Cag0Def*(1+BasuB*BasuEffectCag0);
+	double Cal0=Cal0Def*(1+BasuB*BasuEffectCal0);
+	double dCag=dCagDef*(1+BasuB*BasuEffectdCag);
+	double dCal=dCalDef*(1+BasuB*BasuEffectdCal);
 	double p3=p3Def*(1-BasuKIB) + p4*BasuKIB;
 	double k1f_Ca=k1f*(Cag/Cag0);
 	double k2f_Ca=k2f*(Cag/Cag0);
@@ -563,7 +587,7 @@ int vesicularFusogenicity_funcJacp(double t, const double y_[], double *funcJacp
 	double ReactionFlux7=k1f_Ca*Np-k1b*Vdl;
 	double ReactionFlux8=k2f_Ca*Vdl-k2b*Vpl;
 	double ReactionFlux9=k3f*Vpl;
-	memset(funcJacp_,0,sizeof(double)*numFunc*numParam); /* 216 */
+	memset(funcJacp_,0,sizeof(double)*numFunc*numParam); /* 243 */
 /* column 1 (dF/dp_0) */
 /* column 2 (dF/dp_1) */
 /* column 3 (dF/dp_2) */
@@ -579,11 +603,11 @@ int vesicularFusogenicity_funcJacp(double t, const double y_[], double *funcJacp
 /* column 13 (dF/dp_12) */
 /* column 14 (dF/dp_13) */
 	funcJacp_[13] = (pow(Cal,c_)*log(Cal)*Vph*kf*p4)/(pow(Kh,c_)+pow(Cal,c_))-(pow(Cal,c_)*(pow(Kh,c_)*log(Kh)+pow(Cal,c_)*log(Cal))*Vph*kf*p4)/gsl_pow_2(pow(Kh,c_)+pow(Cal,c_))+(pow(Cal,c_)*log(Cal)*Vpl*kf*p3)/(pow(Kh,c_)+pow(Cal,c_))-(pow(Cal,c_)*(pow(Kh,c_)*log(Kh)+pow(Cal,c_)*log(Cal))*Vpl*kf*p3)/gsl_pow_2(pow(Kh,c_)+pow(Cal,c_)); /* [0, 13] */
-	funcJacp_[85] = ((pow(Cal,c_)*log(Cal)*Vph*kf*p4)/(pow(Kh,c_)+pow(Cal,c_))-(pow(Cal,c_)*(pow(Kh,c_)*log(Kh)+pow(Cal,c_)*log(Cal))*Vph*kf*p4)/gsl_pow_2(pow(Kh,c_)+pow(Cal,c_))+(pow(Cal,c_)*log(Cal)*Vpl*kf*p3)/(pow(Kh,c_)+pow(Cal,c_))-(pow(Cal,c_)*(pow(Kh,c_)*log(Kh)+pow(Cal,c_)*log(Cal))*Vpl*kf*p3)/gsl_pow_2(pow(Kh,c_)+pow(Cal,c_)))/(Vpl+Vph); /* [3, 13] */
+	funcJacp_[94] = ((pow(Cal,c_)*log(Cal)*Vph*kf*p4)/(pow(Kh,c_)+pow(Cal,c_))-(pow(Cal,c_)*(pow(Kh,c_)*log(Kh)+pow(Cal,c_)*log(Cal))*Vph*kf*p4)/gsl_pow_2(pow(Kh,c_)+pow(Cal,c_))+(pow(Cal,c_)*log(Cal)*Vpl*kf*p3)/(pow(Kh,c_)+pow(Cal,c_))-(pow(Cal,c_)*(pow(Kh,c_)*log(Kh)+pow(Cal,c_)*log(Cal))*Vpl*kf*p3)/gsl_pow_2(pow(Kh,c_)+pow(Cal,c_)))/(Vpl+Vph); /* [3, 13] */
 /* column 15 (dF/dp_14) */
 /* column 16 (dF/dp_15) */
 	funcJacp_[15] = (pow(Cal,c_)*Vph*kf)/(pow(Kh,c_)+pow(Cal,c_)); /* [0, 15] */
-	funcJacp_[87] = (pow(Cal,c_)*Vph*kf)/((pow(Kh,c_)+pow(Cal,c_))*(Vpl+Vph)); /* [3, 15] */
+	funcJacp_[96] = (pow(Cal,c_)*Vph*kf)/((pow(Kh,c_)+pow(Cal,c_))*(Vpl+Vph)); /* [3, 15] */
 /* column 17 (dF/dp_16) */
 /* column 18 (dF/dp_17) */
 /* column 19 (dF/dp_18) */
@@ -592,13 +616,16 @@ int vesicularFusogenicity_funcJacp(double t, const double y_[], double *funcJacp
 /* column 22 (dF/dp_21) */
 /* column 23 (dF/dp_22) */
 /* column 24 (dF/dp_23) */
+/* column 25 (dF/dp_24) */
+/* column 26 (dF/dp_25) */
+/* column 27 (dF/dp_26) */
 	return GSL_SUCCESS;
 }
 /* ode default parameters */
 int vesicularFusogenicity_default(double t, void *par)
 {
 	double *p_=par;
-	if (!p_) return 24;
+	if (!p_) return 27;
 	memset(p_,0,sizeof(double)*numParam);
 	p_[_k1f] = 0.774596669241483;
 	p_[_k1b] = 0.0144913767461894;
@@ -618,7 +645,10 @@ int vesicularFusogenicity_default(double t, void *par)
 	p_[_p4] = 0.00316227766016838;
 	p_[_Ntot] = 5477.22557505166;
 	p_[_cMutE] = 0.433012701892219;
-	p_[_BasuE] = 0.00447213595499958;
+	p_[_BasuEffectCag0] = 0.00447213595499958;
+	p_[_BasuEffectCal0] = 0.00447213595499958;
+	p_[_BasuEffectdCag] = 0.00447213595499958;
+	p_[_BasuEffectdCal] = 0.00447213595499958;
 	p_[_Cag0Def] = 0.1;
 	p_[_Cal0Def] = 0.1;
 	return GSL_SUCCESS;
@@ -646,12 +676,15 @@ int vesicularFusogenicity_init(double t, double *y_, void *par)
 	double p4=p_[15];
 	double Ntot=p_[16];
 	double cMutE=p_[17];
-	double BasuE=p_[18];
-	double cMutB=p_[19];
-	double BasuB=p_[20];
-	double BasuKIB=p_[21];
-	double Cag0Def=p_[22];
-	double Cal0Def=p_[23];
+	double BasuEffectCag0=p_[18];
+	double BasuEffectCal0=p_[19];
+	double BasuEffectdCag=p_[20];
+	double BasuEffectdCal=p_[21];
+	double cMutB=p_[22];
+	double BasuB=p_[23];
+	double BasuKIB=p_[24];
+	double Cag0Def=p_[25];
+	double Cal0Def=p_[26];
 	/* the initial value of y may depend on the parameters. */
 	memset(y_,0,sizeof(double)*numStateVar);
 	y_[_Cag] = 0.1;

@@ -53,7 +53,7 @@ T0 <- Sys.time()
 y <- simulate(t(x))
 print(difftime(Sys.time(),T0))
 
-normalization <- function(a,out=1){
+normalization <- function(a,out=c(1,3)){
 	a[out,] <- a[out,]/(1e-6 + abs(a[out,1]));
 	return(a)
 }
@@ -65,11 +65,10 @@ for (i in seq_along(y)){
 	rownames(y[[i]]$state) <- names(y0)
 }
 
-y$DataSucrose$func <- array(apply(y$DataSucrose$func,MARGIN=3,FUN=normalization,out=2),dim=dim(y$DataSucrose$func))
-
 ## ---- plot limits ---- functions ---- y-axis:
 yl.func <- list(EPSC=ggplot2::ylim(0.0,2.0),
 	RRP = NA,
+	RRP = ggplot2::ylim(0.0,1.1),
 	PvR = ggplot2::ylim(0.0,0.1),
 	Ntot_rec = NA,
 	k3f_lt_k4f = ggplot2::ylim(0.0,1.1),

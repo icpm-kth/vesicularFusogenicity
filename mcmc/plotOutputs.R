@@ -66,6 +66,7 @@ print(difftime(Sys.time(),T0))
 rm(x)
 yl.func <- list(EPSC=ggplot2::ylim(0.0,1.8),
 	RRP = NA,
+	RRP1 = ggplot2::ylim(0.0,1.1),
 	PvR = ggplot2::ylim(0.0,0.1),
 	Ntot_rec = NULL,
 	k3f_lt_k4f = ggplot2::ylim(0.0,1.1),
@@ -73,7 +74,7 @@ yl.func <- list(EPSC=ggplot2::ylim(0.0,1.8),
 	p3_and_p4_are_probabilities=ggplot2::ylim(0.0,1.1),
 	cMutE_is_small=ggplot2::ylim(0.0,1.1))
 
-normalization <- function(a,out=1){
+normalization <- function(a,out=c(1,3)){
 	a[out,] <- a[out,]/(1e-3 + abs(a[out,1]));
 	return(a)
 }
@@ -81,10 +82,9 @@ normalization <- function(a,out=1){
 ## ---- Normalize the output function values:
 for (i in seq_along(y)){
 	d <- dim(y[[i]]$func)
-	y[[i]]$func <- array(apply(y[[i]]$func,MARGIN=3,FUN=normalization,out=1),dim=d)
+	y[[i]]$func <- array(apply(y[[i]]$func,MARGIN=3,FUN=normalization),dim=d)
 	rownames(y[[i]]$state) <- names(y0)
 }
-y$DataSucrose$func <- array(apply(y$DataSucrose$func,MARGIN=3,FUN=normalization,out=2),dim=dim(y$DataSucrose$func))
 
 ## ---- plot the function values and log10-state-variables:
 pngFile <- sprintf("%s-sample-simulations-lines.png",PREFIX)
