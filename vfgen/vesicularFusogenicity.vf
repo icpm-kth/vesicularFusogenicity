@@ -27,6 +27,8 @@
  <Parameter Name="BasuKIB" Description="input parameter" DefaultValue="0"/>
  <Parameter Name="Cag0Def" Description="input parameter" DefaultValue="0.1"/>
  <Parameter Name="Cal0Def" Description="input parameter" DefaultValue="0.1"/>
+ <Parameter Name="RRP0" Description="input parameter" DefaultValue="100"/>
+ <Parameter Name="EPSC0" Description="input parameter" DefaultValue="100"/>
  <Expression Name="kf" Description="defined expression" Formula="(1-cMutB*cMutE)"/>
  <Expression Name="Kh" Description="defined expression" Formula="(KhDef+cMutB*cMutE_Kh)"/>
  <Expression Name="Cag0" Description="defined expression" Formula="Cag0Def*(1+BasuB*BasuEffectCag0)"/>
@@ -56,9 +58,9 @@
  <StateVariable Name="Vpl" Description="compound" DefaultInitialCondition="0" Formula="+ReactionFlux8-ReactionFlux9"/>
  <StateVariable Name="Np" Description="compound" DefaultInitialCondition="0" Formula="-ReactionFlux3+ReactionFlux6-ReactionFlux7"/>
  <StateVariable Name="Nu" Description="compound" DefaultInitialCondition="Ntot" Formula="+ReactionFlux5-ReactionFlux6+ReactionFlux9"/>
- <Function Name="EPSC" Description="output" Formula="ph*Vph+pl*Vpl"/>
+ <Function Name="EPSC" Description="output" Formula="(ph*Vph+pl*Vpl)/EPSC0"/>
  <Function Name="RRP" Description="output" Formula="Vph+Vpl"/>
- <Function Name="RRP1" Description="output" Formula="Vph+Vpl"/>
+ <Function Name="RRP1" Description="output" Formula="(Vph+Vpl)/RRP0"/>
  <Function Name="PvR" Description="output" Formula="(ph*Vph+pl*Vpl)/(Vph+Vpl)"/>
  <Function Name="Ntot_rec" Description="output" Formula="Vph+Vpl+Vdh+Vdl+Nu+Np"/>
  <Function Name="k3f_lt_k4f" Description="output" Formula="k3f<k4f"/>
@@ -81,5 +83,9 @@
   <Assign Name="Vph" Type="var" Formula="0"/>
   <Assign Name="Vpl" Type="var" Formula="0"/>
   <Assign Name="Nu" Type="var" Formula="Nu+Vph+Vpl"/>
+ </Transformation>
+ <Transformation Name="Remember">
+  <Assign Name="RRP0" Type="par" Formula="Vph+Vpl"/>
+  <Assign Name="EPSC0" Type="par" Formula="ph*Vph+pl*Vpl"/>
  </Transformation>
 </Appendix>

@@ -84,19 +84,19 @@ stopifnot(is.list(y) && length(y)==length(experiments))
 stopifnot(all(c("state","func") %in% names(y[[1]])))
 
 ## ----likelihood---------------------------------------------------------------
-logLH <- function(y,h,stdv,name){
-	n <- sum(is.finite(stdv))
-	llf_const <- sum(log(stdv),na.rm=TRUE) + 0.5*log(2*pi)*n
-	h[1,] <- h[1,]/h[1,1]
-	h[3,] <- h[3,]/h[3,1]
-	llf_sq <- 0.5*sum(((y - h)/stdv)^2,na.rm=TRUE)
-	return(-llf_const-llf_sq)
-}
+## logLH <- function(y,h,stdv,name){
+## 	n <- sum(is.finite(stdv))
+## 	llf_const <- sum(log(stdv),na.rm=TRUE) + 0.5*log(2*pi)*n
+## 	h[1,] <- h[1,]/h[1,1]
+## 	h[3,] <- h[3,]/h[3,1]
+## 	llf_sq <- 0.5*sum(((y - h)/stdv)^2,na.rm=TRUE)
+## 	return(-llf_const-llf_sq)
+## }
 
 llf <- list(
-	PvR=logLikelihoodFunc(experiments[SUB$PvR],simpleUserLLF=logLH),
-	WT=logLikelihoodFunc(experiments[SUB$WT],simpleUserLLF=logLH),
-	All=logLikelihoodFunc(experiments[SUB$All],simpleUserLLF=logLH))
+	PvR=logLikelihoodFunc(experiments[SUB$PvR]),
+	WT=logLikelihoodFunc(experiments[SUB$WT]),
+	All=logLikelihoodFunc(experiments[SUB$All]))
 
 X <- NULL
 
