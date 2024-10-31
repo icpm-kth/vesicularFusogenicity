@@ -1,6 +1,6 @@
 !!SBtab	Document='vesicularFusogenicity' TableName='Experiment'				
 !ID	!Event	!T0	>cMutB	>BasuB	>BasuKIB
-DuttaRoyPvR	OneAP	-200	0	0	
+DuttaRoyPvR	OneAP	-200	0	0	0
 XuePvRandRRPwt	OneAP	-200	0	0	0
 DuttaRoy1Hz	AP1Hz	-200	0	0	0
 DuttaRoy20Hz	AP20Hz	-200	0	0	0

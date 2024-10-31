@@ -5,3 +5,5 @@ BasuB	0	1	used to change Ca parameters to the increased external Ca in the Basu 
 BasuKIB	0	1	used to turn off p3 in Basu KI mutation
 Cag0Def	0.1	microM	
 Cal0Def	0.1	microM	
+RRP0	100	1	RRP at t=0
+EPSC0	100	1	EPSC at t=0

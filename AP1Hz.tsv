@@ -1,5 +1,5 @@
 !!SBtab	Document='vesicularFusogenicity' TableName='AP1Hz'		
-!ID	!Time	!Transformation	!Dose
+!TimePoint	!Time	!Transformation	!Dose
 Freq1AP00	0	APCa	0
 Freq1APv01	1E-06	APV	0
 Freq1AP01	1	APCa	0
