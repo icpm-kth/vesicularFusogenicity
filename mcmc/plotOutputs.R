@@ -74,18 +74,6 @@ yl.func <- list(EPSC=ggplot2::ylim(0.0,1.8),
 	p3_and_p4_are_probabilities=ggplot2::ylim(0.0,1.1),
 	cMutE_is_small=ggplot2::ylim(0.0,1.1))
 
-normalization <- function(a,out=c(1,3)){
-	a[out,] <- a[out,]/(1e-3 + abs(a[out,1]));
-	return(a)
-}
-
-## ---- Normalize the output function values:
-for (i in seq_along(y)){
-	d <- dim(y[[i]]$func)
-	y[[i]]$func <- array(apply(y[[i]]$func,MARGIN=3,FUN=normalization),dim=d)
-	rownames(y[[i]]$state) <- names(y0)
-}
-
 ## ---- plot the function values and log10-state-variables:
 pngFile <- sprintf("%s-sample-simulations-lines.png",PREFIX)
 png(file=pngFile,width=length(ex)*1920,height=(NROW(y[[1]]$state)+NROW(y[[1]]$func))*1080,res=100)

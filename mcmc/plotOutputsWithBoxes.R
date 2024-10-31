@@ -53,22 +53,10 @@ T0 <- Sys.time()
 y <- simulate(t(x))
 print(difftime(Sys.time(),T0))
 
-normalization <- function(a,out=c(1,3)){
-	a[out,] <- a[out,]/(1e-6 + abs(a[out,1]));
-	return(a)
-}
-
-## ---- Normalize the output function values:
-for (i in seq_along(y)){
-	d <- dim(y[[i]]$func)
-	y[[i]]$func <- array(apply(y[[i]]$func,MARGIN=3,FUN=normalization),dim=d)
-	rownames(y[[i]]$state) <- names(y0)
-}
-
 ## ---- plot limits ---- functions ---- y-axis:
 yl.func <- list(EPSC=ggplot2::ylim(0.0,2.0),
 	RRP = NA,
-	RRP = ggplot2::ylim(0.0,1.1),
+	RRP1 = ggplot2::ylim(0.0,1.1),
 	PvR = ggplot2::ylim(0.0,0.1),
 	Ntot_rec = NA,
 	k3f_lt_k4f = ggplot2::ylim(0.0,1.1),
