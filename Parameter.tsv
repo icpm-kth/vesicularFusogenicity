@@ -16,9 +16,9 @@ cMutE_Kh	-1.5	3.5	log10	1E-05	100	microM
 c_	0.5880456295278407	0.11092437480817821	log10	3	5	1	
 p3Def	-2.5	2.5	log10	1E-05	1	1	fraction, Note: p3<p4
 p4	-2.5	2.5	log10	1E-05	1	1	fraction
-Ntot	3.7385606273598313	0.9	log10	3000	10000	1	
 cMutE	-0.36349936396813115	0.23856062735983125	log10	0.25	0.75	1/s	Effect (size) of kf global fusogenicity (complexin) mutation
 BasuEffectCag0	-2.3494850021680094	2	log10	1E-05	2	1	Effect of global Ca-base-level increase
 BasuEffectCal0	-2.3494850021680094	2	log10	1E-05	2	1	Effect of local Ca-base-level increase
 BasuEffectdCag	-2.3494850021680094	2	log10	1E-05	2	1	Effect of global Ca-spike-height increase
 BasuEffectdCal	-2.3494850021680094	2	log10	1E-05	2	1	Effect of local Ca-spike-height increase
+a	-1	1	log10	0.001	10	1	Estimate for the cell size correction

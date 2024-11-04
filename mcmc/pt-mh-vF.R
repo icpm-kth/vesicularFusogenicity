@@ -68,35 +68,28 @@ dprior <- dNormalPrior(mean=parMCMC,sd=stdv)
 rprior <- rNormalPrior(mean=parMCMC,sd=stdv)
 ## ----simulate-----------------------------------------------------------------
 SUB <- list(
-	PvR=c(1,2),
-	WT=grep("wt",tolower(names(experiments))),
-	All=seq_along(experiments))
+	XueBasuS=which(!startsWith(names(experiments),"DuttaRoy")),
+	DuttaRoy=which(startsWith(names(experiments),"DuttaRoy"))
+)
+#	WT=grep("wt",tolower(names(experiments))),
+#	All=seq_along(experiments))
 if (r==0) print(SUB)
-SET <- c("PvR","WT","All")
+SET <- c("XueBasuS","DuttaRoy")
 
 sim <- list(
-	PvR=simulator.c(experiments[SUB$PvR],modelName,log10ParMap), # just PvR and inequalities
-	WT=simulator.c(experiments[SUB$WT],modelName,log10ParMap), # just wild-type experiments
-	All=simulator.c(experiments[SUB$All],modelName,log10ParMap)) # all other experiments
+	XueBasuS=simulator.c(experiments[SUB$XueBasuS],modelName,log10ParMap), # just PvR and inequalities
+	DuttaRoy=simulator.c(experiments[SUB$DuttaRoy],modelName,log10ParMap)) # just wild-type experiments
+#	All=simulator.c(experiments[SUB$All],modelName,log10ParMap)) # all other experiments
 
-y <- sim$All(parMCMC) ## little test
-stopifnot(is.list(y) && length(y)==length(experiments))
+y <- sim[[1]](parMCMC) ## little test
+stopifnot(is.list(y) && length(y)==length(SUB[[1]]))
 stopifnot(all(c("state","func") %in% names(y[[1]])))
 
-## ----likelihood---------------------------------------------------------------
-## logLH <- function(y,h,stdv,name){
-## 	n <- sum(is.finite(stdv))
-## 	llf_const <- sum(log(stdv),na.rm=TRUE) + 0.5*log(2*pi)*n
-## 	h[1,] <- h[1,]/h[1,1]
-## 	h[3,] <- h[3,]/h[3,1]
-## 	llf_sq <- 0.5*sum(((y - h)/stdv)^2,na.rm=TRUE)
-## 	return(-llf_const-llf_sq)
-## }
-
 llf <- list(
-	PvR=logLikelihoodFunc(experiments[SUB$PvR]),
-	WT=logLikelihoodFunc(experiments[SUB$WT]),
-	All=logLikelihoodFunc(experiments[SUB$All]))
+	XueBasuS=logLikelihoodFunc(experiments[SUB$XueBasuS]),
+	DuttaRoy=logLikelihoodFunc(experiments[SUB$DuttaRoy])
+)
+#	All=logLikelihoodFunc(experiments[SUB$All]))
 
 X <- NULL
 
@@ -104,7 +97,6 @@ sampleSize <- round(exp(seq(log(100),log(N),length.out=cycl)))
 
 ## ----sample-------------------------------------------------------------------
 for (j in seq_along(SET)){
-	if (r==0) print(as.numeric(parMCMC))
 	metropolis <- mcmcUpdate(
 		simulate=sim[[j]],
 		experiments=experiments[SUB[[j]]],
@@ -133,7 +125,7 @@ for (j in seq_along(SET)){
 			for (k in seq(5)){
 				s <- mhmcmc(x,300,h)
 				ar <- attr(s,"acceptanceRate")
-				h <- h * (0.5 + ar^4/(0.25^4 + ar^4))
+				h <- h * (0.5 + ar^4/(0.25^4 + ar^4)) # 0.25 is the target acceptance value
 				message(sprintf("[r%ic%i] h=%g, a=%g",as.integer(r),as.integer(i),h,ar))
 			}
 		}

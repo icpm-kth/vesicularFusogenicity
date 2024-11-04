@@ -1,12 +1,12 @@
-!!SBtab	Document='vesicularFusogenicity' TableName='Experiment'				
-!ID	!Event	!T0	>cMutB	>BasuB	>BasuKIB
-DuttaRoyPvR	OneAP	-200	0	0	0
-XuePvRandRRPwt	OneAP	-200	0	0	0
-DuttaRoy1Hz	AP1Hz	-200	0	0	0
-DuttaRoy20Hz	AP20Hz	-200	0	0	0
-XuePvRandRRPtko	OneAP	-200	1	0	0
-DataSucrose	EventsSucrose	-200	0	0	0
-DataXue10HzWT	EventsXue10Hz	-200	0	0	0
-DataXue10HzTKO	EventsXue10Hz	-200	1	0	0
-DataBasuWT	EventsXue10Hz	-400	0	1	0
-DataBasuKI	EventsXue10Hz	-400	0	1	1
+!!SBtab	Document='vesicularFusogenicity' TableName='Experiment'						
+!ID	!Event	!T0	>cMutB	>BasuB	>BasuKIB	>rrp_ss	rrp_ss_uncertainty
+DuttaRoyPvR	OneAP	-200	0	0	0	6000	not known
+XuePvRandRRPwt	OneAP	-200	0	0	0	10000	(900)
+DuttaRoy1Hz	AP1Hz	-200	0	0	0	10000	(900)
+DuttaRoy20Hz	AP20Hz	-200	0	0	0	10000	(900)
+XuePvRandRRPtko	OneAP	-200	1	0	0	11000	(1000)
+DataSucrose	EventsSucrose	-200	0	0	0	10000	(900)
+DataXue10HzWT	EventsXue10Hz	-200	0	0	0	10000	(900)
+DataXue10HzTKO	EventsXue10Hz	-200	1	0	0	11000	(1000)
+DataBasuWT	EventsXue10Hz	-400	0	1	0	4000	(approx 100)
+DataBasuKI	EventsXue10Hz	-400	0	1	1	2200	(approx 100)
