@@ -1,6 +1,7 @@
 !!SBtab	Document='vesicularFusogenicity' TableName='AP20Hz'		
 !TimePoint	!Time	!Transformation	!Dose
 Freq20AP00	0	APCa	0
+Freq20APM	0	Remember	0
 Freq20APV00	1E-06	APV	0
 Freq20AP01	0.05	APCa	0
 Freq20APV01	0.050001	APV	0

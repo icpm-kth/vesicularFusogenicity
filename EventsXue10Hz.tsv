@@ -1,7 +1,7 @@
 !!SBtab		Document='vesicularFusogenicity' TableName='EventsXue10Hz'	
 !TimePoint	!Time	!Transformation	!Dose
-Freq10Mem	0	Remember	0
 Freq10AP00	0	APCa	0
+Freq10Mem	0	Remember	0
 Freq10APV00	1E-05	APV	0
 Freq10AP01	0.1	APCa	0
 Freq10APV01	0.10001	APV	0
