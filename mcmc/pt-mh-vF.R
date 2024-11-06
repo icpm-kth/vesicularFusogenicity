@@ -68,31 +68,21 @@ dprior <- dNormalPrior(mean=parMCMC,sd=stdv)
 rprior <- rNormalPrior(mean=parMCMC,sd=stdv)
 ## ----simulate-----------------------------------------------------------------
 SUB <- list(
-	XueBasuS=which(!startsWith(names(experiments),"DuttaRoy")),
-	DuttaRoy=which(startsWith(names(experiments),"DuttaRoy"))
+	XueSucrose=c(grep("Xue",names(experiments)),grep("Sucrose",names(experiments))),
+	WTBasu=which(names(experiments)=="DataBasuWT")
 )
-#	WT=grep("wt",tolower(names(experiments))),
-#	All=seq_along(experiments))
 if (r==0) print(SUB)
-SET <- c("XueBasuS","DuttaRoy")
+SET <- names(SUB)
 
-sim <- list(
-	XueBasuS=simulator.c(experiments[SUB$XueBasuS],modelName,log10ParMap), # just PvR and inequalities
-	DuttaRoy=simulator.c(experiments[SUB$DuttaRoy],modelName,log10ParMap)) # just wild-type experiments
-#	All=simulator.c(experiments[SUB$All],modelName,log10ParMap)) # all other experiments
+sim <- lapply(SUB,\(i) simcf(experiments[i],modelName,log10ParMap))
 
 y <- sim[[1]](parMCMC) ## little test
 stopifnot(is.list(y) && length(y)==length(SUB[[1]]))
 stopifnot(all(c("state","func") %in% names(y[[1]])))
 
-llf <- list(
-	XueBasuS=logLikelihoodFunc(experiments[SUB$XueBasuS]),
-	DuttaRoy=logLikelihoodFunc(experiments[SUB$DuttaRoy])
-)
-#	All=logLikelihoodFunc(experiments[SUB$All]))
+llf <- lapply(SUB,\(i) logLikelihoodFunc(experiments[i]))
 
 X <- NULL
-
 sampleSize <- round(exp(seq(log(100),log(N),length.out=cycl)))
 
 ## ----sample-------------------------------------------------------------------

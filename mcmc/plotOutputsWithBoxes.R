@@ -51,6 +51,10 @@ simulate <- simulator.c(ex,modelName,parMap=uqsa::log10ParMap)
 cat(sprintf("Simulating %i x %i trajectories, this will take a while.\n",length(ex),sz))
 T0 <- Sys.time()
 y <- simulate(t(x))
+for (i in seq_along(y)){
+	dimnames(y[[i]]$state) <- list(names(y0),NULL,NULL)
+	dimnames(y[[i]]$func) <- list(names(ex[[i]]$outputValues),NULL,NULL)
+}
 print(difftime(Sys.time(),T0))
 
 ## ---- plot limits ---- functions ---- y-axis:

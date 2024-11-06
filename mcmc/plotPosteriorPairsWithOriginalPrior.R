@@ -68,7 +68,7 @@ lp <- function(x,y,num=10,...){
 	i <- 1+round((1+C)*50)            # 1+C in [0,2], (1+C)*50 in [0,100], 1+round((1+C)*50) in [1,101]
 	col <- colorspace::diverging_hcl(101,rev=FALSE,palette="Blue Red") # maps to possible correlation values
 	polygon(c(rx,rev(rx)),rep(ry,each=2),col=col[i])
-	text(mean(rx),mean(ry),sprintf("%.3f",C),cex=2+round(C*2))
+	text(mean(rx),mean(ry),sprintf("%.3f",C),cex=2+round(abs(C)*2))
 }
 
 png(file=sprintf("%s-posterior-all-pairs-and-correlations.png",PREFIX),width=m*360,height=m*360,res=150)
