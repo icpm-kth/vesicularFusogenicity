@@ -145,7 +145,7 @@ for (j in seq_along(SET)){
 	rprior <- rCopulaPrior(Copula)
 	saveRDS(Copula,file=sprintf("mcmc-%s-Copula-rank-%i-of-%i.RDS",SET[j],r,cs))
 }
-saveRDS(X,file="%s-final-sample-%i-%i-lb100-%i.RDS",PREFIX,r,cs,round(log(beta)*100))
+saveRDS(X,file=sprintf("%s-final-sample-%i-%i-lb100-%i.RDS",PREFIX,r,cs,round(log(beta)*100)))
 time_ <- difftime(Sys.time(),start_time,units="min")
 print(time_)
 finalize()

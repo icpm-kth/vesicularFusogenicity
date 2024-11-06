@@ -1,11 +1,19 @@
 TITLE vesicularFusogenicity
 COMMENT
 	automatically generated from an SBtab file
-	date: Thu Oct 31 16:05:50 2024
+	date: Tue Nov  5 18:41:48 2024
 ENDCOMMENT
 NEURON {
 	SUFFIX vesicularFusogenicity : OR perhaps POINT_PROCESS ?
-	RANGE cMutB, BasuB, BasuKIB, Cag0Def, Cal0Def, RRP0, EPSC0 : input
+	RANGE cMutB : input
+	RANGE BasuB : input
+	RANGE BasuKIB : input
+	RANGE Cag0Def : input
+	RANGE Cal0Def : input
+	RANGE RRP0 : input
+	RANGE EPSC0 : input
+	RANGE relSize : input
+	RANGE rrp_ss : input
 	RANGE EPSC : output
 	RANGE RRP : output
 	RANGE RRP1 : output
@@ -49,12 +57,12 @@ PARAMETER {
 	c_ = 3.87298 (1): a kinetic parameter
 	p3Def = 0.00316228 (1): a kinetic parameter
 	p4 = 0.00316228 (1): a kinetic parameter
-	Ntot = 5477.23 (1): a kinetic parameter
 	cMutE = 0.433013 (/s): a kinetic parameter
 	BasuEffectCag0 = 0.00447214 (1): a kinetic parameter
 	BasuEffectCal0 = 0.00447214 (1): a kinetic parameter
 	BasuEffectdCag = 0.00447214 (1): a kinetic parameter
 	BasuEffectdCal = 0.00447214 (1): a kinetic parameter
+	a = 0.1 (1): a kinetic parameter
 	cMutB  = 0 (1) : an input
 	BasuB  = 0 (1) : an input
 	BasuKIB  = 0 (1) : an input
@@ -62,6 +70,8 @@ PARAMETER {
 	Cal0Def  = 0.1 (microM) : an input
 	RRP0  = 100 (1) : an input
 	EPSC0  = 100 (1) : an input
+	relSize  = 1 (1) : an input
+	rrp_ss  = 10000 (1) : an input
 }
 ASSIGNED {
 	time (millisecond) : alias for t
@@ -138,7 +148,7 @@ INITIAL {
 	 Vph = 0 : initial condition
 	 Vpl = 0 : initial condition
 	 Np = 0 : initial condition
-	 Nu = Ntot : initial condition
+	 Nu = (1+a)*rrp_ss : initial condition
 }
 BREAKPOINT {
 	SOLVE ode METHOD cnexp
