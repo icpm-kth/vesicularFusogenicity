@@ -125,7 +125,7 @@ for (j in seq_along(SET)){
 		rm(s)
 		gc()
 		pbdMPI::barrier()
-		f <- dir(pattern=sprintf('^%s-%s-Sample-.*RDS$',PREFIX,SET[j],i))
+		f <- dir(pattern=sprintf('^%s-%s-Sample-.*RDS$',PREFIX,SET[j]))
 		X <- uqsa::gatherSample(f,beta,size=min(sampleSize[i],40000))
 		attr(X,"beta") <- beta
 		parMCMC <- as.numeric(tail(X,1))
