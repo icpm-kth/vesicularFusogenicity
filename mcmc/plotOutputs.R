@@ -58,7 +58,7 @@ for (i in seq_along(ex)){
 }
 
 ## ---- Simulations:
-simulate <- simulator.c(ex,modelName,parMap=uqsa::log10ParMap)
+simulate <- simcf(ex,modelName,parMap=uqsa::log10ParMap)
 cat(sprintf("Simulating %i x %i trajectories, this will take a while.\n",length(ex),sz))
 T0 <- Sys.time()
 y <- simulate(t(x))
