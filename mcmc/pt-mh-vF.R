@@ -69,7 +69,8 @@ rprior <- rNormalPrior(mean=parMCMC,sd=stdv)
 ## ----simulate-----------------------------------------------------------------
 SUB <- list(
 	XueSucrose=c(grep("Xue",names(experiments)),grep("Sucrose",names(experiments))),
-	WTBasu=which(names(experiments)=="DataBasuWT")
+	Basu=grep("Basu",names(experiments)),
+	All=seq_along(experiments)
 )
 if (r==0) print(SUB)
 SET <- names(SUB)
