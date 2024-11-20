@@ -22,6 +22,7 @@
  <Parameter Name="BasuEffectdCag" Description="independent parameter" DefaultValue="0.00447214"/>
  <Parameter Name="BasuEffectdCal" Description="independent parameter" DefaultValue="0.00447214"/>
  <Parameter Name="a" Description="independent parameter" DefaultValue="0.1"/>
+ <Parameter Name="rrp_ss_dr" Description="independent parameter" DefaultValue="1000"/>
  <Parameter Name="cMutB" Description="input parameter" DefaultValue="0"/>
  <Parameter Name="BasuB" Description="input parameter" DefaultValue="0"/>
  <Parameter Name="BasuKIB" Description="input parameter" DefaultValue="0"/>
@@ -31,6 +32,7 @@
  <Parameter Name="EPSC0" Description="input parameter" DefaultValue="100"/>
  <Parameter Name="relSize" Description="input parameter" DefaultValue="1"/>
  <Parameter Name="rrp_ss" Description="input parameter" DefaultValue="10000"/>
+ <Parameter Name="b" Description="input parameter" DefaultValue="0"/>
  <Expression Name="kf" Description="defined expression" Formula="(1-cMutB*cMutE)"/>
  <Expression Name="Kh" Description="defined expression" Formula="(KhDef+cMutB*cMutE_Kh)"/>
  <Expression Name="Cag0" Description="defined expression" Formula="Cag0Def*(1+BasuB*BasuEffectCag0)"/>
@@ -59,7 +61,7 @@
  <StateVariable Name="Vph" Description="compound" DefaultInitialCondition="0" Formula="+ReactionFlux4-ReactionFlux5"/>
  <StateVariable Name="Vpl" Description="compound" DefaultInitialCondition="0" Formula="+ReactionFlux8-ReactionFlux9"/>
  <StateVariable Name="Np" Description="compound" DefaultInitialCondition="0" Formula="-ReactionFlux3+ReactionFlux6-ReactionFlux7"/>
- <StateVariable Name="Nu" Description="compound" DefaultInitialCondition="(1+a)*rrp_ss" Formula="+ReactionFlux5-ReactionFlux6+ReactionFlux9"/>
+ <StateVariable Name="Nu" Description="compound" DefaultInitialCondition="(1+a)*rrp_ss+b*rrp_ss_dr" Formula="+ReactionFlux5-ReactionFlux6+ReactionFlux9"/>
  <Function Name="EPSC" Description="output" Formula="(ph*Vph+pl*Vpl)/EPSC0"/>
  <Function Name="RRP" Description="output" Formula="Vph+Vpl"/>
  <Function Name="RRP1" Description="output" Formula="(Vph+Vpl)/RRP0"/>

@@ -1,7 +1,7 @@
 TITLE vesicularFusogenicity
 COMMENT
 	automatically generated from an SBtab file
-	date: Tue Nov  5 18:41:48 2024
+	date: Wed Nov 20 15:53:24 2024
 ENDCOMMENT
 NEURON {
 	SUFFIX vesicularFusogenicity : OR perhaps POINT_PROCESS ?
@@ -14,6 +14,7 @@ NEURON {
 	RANGE EPSC0 : input
 	RANGE relSize : input
 	RANGE rrp_ss : input
+	RANGE b : input
 	RANGE EPSC : output
 	RANGE RRP : output
 	RANGE RRP1 : output
@@ -63,6 +64,7 @@ PARAMETER {
 	BasuEffectdCag = 0.00447214 (1): a kinetic parameter
 	BasuEffectdCal = 0.00447214 (1): a kinetic parameter
 	a = 0.1 (1): a kinetic parameter
+	rrp_ss_dr = 1000 (1): a kinetic parameter
 	cMutB  = 0 (1) : an input
 	BasuB  = 0 (1) : an input
 	BasuKIB  = 0 (1) : an input
@@ -72,6 +74,7 @@ PARAMETER {
 	EPSC0  = 100 (1) : an input
 	relSize  = 1 (1) : an input
 	rrp_ss  = 10000 (1) : an input
+	b  = 0 (1) : an input
 }
 ASSIGNED {
 	time (millisecond) : alias for t
@@ -148,7 +151,7 @@ INITIAL {
 	 Vph = 0 : initial condition
 	 Vpl = 0 : initial condition
 	 Np = 0 : initial condition
-	 Nu = (1+a)*rrp_ss : initial condition
+	 Nu = (1+a)*rrp_ss+b*rrp_ss_dr : initial condition
 }
 BREAKPOINT {
 	SOLVE ode METHOD cnexp

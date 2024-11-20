@@ -7,4 +7,4 @@ Vdl	0	1	presynaptic spine
 Vph	0	1	presynaptic spine	
 Vpl	0	1	presynaptic spine	
 Np	0	1	presynaptic spine	Nprimed (earlier Nfree)
-Nu	(1+a)*rrp_ss	1	presynaptic spine	Nunprimed
+Nu	(1+a)*rrp_ss+b*rrp_ss_dr	1	presynaptic spine	Nunprimed
