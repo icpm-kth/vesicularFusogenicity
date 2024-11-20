@@ -68,6 +68,7 @@ dprior <- dNormalPrior(mean=parMCMC,sd=stdv)
 rprior <- rNormalPrior(mean=parMCMC,sd=stdv)
 ## ----simulate-----------------------------------------------------------------
 SUB <- list(
+	WT=c(grep("WT",experiments),grep("DuttaRoy",experiments)),
 	XueSucrose=c(grep("Xue",names(experiments)),grep("Sucrose",names(experiments))),
 	Basu=grep("Basu",names(experiments)),
 	All=seq_along(experiments)
