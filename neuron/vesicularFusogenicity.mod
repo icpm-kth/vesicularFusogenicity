@@ -1,7 +1,7 @@
 TITLE vesicularFusogenicity
 COMMENT
 	automatically generated from an SBtab file
-	date: Wed Nov 20 15:53:24 2024
+	date: Wed Nov 27 11:40:11 2024
 ENDCOMMENT
 NEURON {
 	SUFFIX vesicularFusogenicity : OR perhaps POINT_PROCESS ?
@@ -42,27 +42,27 @@ NEURON {
 CONSTANT {
 }
 PARAMETER {
-	k1f = 0.774597 (/s): a kinetic parameter
-	k1b = 0.0144914 (/s): a kinetic parameter
-	k2f = 0.774597 (/s): a kinetic parameter
-	k2b = 0.0144914 (1): a kinetic parameter
-	k3f = 0.00178885 (/s): a kinetic parameter
-	k4f = 0.00178885 (/s): a kinetic parameter
-	k5f = 0.774597 (/s): a kinetic parameter
-	taug = 0.158114 (s): a kinetic parameter
-	taul = 0.0547723 (s): a kinetic parameter
-	dCagDef = 0.438634 (microM): a kinetic parameter
-	dCalDef = 7.07107 (microM): a kinetic parameter
-	KhDef = 0.0316228 (microM): a kinetic parameter
-	cMutE_Kh = 0.0316228 (microM): a kinetic parameter
-	c_ = 3.87298 (1): a kinetic parameter
-	p3Def = 0.00316228 (1): a kinetic parameter
-	p4 = 0.00316228 (1): a kinetic parameter
-	cMutE = 0.433013 (/s): a kinetic parameter
-	BasuEffectCag0 = 0.00447214 (1): a kinetic parameter
-	BasuEffectCal0 = 0.00447214 (1): a kinetic parameter
-	BasuEffectdCag = 0.00447214 (1): a kinetic parameter
-	BasuEffectdCal = 0.00447214 (1): a kinetic parameter
+	k1f = 10.0231 (/s): a kinetic parameter
+	k1b = 0.0364754 (/s): a kinetic parameter
+	k2f = 10.0231 (/s): a kinetic parameter
+	k2b = 0.0364754 (1): a kinetic parameter
+	k3f = 0.001 (/s): a kinetic parameter
+	k4f = 0.00209894 (/s): a kinetic parameter
+	k5f = 10.0231 (/s): a kinetic parameter
+	taug = 0.274789 (s): a kinetic parameter
+	taul = 0.154882 (s): a kinetic parameter
+	dCagDef = 0.500035 (microM): a kinetic parameter
+	dCalDef = 50.2343 (microM): a kinetic parameter
+	KhDef = 50.0035 (microM): a kinetic parameter
+	cMutE_Kh = 50.0035 (microM): a kinetic parameter
+	c_ = 3.99945 (1): a kinetic parameter
+	p3Def = 0.500035 (1): a kinetic parameter
+	p4 = 0.630957 (1): a kinetic parameter
+	cMutE = 0.433511 (/s): a kinetic parameter
+	BasuEffectCag0 = 1.00001 (1): a kinetic parameter
+	BasuEffectCal0 = 1.00001 (1): a kinetic parameter
+	BasuEffectdCag = 1.00001 (1): a kinetic parameter
+	BasuEffectdCal = 1.00001 (1): a kinetic parameter
 	a = 0.1 (1): a kinetic parameter
 	rrp_ss_dr = 1000 (1): a kinetic parameter
 	cMutB  = 0 (1) : an input

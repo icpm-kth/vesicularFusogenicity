@@ -1,26 +1,26 @@
 <?xml version="1.0" ?>
 <VectorField Name="vesicularFusogenicity" Description="model created by an R script «sbtab_to_vfgen.R» (https://github.com/a-kramer/SBtabVFGEN)">
- <Parameter Name="k1f" Description="independent parameter" DefaultValue="0.774597"/>
- <Parameter Name="k1b" Description="independent parameter" DefaultValue="0.0144914"/>
- <Parameter Name="k2f" Description="independent parameter" DefaultValue="0.774597"/>
- <Parameter Name="k2b" Description="independent parameter" DefaultValue="0.0144914"/>
- <Parameter Name="k3f" Description="independent parameter" DefaultValue="0.00178885"/>
- <Parameter Name="k4f" Description="independent parameter" DefaultValue="0.00178885"/>
- <Parameter Name="k5f" Description="independent parameter" DefaultValue="0.774597"/>
- <Parameter Name="taug" Description="independent parameter" DefaultValue="0.158114"/>
- <Parameter Name="taul" Description="independent parameter" DefaultValue="0.0547723"/>
- <Parameter Name="dCagDef" Description="independent parameter" DefaultValue="0.438634"/>
- <Parameter Name="dCalDef" Description="independent parameter" DefaultValue="7.07107"/>
- <Parameter Name="KhDef" Description="independent parameter" DefaultValue="0.0316228"/>
- <Parameter Name="cMutE_Kh" Description="independent parameter" DefaultValue="0.0316228"/>
- <Parameter Name="c_" Description="independent parameter" DefaultValue="3.87298"/>
- <Parameter Name="p3Def" Description="independent parameter" DefaultValue="0.00316228"/>
- <Parameter Name="p4" Description="independent parameter" DefaultValue="0.00316228"/>
- <Parameter Name="cMutE" Description="independent parameter" DefaultValue="0.433013"/>
- <Parameter Name="BasuEffectCag0" Description="independent parameter" DefaultValue="0.00447214"/>
- <Parameter Name="BasuEffectCal0" Description="independent parameter" DefaultValue="0.00447214"/>
- <Parameter Name="BasuEffectdCag" Description="independent parameter" DefaultValue="0.00447214"/>
- <Parameter Name="BasuEffectdCal" Description="independent parameter" DefaultValue="0.00447214"/>
+ <Parameter Name="k1f" Description="independent parameter" DefaultValue="10.0231"/>
+ <Parameter Name="k1b" Description="independent parameter" DefaultValue="0.0364754"/>
+ <Parameter Name="k2f" Description="independent parameter" DefaultValue="10.0231"/>
+ <Parameter Name="k2b" Description="independent parameter" DefaultValue="0.0364754"/>
+ <Parameter Name="k3f" Description="independent parameter" DefaultValue="0.001"/>
+ <Parameter Name="k4f" Description="independent parameter" DefaultValue="0.00209894"/>
+ <Parameter Name="k5f" Description="independent parameter" DefaultValue="10.0231"/>
+ <Parameter Name="taug" Description="independent parameter" DefaultValue="0.274789"/>
+ <Parameter Name="taul" Description="independent parameter" DefaultValue="0.154882"/>
+ <Parameter Name="dCagDef" Description="independent parameter" DefaultValue="0.500035"/>
+ <Parameter Name="dCalDef" Description="independent parameter" DefaultValue="50.2343"/>
+ <Parameter Name="KhDef" Description="independent parameter" DefaultValue="50.0035"/>
+ <Parameter Name="cMutE_Kh" Description="independent parameter" DefaultValue="50.0035"/>
+ <Parameter Name="c_" Description="independent parameter" DefaultValue="3.99945"/>
+ <Parameter Name="p3Def" Description="independent parameter" DefaultValue="0.500035"/>
+ <Parameter Name="p4" Description="independent parameter" DefaultValue="0.630957"/>
+ <Parameter Name="cMutE" Description="independent parameter" DefaultValue="0.433511"/>
+ <Parameter Name="BasuEffectCag0" Description="independent parameter" DefaultValue="1.00001"/>
+ <Parameter Name="BasuEffectCal0" Description="independent parameter" DefaultValue="1.00001"/>
+ <Parameter Name="BasuEffectdCag" Description="independent parameter" DefaultValue="1.00001"/>
+ <Parameter Name="BasuEffectdCal" Description="independent parameter" DefaultValue="1.00001"/>
  <Parameter Name="a" Description="independent parameter" DefaultValue="0.1"/>
  <Parameter Name="rrp_ss_dr" Description="independent parameter" DefaultValue="1000"/>
  <Parameter Name="cMutB" Description="input parameter" DefaultValue="0"/>
@@ -75,21 +75,171 @@
 <!-- VFGEN doesn't have a Transformation mechanism, the following matter will not be parsed by the vfgen tool -->
 <Appendix>
  <Transformation Name="APCa">
+  <Assign Name="k1b" Type="par" Formula="k1b"/>
+  <Assign Name="k2f" Type="par" Formula="k2f"/>
+  <Assign Name="k2b" Type="par" Formula="k2b"/>
+  <Assign Name="k3f" Type="par" Formula="k3f"/>
+  <Assign Name="k4f" Type="par" Formula="k4f"/>
+  <Assign Name="k5f" Type="par" Formula="k5f"/>
+  <Assign Name="taug" Type="par" Formula="taug"/>
+  <Assign Name="taul" Type="par" Formula="taul"/>
+  <Assign Name="dCagDef" Type="par" Formula="dCagDef"/>
+  <Assign Name="dCalDef" Type="par" Formula="dCalDef"/>
+  <Assign Name="KhDef" Type="par" Formula="KhDef"/>
+  <Assign Name="cMutE_Kh" Type="par" Formula="cMutE_Kh"/>
+  <Assign Name="c_" Type="par" Formula="c_"/>
+  <Assign Name="p3Def" Type="par" Formula="p3Def"/>
+  <Assign Name="p4" Type="par" Formula="p4"/>
+  <Assign Name="cMutE" Type="par" Formula="cMutE"/>
+  <Assign Name="BasuEffectCag0" Type="par" Formula="BasuEffectCag0"/>
+  <Assign Name="BasuEffectCal0" Type="par" Formula="BasuEffectCal0"/>
+  <Assign Name="BasuEffectdCag" Type="par" Formula="BasuEffectdCag"/>
+  <Assign Name="BasuEffectdCal" Type="par" Formula="BasuEffectdCal"/>
+  <Assign Name="a" Type="par" Formula="a"/>
+  <Assign Name="rrp_ss_dr" Type="par" Formula="rrp_ss_dr"/>
+  <Assign Name="cMutB" Type="par" Formula="cMutB"/>
+  <Assign Name="BasuB" Type="par" Formula="BasuB"/>
+  <Assign Name="BasuKIB" Type="par" Formula="BasuKIB"/>
+  <Assign Name="Cag0Def" Type="par" Formula="Cag0Def"/>
+  <Assign Name="Cal0Def" Type="par" Formula="Cal0Def"/>
+  <Assign Name="RRP0" Type="par" Formula="RRP0"/>
+  <Assign Name="EPSC0" Type="par" Formula="EPSC0"/>
+  <Assign Name="relSize" Type="par" Formula="relSize"/>
+  <Assign Name="rrp_ss" Type="par" Formula="rrp_ss"/>
+  <Assign Name="b" Type="par" Formula="b"/>
   <Assign Name="Cag" Type="var" Formula="Cag+dCag"/>
   <Assign Name="Cal" Type="var" Formula="Cal+dCal"/>
+  <Assign Name="Vdh" Type="var" Formula="Vdh"/>
+  <Assign Name="Vdl" Type="var" Formula="Vdl"/>
+  <Assign Name="Vph" Type="var" Formula="Vph"/>
+  <Assign Name="Vpl" Type="var" Formula="Vpl"/>
+  <Assign Name="Np" Type="var" Formula="Np"/>
+  <Assign Name="Nu" Type="var" Formula="Nu"/>
  </Transformation>
  <Transformation Name="APV">
+  <Assign Name="k1f" Type="par" Formula="k1f"/>
+  <Assign Name="k2f" Type="par" Formula="k2f"/>
+  <Assign Name="k2b" Type="par" Formula="k2b"/>
+  <Assign Name="k3f" Type="par" Formula="k3f"/>
+  <Assign Name="k4f" Type="par" Formula="k4f"/>
+  <Assign Name="k5f" Type="par" Formula="k5f"/>
+  <Assign Name="taug" Type="par" Formula="taug"/>
+  <Assign Name="taul" Type="par" Formula="taul"/>
+  <Assign Name="dCagDef" Type="par" Formula="dCagDef"/>
+  <Assign Name="dCalDef" Type="par" Formula="dCalDef"/>
+  <Assign Name="KhDef" Type="par" Formula="KhDef"/>
+  <Assign Name="cMutE_Kh" Type="par" Formula="cMutE_Kh"/>
+  <Assign Name="c_" Type="par" Formula="c_"/>
+  <Assign Name="p3Def" Type="par" Formula="p3Def"/>
+  <Assign Name="p4" Type="par" Formula="p4"/>
+  <Assign Name="cMutE" Type="par" Formula="cMutE"/>
+  <Assign Name="BasuEffectCag0" Type="par" Formula="BasuEffectCag0"/>
+  <Assign Name="BasuEffectCal0" Type="par" Formula="BasuEffectCal0"/>
+  <Assign Name="BasuEffectdCag" Type="par" Formula="BasuEffectdCag"/>
+  <Assign Name="BasuEffectdCal" Type="par" Formula="BasuEffectdCal"/>
+  <Assign Name="a" Type="par" Formula="a"/>
+  <Assign Name="rrp_ss_dr" Type="par" Formula="rrp_ss_dr"/>
+  <Assign Name="cMutB" Type="par" Formula="cMutB"/>
+  <Assign Name="BasuB" Type="par" Formula="BasuB"/>
+  <Assign Name="BasuKIB" Type="par" Formula="BasuKIB"/>
+  <Assign Name="Cag0Def" Type="par" Formula="Cag0Def"/>
+  <Assign Name="Cal0Def" Type="par" Formula="Cal0Def"/>
+  <Assign Name="RRP0" Type="par" Formula="RRP0"/>
+  <Assign Name="EPSC0" Type="par" Formula="EPSC0"/>
+  <Assign Name="relSize" Type="par" Formula="relSize"/>
+  <Assign Name="rrp_ss" Type="par" Formula="rrp_ss"/>
+  <Assign Name="b" Type="par" Formula="b"/>
+  <Assign Name="Cag" Type="var" Formula="Cag"/>
+  <Assign Name="Cal" Type="var" Formula="Cal"/>
+  <Assign Name="Vdh" Type="var" Formula="Vdh"/>
+  <Assign Name="Vdl" Type="var" Formula="Vdl"/>
   <Assign Name="Vph" Type="var" Formula="Vph-ph*Vph"/>
   <Assign Name="Vpl" Type="var" Formula="Vpl-pl*Vpl"/>
+  <Assign Name="Np" Type="var" Formula="Np"/>
   <Assign Name="Nu" Type="var" Formula="Nu+ph*Vph+pl*Vpl"/>
  </Transformation>
  <Transformation Name="Tsucr">
+  <Assign Name="k1f" Type="par" Formula="k1f"/>
+  <Assign Name="k1b" Type="par" Formula="k1b"/>
+  <Assign Name="k2b" Type="par" Formula="k2b"/>
+  <Assign Name="k3f" Type="par" Formula="k3f"/>
+  <Assign Name="k4f" Type="par" Formula="k4f"/>
+  <Assign Name="k5f" Type="par" Formula="k5f"/>
+  <Assign Name="taug" Type="par" Formula="taug"/>
+  <Assign Name="taul" Type="par" Formula="taul"/>
+  <Assign Name="dCagDef" Type="par" Formula="dCagDef"/>
+  <Assign Name="dCalDef" Type="par" Formula="dCalDef"/>
+  <Assign Name="KhDef" Type="par" Formula="KhDef"/>
+  <Assign Name="cMutE_Kh" Type="par" Formula="cMutE_Kh"/>
+  <Assign Name="c_" Type="par" Formula="c_"/>
+  <Assign Name="p3Def" Type="par" Formula="p3Def"/>
+  <Assign Name="p4" Type="par" Formula="p4"/>
+  <Assign Name="cMutE" Type="par" Formula="cMutE"/>
+  <Assign Name="BasuEffectCag0" Type="par" Formula="BasuEffectCag0"/>
+  <Assign Name="BasuEffectCal0" Type="par" Formula="BasuEffectCal0"/>
+  <Assign Name="BasuEffectdCag" Type="par" Formula="BasuEffectdCag"/>
+  <Assign Name="BasuEffectdCal" Type="par" Formula="BasuEffectdCal"/>
+  <Assign Name="a" Type="par" Formula="a"/>
+  <Assign Name="rrp_ss_dr" Type="par" Formula="rrp_ss_dr"/>
+  <Assign Name="cMutB" Type="par" Formula="cMutB"/>
+  <Assign Name="BasuB" Type="par" Formula="BasuB"/>
+  <Assign Name="BasuKIB" Type="par" Formula="BasuKIB"/>
+  <Assign Name="Cag0Def" Type="par" Formula="Cag0Def"/>
+  <Assign Name="Cal0Def" Type="par" Formula="Cal0Def"/>
+  <Assign Name="RRP0" Type="par" Formula="RRP0"/>
+  <Assign Name="EPSC0" Type="par" Formula="EPSC0"/>
+  <Assign Name="relSize" Type="par" Formula="relSize"/>
+  <Assign Name="rrp_ss" Type="par" Formula="rrp_ss"/>
+  <Assign Name="b" Type="par" Formula="b"/>
+  <Assign Name="Cag" Type="var" Formula="Cag"/>
+  <Assign Name="Cal" Type="var" Formula="Cal"/>
+  <Assign Name="Vdh" Type="var" Formula="Vdh"/>
+  <Assign Name="Vdl" Type="var" Formula="Vdl"/>
   <Assign Name="Vph" Type="var" Formula="0"/>
   <Assign Name="Vpl" Type="var" Formula="0"/>
+  <Assign Name="Np" Type="var" Formula="Np"/>
   <Assign Name="Nu" Type="var" Formula="Nu+Vph+Vpl"/>
  </Transformation>
  <Transformation Name="Remember">
+  <Assign Name="k1f" Type="par" Formula="k1f"/>
+  <Assign Name="k1b" Type="par" Formula="k1b"/>
+  <Assign Name="k2f" Type="par" Formula="k2f"/>
+  <Assign Name="k3f" Type="par" Formula="k3f"/>
+  <Assign Name="k4f" Type="par" Formula="k4f"/>
+  <Assign Name="k5f" Type="par" Formula="k5f"/>
+  <Assign Name="taug" Type="par" Formula="taug"/>
+  <Assign Name="taul" Type="par" Formula="taul"/>
+  <Assign Name="dCagDef" Type="par" Formula="dCagDef"/>
+  <Assign Name="dCalDef" Type="par" Formula="dCalDef"/>
+  <Assign Name="KhDef" Type="par" Formula="KhDef"/>
+  <Assign Name="cMutE_Kh" Type="par" Formula="cMutE_Kh"/>
+  <Assign Name="c_" Type="par" Formula="c_"/>
+  <Assign Name="p3Def" Type="par" Formula="p3Def"/>
+  <Assign Name="p4" Type="par" Formula="p4"/>
+  <Assign Name="cMutE" Type="par" Formula="cMutE"/>
+  <Assign Name="BasuEffectCag0" Type="par" Formula="BasuEffectCag0"/>
+  <Assign Name="BasuEffectCal0" Type="par" Formula="BasuEffectCal0"/>
+  <Assign Name="BasuEffectdCag" Type="par" Formula="BasuEffectdCag"/>
+  <Assign Name="BasuEffectdCal" Type="par" Formula="BasuEffectdCal"/>
+  <Assign Name="a" Type="par" Formula="a"/>
+  <Assign Name="rrp_ss_dr" Type="par" Formula="rrp_ss_dr"/>
+  <Assign Name="cMutB" Type="par" Formula="cMutB"/>
+  <Assign Name="BasuB" Type="par" Formula="BasuB"/>
+  <Assign Name="BasuKIB" Type="par" Formula="BasuKIB"/>
+  <Assign Name="Cag0Def" Type="par" Formula="Cag0Def"/>
+  <Assign Name="Cal0Def" Type="par" Formula="Cal0Def"/>
   <Assign Name="RRP0" Type="par" Formula="Vph+Vpl"/>
   <Assign Name="EPSC0" Type="par" Formula="ph*Vph+pl*Vpl"/>
+  <Assign Name="relSize" Type="par" Formula="relSize"/>
+  <Assign Name="rrp_ss" Type="par" Formula="rrp_ss"/>
+  <Assign Name="b" Type="par" Formula="b"/>
+  <Assign Name="Cag" Type="var" Formula="Cag"/>
+  <Assign Name="Cal" Type="var" Formula="Cal"/>
+  <Assign Name="Vdh" Type="var" Formula="Vdh"/>
+  <Assign Name="Vdl" Type="var" Formula="Vdl"/>
+  <Assign Name="Vph" Type="var" Formula="Vph"/>
+  <Assign Name="Vpl" Type="var" Formula="Vpl"/>
+  <Assign Name="Np" Type="var" Formula="Np"/>
+  <Assign Name="Nu" Type="var" Formula="Nu"/>
  </Transformation>
 </Appendix>

@@ -1219,27 +1219,27 @@ vesicularFusogenicity_funcJacp<-function(t, state, parameters)
 vesicularFusogenicity_default<-function(t=0.0)
 {
 	parameters <- vector(mode='numeric',len=33)
-	parameters[1] <- 0.774596669241483
-	parameters[2] <- 0.0144913767461894
-	parameters[3] <- 0.774596669241483
-	parameters[4] <- 0.0144913767461894
-	parameters[5] <- 0.00178885438199983
-	parameters[6] <- 0.00178885438199983
-	parameters[7] <- 0.774596669241483
-	parameters[8] <- 0.158113883008419
-	parameters[9] <- 0.0547722557505166
-	parameters[10] <- 0.438634243989226
-	parameters[11] <- 7.07106781186547
-	parameters[12] <- 0.0316227766016838
-	parameters[13] <- 0.0316227766016838
-	parameters[14] <- 3.87298334620742
-	parameters[15] <- 0.00316227766016838
-	parameters[16] <- 0.00316227766016838
-	parameters[17] <- 0.433012701892219
-	parameters[18] <- 0.00447213595499958
-	parameters[19] <- 0.00447213595499958
-	parameters[20] <- 0.00447213595499958
-	parameters[21] <- 0.00447213595499958
+	parameters[1] <- 10.023052380779
+	parameters[2] <- 0.0364753946925608
+	parameters[3] <- 10.023052380779
+	parameters[4] <- 0.0364753946925608
+	parameters[5] <- 0.001
+	parameters[6] <- 0.00209893988362352
+	parameters[7] <- 10.023052380779
+	parameters[8] <- 0.27478941531024
+	parameters[9] <- 0.154881661891248
+	parameters[10] <- 0.500034534976978
+	parameters[11] <- 50.2342589522387
+	parameters[12] <- 50.0034534976979
+	parameters[13] <- 50.0034534976979
+	parameters[14] <- 3.99944749761097
+	parameters[15] <- 0.500034534976978
+	parameters[16] <- 0.630957344480193
+	parameters[17] <- 0.433510878387529
+	parameters[18] <- 1.00000506570004
+	parameters[19] <- 1.00000506570004
+	parameters[20] <- 1.00000506570004
+	parameters[21] <- 1.00000506570004
 	parameters[22] <- 0.1
 	parameters[23] <- 1000
 	parameters[24] <- 0
