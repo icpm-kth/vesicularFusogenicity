@@ -59,19 +59,19 @@ options(mc.cores = length(experiments))
 n <- length(experiments[[1]]$input)
 
 stopifnot(all(startsWith(trimws(sb$Parameter[["!Scale"]]),"log10")))
+Median <- sb$Parameter[["!Median"]]
 parMCMC <- sb$Parameter[["!DefaultValue"]]  # this already is in log10-space
 stdv <- sb$Parameter[["!Std"]]              # this as well
 if (is.null(stdv) || !is.numeric(stdv) || any(is.na(stdv))) {
 	warning("no standard error («!Std» field) in 'SBtab$Parameter'")
 	stdv <- parMCMC*0.5 + 0.5 + 0.5*max(parMCMC)
 }
-dprior <- dNormalPrior(mean=parMCMC,sd=stdv)
-rprior <- rNormalPrior(mean=parMCMC,sd=stdv)
+dprior <- dNormalPrior(mean=Median,sd=stdv)
+rprior <- rNormalPrior(mean=Median,sd=stdv)
 ## ----simulate-----------------------------------------------------------------
 SUB <- list(
-	WT=c(grep("WT",experiments),grep("DuttaRoy",experiments)),
-	XueSucrose=c(grep("Xue",names(experiments)),grep("Sucrose",names(experiments))),
-	Basu=grep("Basu",names(experiments)),
+	DuttaRoySucroseWT=c(grep("DuttaRoy",names(experiments)),grep("WT",names(experiments)),grep("Sucrose",names(experiments))),
+	Xue=grep("Xue",names(experiments)),
 	All=seq_along(experiments)
 )
 if (r==0) print(SUB)

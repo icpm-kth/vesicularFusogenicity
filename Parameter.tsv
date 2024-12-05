@@ -1,25 +1,25 @@
-!!SBtab	Document='vesicularFusogenicity' TableName='Parameter'						
-!ID	!DefaultValue	!Std	!Scale	!lin:Min	!lin:Max	!Unit	!Comment
-k1f	1.001	1.41195437047216	log10	0.03	20	1/s	Min is in linear scale
-k1b	-1.438	0.683988392647297	log10	0.003	0.07	1/s	Max is in linear scale
-k2f	1.001	1.41195437047216	log10	0.03	20	1/s	Std is in  log10 scale
-k2b	-1.438	0.683988392647297	log10	0.003	0.07	1	DefaultValue is also in log10 scale
-k3f	-3	0.252574989159953	log10	0.001	0.0032	1/s	Note: k3f<k4f
-k4f	-2.678	0.252574989159953	log10	0.001	0.0032	1/s	
-k5f	1.001	1.41195437047216	log10	0.03	20	1/s	
-taug	-0.561	0.5	log10	0.05	0.5	s	
-taul	-0.810	0.738560627359831	log10	0.01	0.3	s	
-dCagDef	-0.301	0.227129185880079	log10	0.26	0.74	microM	
-dCalDef	1.701	1.15051499783199	log10	0.5	100	microM	
-KhDef	1.699	3.5	log10	0.00001	100	microM	
-cMutE_Kh	1.699	3.5	log10	0.00001	100	microM	
-c_	0.602	0.110924374808178	log10	3	5	1	
-p3Def	-0.301	2.5	log10	0.00001	1	1	fraction, Note: p3<p4
-p4	-0.200	2.5	log10	0.00001	1	1	fraction
-cMutE	-0.363	0.238560627359831	log10	0.25	0.75	1/s	Effect (size) of kf global fusogenicity (complexin) mutation
-BasuEffectCag0	0.0000022	2	log10	0.00001	2	1	Effect of global Ca-base-level increase
-BasuEffectCal0	0.0000022	2	log10	0.00001	2	1	Effect of local Ca-base-level increase
-BasuEffectdCag	0.0000022	2	log10	0.00001	2	1	Effect of global Ca-spike-height increase
-BasuEffectdCal	0.0000022	2	log10	0.00001	2	1	Effect of local Ca-spike-height increase
-a	-1	1	log10	0.001	10	1	Estimate for the cell size correction
-rrp_ss_dr	3	1	log10	100	10000	1	rrp correction for DuttaRoy Experiments
+!!SBtab	Document='vesicularFusogenicity' TableName='Parameter'										
+!ID	!DefaultValue	!Std	!Scale	!Min	!Median	!Max	!Unit	!Comment	goodValue	lowerBound	upperBound
+k1f	1.2553	1.4120	log10	-1.5228787452803	-0.1109243748082	1.301029995664	1/s	Min is in linear scale	18	0.03	20
+k1b	-1.4437	0.6840	log10	-2.5228787452803	-1.838890352633	-1.1549019599857	1/s	Max is in linear scale	0.036	0.003	0.07
+k2f	1.0792	1.4120	log10	-1.5228787452803	-0.1109243748082	1.301029995664	1/s	Std is in  log10 scale	12	0.03	20
+k2b	-1.2924	0.6840	log10	-2.5228787452803	-1.838890352633	-1.1549019599857	1	DefaultValue is also in log10 scale	0.051	0.003	0.07
+k3f	-2.5686	0.2526	log10	-3	-2.74742501084	-2.4948500216801	1/s	Note: k3f<k4f	0.0027	0.001	0.0032
+k4f	-2.5528	0.2526	log10	-3	-2.74742501084	-2.4948500216801	1/s		0.0028	0.001	0.0032
+k5f	-0.8861	1.4120	log10	-1.5228787452803	-0.1109243748082	1.301029995664	1/s		0.13	0.03	20
+taug	-0.4202	0.5000	log10	-1.301029995664	-0.801029995664	-0.301029995664	s		0.38	0.05	0.5
+taul	-0.6576	0.7386	log10	-2	-1.2614393726402	-0.5228787452803	s		0.22	0.01	0.3
+dCagDef	-0.5376	0.2271	log10	-0.5850266520292	-0.3578974661491	-0.130768280269	microM		0.29	0.26	0.74
+dCalDef	1.7243	1.1505	log10	-0.301029995664	0.849485002168	2	microM		53	0.5	100
+KhDef	1.2304	3.5000	log10	-5	-1.5	2	microM		17	0.00001	100
+cMutE_Kh	1.4771	3.5000	log10	-5	-1.5	2	microM		30	0.00001	100
+c_	0.5682	0.1109	log10	0.4771212547197	0.5880456295278	0.698970004336	1		3.7	3	5
+p3Def	-1.6576	1.0000	log10	-2	-1	0	1	fraction, Note: p3<p4	0.022	0.01	1
+p4	-1.4437	1.0000	log10	-2	-1	0	1	fraction	0.036	0.01	1
+cMutE	-0.3010	0.2386	log10	-0.602059991328	-0.3634993639681	-0.1249387366083	1/s	Effect (size) of kf global fusogenicity (complexin) mutation	0.5	0.25	0.75
+BasuEffectCag0	0	1.1505	log10	-2	-0.849485002168	0.301029995664	1	Effect of global Ca-base-level increase	1	0.01	2
+BasuEffectCal0	0	1.1505	log10	-2	-0.849485002168	0.301029995664	1	Effect of local Ca-base-level increase	1	0.01	2
+BasuEffectdCag	0	1.1505	log10	-2	-0.849485002168	0.301029995664	1	Effect of global Ca-spike-height increase	1	0.01	2
+BasuEffectdCal	0	1.1505	log10	-2	-0.849485002168	0.301029995664	1	Effect of local Ca-spike-height increase	1	0.01	2
+a	-1	1.2386	log10	-2	-0.7614393726402	0.4771212547197	1	Estimate for the cell size correction	0.1	0.01	3
+rrp_ss_dr	2.0043	1	log10	2	3	4	1	rrp correction for DuttaRoy Experiments	101	100	10000

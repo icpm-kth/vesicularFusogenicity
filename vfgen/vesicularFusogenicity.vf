@@ -1,28 +1,28 @@
 <?xml version="1.0" ?>
 <VectorField Name="vesicularFusogenicity" Description="model created by an R script «sbtab_to_vfgen.R» (https://github.com/a-kramer/SBtabVFGEN)">
- <Parameter Name="k1f" Description="independent parameter" DefaultValue="10.0231"/>
- <Parameter Name="k1b" Description="independent parameter" DefaultValue="0.0364754"/>
- <Parameter Name="k2f" Description="independent parameter" DefaultValue="10.0231"/>
- <Parameter Name="k2b" Description="independent parameter" DefaultValue="0.0364754"/>
- <Parameter Name="k3f" Description="independent parameter" DefaultValue="0.001"/>
- <Parameter Name="k4f" Description="independent parameter" DefaultValue="0.00209894"/>
- <Parameter Name="k5f" Description="independent parameter" DefaultValue="10.0231"/>
- <Parameter Name="taug" Description="independent parameter" DefaultValue="0.274789"/>
- <Parameter Name="taul" Description="independent parameter" DefaultValue="0.154882"/>
- <Parameter Name="dCagDef" Description="independent parameter" DefaultValue="0.500035"/>
- <Parameter Name="dCalDef" Description="independent parameter" DefaultValue="50.2343"/>
- <Parameter Name="KhDef" Description="independent parameter" DefaultValue="50.0035"/>
- <Parameter Name="cMutE_Kh" Description="independent parameter" DefaultValue="50.0035"/>
- <Parameter Name="c_" Description="independent parameter" DefaultValue="3.99945"/>
- <Parameter Name="p3Def" Description="independent parameter" DefaultValue="0.500035"/>
- <Parameter Name="p4" Description="independent parameter" DefaultValue="0.630957"/>
- <Parameter Name="cMutE" Description="independent parameter" DefaultValue="0.433511"/>
- <Parameter Name="BasuEffectCag0" Description="independent parameter" DefaultValue="1.00001"/>
- <Parameter Name="BasuEffectCal0" Description="independent parameter" DefaultValue="1.00001"/>
- <Parameter Name="BasuEffectdCag" Description="independent parameter" DefaultValue="1.00001"/>
- <Parameter Name="BasuEffectdCal" Description="independent parameter" DefaultValue="1.00001"/>
+ <Parameter Name="k1f" Description="independent parameter" DefaultValue="18.0011"/>
+ <Parameter Name="k1b" Description="independent parameter" DefaultValue="0.0359998"/>
+ <Parameter Name="k2f" Description="independent parameter" DefaultValue="12.0005"/>
+ <Parameter Name="k2b" Description="independent parameter" DefaultValue="0.0510035"/>
+ <Parameter Name="k3f" Description="independent parameter" DefaultValue="0.00270023"/>
+ <Parameter Name="k4f" Description="independent parameter" DefaultValue="0.00280027"/>
+ <Parameter Name="k5f" Description="independent parameter" DefaultValue="0.129987"/>
+ <Parameter Name="taug" Description="independent parameter" DefaultValue="0.380014"/>
+ <Parameter Name="taul" Description="independent parameter" DefaultValue="0.219989"/>
+ <Parameter Name="dCagDef" Description="independent parameter" DefaultValue="0.290001"/>
+ <Parameter Name="dCalDef" Description="independent parameter" DefaultValue="53.0029"/>
+ <Parameter Name="KhDef" Description="independent parameter" DefaultValue="16.9981"/>
+ <Parameter Name="cMutE_Kh" Description="independent parameter" DefaultValue="29.9985"/>
+ <Parameter Name="c_" Description="independent parameter" DefaultValue="3.69999"/>
+ <Parameter Name="p3Def" Description="independent parameter" DefaultValue="0.0219989"/>
+ <Parameter Name="p4" Description="independent parameter" DefaultValue="0.0359998"/>
+ <Parameter Name="cMutE" Description="independent parameter" DefaultValue="0.500035"/>
+ <Parameter Name="BasuEffectCag0" Description="independent parameter" DefaultValue="1"/>
+ <Parameter Name="BasuEffectCal0" Description="independent parameter" DefaultValue="1"/>
+ <Parameter Name="BasuEffectdCag" Description="independent parameter" DefaultValue="1"/>
+ <Parameter Name="BasuEffectdCal" Description="independent parameter" DefaultValue="1"/>
  <Parameter Name="a" Description="independent parameter" DefaultValue="0.1"/>
- <Parameter Name="rrp_ss_dr" Description="independent parameter" DefaultValue="1000"/>
+ <Parameter Name="rrp_ss_dr" Description="independent parameter" DefaultValue="100.995"/>
  <Parameter Name="cMutB" Description="input parameter" DefaultValue="0"/>
  <Parameter Name="BasuB" Description="input parameter" DefaultValue="0"/>
  <Parameter Name="BasuKIB" Description="input parameter" DefaultValue="0"/>
