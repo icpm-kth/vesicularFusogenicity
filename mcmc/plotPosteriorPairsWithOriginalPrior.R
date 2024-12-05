@@ -6,9 +6,14 @@ library(ggplot2)
 files <- commandArgs(trailingOnly=TRUE)
 print(files)
 sz <- 1e4
-SEP <- which(files=="--prior")
-posteriorFiles <- files[seq(1,SEP-1)]
-priorFiles <- files[seq(SEP+1,length(files))]
+if (any(files=="--prior")){
+	SEP <- which(files=="--prior")
+	posteriorFiles <- files[seq(1,SEP-1)]
+	priorFiles <- files[seq(SEP+1,length(files))]
+} else {
+	posteriorFiles <- files
+	priorFiles <- files
+}
 
 PREFIX <- paste(
 	Reduce(
@@ -21,9 +26,9 @@ PREFIX <- paste(
 collapse='-')
 print(PREFIX)
 
-posterior <- gatherSample(posteriorFiles,beta=1.0,size=sz)
+posterior <- gatherSample(posteriorFiles,beta=1.0)
 
-prior <- gatherSample(priorFiles,beta=1.0/length(priorFiles)^2,size=1e4)
+prior <- gatherSample(priorFiles,beta=1.0/length(priorFiles)^2)
 
 ## ---- R functions for this model:
 modelName <- "vesicularFusogenicity"

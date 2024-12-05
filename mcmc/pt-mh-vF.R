@@ -22,6 +22,7 @@ attr(comm,"size") <- cs
 # random number seed:
 
 set.seed(137*r + 1337*cs)
+R <- round(cs/2)
 
 N <- 10000
 h <- 2e-2
@@ -37,14 +38,13 @@ if (!is.null(a) && length(a)>0 && length(a) %% 2 == 0){
 			"-N"={N <- as.integer(val)},
 			"-h"={h <- as.double(val)},
 			"-c"={cycl <- as.integer(val)},
+			"-R"={R <- as.integer(val)},
 			"--prefix"={PREFIX=as.character(val)},
 			{warning(sprintf("unknown option %s %s",key,val))}
 		)
 	}
 }
-R <- round(cs/2)
-beta <- (1.0 - (r<R)*(r/R))^2 # that way all r>=R will have beta == 1.0
-if (N %% 4 != 0) N <- round(N/4) * 4
+beta <- (1.0 - ((r %% R)/R))^2
 
 message(sprintf("rank %i of %i will sample %i points.\n",r,cs,N))
 ## ----label="SBtab content"----------------------------------------------------
