@@ -5,7 +5,6 @@ library(ggplot2)
 
 files <- commandArgs(trailingOnly=TRUE)
 print(files)
-sz <- 1e4
 if (any(files=="--prior")){
 	SEP <- which(files=="--prior")
 	posteriorFiles <- files[seq(1,SEP-1)]
@@ -14,7 +13,7 @@ if (any(files=="--prior")){
 	posteriorFiles <- files
 	priorFiles <- files
 }
-
+R <- 32
 PREFIX <- paste(
 	Reduce(
 	function(a,b) {
@@ -27,8 +26,18 @@ collapse='-')
 print(PREFIX)
 
 posterior <- gatherSample(posteriorFiles,beta=1.0)
+cat("dim(posterior): ",dim(posterior),"\n")
+png(file=sprintf("%s-logPosterior.png",PREFIX),width=1920,height=1080,res=150)
+plot(attr(posterior,"logLikelihood"),main="log-likelihood of Markov chain",xlab="iterations",ylab='log(L)')
+dev.off()
 
-prior <- gatherSample(priorFiles,beta=1.0/length(priorFiles)^2)
+i <- seq(1,NROW(posterior),by=100)
+posterior<-posterior[i,]
+
+prior <- gatherSample(priorFiles,beta=1.0/length(R)^2)
+cat("dim(prior): ",dim(prior),"\n")
+i <- seq(1,NROW(prior),by=100)
+prior <- prior[i,]
 
 ## ---- R functions for this model:
 modelName <- "vesicularFusogenicity"
