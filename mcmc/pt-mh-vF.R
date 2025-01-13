@@ -114,22 +114,22 @@ for (j in seq_along(SET)){
 			logLikelihood=llf[[j]],
 			dprior
 		)
-		if (i < round(cycl/2)){
+		if (i < round(cycl/3)){
 			for (k in seq(5)){
-				s <- mhmcmc(x,300,h)
+				s <- mhmcmc(x,300,h,saveSimulations=character(0))
 				ar <- attr(s,"acceptanceRate")
 				h <- h * (0.5 + ar^4/(0.25^4 + ar^4)) # 0.25 is the target acceptance value
 				message(sprintf("[r%ic%i] h=%g, a=%g",as.integer(r),as.integer(i),h,ar))
 			}
 		}
-		s <- ptMetropolis(x,sampleSize[i],h) # the main amount of work is done here
+		s <- ptMetropolis(x,sampleSize[i],h,batch=10) # the main amount of work is done here
 		cat(sprintf("rank %02i/%02i finished %i iterations for SET %i (%s) cycle %i with acceptance rate of %02i %% and swap rate of %02i %% (step-size is %g).\n",r,cs,sampleSize[i],j,SET[j],i,round(100*attr(s,"acceptanceRate")),round(100*attr(s,"swapRate")),h))
 		saveRDS(s,file=sampleFile)
 		rm(s)
 		gc()
 		pbdMPI::barrier()
 		f <- dir(pattern=sprintf('^%s-%s-Sample-.*RDS$',PREFIX,SET[j]))
-		X <- uqsa::gatherSample(f,beta,size=min(sampleSize[i],40000))
+		X <- uqsa::gatherSample(f,beta,size=min(sampleSize[i]))
 		attr(X,"beta") <- beta
 		parMCMC <- as.numeric(tail(X,1))
 	}
