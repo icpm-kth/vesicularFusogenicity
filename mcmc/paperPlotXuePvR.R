@@ -5,7 +5,7 @@ library(rgsl)
 
 files <- commandArgs(trailingOnly=TRUE)
 if (length(files)<1){
-	files <- dir(pattern="^logNormal-All.*RDS$")
+	files <- dir(pattern="^allInOneGo-All.*RDS$")
 }
 prefix <- uqsa::determinePrefix(files)
 modelName <- "vesicularFusogenicity"
