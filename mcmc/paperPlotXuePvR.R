@@ -3,10 +3,21 @@ library(SBtabVFGEN)
 library(uqsa)
 library(rgsl)
 
-files <- commandArgs(trailingOnly=TRUE)
-if (length(files)<1){
-	files <- dir(pattern="^allInOneGo-All.*RDS$")
+if ("files" %in% ls()){
+	message("using existing files variable.")
+	cat(files,sep="\n")
+} else {
+	files <- commandArgs(trailingOnly=TRUE)
 }
+
+if (length(files)<1){
+	message("trying fallback default file-names: ")
+	files <- dir(pattern="^allInOneGo-All.*RDS$")
+	cat(files,sep="\n")
+}
+
+if (is.null(files)) stop()
+
 prefix <- uqsa::determinePrefix(files)
 modelName <- "vesicularFusogenicity"
 comment(modelName) <- "./vesicularFusogenicity.so"
@@ -62,6 +73,8 @@ if (file.exists(simFile)){
 # conversion function, where the function's name is the unit of measurement and value is what plotting functions expect
 cm <- \(l) {l/2.54} # so, this is read as cm(x) -> x in inches
 
+
+## Xue
 pdf(file="PVR-Xue.pdf",width=cm(9),height=cm(12))
 height <- c(ex$XuePvRandRRPwt$outputValues$PvR,ex$XuePvRandRRPtko$outputValues$PvR)*100
 boxes <- cbind(as.matrix(y$XuePvRandRRPwt$func['PvR',1,]),as.matrix(y$XuePvRandRRPtko$func['PvR',1,]))*100
@@ -69,5 +82,17 @@ names(boxes) <- c("Control","I/II/III-TKO")
 names(height) <- c("Control","I/II/III-TKO")
 barp <- barplot(height,ylab="Probability of Vesicle Release [%]",main="Xue, Fig 3.e")
 par(bty="n")
-boxp <- boxplot(boxes,at=barp,axes=FALSE,add=TRUE,bty="n",outline=FALSE,col="goldenrod")
+boxp <- boxplot(boxes,at=barp,axes=FALSE,add=TRUE,bty="n",outline=FALSE,col="blue")
+dev.off()
+
+
+## Dutta Roy
+pdf(file="PVR-DuttaRoy.pdf",width=cm(9),height=cm(12))
+height <- ex$DuttaRoyPvR$outputValues$PvR*100
+boxes <- as.matrix(y$DuttaRoyPvR$func['PvR',1,])*100
+names(boxes) <- c("Control")
+names(height) <- c("Control")
+barp <- barplot(height,ylab="Probability of Vesicle Release [%]",main="Dutta Roy")
+par(bty="n")
+boxp <- boxplot(boxes,at=barp,axes=FALSE,add=TRUE,bty="n",outline=FALSE,col="blue")
 dev.off()
