@@ -26,8 +26,8 @@ x <- gatherSample(files,beta=1.0)
 cat("dim(x): ",paste(dim(x)),"\n")
 l <- attr(x,"logLikelihood")
 
-## ---- skip lots of rows because of auto-correlation
-i <- seq(1,NROW(x),by=40)
+## ---- skip rows because of auto-correlation
+i <- seq(1,NROW(x),by=4)
 x <- x[i,]
 l <- l[i]
 

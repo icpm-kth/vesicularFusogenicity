@@ -95,7 +95,7 @@ ptMetropolis <- mcmc_mpi(
 )
 for (i in seq(cycl)){
 	rm(X)
-	sampleFile=sprintf("%s-%s-Sample-cycle-%i-rank-%02i-of-%02i.RDS",PREFIX,SET[j],i,r,cs)
+	sampleFile=sprintf("%s-Sample-cycle-%i-rank-%02i-of-%02i.RDS",PREFIX,i,r,cs)
 	x <- mcmcInit(
 		beta,
 		parMCMC,
@@ -118,7 +118,7 @@ for (i in seq(cycl)){
 	gc()
 	pbdMPI::barrier()
 	f <- dir(pattern=sprintf('^%s-Sample-.*RDS$',PREFIX))
-	X <- uqsa::gatherSample(f,beta,size=min(sampleSize[i]))
+	X <- uqsa::gatherSample(f,beta)
 	attr(X,"beta") <- beta
 	parMCMC <- as.numeric(tail(X,1))
 }
