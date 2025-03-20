@@ -17,7 +17,7 @@ c.red <-  hcl(h=0,c=50,l=70)
 c.magenta <- "#ecc3de"
 c.dmagenta <- "#4d0034"
 
-h <- \(s) as.numeric(paste0("0x",substring(sapply(s,digest::digest),9)))
+h <- \(s) as.numeric(paste0("0x",substring(sapply(s,digest::digest),9,18)))
 C <- \(o,xp,L) hcl(h(xp)%%360,30+h(o)%%40,L)
 
 out <- c("PVR","RRP","EPSC","RRP1")
@@ -162,11 +162,11 @@ makeFigures <- function(prefix="logNormal-All-Sample-cycle-9-rank"){
 	RRP1 <- ex$DataSucrose$outputValues$RRP1[i]
 	errBar <- ex$DataSucrose$errorValue$RRP1[i]
 	boxes <- t(y$DataSucrose$func['RRP1',i,])
-	plot(t_[i],RRP1,type="p",xlab="time",ylab="RRP/RRP0",ylim=c(0,1),lwd=2,main="Sucrose")
-	arrows(t_[i], RRP1, t_[i], RRP1+errBar, angle = 90, length=0.15, lwd = 2)
-	arrows(t_[i], RRP1, t_[i], RRP1-errBar, angle = 90, length=0.15, lwd = 2)
-	boxp <- boxplot(boxes,at=t_[i],axes=FALSE,add=TRUE,bty="n",outline=FALSE,boxwex=16)
-	legend("bottomright",legend=c("measured data","sample (fit)"),border=c(NA,"black"),fill=c(NA,"gray"),pch=c(1,NA),lty=c(1,NA))
+	plot(t_[i],RRP1,type="p",xlab="time",ylab="RRP/RRP0",ylim=c(0,1),lwd=2,main="Sucrose",col=borderColor['RRP1','Sucrose'])
+	arrows(t_[i], RRP1, t_[i], RRP1+errBar, angle = 90, length=0.15, lwd = 2,col=borderColor['RRP1','Sucrose'])
+	arrows(t_[i], RRP1, t_[i], RRP1-errBar, angle = 90, length=0.15, lwd = 2,col=borderColor['RRP1','Sucrose'])
+	boxp <- boxplot(boxes,at=t_[i],axes=FALSE,add=TRUE,bty="n",outline=FALSE,boxwex=16,col=fillColor['RRP1','Sucrose'])
+	legend("bottomright",legend=c("measured data","sample (fit)"),border=c(NA,"black"),fill=c(NA,fillColor['RRP1','Sucrose']),pch=c(1,NA),lty=c(1,NA))
 	dev.off()
 	message("done with Sucrose")
 
