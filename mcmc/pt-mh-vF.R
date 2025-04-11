@@ -62,39 +62,26 @@ stopifnot(all(startsWith(trimws(sb$Parameter[["!Scale"]]),"log10")))
 Median <- sb$Parameter[["!Median"]]
 parMCMC <- sb$Parameter[["!DefaultValue"]]  # this already is in log10-space
 stdv <- sb$Parameter[["!Std"]]              # this as well
-if (is.null(stdv) || !is.numeric(stdv) || any(is.na(stdv))) {
+if (is.null(stdv) || any(!is.numeric(stdv)) || any(is.na(stdv))) {
 	warning("no standard error («!Std» field) in 'SBtab$Parameter'")
 	stdv <- parMCMC*0.5 + 0.5 + 0.5*max(parMCMC)
 }
 dprior <- dNormalPrior(mean=Median,sd=stdv)
 rprior <- rNormalPrior(mean=Median,sd=stdv)
 ## ----simulate-----------------------------------------------------------------
-SUB <- list(
-	DuttaRoySucroseWT=c(grep("DuttaRoy",names(experiments)),grep("WT",names(experiments)),grep("Sucrose",names(experiments))),
-	Xue=grep("Xue",names(experiments)),
-	All=seq_along(experiments)
-)
-if (r==0) print(SUB)
-SET <- names(SUB)
+sim <- simcf(experiments,modelName,log10ParMap)
 
-sim <- lapply(SUB,\(i) simcf(experiments[i],modelName,log10ParMap))
-
-y <- sim[[1]](parMCMC) ## little test
-stopifnot(is.list(y) && length(y)==length(SUB[[1]]))
-stopifnot(all(c("state","func") %in% names(y[[1]])))
-
-llf <- lapply(SUB,\(i) logLikelihoodFunc(experiments[i]))
+llf <- logLikelihoodFunc(experiments)
 
 X <- NULL
 sampleSize <- round(exp(seq(log(100),log(N),length.out=cycl)))
 
 ## ----sample-------------------------------------------------------------------
-for (j in seq_along(SET)){
 	metropolis <- mcmcUpdate(
-		simulate=sim[[j]],
-		experiments=experiments[SUB[[j]]],
+		simulate=sim,
+		experiments=experiments,
 		model=model,
-		logLikelihood=llf[[j]],
+		logLikelihood=llf,
 		dprior=dprior
 	)
 	mhmcmc <- mcmc(metropolis) # no-swap version for step-size tuning
@@ -106,38 +93,33 @@ for (j in seq_along(SET)){
 	)
 	for (i in seq(cycl)){
 		rm(X)
-		sampleFile=sprintf("%s-%s-Sample-cycle-%i-rank-%02i-of-%02i.RDS",PREFIX,SET[j],i,r,cs)
 		x <- mcmcInit(
 			beta,
 			parMCMC,
-			simulate=sim[[j]],
-			logLikelihood=llf[[j]],
+			simulate=sim,
+			logLikelihood=llf,
 			dprior
 		)
 		if (i < round(cycl/3)){
 			for (k in seq(5)){
-				s <- mhmcmc(x,300,h)
+				s <- mhmcmc(x,100,h)
 				ar <- attr(s,"acceptanceRate")
-				h <- h * (0.5 + ar^4/(0.25^4 + ar^4)) # 0.25 is the target acceptance value
 				message(sprintf("[r%ic%i] h=%g, a=%g",as.integer(r),as.integer(i),h,ar))
+				h <- h * (0.5 + ar^4/(0.25^4 + ar^4)) # 0.25 is the target acceptance value
 			}
 		}
 		s <- ptMetropolis(x,sampleSize[i],h) # the main amount of work is done here
-		cat(sprintf("rank %02i/%02i finished %i iterations for SET %i (%s) cycle %i with acceptance rate of %02i %% and swap rate of %02i %% (step-size is %g).\n",r,cs,sampleSize[i],j,SET[j],i,round(100*attr(s,"acceptanceRate")),round(100*attr(s,"swapRate")),h))
+		cat(sprintf("rank %02i/%02i finished %i iterations on cycle %i with acceptance rate of %02i %% and swap rate of %02i %% (step-size is %g).\n",r,cs,sampleSize[i],i,round(100*attr(s,"acceptanceRate")),round(100*attr(s,"swapRate")),h))
+		sampleFile=sprintf("%s-Sample-cycle-%i-rank-%02i-of-%02i.RDS",PREFIX,i,r,cs)
 		saveRDS(s,file=sampleFile)
 		rm(s)
 		gc()
 		pbdMPI::barrier()
-		f <- dir(pattern=sprintf('^%s-%s-Sample-.*RDS$',PREFIX,SET[j]))
-		X <- uqsa::gatherSample(f,beta,size=min(sampleSize[i]))
+		f <- dir(pattern=sprintf("^%s-Sample-cycle-%i-rank-.*-of-%02i[.]RDS$",PREFIX,i,cs))
+		X <- uqsa::gatherSample(f,beta)
 		attr(X,"beta") <- beta
 		parMCMC <- as.numeric(tail(X,1))
 	}
-	Copula <- fitCopula(X)
-	dprior <- dCopulaPrior(Copula)
-	rprior <- rCopulaPrior(Copula)
-	saveRDS(Copula,file=sprintf("mcmc-%s-Copula-rank-%i-of-%i.RDS",SET[j],r,cs))
-}
 saveRDS(X,file=sprintf("%s-final-sample-%i-%i-lb100-%i.RDS",PREFIX,r,cs,round(log(beta)*100)))
 time_ <- difftime(Sys.time(),start_time,units="min")
 print(time_)
