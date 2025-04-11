@@ -12,17 +12,12 @@ barplotWithBoxes <- function(height,errBar,boxes, barBorder="black", barFill="li
 ## conversion function, where the function's name is the unit of measurement and value is what plotting functions expect
 cm <- \(l) {l/2.54} # so, this is read as cm(x) -> x in inches
 
-c.blue <- hcl(h=240,c=50,l=85)
-c.red <-  hcl(h=0,c=50,l=70)
-c.magenta <- "#ecc3de"
-c.dmagenta <- "#4d0034"
-
-h <- \(s) as.numeric(paste0("0x",substring(sapply(s,digest::digest),9,18)))
-C <- \(o,xp,L) hcl(h(xp)%%360,30+h(o)%%40,L)
+h <- \(s) ((90*grepl("Dutta",s) + 210*grepl("Basu",s) + 60*grepl("Hz",s)) + (as.numeric(paste0("0x",substring(sapply(s,digest::digest),9,17)))%%80))
+C <- \(o,xp,L) hcl(h(xp)%%360,20+h(o)%%80,L)
 
 out <- c("PVR","RRP","EPSC","RRP1")
 names(out) <- out
-xp <- c("WT","I/II/III-TKO","DuttaRoy","1Hz","20Hz","KI","Sucrose")
+xp <- c("Xue WT","Xue TKO","DuttaRoy","Basu WT","Basu KI","1Hz","20Hz","Sucrose")
 names(xp) <- xp
 fillColor <- outer(
 	out,
@@ -41,39 +36,28 @@ print(fillColor)
 print(borderColor)
 
 
-makeFigures <- function(prefix="logNormal-All-Sample-cycle-9-rank"){
-	modelName <- "vesicularFusogenicity"
-	comment(modelName) <- "./vesicularFusogenicity.so"
-	sFile <- paste(prefix,"sample-at-log-beta-0.RDS",sep="-")
-	simFile <- paste(prefix,"simulations.RDS",sep="-")
-	y <- readRDS(simFile)
-	x <- readRDS(sFile)
-
-	## ---- load the data
-	sb <- sbtab_from_tsv(dir("..",pattern="tsv$",full.names=TRUE))
-	ex <- sbtab.data(sb)
-
+makeFigures <- function(prefix="logNormal-All-Sample-cycle-9-rank",ex,y,x,modelName){
 	## PvR - General
 	pdf(file="PVR.pdf",width=cm(12),height=cm(12))
-	par(bty="n")
+	par(bty="n",las=2)
 	height <- c(ex$XuePvRandRRPwt$outputValues$PvR,ex$XuePvRandRRPtko$outputValues$PvR,ex$DuttaRoyPvR$outputValues$PvR, ex$BasuPvRandRRPwt$outputValues$PvR, ex$BasuPvRandRRPki$outputValues$PvR)*100
 	errBar <- c(ex$XuePvRandRRPwt$errorValues$PvR,ex$XuePvRandRRPtko$errorValues$PvR,ex$DuttaRoyPvR$errorValues$PvR, ex$BasuPvRandRRPwt$errorValues$PvR, ex$BasuPvRandRRPki$errorValues$PvR)*100
 	boxes <- cbind(as.matrix(y$XuePvRandRRPwt$func['PvR',1,]),as.matrix(y$XuePvRandRRPtko$func['PvR',1,]),as.matrix(y$DuttaRoyPvR$func['PvR',1,]),as.matrix(y$BasuPvRandRRPwt$func['PvR',1,]),as.matrix(y$BasuPvRandRRPki$func['PvR',1,]))*100
 	colnames(boxes) <- c("Xue WT","Xue TKO","DuttaRoy","Basu WT", "Basu KI")
 	names(height) <- colnames(boxes)
-	barplotWithBoxes(height,errBar,boxes,barBorder=borderColor['PVR',],barFill=fillColor['PVR',],boxFill=boxColor['PVR',], ylab="Probability of Vesicle Release [%]",main="Model fit for Xue 2008, and DuttaRoy data")
+	barplotWithBoxes(height,errBar,boxes,barBorder=borderColor['PVR',colnames(boxes)],barFill=fillColor['PVR',colnames(boxes)],boxFill=boxColor['PVR',colnames(boxes)], ylab="Probability of Vesicle Release [%]",main="Model fit for Xue 2008, Basu, and DuttaRoy data")
 	dev.off()
 	message("done with combined PvR plot")
 
 	## RRP General
 	pdf(file="RRP.pdf",width=cm(12),height=cm(12))
-	par(bty="n")
+	par(bty="n", las=2)
 	height <- c(ex$XuePvRandRRPwt$outputValues$RRP,ex$XuePvRandRRPtko$outputValues$RRP,ex$DuttaRoyPvR$outputValues$RRP, ex$BasuPvRandRRPwt$outputValues$RRP, ex$BasuPvRandRRPki$outputValues$RRP)
 	errBar <- c(ex$XuePvRandRRPwt$errorValues$RRP,ex$XuePvRandRRPtko$errorValues$RRP,ex$DuttaRoyPvR$errorValues$RRP, ex$BasuPvRandRRPwt$errorValues$RRP, ex$BasuPvRandRRPki$errorValues$RRP)
 	boxes <- cbind(as.matrix(y$XuePvRandRRPwt$func['RRP',1,]),as.matrix(y$XuePvRandRRPtko$func['RRP',1,]),as.matrix(y$DuttaRoyPvR$func['RRP',1,]),as.matrix(y$BasuPvRandRRPwt$func['RRP',1,]),as.matrix(y$BasuPvRandRRPki$func['RRP',1,]))
 	colnames(boxes) <- c("Xue WT","Xue TKO","DuttaRoy","Basu WT", "Basu KI")
 	names(height) <- colnames(boxes)
-	barplotWithBoxes(height,errBar,boxes,barBorder=borderColor['RRP',],barFill=fillColor['RRP',],boxFill=boxColor['RRP',], ylab="Readily Releasable Pool",main="Model fit for Xue 2008, and DuttaRoy data")
+	barplotWithBoxes(height,errBar,boxes,barBorder=borderColor['RRP',colnames(boxes)],barFill=fillColor['RRP',colnames(boxes)],boxFill=boxColor['RRP',colnames(boxes)], ylab="Readily Releasable Pool",main="Model fit for Xue 2008, and DuttaRoy data")
 	dev.off()
 	message("done with combined RRP plot")
 
@@ -86,20 +70,20 @@ makeFigures <- function(prefix="logNormal-All-Sample-cycle-9-rank"){
 	EPSC <- ex$DataXue10HzWT$outputValues$EPSC
 	errBar <- ex$DataXue10HzWT$errorValue$EPSC
 	boxes <- t(y$DataXue10HzWT$func['EPSC',,])
-	plot(t_,EPSC,type="p",xlab="time",ylab="EPSC",ylim=c(0,2),col=borderColor['EPSC','WT'],lwd=2,main="Xue et-al. 2008")
-	arrows(t_, EPSC, t_, EPSC+errBar, angle = 90, length=0.05, lwd = 2, col=borderColor['EPSC','WT'])
-	arrows(t_, EPSC, t_, EPSC-errBar, angle = 90, length=0.05, lwd = 2, col=borderColor['EPSC','WT'])
-	boxp <- boxplot(boxes,at=t_,axes=FALSE,add=TRUE,bty="n",outline=FALSE,boxwex=0.05,col=fillColor['EPSC','WT'])
+	plot(t_,EPSC,type="p",xlab="time",ylab="EPSC",ylim=c(0,2),col=borderColor['EPSC','Xue WT'],lwd=2,main="Xue et-al. 2008")
+	arrows(t_, EPSC, t_, EPSC+errBar, angle = 90, length=0.05, lwd = 2, col=borderColor['EPSC','Xue WT'])
+	arrows(t_, EPSC, t_, EPSC-errBar, angle = 90, length=0.05, lwd = 2, col=borderColor['EPSC','Xue WT'])
+	boxp <- boxplot(boxes,at=t_,axes=FALSE,add=TRUE,bty="n",outline=FALSE,boxwex=0.05,col=fillColor['EPSC','Xue WT'])
 	## TKO
 	t_ <- ex$DataXue10HzTKO$outputTimes
 	EPSC <- ex$DataXue10HzTKO$outputValues$EPSC
 	errBar <- ex$DataXue10HzTKO$errorValue$EPSC
 	boxes <- t(y$DataXue10HzTKO$func['EPSC',,])
-	points(t_, EPSC, lwd=2, col=c.red)
-	arrows(t_, EPSC, t_, EPSC+errBar, angle = 90, length=0.05, lwd = 2, col=c.red)
-	arrows(t_, EPSC, t_, EPSC-errBar, angle = 90, length=0.05, lwd = 2, col=c.red)
-	boxp <- boxplot(boxes,at=t_,axes=FALSE,add=TRUE,bty="n",outline=FALSE,boxwex=0.05,col=c.red)
-	legend("topright",legend=c("wildtype","tripple knock out"),fill=c(c.blue,c.red))
+	points(t_, EPSC, lwd=2, col=borderColor['EPSC','Xue TKO'])
+	arrows(t_, EPSC, t_, EPSC+errBar, angle = 90, length=0.05, lwd = 2, col=borderColor['EPSC','Xue TKO'])
+	arrows(t_, EPSC, t_, EPSC-errBar, angle = 90, length=0.05, lwd = 2, col=borderColor['EPSC','Xue TKO'])
+	boxp <- boxplot(boxes,at=t_,axes=FALSE,add=TRUE,bty="n",outline=FALSE,boxwex=0.05,col=fillColor['EPSC','Xue TKO'])
+	legend("topright",legend=c("wildtype","tripple knock out"),fill=fillColor['EPSC',c('Xue WT','Xue TKO')])
 	dev.off()
 	message("done with Xue EPSC")
 
@@ -136,20 +120,20 @@ makeFigures <- function(prefix="logNormal-All-Sample-cycle-9-rank"){
 	EPSC <- ex$DataBasuWT$outputValues$EPSC
 	errBar <- ex$DataBasuWT$errorValue$EPSC
 	boxes <- t(y$DataBasuWT$func['EPSC',,])
-	plot(t_,EPSC,type="p",xlab="time",ylab="EPSC",ylim=c(0,1.2),col=borderColor['EPSC','WT'],lwd=2,main="Basu et-al.")
-	arrows(t_, EPSC, t_, EPSC+errBar, angle = 90, length=0.05, lwd = 2, col=borderColor['EPSC','WT'])
-	arrows(t_, EPSC, t_, EPSC-errBar, angle = 90, length=0.05, lwd = 2, col=borderColor['EPSC','WT'])
-	boxp <- boxplot(boxes,at=t_,axes=FALSE,add=TRUE,bty="n",outline=FALSE,boxwex=0.05,col=boxColor['EPSC','WT'])
+	plot(t_,EPSC,type="p",xlab="time",ylab="EPSC",ylim=c(0,1.2),col=borderColor['EPSC','Basu WT'],lwd=2,main="Basu et-al.")
+	arrows(t_, EPSC, t_, EPSC+errBar, angle = 90, length=0.05, lwd = 2, col=borderColor['EPSC','Basu WT'])
+	arrows(t_, EPSC, t_, EPSC-errBar, angle = 90, length=0.05, lwd = 2, col=borderColor['EPSC','Basu WT'])
+	boxp <- boxplot(boxes,at=t_,axes=FALSE,add=TRUE,bty="n",outline=FALSE,boxwex=0.05,col=boxColor['EPSC','Basu WT'])
 	## KI
 	t_ <- ex$DataBasuKI$outputTimes
 	EPSC <- ex$DataBasuKI$outputValues$EPSC
 	errBar <- ex$DataBasuKI$errorValue$EPSC
 	boxes <- t(y$DataBasuKI$func['EPSC',,])
-	points(t_, EPSC, lwd=2, col=borderColor['EPSC','KI'])
-	arrows(t_, EPSC, t_, EPSC+errBar, angle = 90, length=0.05, lwd = 2, col=borderColor['EPSC','KI'])
-	arrows(t_, EPSC, t_, EPSC-errBar, angle = 90, length=0.05, lwd = 2, col=borderColor['EPSC','KI'])
-	boxp <- boxplot(boxes,at=t_,axes=FALSE,add=TRUE,bty="n",outline=FALSE,boxwex=0.05,col=boxColor['EPSC','KI'])
-	legend("topright",legend=c("wildtype","knock in"),fill=fillColor['EPSC',c('WT','KI')])
+	points(t_, EPSC, lwd=2, col=borderColor['EPSC','Basu KI'])
+	arrows(t_, EPSC, t_, EPSC+errBar, angle = 90, length=0.05, lwd = 2, col=borderColor['EPSC','Basu KI'])
+	arrows(t_, EPSC, t_, EPSC-errBar, angle = 90, length=0.05, lwd = 2, col=borderColor['EPSC','Basu KI'])
+	boxp <- boxplot(boxes,at=t_,axes=FALSE,add=TRUE,bty="n",outline=FALSE,boxwex=0.05,col=boxColor['EPSC','Basu KI'])
+	legend("topright",legend=c("wildtype","knock in"),fill=fillColor['EPSC',c('Basu WT','Basu KI')])
 	dev.off()
 	message("done with Basu")
 
