@@ -80,7 +80,6 @@ sampleSize <- round(exp(seq(log(100),log(N),length.out=cycl)))
 	metropolis <- mcmcUpdate(
 		simulate=sim,
 		experiments=experiments,
-		model=model,
 		logLikelihood=llf,
 		dprior=dprior
 	)
