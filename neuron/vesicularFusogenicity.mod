@@ -1,7 +1,7 @@
 TITLE vesicularFusogenicity
 COMMENT
 	automatically generated from an SBtab file
-	date: Mon Jan 13 20:27:21 2025
+	date: Fri Apr 11 15:38:49 2025
 ENDCOMMENT
 NEURON {
 	SUFFIX vesicularFusogenicity : OR perhaps POINT_PROCESS ?

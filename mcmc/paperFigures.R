@@ -15,45 +15,37 @@ c.red <-  hcl(h=0,c=50,l=70)
 c.magenta <- "#ecc3de"
 c.dmagenta <- "#4d0034"
 
-makeFigures <- function(prefix="logNormal-All-Sample-cycle-9-rank"){
-	modelName <- "vesicularFusogenicity"
-	comment(modelName) <- "./vesicularFusogenicity.so"
-	sFile <- paste(prefix,"sample-at-log-beta-0.RDS",sep="-")
-	simFile <- paste(prefix,"simulations.RDS",sep="-")
-	y <- readRDS(simFile)
-	x <- readRDS(sFile)
-
-	## ---- load the data
-	sb <- sbtab_from_tsv(dir("..",pattern="tsv$",full.names=TRUE))
-	ex <- sbtab.data(sb)
+makeFigures <- function(prefix="logNormal-vf-", ex, y, posterior, modelName="vesicularFusogenicity"){
+	if (missing(modelName)) comment(modelName) <- "./vesicularFusogenicity.so"
+	x <- posterior
 
 	## PvR - General
 	pdf(file="PVR.pdf",width=cm(12),height=cm(12))
 	par(bty="n")
-	height <- c(ex$XuePvRandRRPwt$outputValues$PvR,ex$XuePvRandRRPtko$outputValues$PvR,ex$DuttaRoyPvR$outputValues$PvR)*100
-	errBar <- c(ex$XuePvRandRRPwt$errorValues$PvR,ex$XuePvRandRRPtko$errorValues$PvR,ex$DuttaRoyPvR$errorValues$PvR)*100
-	boxes <- cbind(as.matrix(y$XuePvRandRRPwt$func['PvR',1,]),as.matrix(y$XuePvRandRRPtko$func['PvR',1,]),as.matrix(y$DuttaRoyPvR$func['PvR',1,]))*100
-	colnames(boxes) <- c("Control","I/II/III-TKO","DuttaRoy")
+	height <- c(ex$XuePvRandRRPwt$outputValues$PvR,ex$XuePvRandRRPtko$outputValues$PvR,ex$DuttaRoyPvR$outputValues$PvR, ex$BasuPvRandRRPwt$outputValues$PvR, ex$BasuPvRandRRPki$outputValues$PvR)*100
+	errBar <- c(ex$XuePvRandRRPwt$errorValues$PvR,ex$XuePvRandRRPtko$errorValues$PvR,ex$DuttaRoyPvR$errorValues$PvR, ex$BasuPvRandRRPwt$errorValues$PvR, ex$BasuPvRandRRPki$errorValues$PvR)*100
+	boxes <- cbind(as.matrix(y$XuePvRandRRPwt$func['PvR',1,]),as.matrix(y$XuePvRandRRPtko$func['PvR',1,]),as.matrix(y$DuttaRoyPvR$func['PvR',1,]),as.matrix(y$BasuPvRandRRPwt$func['PvR',1,]),as.matrix(y$BasuPvRandRRPki$func['PvR',1,]))*100
+	colnames(boxes) <- c("Xue WT","Xue TKO","DuttaRoy","Basu WT", "Basu KI")
 	names(height) <- colnames(boxes)
-	barplotWithBoxes(height,errBar,boxes,barBorder=c.dmagenta,barFill=c.magenta,boxBorder=c.blue, ylab="Probability of Vesicle Release [%]",main="Model fit for Xue 2010, and DuttaRoy data")
+	barplotWithBoxes(height,errBar,boxes,barBorder=c.dmagenta,barFill=c.magenta,boxBorder=c.blue, ylab="Probability of Vesicle Release [%]",main="Model fit for Xue, Basu and DuttaRoy data")
 	dev.off()
 	message("done with combined PvR plot")
 
 	## RRP General
 	pdf(file="RRP.pdf",width=cm(12),height=cm(12))
 	par(bty="n")
-	height <- c(ex$XuePvRandRRPwt$outputValues$RRP,ex$XuePvRandRRPtko$outputValues$RRP,ex$DuttaRoyPvR$outputValues$RRP)
-	errBar <- c(ex$XuePvRandRRPwt$errorValues$RRP,ex$XuePvRandRRPtko$errorValues$RRP,ex$DuttaRoyPvR$errorValues$RRP)
-	boxes <- cbind(as.matrix(y$XuePvRandRRPwt$func['RRP',1,]),as.matrix(y$XuePvRandRRPtko$func['RRP',1,]),as.matrix(y$DuttaRoyPvR$func['RRP',1,]))
-	colnames(boxes) <- c("Control","I/II/III-TKO","DuttaRoy")
+	height <- c(ex$XuePvRandRRPwt$outputValues$RRP,ex$XuePvRandRRPtko$outputValues$RRP,ex$DuttaRoyPvR$outputValues$RRP, ex$BasuPvRandRRPwt$outputValues$RRP, ex$BasuPvRandRRPki$outputValues$RRP)
+	errBar <- c(ex$XuePvRandRRPwt$errorValues$RRP,ex$XuePvRandRRPtko$errorValues$RRP,ex$DuttaRoyPvR$errorValues$RRP, ex$BasuPvRandRRPwt$errorValues$RRP, ex$BasuPvRandRRPki$errorValues$RRP)
+	boxes <- cbind(as.matrix(y$XuePvRandRRPwt$func['RRP',1,]),as.matrix(y$XuePvRandRRPtko$func['RRP',1,]),as.matrix(y$DuttaRoyPvR$func['RRP',1,]),as.matrix(y$BasuPvRandRRPwt$func['RRP',1,]),as.matrix(y$BasuPvRandRRPki$func['RRP',1,]))
+	colnames(boxes) <- c("Xue WT","Xue TKO","DuttaRoy","Basu WT", "Basu KI")
 	names(height) <- colnames(boxes)
-	barplotWithBoxes(height,errBar,boxes,barBorder=c.dmagenta,barFill=c.magenta,boxBorder=c.blue, ylab="Readily Releasable Pool",main="Model fit for Xue 2010, and DuttaRoy data")
+	barplotWithBoxes(height,errBar,boxes,barBorder=c.dmagenta,barFill=c.magenta,boxBorder=c.blue, ylab="Readily Releasable Pool",main="Model fit for Xue, Basu and DuttaRoy data")
 	dev.off()
 	message("done with combined RRP plot")
 
 
 	## EPSC Xue
-																				# WT
+	### WT
 	pdf(file="EPSC-Xue.pdf",width=cm(20),height=cm(16))
 	par(bty="n")
 	t_ <- ex$DataXue10HzWT$outputTimes
@@ -64,7 +56,7 @@ makeFigures <- function(prefix="logNormal-All-Sample-cycle-9-rank"){
 	arrows(t_, EPSC, t_, EPSC+errBar, angle = 90, length=0.05, lwd = 2, col=c.blue)
 	arrows(t_, EPSC, t_, EPSC-errBar, angle = 90, length=0.05, lwd = 2, col=c.blue)
 	boxp <- boxplot(boxes,at=t_,axes=FALSE,add=TRUE,bty="n",outline=FALSE,boxwex=0.05,col=c.blue)
-																				# TKO
+	### TKO
 	t_ <- ex$DataXue10HzTKO$outputTimes
 	EPSC <- ex$DataXue10HzTKO$outputValues$EPSC
 	errBar <- ex$DataXue10HzTKO$errorValue$EPSC
@@ -78,7 +70,7 @@ makeFigures <- function(prefix="logNormal-All-Sample-cycle-9-rank"){
 	message("done with Xue EPSC")
 
 	## EPSC Dutta Roy
-																				# 1Hz
+	### 1Hz
 	pdf(file="EPSC-DuttaRoy.pdf",width=cm(20),height=cm(16))
 	par(bty="n")
 	t_ <- seq_along(ex$DuttaRoy1Hz$outputTimes)
@@ -89,7 +81,7 @@ makeFigures <- function(prefix="logNormal-All-Sample-cycle-9-rank"){
 	arrows(t_, EPSC, t_, EPSC+errBar, angle = 90, length=0.05, lwd = 2, col=c.blue)
 	arrows(t_, EPSC, t_, EPSC-errBar, angle = 90, length=0.05, lwd = 2, col=c.blue)
 	boxp <- boxplot(boxes,at=t_,axes=FALSE,add=TRUE,bty="n",outline=FALSE,col=c.blue)
-																				# 20Hz
+	### 20Hz
 	t_ <- seq_along(ex$DuttaRoy20Hz$outputTimes)
 	EPSC <- ex$DuttaRoy20Hz$outputValues$EPSC
 	errBar <- ex$DuttaRoy20Hz$errorValue$EPSC
@@ -103,7 +95,7 @@ makeFigures <- function(prefix="logNormal-All-Sample-cycle-9-rank"){
 	message("done with Dutta Roy EPSC")
 
 	## EPSC Basu
-																				# WT
+	### WT
 	pdf(file="EPSC-Basu.pdf",width=cm(20),height=cm(16))
 	par(bty="n")
 	t_ <- ex$DataBasuWT$outputTimes
@@ -114,7 +106,7 @@ makeFigures <- function(prefix="logNormal-All-Sample-cycle-9-rank"){
 	arrows(t_, EPSC, t_, EPSC+errBar, angle = 90, length=0.05, lwd = 2, col=c.blue)
 	arrows(t_, EPSC, t_, EPSC-errBar, angle = 90, length=0.05, lwd = 2, col=c.blue)
 	boxp <- boxplot(boxes,at=t_,axes=FALSE,add=TRUE,bty="n",outline=FALSE,boxwex=0.05,col=c.blue)
-																				# KI
+	### KI
 	t_ <- ex$DataBasuKI$outputTimes
 	EPSC <- ex$DataBasuKI$outputValues$EPSC
 	errBar <- ex$DataBasuKI$errorValue$EPSC
@@ -129,7 +121,7 @@ makeFigures <- function(prefix="logNormal-All-Sample-cycle-9-rank"){
 
 	## RRP1 - Sucrose
 	pdf(file="RRP1-Sucrose.pdf",width=cm(20),height=cm(16))
-	par(bty="n")
+	par(bty="n",xpd=TRUE)
 	t_ <- ex$DataSucrose$outputTimes
 	l <- length(t_)
 	i <- seq(2,l-1,by=2)
@@ -145,32 +137,3 @@ makeFigures <- function(prefix="logNormal-All-Sample-cycle-9-rank"){
 	message("done with Sucrose")
 
 }
-## ## Xue
-## pdf(file="PVR-Xue.pdf",width=cm(9),height=cm(12))
-## par(bty="n")
-## height <- c(ex$XuePvRandRRPwt$outputValues$PvR,ex$XuePvRandRRPtko$outputValues$PvR)*100
-## errBar <- c(ex$XuePvRandRRPwt$errorValues$PvR,ex$XuePvRandRRPtko$errorValues$PvR)*100
-## boxes <- cbind(as.matrix(y$XuePvRandRRPwt$func['PvR',1,]),as.matrix(y$XuePvRandRRPtko$func['PvR',1,]))*100
-## names(boxes) <- c("Control","I/II/III-TKO")
-## names(height) <- c("Control","I/II/III-TKO")
-## barp <- barplot(height,ylab="Probability of Vesicle Release [%]",main="Xue, Fig 3.e")
-## arrows(barp, height, barp, height+errBar, angle = 90)
-## arrows(barp, height, barp, height-errBar, angle = 90)
-## boxp <- boxplot(boxes,at=barp,axes=FALSE,add=TRUE,bty="n",outline=FALSE,col=c.blue)
-## dev.off()
-## message("done with Xue PvR")
-
-## ## Dutta Roy
-## pdf(file="PVR-DuttaRoy.pdf",width=cm(9),height=cm(12))
-## par(bty="n")
-## height <- ex$DuttaRoyPvR$outputValues$PvR*100
-## errBar <- ex$DuttaRoyPvR$errorValues$PvR*100
-## boxes <- as.matrix(y$DuttaRoyPvR$func['PvR',1,])*100
-## names(boxes) <- c("Control")
-## names(height) <- c("Control")
-## barp <- barplot(height,ylab="Probability of Vesicle Release [%]",main="Dutta Roy", ylim=c(0,9))
-## arrows(barp, height, barp, height+errBar, angle = 90)
-## arrows(barp, height, barp, height-errBar, angle = 90)
-## boxp <- boxplot(boxes,at=barp,axes=FALSE,add=TRUE,bty="n",outline=FALSE,col=c.blue)
-## dev.off()
-## message("done with Dutta Roy PvR")
