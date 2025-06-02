@@ -99,7 +99,7 @@ sampleSize <- round(exp(seq(log(100),log(N),length.out=cycl)))
 			logLikelihood=llf,
 			dprior
 		)
-		if (i < round(cycl/3)){
+		if (i < round(cycl/2)){
 			for (k in seq(5)){
 				s <- mhmcmc(x,100,h)
 				ar <- attr(s,"acceptanceRate")
