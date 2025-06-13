@@ -14,9 +14,10 @@
  <Parameter Name="KhDef" Description="independent parameter" DefaultValue="16.9981"/>
  <Parameter Name="cMutE_Kh" Description="independent parameter" DefaultValue="29.9985"/>
  <Parameter Name="c_" Description="independent parameter" DefaultValue="3.69999"/>
- <Parameter Name="p3Def" Description="independent parameter" DefaultValue="0.0219989"/>
+ <Parameter Name="p3" Description="independent parameter" DefaultValue="0.0219989"/>
  <Parameter Name="p4" Description="independent parameter" DefaultValue="0.0359998"/>
  <Parameter Name="cMutE" Description="independent parameter" DefaultValue="0.500035"/>
+ <Parameter Name="BasuKIE" Description="independent parameter" DefaultValue="1"/>
  <Parameter Name="BasuEffectCag0" Description="independent parameter" DefaultValue="1"/>
  <Parameter Name="BasuEffectCal0" Description="independent parameter" DefaultValue="1"/>
  <Parameter Name="BasuEffectdCag" Description="independent parameter" DefaultValue="1"/>
@@ -33,13 +34,12 @@
  <Parameter Name="relSize" Description="input parameter" DefaultValue="1"/>
  <Parameter Name="rrp_ss" Description="input parameter" DefaultValue="10000"/>
  <Parameter Name="b" Description="input parameter" DefaultValue="0"/>
- <Expression Name="kf" Description="defined expression" Formula="(1-cMutB*cMutE)"/>
+ <Expression Name="kf" Description="defined expression" Formula="(1 - cMutB*cMutE + BasuKIB*BasuKIE)"/>
  <Expression Name="Kh" Description="defined expression" Formula="(KhDef+cMutB*cMutE_Kh)"/>
  <Expression Name="Cag0" Description="defined expression" Formula="Cag0Def*(1+BasuB*BasuEffectCag0)"/>
  <Expression Name="Cal0" Description="defined expression" Formula="Cal0Def*(1+BasuB*BasuEffectCal0)"/>
  <Expression Name="dCag" Description="defined expression" Formula="dCagDef*(1+BasuB*BasuEffectdCag)"/>
  <Expression Name="dCal" Description="defined expression" Formula="dCalDef*(1+BasuB*BasuEffectdCal)"/>
- <Expression Name="p3" Description="defined expression" Formula="p3Def*(1-BasuKIB) + p4*BasuKIB"/>
  <Expression Name="k1f_Ca" Description="defined expression" Formula="k1f*(Cag/Cag0)"/>
  <Expression Name="k2f_Ca" Description="defined expression" Formula="k2f*(Cag/Cag0)"/>
  <Expression Name="k5f_Ca" Description="defined expression" Formula="k5f*(Cag/Cag0)"/>
@@ -67,9 +67,8 @@
  <Function Name="RRP1" Description="output" Formula="(Vph+Vpl)/RRP0"/>
  <Function Name="PvR" Description="output" Formula="(ph*Vph+pl*Vpl)/(Vph+Vpl)"/>
  <Function Name="Ntot_rec" Description="output" Formula="Vph+Vpl+Vdh+Vdl+Nu+Np"/>
- <Function Name="k3f_lt_k4f" Description="output" Formula="k3f<k4f"/>
- <Function Name="p3_lt_p4" Description="output" Formula="p3<=p4"/>
  <Function Name="p3_and_p4_are_probabilities" Description="output" Formula="(p3<=1.0)*(p4<=1.0)*(p3>=0.0)*(p4>=0.0)"/>
+ <Function Name="pl_and_ph_are_probabilities" Description="output" Formula="(pl<=1.0)*(ph<=1.0)*(pl>=0.0)*(ph>=0.0)"/>
  <Function Name="cMutE_is_small" Description="output" Formula="cMutE<0.9"/>
 </VectorField>
 <!-- VFGEN doesn't have a Transformation mechanism, the following matter will not be parsed by the vfgen tool -->
@@ -88,9 +87,10 @@
   <Assign Name="KhDef" Type="par" Formula="KhDef"/>
   <Assign Name="cMutE_Kh" Type="par" Formula="cMutE_Kh"/>
   <Assign Name="c_" Type="par" Formula="c_"/>
-  <Assign Name="p3Def" Type="par" Formula="p3Def"/>
+  <Assign Name="p3" Type="par" Formula="p3"/>
   <Assign Name="p4" Type="par" Formula="p4"/>
   <Assign Name="cMutE" Type="par" Formula="cMutE"/>
+  <Assign Name="BasuKIE" Type="par" Formula="BasuKIE"/>
   <Assign Name="BasuEffectCag0" Type="par" Formula="BasuEffectCag0"/>
   <Assign Name="BasuEffectCal0" Type="par" Formula="BasuEffectCal0"/>
   <Assign Name="BasuEffectdCag" Type="par" Formula="BasuEffectdCag"/>
@@ -130,9 +130,10 @@
   <Assign Name="KhDef" Type="par" Formula="KhDef"/>
   <Assign Name="cMutE_Kh" Type="par" Formula="cMutE_Kh"/>
   <Assign Name="c_" Type="par" Formula="c_"/>
-  <Assign Name="p3Def" Type="par" Formula="p3Def"/>
+  <Assign Name="p3" Type="par" Formula="p3"/>
   <Assign Name="p4" Type="par" Formula="p4"/>
   <Assign Name="cMutE" Type="par" Formula="cMutE"/>
+  <Assign Name="BasuKIE" Type="par" Formula="BasuKIE"/>
   <Assign Name="BasuEffectCag0" Type="par" Formula="BasuEffectCag0"/>
   <Assign Name="BasuEffectCal0" Type="par" Formula="BasuEffectCal0"/>
   <Assign Name="BasuEffectdCag" Type="par" Formula="BasuEffectdCag"/>
@@ -172,9 +173,10 @@
   <Assign Name="KhDef" Type="par" Formula="KhDef"/>
   <Assign Name="cMutE_Kh" Type="par" Formula="cMutE_Kh"/>
   <Assign Name="c_" Type="par" Formula="c_"/>
-  <Assign Name="p3Def" Type="par" Formula="p3Def"/>
+  <Assign Name="p3" Type="par" Formula="p3"/>
   <Assign Name="p4" Type="par" Formula="p4"/>
   <Assign Name="cMutE" Type="par" Formula="cMutE"/>
+  <Assign Name="BasuKIE" Type="par" Formula="BasuKIE"/>
   <Assign Name="BasuEffectCag0" Type="par" Formula="BasuEffectCag0"/>
   <Assign Name="BasuEffectCal0" Type="par" Formula="BasuEffectCal0"/>
   <Assign Name="BasuEffectdCag" Type="par" Formula="BasuEffectdCag"/>
@@ -214,9 +216,10 @@
   <Assign Name="KhDef" Type="par" Formula="KhDef"/>
   <Assign Name="cMutE_Kh" Type="par" Formula="cMutE_Kh"/>
   <Assign Name="c_" Type="par" Formula="c_"/>
-  <Assign Name="p3Def" Type="par" Formula="p3Def"/>
+  <Assign Name="p3" Type="par" Formula="p3"/>
   <Assign Name="p4" Type="par" Formula="p4"/>
   <Assign Name="cMutE" Type="par" Formula="cMutE"/>
+  <Assign Name="BasuKIE" Type="par" Formula="BasuKIE"/>
   <Assign Name="BasuEffectCag0" Type="par" Formula="BasuEffectCag0"/>
   <Assign Name="BasuEffectCal0" Type="par" Formula="BasuEffectCal0"/>
   <Assign Name="BasuEffectdCag" Type="par" Formula="BasuEffectdCag"/>

@@ -1,7 +1,7 @@
 TITLE vesicularFusogenicity
 COMMENT
 	automatically generated from an SBtab file
-	date: Fri Apr 11 15:38:49 2025
+	date: Fri Jun 13 19:37:25 2025
 ENDCOMMENT
 NEURON {
 	SUFFIX vesicularFusogenicity : OR perhaps POINT_PROCESS ?
@@ -20,9 +20,8 @@ NEURON {
 	RANGE RRP1 : output
 	RANGE PvR : output
 	RANGE Ntot_rec : output
-	RANGE k3f_lt_k4f : output
-	RANGE p3_lt_p4 : output
 	RANGE p3_and_p4_are_probabilities : output
+	RANGE pl_and_ph_are_probabilities : output
 	RANGE cMutE_is_small : output
 	RANGE kf : assigned
 	RANGE Kh : assigned
@@ -30,7 +29,6 @@ NEURON {
 	RANGE Cal0 : assigned
 	RANGE dCag : assigned
 	RANGE dCal : assigned
-	RANGE p3 : assigned
 	RANGE k1f_Ca : assigned
 	RANGE k2f_Ca : assigned
 	RANGE k5f_Ca : assigned
@@ -42,29 +40,30 @@ NEURON {
 CONSTANT {
 }
 PARAMETER {
-	k1f = 18.0011 (/s): a kinetic parameter
-	k1b = 0.0359998 (/s): a kinetic parameter
-	k2f = 12.0005 (/s): a kinetic parameter
-	k2b = 0.0510035 (1): a kinetic parameter
-	k3f = 0.00270023 (/s): a kinetic parameter
-	k4f = 0.00280027 (/s): a kinetic parameter
-	k5f = 0.129987 (/s): a kinetic parameter
-	taug = 0.380014 (s): a kinetic parameter
-	taul = 0.219989 (s): a kinetic parameter
-	dCagDef = 0.290001 (microM): a kinetic parameter
-	dCalDef = 53.0029 (microM): a kinetic parameter
-	KhDef = 16.9981 (microM): a kinetic parameter
-	cMutE_Kh = 29.9985 (microM): a kinetic parameter
-	c_ = 3.69999 (1): a kinetic parameter
-	p3Def = 0.0219989 (1): a kinetic parameter
-	p4 = 0.0359998 (1): a kinetic parameter
-	cMutE = 0.500035 (/s): a kinetic parameter
-	BasuEffectCag0 = 1 (1): a kinetic parameter
-	BasuEffectCal0 = 1 (1): a kinetic parameter
-	BasuEffectdCag = 1 (1): a kinetic parameter
-	BasuEffectdCal = 1 (1): a kinetic parameter
-	a = 0.1 (1): a kinetic parameter
-	rrp_ss_dr = 100.995 (1): a kinetic parameter
+	k1f = 18.0011 (/s): does not appear in reactions.
+	k1b = 0.0359998 (/s): Np<=>Vdh, Np<=>Vdl
+	k2f = 12.0005 (/s): does not appear in reactions.
+	k2b = 0.0510035 (1): Vdh<=>Vph, Vdl<=>Vpl
+	k3f = 0.00270023 (/s): Vpl<=>Nu
+	k4f = 0.00280027 (/s): Vph<=>Nu
+	k5f = 0.129987 (/s): does not appear in reactions.
+	taug = 0.380014 (s): NULL <=>Cag
+	taul = 0.219989 (s): NULL <=>Cal
+	dCagDef = 0.290001 (microM): does not appear in reactions.
+	dCalDef = 53.0029 (microM): does not appear in reactions.
+	KhDef = 16.9981 (microM): does not appear in reactions.
+	cMutE_Kh = 29.9985 (microM): does not appear in reactions.
+	c_ = 3.69999 (1): does not appear in reactions.
+	p3 = 0.0219989 (1): does not appear in reactions.
+	p4 = 0.0359998 (1): does not appear in reactions.
+	cMutE = 0.500035 (/s): does not appear in reactions.
+	BasuKIE = 1 (/s): does not appear in reactions.
+	BasuEffectCag0 = 1 (1): does not appear in reactions.
+	BasuEffectCal0 = 1 (1): does not appear in reactions.
+	BasuEffectdCag = 1 (1): does not appear in reactions.
+	BasuEffectdCal = 1 (1): does not appear in reactions.
+	a = 0.1 (1): does not appear in reactions.
+	rrp_ss_dr = 100.995 (1): does not appear in reactions.
 	cMutB  = 0 (1) : an input
 	BasuB  = 0 (1) : an input
 	BasuKIB  = 0 (1) : an input
@@ -84,7 +83,6 @@ ASSIGNED {
 	Cal0 : a pre-defined algebraic expression
 	dCag : a pre-defined algebraic expression
 	dCal : a pre-defined algebraic expression
-	p3 : a pre-defined algebraic expression
 	k1f_Ca : a pre-defined algebraic expression
 	k2f_Ca : a pre-defined algebraic expression
 	k5f_Ca : a pre-defined algebraic expression
@@ -104,20 +102,18 @@ ASSIGNED {
 	RRP1 : an observable
 	PvR : an observable
 	Ntot_rec : an observable
-	k3f_lt_k4f : an observable
-	p3_lt_p4 : an observable
 	p3_and_p4_are_probabilities : an observable
+	pl_and_ph_are_probabilities : an observable
 	cMutE_is_small : an observable
 }
 PROCEDURE assign_calculated_values() {
 	time = t : an alias for the time variable, if needed.
-	kf = (1-cMutB*cMutE) : assignment for expression kf
+	kf = (1 - cMutB*cMutE + BasuKIB*BasuKIE) : assignment for expression kf
 	Kh = (KhDef+cMutB*cMutE_Kh) : assignment for expression Kh
 	Cag0 = Cag0Def*(1+BasuB*BasuEffectCag0) : assignment for expression Cag0
 	Cal0 = Cal0Def*(1+BasuB*BasuEffectCal0) : assignment for expression Cal0
 	dCag = dCagDef*(1+BasuB*BasuEffectdCag) : assignment for expression dCag
 	dCal = dCalDef*(1+BasuB*BasuEffectdCal) : assignment for expression dCal
-	p3 = p3Def*(1-BasuKIB) + p4*BasuKIB : assignment for expression p3
 	k1f_Ca = k1f*(Cag/Cag0) : assignment for expression k1f_Ca
 	k2f_Ca = k2f*(Cag/Cag0) : assignment for expression k2f_Ca
 	k5f_Ca = k5f*(Cag/Cag0) : assignment for expression k5f_Ca
@@ -173,8 +169,7 @@ PROCEDURE observables_func() {
 	RRP1 = (Vph+Vpl)/RRP0 : Output ID RRP1
 	PvR = (ph*Vph+pl*Vpl)/(Vph+Vpl) : Output ID PvR
 	Ntot_rec = Vph+Vpl+Vdh+Vdl+Nu+Np : Output ID Ntot_rec
-	k3f_lt_k4f = k3f<k4f : Output ID k3f_lt_k4f
-	p3_lt_p4 = p3<=p4 : Output ID p3_lt_p4
 	p3_and_p4_are_probabilities = (p3<=1.0)*(p4<=1.0)*(p3>=0.0)*(p4>=0.0) : Output ID p3_and_p4_are_probabilities
+	pl_and_ph_are_probabilities = (pl<=1.0)*(ph<=1.0)*(pl>=0.0)*(ph>=0.0) : Output ID pl_and_ph_are_probabilities
 	cMutE_is_small = cMutE<0.9 : Output ID cMutE_is_small
 }

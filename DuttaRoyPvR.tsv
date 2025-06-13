@@ -1,3 +1,3 @@
-!!SBtab	Document='vesicularFusogenicity' TableName='DuttaRoyPvR'												
-!ID	!Time	>PvR	~PvR	>RRP	~RRP	>k3f_lt_k4f	~k3f_lt_k4f	>p3_lt_p4	~p3_lt_p4	>p3_and_p4_are_probabilities	~p3_and_p4_are_probabilities	Number of PvR observations	!Comment
-PvRT01	0	0.031	0.006546536707079772	6000	4000	TRUE	0.1	TRUE	0.1	TRUE	0.1	21	PvRi data from boxplot: max=0.073, min=0.011, median=0.027, upperQ=0.044, lowerQ=0.021; mean=0.031; 21 points
+!!SBtab	Document='vesicularFusogenicity' TableName='DuttaRoyPvR'																
+!ID	!Time	>PvR	~PvR	>RRP	~RRP	>k3f_lt_k4f	~k3f_lt_k4f	>p3_lt_p4	~p3_lt_p4	>p3_and_p4_are_probabilities	~p3_and_p4_are_probabilities	>cMutE_is_small	~cMutE_is_small	>pl_and_ph_are_probabilities	~pl_and_ph_are_probabilities	Number of PvR observations	!Comment
+PvRT01	0	0.031	0.006546536707079772	6000	4000	TRUE	0.1	TRUE	0.1	TRUE	0.1	TRUE	0.1	TRUE	0.1	21	PvRi data from boxplot: max=0.073, min=0.011, median=0.027, upperQ=0.044, lowerQ=0.021; mean=0.031; 21 points
