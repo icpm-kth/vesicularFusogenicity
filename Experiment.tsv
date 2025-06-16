@@ -1,9 +1,9 @@
 !!SBtab	Document='vesicularFusogenicity' TableName='Experiment'							
 !ID	!Event	!T0	>cMutB	>BasuB	>BasuKIB	>rrp_ss	rrp_ss_uncertainty	>b
-DuttaRoyPvR	OneAP	-200	0	0	0	6000	not known	TRUE
+DuttaRoyPvR	OneAP	-200	0	0	0	2000	not known	TRUE
 XuePvRandRRPwt	OneAP	-200	0	0	0	10000	(900)	FALSE
-DuttaRoy1Hz	AP1Hz	-200	0	0	0	6000	not known	TRUE
-DuttaRoy20Hz	AP20Hz	-200	0	0	0	6000	not known	TRUE
+DuttaRoy1Hz	AP1Hz	-200	0	0	0	2000	not known	TRUE
+DuttaRoy20Hz	AP20Hz	-200	0	0	0	2000	not known	TRUE
 XuePvRandRRPtko	OneAP	-200	1	0	0	11000	(1000)	FALSE
 DataSucrose	EventsSucrose	-200	0	0	0	10000	(900)	FALSE
 DataXue10HzWT	EventsXue10Hz	-200	0	0	0	10000	(900)	FALSE

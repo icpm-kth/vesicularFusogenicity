@@ -1,5 +1,14 @@
 require(SBtabVFGEN)
 
+branch <- function(){
+	if (require("gitr")){
+		return(gitr::gitr_current_br())
+	} else {
+		return(system2("git",c("branch","--show-current"),stdout=TRUE))
+	}
+}
+
+
 errorBars <- function(x,o,e,...){
 	points(x,o,...)
 	arrows(x,o,x,o+e,angle=90,length=0.01,...)
@@ -165,20 +174,21 @@ StateVars <- function(ex,y,h='EPSC',f=identity,...){
 makeFigures <- function(ex,sb,y,x,exFine=ex,yFine=y){
 	## PvR - General
 	l <- attr(x,"logLikelihood")
+	currentBranch <- branch()
 
-	pdf(file="PVR.pdf",width=cm(12),height=cm(12))
+	pdf(file=sprintf("%s-PVR.pdf",currentBranch),width=cm(12),height=cm(12))
 	par(bty="n",las=2,mar=c(7, 4, 4, 2) + 0.1)
 	PVR(ex,y)
 	dev.off()
 	message("done with combined PvR plot")
 
-	pdf(file="RRP.pdf",width=cm(12),height=cm(12))
+	pdf(file=sprintf("%s-RRP.pdf",currentBranch),width=cm(12),height=cm(12))
 	par(bty="n", las=2, mar=c(7, 4, 4, 2) + 0.1)
 	RRP(ex,y)
 	dev.off()
 	message("done with combined RRP plot")
 
-	pdf(file="EPSC-Xue.pdf",width=cm(20),height=cm(16))
+	pdf(file=sprintf("%s-EPSC-Xue.pdf",currentBranch),width=cm(20),height=cm(16))
 	par(bty="n")
 	EPSC(
 		ex['DataXue10HzWT'], y['DataXue10HzWT'],
@@ -198,7 +208,7 @@ makeFigures <- function(ex,sb,y,x,exFine=ex,yFine=y){
 
 	## EPSC Dutta Roy
 	## 1Hz
-	pdf(file="EPSC-DuttaRoy.pdf",width=cm(20),height=cm(16))
+	pdf(file=sprintf("%s-EPSC-DuttaRoy.pdf",currentBranch),width=cm(20),height=cm(16))
 	par(bty="n")
 	EPSC(
 		ex['DuttaRoy1Hz'], y['DuttaRoy1Hz'],
@@ -220,7 +230,7 @@ makeFigures <- function(ex,sb,y,x,exFine=ex,yFine=y){
 
 	## EPSC Basu
 	## WT
-	pdf(file="EPSC-Basu.pdf",width=cm(20),height=cm(16))
+	pdf(file=sprintf("%s-EPSC-Basu.pdf",currentBranch),width=cm(20),height=cm(16))
 	par(bty="n")
 	EPSC(
 		ex['DataBasuWT'], y['DataBasuWT'],
@@ -239,7 +249,7 @@ makeFigures <- function(ex,sb,y,x,exFine=ex,yFine=y){
 	message("done with Basu")
 
 	## RRP1 - Sucrose
-	pdf(file="RRP1-Sucrose.pdf",width=cm(20),height=cm(16))
+	pdf(file=sprintf("%s-RRP1-Sucrose.pdf",currentBranch),width=cm(20),height=cm(16))
 	par(bty="n")
 	RRP1(ex,y,exFine,yFine)
 	legend("topright",legend=c("measured data","sample (fit)"),border=c(NA,"black"),fill=c(NA,"gray"),pch=c(1,NA),lty=c(1,NA))
@@ -248,19 +258,19 @@ makeFigures <- function(ex,sb,y,x,exFine=ex,yFine=y){
 
 
 	## State Variables DR
-	pdf(file="StateVarsDuttaRoy.pdf",width=cm(60),height=cm(20))
+	pdf(file=sprintf("%s-StateVarsDuttaRoy.pdf",currentBranch),width=cm(60),height=cm(20))
 	par(mfrow=c(3,6))
 	StateVars(ex[c("DuttaRoy1Hz","DuttaRoy20Hz")],y[c("DuttaRoy1Hz","DuttaRoy20Hz")],f=seq_along,h='EPSC',xlab='AP number')
 	dev.off()
 
 	## State Variables for Xue
-	pdf(file="StateVarsXue.pdf",width=cm(60),height=cm(20))
+	pdf(file=sprintf("%s-StateVarsXue.pdf",currentBranch),width=cm(60),height=cm(20))
 	par(mfrow=c(3,6))
 	StateVars(ex[c("DataXue10HzWT","DataXue10HzTKO")],y[c("DataXue10HzWT","DataXue10HzTKO")],h='EPSC',xlab='time',xlim=c(0.0,4.9))
 	dev.off()
 	
 	## State Variables for Basu
-	pdf(file="StateVarsBasu.pdf",width=cm(60),height=cm(20))
+	pdf(file=sprintf("%s-StateVarsBasu.pdf",currentBranch),width=cm(60),height=cm(20))
 	par(mfrow=c(3,6))
 	StateVars(ex[c("DataBasuWT","DataBasuKI")],y[c("DataBasuWT","DataBasuKI")],h='EPSC',xlab='time',xlim=c(0.0,4.9))
 	dev.off()

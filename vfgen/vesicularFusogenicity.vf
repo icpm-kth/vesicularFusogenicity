@@ -23,7 +23,7 @@
  <Parameter Name="BasuEffectdCag" Description="independent parameter" DefaultValue="1"/>
  <Parameter Name="BasuEffectdCal" Description="independent parameter" DefaultValue="1"/>
  <Parameter Name="a" Description="independent parameter" DefaultValue="0.1"/>
- <Parameter Name="rrp_ss_dr" Description="independent parameter" DefaultValue="100.995"/>
+ <Parameter Name="rrp_ss_dr" Description="independent parameter" DefaultValue="1009.95"/>
  <Parameter Name="cMutB" Description="input parameter" DefaultValue="0"/>
  <Parameter Name="BasuB" Description="input parameter" DefaultValue="0"/>
  <Parameter Name="BasuKIB" Description="input parameter" DefaultValue="0"/>

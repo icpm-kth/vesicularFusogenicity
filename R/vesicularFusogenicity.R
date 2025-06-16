@@ -653,7 +653,7 @@ vesicularFusogenicity_default<-function(t=0.0)
 	parameters[21] <- 1
 	parameters[22] <- 1
 	parameters[23] <- 0.1
-	parameters[24] <- 100.995029412032
+	parameters[24] <- 1009.95029412032
 	parameters[25] <- 0
 	parameters[26] <- 0
 	parameters[27] <- 0
