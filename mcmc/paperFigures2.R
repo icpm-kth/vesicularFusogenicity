@@ -49,19 +49,23 @@ print(fillColor)
 print(borderColor)
 
 PVR <- function(ex,y){
-	height <- c(ex$XuePvRandRRPwt$outputValues$PvR,ex$XuePvRandRRPtko$outputValues$PvR,ex$DuttaRoyPvR$outputValues$PvR, ex$BasuPvRandRRPwt$outputValues$PvR, ex$BasuPvRandRRPki$outputValues$PvR)*100
-	errBar <- c(ex$XuePvRandRRPwt$errorValues$PvR,ex$XuePvRandRRPtko$errorValues$PvR,ex$DuttaRoyPvR$errorValues$PvR, ex$BasuPvRandRRPwt$errorValues$PvR, ex$BasuPvRandRRPki$errorValues$PvR)*100
-	boxes <- cbind(
-		as.matrix(y$XuePvRandRRPwt$func['PvR',1,]),
-		as.matrix(y$XuePvRandRRPtko$func['PvR',1,]),
-		as.matrix(y$DuttaRoyPvR$func['PvR',1,]),
-		as.matrix(y$BasuPvRandRRPwt$func['PvR',1,]),
-		as.matrix(y$BasuPvRandRRPki$func['PvR',1,])
-	)*100
-	colnames(boxes) <- c("Xue WT","Xue TKO","DuttaRoy WT","Basu WT", "Basu KI")
+	height <- Reduce(
+	\(a,b) return(c(a,ifelse(length(b$outputValues$PvR)==1,b$outputValues$PvR[1],NA))),
+	ex,
+	init=NULL)*100
+	j <- !is.na(height)
+	errBar <- Reduce(\(a,b) c(a,b$errorValues$PvR[1]),ex,init=NULL)*100
+	names(errBar) <- names(ex)
+	height <- height[j]
+	errBar <- errBar[j]
+	boxes <- Reduce(\(a,b) cbind(a,as.matrix(b$func['PvR',1,])),y[j],init=NULL)*100
+	print(dim(boxes))
+	boxes
+	colnames(boxes) <- c("DuttaRoy WT","Xue WT","Xue TKO","Basu WT", "Basu KI")
 	names(height) <- colnames(boxes)
 	b<-barplotWithBoxes(height,errBar,boxes,barBorder=borderColor['PVR',colnames(boxes)],barFill=fillColor['PVR',colnames(boxes)],boxFill=boxColor['PVR',colnames(boxes)], ylab="Probability of Vesicle Release [%]",main="Model fit and data")
-	points(b,100*c(y$XuePvRandRRPwt$func['PvR',1,1],y$XuePvRandRRPtko$func['PvR',1,1],y$DuttaRoyPvR$func['PvR',1,1],y$BasuPvRandRRPwt$func['PvR',1,1],y$BasuPvRandRRPki$func['PvR',1,1]))
+	mlp <- sapply(y[j],\(a) a$func['PvR',1,1])
+	points(b,100*mlp)
 }
 
 RRP <- function(ex,y){
@@ -81,10 +85,13 @@ RRP <- function(ex,y){
 	boxes <- Reduce(\(a,b) cbind(a,as.matrix(b$func['RRP',1,])),y[j],init=NULL)/1000
 	print(NCOL(boxes))
 	print(names(y[j]))
-	colnames(boxes) <- c("Xue WT","Xue TKO","DuttaRoy WT","Basu WT", "Basu KI")
+	colnames(boxes) <- c("DuttaRoy WT","Xue WT","Xue TKO","Basu WT", "Basu KI")#c("Xue WT","Xue TKO","DuttaRoy WT","Basu WT", "Basu KI")
+	print(colnames(boxes))
+	print(names(y[j]))
 	names(height) <- colnames(boxes)
 	b<-barplotWithBoxes(height,errBar,boxes,barBorder=borderColor['RRP',colnames(boxes)],barFill=fillColor['RRP',colnames(boxes)],boxFill=boxColor['RRP',colnames(boxes)], ylab="Readily Releasable Pool [1000]",main="Model fit and data")
-	points(b,1e-3*c(y$XuePvRandRRPwt$func['RRP',1,1],y$XuePvRandRRPtko$func['RRP',1,1],y$DuttaRoyPvR$func['RRP',1,1],y$BasuPvRandRRPwt$func['RRP',1,1],y$BasuPvRandRRPki$func['RRP',1,1]))
+	mlp <- sapply(y[j],\(a) a$func['RRP',1,1])
+	points(b,1e-3*mlp)
 }
 
 RRP1 <- function(ex,y,exFine,yFine){
