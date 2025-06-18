@@ -51,9 +51,9 @@ vesicularFusogenicity_vf <- function(t, state, parameters)
 	Cal0 <- Cal0Def*(1+BasuB*BasuEffectCal0)
 	dCag <- dCagDef*(1+BasuB*BasuEffectdCag)
 	dCal <- dCalDef*(1+BasuB*BasuEffectdCal)
-	k1f_Ca <- k1f*(Cag/Cag0)
-	k2f_Ca <- k2f*(Cag/Cag0)
-	k5f_Ca <- k5f*(Cag/Cag0)
+	k1f_Ca <- k1f*(Cag)
+	k2f_Ca <- k2f*(Cag)
+	k5f_Ca <- k5f*(Cag)
 	pl <- kf*p3*Cal^c_/(Cal^c_+Kh^c_)
 	ph <- kf*p4*Cal^c_/(Cal^c_+Kh^c_)
 	ReactionFlux1 <- Cag0/taug-Cag/taug
@@ -129,9 +129,9 @@ vesicularFusogenicity_jac<-function(t, state, parameters)
 	Cal0 <- Cal0Def*(1+BasuB*BasuEffectCal0)
 	dCag <- dCagDef*(1+BasuB*BasuEffectdCag)
 	dCal <- dCalDef*(1+BasuB*BasuEffectdCal)
-	k1f_Ca <- k1f*(Cag/Cag0)
-	k2f_Ca <- k2f*(Cag/Cag0)
-	k5f_Ca <- k5f*(Cag/Cag0)
+	k1f_Ca <- k1f*(Cag)
+	k2f_Ca <- k2f*(Cag)
+	k5f_Ca <- k5f*(Cag)
 	pl <- kf*p3*Cal^c_/(Cal^c_+Kh^c_)
 	ph <- kf*p4*Cal^c_/(Cal^c_+Kh^c_)
 	ReactionFlux1 <- Cag0/taug-Cag/taug
@@ -146,21 +146,21 @@ vesicularFusogenicity_jac<-function(t, state, parameters)
 	jac_ <- matrix(0.0,8,8)
 # column 1
 	jac_[1,1] <- -1/taug
-	jac_[3,1] <- (Np*k1f)/((BasuB*BasuEffectCag0+1)*Cag0Def)-(Vdh*k2f)/((BasuB*BasuEffectCag0+1)*Cag0Def)
-	jac_[4,1] <- (Np*k1f)/((BasuB*BasuEffectCag0+1)*Cag0Def)-(Vdl*k2f)/((BasuB*BasuEffectCag0+1)*Cag0Def)
-	jac_[5,1] <- (Vdh*k2f)/((BasuB*BasuEffectCag0+1)*Cag0Def)
-	jac_[6,1] <- (Vdl*k2f)/((BasuB*BasuEffectCag0+1)*Cag0Def)
-	jac_[7,1] <- (Nu*k5f)/((BasuB*BasuEffectCag0+1)*Cag0Def)-(2*Np*k1f)/((BasuB*BasuEffectCag0+1)*Cag0Def)
-	jac_[8,1] <- -(Nu*k5f)/((BasuB*BasuEffectCag0+1)*Cag0Def)
+	jac_[3,1] <- Np*k1f-Vdh*k2f
+	jac_[4,1] <- Np*k1f-Vdl*k2f
+	jac_[5,1] <- Vdh*k2f
+	jac_[6,1] <- Vdl*k2f
+	jac_[7,1] <- Nu*k5f-2*Np*k1f
+	jac_[8,1] <- -Nu*k5f
 # column 2
 	jac_[2,2] <- -1/taul
 # column 3
-	jac_[3,3] <- (-(Cag*k2f)/((BasuB*BasuEffectCag0+1)*Cag0Def))-k1b
-	jac_[5,3] <- (Cag*k2f)/((BasuB*BasuEffectCag0+1)*Cag0Def)
+	jac_[3,3] <- (-Cag*k2f)-k1b
+	jac_[5,3] <- Cag*k2f
 	jac_[7,3] <- k1b
 # column 4
-	jac_[4,4] <- (-(Cag*k2f)/((BasuB*BasuEffectCag0+1)*Cag0Def))-k1b
-	jac_[6,4] <- (Cag*k2f)/((BasuB*BasuEffectCag0+1)*Cag0Def)
+	jac_[4,4] <- (-Cag*k2f)-k1b
+	jac_[6,4] <- Cag*k2f
 	jac_[7,4] <- k1b
 # column 5
 	jac_[3,5] <- k2b
@@ -171,12 +171,12 @@ vesicularFusogenicity_jac<-function(t, state, parameters)
 	jac_[6,6] <- (-k3f)-k2b
 	jac_[8,6] <- k3f
 # column 7
-	jac_[3,7] <- (Cag*k1f)/((BasuB*BasuEffectCag0+1)*Cag0Def)
-	jac_[4,7] <- (Cag*k1f)/((BasuB*BasuEffectCag0+1)*Cag0Def)
-	jac_[7,7] <- -(2*Cag*k1f)/((BasuB*BasuEffectCag0+1)*Cag0Def)
+	jac_[3,7] <- Cag*k1f
+	jac_[4,7] <- Cag*k1f
+	jac_[7,7] <- -2*Cag*k1f
 # column 8
-	jac_[7,8] <- (Cag*k5f)/((BasuB*BasuEffectCag0+1)*Cag0Def)
-	jac_[8,8] <- -(Cag*k5f)/((BasuB*BasuEffectCag0+1)*Cag0Def)
+	jac_[7,8] <- Cag*k5f
+	jac_[8,8] <- -Cag*k5f
 	rownames(jac_) <- c("Cag", "Cal", "Vdh", "Vdl", "Vph", "Vpl", "Np", "Nu")
 	colnames(jac_) <- c("Cag", "Cal", "Vdh", "Vdl", "Vph", "Vpl", "Np", "Nu")
 	return(jac_)
@@ -232,9 +232,9 @@ vesicularFusogenicity_jacp<-function(t, state, parameters)
 	Cal0<-Cal0Def*(1+BasuB*BasuEffectCal0)
 	dCag<-dCagDef*(1+BasuB*BasuEffectdCag)
 	dCal<-dCalDef*(1+BasuB*BasuEffectdCal)
-	k1f_Ca<-k1f*(Cag/Cag0)
-	k2f_Ca<-k2f*(Cag/Cag0)
-	k5f_Ca<-k5f*(Cag/Cag0)
+	k1f_Ca<-k1f*(Cag)
+	k2f_Ca<-k2f*(Cag)
+	k5f_Ca<-k5f*(Cag)
 	pl<-kf*p3*Cal^c_/(Cal^c_+Kh^c_)
 	ph<-kf*p4*Cal^c_/(Cal^c_+Kh^c_)
 	ReactionFlux1<-Cag0/taug-Cag/taug
@@ -248,18 +248,18 @@ vesicularFusogenicity_jacp<-function(t, state, parameters)
 	ReactionFlux9<-k3f*Vpl
 	jacp_ <- matrix(0.0,8,34)
 # column 1
-	jacp_[3,1] <- (Cag*Np)/((BasuB*BasuEffectCag0+1)*Cag0Def)
-	jacp_[4,1] <- (Cag*Np)/((BasuB*BasuEffectCag0+1)*Cag0Def)
-	jacp_[7,1] <- -(2*Cag*Np)/((BasuB*BasuEffectCag0+1)*Cag0Def)
+	jacp_[3,1] <- Cag*Np
+	jacp_[4,1] <- Cag*Np
+	jacp_[7,1] <- -2*Cag*Np
 # column 2
 	jacp_[3,2] <- -Vdh
 	jacp_[4,2] <- -Vdl
 	jacp_[7,2] <- Vdl+Vdh
 # column 3
-	jacp_[3,3] <- -(Cag*Vdh)/((BasuB*BasuEffectCag0+1)*Cag0Def)
-	jacp_[4,3] <- -(Cag*Vdl)/((BasuB*BasuEffectCag0+1)*Cag0Def)
-	jacp_[5,3] <- (Cag*Vdh)/((BasuB*BasuEffectCag0+1)*Cag0Def)
-	jacp_[6,3] <- (Cag*Vdl)/((BasuB*BasuEffectCag0+1)*Cag0Def)
+	jacp_[3,3] <- -Cag*Vdh
+	jacp_[4,3] <- -Cag*Vdl
+	jacp_[5,3] <- Cag*Vdh
+	jacp_[6,3] <- Cag*Vdl
 # column 4
 	jacp_[3,4] <- Vph
 	jacp_[4,4] <- Vpl
@@ -272,8 +272,8 @@ vesicularFusogenicity_jacp<-function(t, state, parameters)
 	jacp_[5,6] <- -Vph
 	jacp_[8,6] <- Vph
 # column 7
-	jacp_[7,7] <- (Cag*Nu)/((BasuB*BasuEffectCag0+1)*Cag0Def)
-	jacp_[8,7] <- -(Cag*Nu)/((BasuB*BasuEffectCag0+1)*Cag0Def)
+	jacp_[7,7] <- Cag*Nu
+	jacp_[8,7] <- -Cag*Nu
 # column 8
 	jacp_[1,8] <- Cag/gsl_pow_2(taug)-((BasuB*BasuEffectCag0+1)*Cag0Def)/gsl_pow_2(taug)
 # column 9
@@ -289,12 +289,6 @@ vesicularFusogenicity_jacp<-function(t, state, parameters)
 # column 18
 # column 19
 	jacp_[1,19] <- (BasuB*Cag0Def)/taug
-	jacp_[3,19] <- (BasuB*Cag*Vdh*k2f)/(gsl_pow_2(BasuB*BasuEffectCag0+1)*Cag0Def)-(BasuB*Cag*Np*k1f)/(gsl_pow_2(BasuB*BasuEffectCag0+1)*Cag0Def)
-	jacp_[4,19] <- (BasuB*Cag*Vdl*k2f)/(gsl_pow_2(BasuB*BasuEffectCag0+1)*Cag0Def)-(BasuB*Cag*Np*k1f)/(gsl_pow_2(BasuB*BasuEffectCag0+1)*Cag0Def)
-	jacp_[5,19] <- -(BasuB*Cag*Vdh*k2f)/(gsl_pow_2(BasuB*BasuEffectCag0+1)*Cag0Def)
-	jacp_[6,19] <- -(BasuB*Cag*Vdl*k2f)/(gsl_pow_2(BasuB*BasuEffectCag0+1)*Cag0Def)
-	jacp_[7,19] <- (2*BasuB*Cag*Np*k1f)/(gsl_pow_2(BasuB*BasuEffectCag0+1)*Cag0Def)-(BasuB*Cag*Nu*k5f)/(gsl_pow_2(BasuB*BasuEffectCag0+1)*Cag0Def)
-	jacp_[8,19] <- (BasuB*Cag*Nu*k5f)/(gsl_pow_2(BasuB*BasuEffectCag0+1)*Cag0Def)
 # column 20
 	jacp_[2,20] <- (BasuB*Cal0Def)/taul
 # column 21
@@ -305,21 +299,9 @@ vesicularFusogenicity_jacp<-function(t, state, parameters)
 # column 26
 	jacp_[1,26] <- (BasuEffectCag0*Cag0Def)/taug
 	jacp_[2,26] <- (BasuEffectCal0*Cal0Def)/taul
-	jacp_[3,26] <- (BasuEffectCag0*Cag*Vdh*k2f)/(gsl_pow_2(BasuB*BasuEffectCag0+1)*Cag0Def)-(BasuEffectCag0*Cag*Np*k1f)/(gsl_pow_2(BasuB*BasuEffectCag0+1)*Cag0Def)
-	jacp_[4,26] <- (BasuEffectCag0*Cag*Vdl*k2f)/(gsl_pow_2(BasuB*BasuEffectCag0+1)*Cag0Def)-(BasuEffectCag0*Cag*Np*k1f)/(gsl_pow_2(BasuB*BasuEffectCag0+1)*Cag0Def)
-	jacp_[5,26] <- -(BasuEffectCag0*Cag*Vdh*k2f)/(gsl_pow_2(BasuB*BasuEffectCag0+1)*Cag0Def)
-	jacp_[6,26] <- -(BasuEffectCag0*Cag*Vdl*k2f)/(gsl_pow_2(BasuB*BasuEffectCag0+1)*Cag0Def)
-	jacp_[7,26] <- (2*BasuEffectCag0*Cag*Np*k1f)/(gsl_pow_2(BasuB*BasuEffectCag0+1)*Cag0Def)-(BasuEffectCag0*Cag*Nu*k5f)/(gsl_pow_2(BasuB*BasuEffectCag0+1)*Cag0Def)
-	jacp_[8,26] <- (BasuEffectCag0*Cag*Nu*k5f)/(gsl_pow_2(BasuB*BasuEffectCag0+1)*Cag0Def)
 # column 27
 # column 28
 	jacp_[1,28] <- (BasuB*BasuEffectCag0+1)/taug
-	jacp_[3,28] <- (Cag*Vdh*k2f)/((BasuB*BasuEffectCag0+1)*gsl_pow_2(Cag0Def))-(Cag*Np*k1f)/((BasuB*BasuEffectCag0+1)*gsl_pow_2(Cag0Def))
-	jacp_[4,28] <- (Cag*Vdl*k2f)/((BasuB*BasuEffectCag0+1)*gsl_pow_2(Cag0Def))-(Cag*Np*k1f)/((BasuB*BasuEffectCag0+1)*gsl_pow_2(Cag0Def))
-	jacp_[5,28] <- -(Cag*Vdh*k2f)/((BasuB*BasuEffectCag0+1)*gsl_pow_2(Cag0Def))
-	jacp_[6,28] <- -(Cag*Vdl*k2f)/((BasuB*BasuEffectCag0+1)*gsl_pow_2(Cag0Def))
-	jacp_[7,28] <- (2*Cag*Np*k1f)/((BasuB*BasuEffectCag0+1)*gsl_pow_2(Cag0Def))-(Cag*Nu*k5f)/((BasuB*BasuEffectCag0+1)*gsl_pow_2(Cag0Def))
-	jacp_[8,28] <- (Cag*Nu*k5f)/((BasuB*BasuEffectCag0+1)*gsl_pow_2(Cag0Def))
 # column 29
 	jacp_[2,29] <- (BasuB*BasuEffectCal0+1)/taul
 # column 30
@@ -382,9 +364,9 @@ vesicularFusogenicity_func<-function(t, state, parameters)
 	Cal0 <- Cal0Def*(1+BasuB*BasuEffectCal0)
 	dCag <- dCagDef*(1+BasuB*BasuEffectdCag)
 	dCal <- dCalDef*(1+BasuB*BasuEffectdCal)
-	k1f_Ca <- k1f*(Cag/Cag0)
-	k2f_Ca <- k2f*(Cag/Cag0)
-	k5f_Ca <- k5f*(Cag/Cag0)
+	k1f_Ca <- k1f*(Cag)
+	k2f_Ca <- k2f*(Cag)
+	k5f_Ca <- k5f*(Cag)
 	pl <- kf*p3*Cal^c_/(Cal^c_+Kh^c_)
 	ph <- kf*p4*Cal^c_/(Cal^c_+Kh^c_)
 	ReactionFlux1 <- Cag0/taug-Cag/taug
@@ -459,9 +441,9 @@ vesicularFusogenicity_funcJac<-function(t, state, parameters)
 	Cal0<-Cal0Def*(1+BasuB*BasuEffectCal0)
 	dCag<-dCagDef*(1+BasuB*BasuEffectdCag)
 	dCal<-dCalDef*(1+BasuB*BasuEffectdCal)
-	k1f_Ca<-k1f*(Cag/Cag0)
-	k2f_Ca<-k2f*(Cag/Cag0)
-	k5f_Ca<-k5f*(Cag/Cag0)
+	k1f_Ca<-k1f*(Cag)
+	k2f_Ca<-k2f*(Cag)
+	k5f_Ca<-k5f*(Cag)
 	pl<-kf*p3*Cal^c_/(Cal^c_+Kh^c_)
 	ph<-kf*p4*Cal^c_/(Cal^c_+Kh^c_)
 	ReactionFlux1<-Cag0/taug-Cag/taug
@@ -553,9 +535,9 @@ vesicularFusogenicity_funcJacp<-function(t, state, parameters)
 	Cal0<-Cal0Def*(1+BasuB*BasuEffectCal0)
 	dCag<-dCagDef*(1+BasuB*BasuEffectdCag)
 	dCal<-dCalDef*(1+BasuB*BasuEffectdCal)
-	k1f_Ca<-k1f*(Cag/Cag0)
-	k2f_Ca<-k2f*(Cag/Cag0)
-	k5f_Ca<-k5f*(Cag/Cag0)
+	k1f_Ca<-k1f*(Cag)
+	k2f_Ca<-k2f*(Cag)
+	k5f_Ca<-k5f*(Cag)
 	pl<-kf*p3*Cal^c_/(Cal^c_+Kh^c_)
 	ph<-kf*p4*Cal^c_/(Cal^c_+Kh^c_)
 	ReactionFlux1<-Cag0/taug-Cag/taug
@@ -630,30 +612,30 @@ vesicularFusogenicity_funcJacp<-function(t, state, parameters)
 vesicularFusogenicity_default<-function(t=0.0)
 {
 	parameters <- vector(mode='numeric',len=34)
-	parameters[1] <- 18.0011396041801
-	parameters[2] <- 0.0359997927043357
-	parameters[3] <- 12.0005182020427
-	parameters[4] <- 0.0510035023959447
-	parameters[5] <- 0.00270022528688824
-	parameters[6] <- 0.00280027059501064
-	parameters[7] <- 0.12998702373886
-	parameters[8] <- 0.380014352941586
-	parameters[9] <- 0.219988510904925
-	parameters[10] <- 0.290001336905407
-	parameters[11] <- 53.0029448835796
-	parameters[12] <- 16.998085132035
-	parameters[13] <- 29.9985318119079
-	parameters[14] <- 3.6999853117286
-	parameters[15] <- 0.0219988510904925
-	parameters[16] <- 0.0359997927043357
-	parameters[17] <- 0.500034534976978
-	parameters[18] <- 1
-	parameters[19] <- 1
-	parameters[20] <- 1
-	parameters[21] <- 1
-	parameters[22] <- 1
-	parameters[23] <- 0.1
-	parameters[24] <- 1009.95029412032
+	parameters[1] <- 0.828177276170896
+	parameters[2] <- 0.105280316045722
+	parameters[3] <- 0.661371460031921
+	parameters[4] <- 0.040689481899248
+	parameters[5] <- 0.00188156519094671
+	parameters[6] <- 0.00143356094221596
+	parameters[7] <- 2.91603713290359
+	parameters[8] <- 0.0586303301873616
+	parameters[9] <- 0.0100765742645731
+	parameters[10] <- 0.287744201055783
+	parameters[11] <- 0.11139523909876
+	parameters[12] <- 0.0304543552868682
+	parameters[13] <- 0.372993677259368
+	parameters[14] <- 3.63654771244016
+	parameters[15] <- 0.00790025883047471
+	parameters[16] <- 0.0918877717188396
+	parameters[17] <- 0.567231238167812
+	parameters[18] <- 0.641070894847267
+	parameters[19] <- 0.0229852880146413
+	parameters[20] <- 1.39082462050493
+	parameters[21] <- 0.026379528571262
+	parameters[22] <- 0.00242585690845051
+	parameters[23] <- 0.0164665652721248
+	parameters[24] <- 1258.0891009591
 	parameters[25] <- 0
 	parameters[26] <- 0
 	parameters[27] <- 0

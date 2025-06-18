@@ -1,7 +1,7 @@
 TITLE vesicularFusogenicity
 COMMENT
 	automatically generated from an SBtab file
-	date: Mon Jun 16 15:10:01 2025
+	date: Wed Jun 18 14:34:24 2025
 ENDCOMMENT
 NEURON {
 	SUFFIX vesicularFusogenicity : OR perhaps POINT_PROCESS ?
@@ -40,30 +40,30 @@ NEURON {
 CONSTANT {
 }
 PARAMETER {
-	k1f = 18.0011 (/s): does not appear in reactions.
-	k1b = 0.0359998 (/s): Np<=>Vdh, Np<=>Vdl
-	k2f = 12.0005 (/s): does not appear in reactions.
-	k2b = 0.0510035 (1): Vdh<=>Vph, Vdl<=>Vpl
-	k3f = 0.00270023 (/s): Vpl<=>Nu
-	k4f = 0.00280027 (/s): Vph<=>Nu
-	k5f = 0.129987 (/s): does not appear in reactions.
-	taug = 0.380014 (s): NULL <=>Cag
-	taul = 0.219989 (s): NULL <=>Cal
-	dCagDef = 0.290001 (microM): does not appear in reactions.
-	dCalDef = 53.0029 (microM): does not appear in reactions.
-	KhDef = 16.9981 (microM): does not appear in reactions.
-	cMutE_Kh = 29.9985 (microM): does not appear in reactions.
-	c_ = 3.69999 (1): does not appear in reactions.
-	p3 = 0.0219989 (1): does not appear in reactions.
-	p4 = 0.0359998 (1): does not appear in reactions.
-	cMutE = 0.500035 (/s): does not appear in reactions.
-	BasuKIE = 1 (/s): does not appear in reactions.
-	BasuEffectCag0 = 1 (1): does not appear in reactions.
-	BasuEffectCal0 = 1 (1): does not appear in reactions.
-	BasuEffectdCag = 1 (1): does not appear in reactions.
-	BasuEffectdCal = 1 (1): does not appear in reactions.
-	a = 0.1 (1): does not appear in reactions.
-	rrp_ss_dr = 1009.95 (1): does not appear in reactions.
+	k1f = 0.828177 (/s): does not appear in reactions.
+	k1b = 0.10528 (/s): Np<=>Vdh, Np<=>Vdl
+	k2f = 0.661371 (/s): does not appear in reactions.
+	k2b = 0.0406895 (1): Vdh<=>Vph, Vdl<=>Vpl
+	k3f = 0.00188157 (/s): Vpl<=>Nu
+	k4f = 0.00143356 (/s): Vph<=>Nu
+	k5f = 2.91604 (/s): does not appear in reactions.
+	taug = 0.0586303 (s): NULL <=>Cag
+	taul = 0.0100766 (s): NULL <=>Cal
+	dCagDef = 0.287744 (microM): does not appear in reactions.
+	dCalDef = 0.111395 (microM): does not appear in reactions.
+	KhDef = 0.0304544 (microM): does not appear in reactions.
+	cMutE_Kh = 0.372994 (microM): does not appear in reactions.
+	c_ = 3.63655 (1): does not appear in reactions.
+	p3 = 0.00790026 (1): does not appear in reactions.
+	p4 = 0.0918878 (1): does not appear in reactions.
+	cMutE = 0.567231 (/s): does not appear in reactions.
+	BasuKIE = 0.641071 (/s): does not appear in reactions.
+	BasuEffectCag0 = 0.0229853 (1): does not appear in reactions.
+	BasuEffectCal0 = 1.39082 (1): does not appear in reactions.
+	BasuEffectdCag = 0.0263795 (1): does not appear in reactions.
+	BasuEffectdCal = 0.00242586 (1): does not appear in reactions.
+	a = 0.0164666 (1): does not appear in reactions.
+	rrp_ss_dr = 1258.09 (1): does not appear in reactions.
 	cMutB  = 0 (1) : an input
 	BasuB  = 0 (1) : an input
 	BasuKIB  = 0 (1) : an input
@@ -114,9 +114,9 @@ PROCEDURE assign_calculated_values() {
 	Cal0 = Cal0Def*(1+BasuB*BasuEffectCal0) : assignment for expression Cal0
 	dCag = dCagDef*(1+BasuB*BasuEffectdCag) : assignment for expression dCag
 	dCal = dCalDef*(1+BasuB*BasuEffectdCal) : assignment for expression dCal
-	k1f_Ca = k1f*(Cag/Cag0) : assignment for expression k1f_Ca
-	k2f_Ca = k2f*(Cag/Cag0) : assignment for expression k2f_Ca
-	k5f_Ca = k5f*(Cag/Cag0) : assignment for expression k5f_Ca
+	k1f_Ca = k1f*(Cag) : assignment for expression k1f_Ca
+	k2f_Ca = k2f*(Cag) : assignment for expression k2f_Ca
+	k5f_Ca = k5f*(Cag) : assignment for expression k5f_Ca
 	pl = kf*p3*Cal^c_/(Cal^c_+Kh^c_) : assignment for expression pl
 	ph = kf*p4*Cal^c_/(Cal^c_+Kh^c_) : assignment for expression ph
 	ReactionFlux1 = Cag0/taug-Cag/taug : flux expression ReactionFlux1

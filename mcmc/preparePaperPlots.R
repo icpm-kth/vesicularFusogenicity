@@ -32,49 +32,37 @@ comment(modelName) <- "./vesicularFusogenicity.so"
 sb <- sbtab_from_tsv(dir("..",pattern="tsv$",full.names=TRUE))
 ex <- sbtab.data(sb)
 
-## ---- load the sample
-sFile <- paste(prefix,"sample-at-log-beta-0.RDS",sep="-")
-if (file.exists(sFile)){
-	x <- readRDS(sFile)
-} else {
-	x <- gatherSample(files,beta=1.0)
-	cat("dim(x): ",paste(dim(x),collapse=", ")," (sample size: ",NROW(x),")\n")
-	l <- attr(x,"logLikelihood")
-	## ---- skip rows because of auto-correlation
-	i <- seq(1,NROW(x),by=10)
-	x <- x[i,]
-	l <- l[i]
-	## ---- order the sample-rows along likelihood
-	I <- order(l,decreasing=TRUE)
-	x <- x[I,]
-	l <- l[I]
-	saveRDS(x,file=sFile)
+x <- gatherSample(files,beta=1.0)
+colnames(x) <- rownames(sb$Parameter)
+
+l <- attr(x,"logLikelihood")
+plot(l,type="l")
+N <- length(l)
+sub <- seq(ceiling(N*0.75),N)
+res <- hadron::uwerr(data=l[sub],pl=TRUE)
+tau <- ceiling(res$tauint)
+attr(tau,"stdErr") <- ceiling(res$dtauint)
+
+
+s <- simcf(ex,modelName,parMap=uqsa::log10ParMap)
+i <- seq(ceiling(N/4),N,by=tau)
+X <- x[i,]
+L <- l[i]
+
+o <- order(L,decreasing=TRUE)
+Xo <- X[o,]
+attr(Xo,"logLikelihood") <- L[o]
+
+y <- s(t(Xo))
+for (i in seq_along(y)){
+	rownames(y[[i]]$state) <- rownames(sb$Compound)
 }
 
-## ---- R functions for this model:
-source(sprintf("../R/%s.R",modelName))
-t0 <- -1
-p0 <- vesicularFusogenicity_default(t0)
-y0 <- vesicularFusogenicity_init(t0,p0)
-print(names(y0))
-
-## ---- check whether simulations are already done:
-simFile <- paste(prefix,"simulations.RDS",sep="-")
-if (file.exists(simFile)){
-	y <- readRDS(simFile)
-} else {
-	C <- NCOL(x)
-	colnames(x) <- names(p0[seq(C)])
-	## ---- Simulations:
-	simulate <- simcf(ex,modelName,parMap=uqsa::log10ParMap)
-	cat(sprintf("Simulating %i x %i trajectories, this will take a while.\n",length(ex),NROW(x)))
-	T0 <- Sys.time()
-	y <- simulate(t(x))
-	print(difftime(Sys.time(),T0))
-	for (i in seq_along(y)){
-		dimnames(y[[i]]$state) <- list(names(y0),NULL,NULL)
-		dimnames(y[[i]]$func) <- list(names(ex[[i]]$outputValues),NULL,NULL)
-	}
-	saveRDS(y,file=simFile)
+exfine <- ex
+for (i in seq_along(exfine)){
+	t_ <- exfine[[i]]$outputTimes
+	exfine[[i]]$outputTimes <- sort(c(t_,seq(min(t_),max(t_),length.out=1321)))
 }
+sfine <- simcf(exfine,modelName,parMap=uqsa::log10ParMap)
+yfine <- sfine(t(Xo))
 

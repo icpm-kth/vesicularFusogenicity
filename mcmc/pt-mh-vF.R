@@ -11,6 +11,7 @@ library(rgsl)
 library(SBtabVFGEN)
 library(pbdMPI)
 
+Branch <- system2("git",c("branch","--show-current"),stdout=TRUE)
 start_time <- Sys.time()                         # measure sampling time
 comm  <- 0
 r <- pbdMPI::comm.rank(comm=comm)
@@ -46,12 +47,16 @@ if (!is.null(a) && length(a)>0 && length(a) %% 2 == 0){
 }
 beta <- (1.0 - ((r %% R)/R))^2
 
-message(sprintf("rank %i of %i will sample %i points.\n",r,cs,N))
 ## ----label="SBtab content"----------------------------------------------------
 modelFiles <- dir("..",pattern="[.]tsv$",full.names=TRUE)
-sb <- SBtabVFGEN::sbtab_from_tsv(modelFiles)
+sb <- SBtabVFGEN::sbtab_from_tsv(modelFiles,verbose=FALSE)
 
-modelName <- checkModel(comment(sb),sprintf("./%s.so",comment(sb)))
+suppressMessages(
+	modelName <- checkModel(
+		comment(sb),
+		sprintf("./%s.so",comment(sb))
+	)
+)
 
 experiments <- sbtab.data(sb)
 options(mc.cores = length(experiments))
@@ -73,7 +78,7 @@ sim <- simcf(experiments,modelName,log10ParMap)
 
 llf <- logLikelihoodFunc(experiments)
 
-X <- NULL
+X <- NULL # this is to suppress one intial warning
 sampleSize <- round(exp(seq(log(100),log(N),length.out=cycl)))
 
 ## ----sample-------------------------------------------------------------------
@@ -103,18 +108,38 @@ sampleSize <- round(exp(seq(log(100),log(N),length.out=cycl)))
 			for (k in seq(5)){
 				s <- mhmcmc(x,100,h)
 				ar <- attr(s,"acceptanceRate")
-				message(sprintf("[r%ic%i] h=%g, a=%g",as.integer(r),as.integer(i),h,ar))
+				message(
+					sprintf("[r%0*ic%0*ik%i] h=%6g, a=%3f, beta=%g",
+						as.integer(round(log10(cs)))+1,as.integer(r),
+						as.integer(round(log10(cycl)))+1,as.integer(i),
+						k,
+						h,
+						ar,
+						beta
+					)
+				)
 				h <- h * (0.5 + ar^4/(0.25^4 + ar^4)) # 0.25 is the target acceptance value
 			}
 		}
-		s <- ptMetropolis(x,sampleSize[i],h) # the main amount of work is done here
-		cat(sprintf("rank %02i/%02i finished %i iterations on cycle %i with acceptance rate of %02i %% and swap rate of %02i %% (step-size is %g).\n",r,cs,sampleSize[i],i,round(100*attr(s,"acceptanceRate")),round(100*attr(s,"swapRate")),h))
-		sampleFile=sprintf("%s-Sample-cycle-%i-rank-%02i-of-%02i.RDS",PREFIX,i,r,cs)
+		## This is where the main amount of work is done:
+		s <- ptMetropolis(x,sampleSize[i],h)
+		##
+		cat(
+			sprintf("rank %*i/%i finished %*i iterations on cycle %*i with acceptance rate of %3i %% and swap rate of %3i %% (step-size is %g).\n",
+				round(log10(cs))+1,r,cs,
+				round(log10(tail(sampleSize,1)))+1,sampleSize[i],
+				round(log10(cycl)),i,round(100*attr(s,"acceptanceRate")),
+				round(100*attr(s,"swapRate")),
+				h
+			)
+		)
+		sampleFile=sprintf("%s-%s-branch-Sample-cycle-%i-rank-%02i-of-%02i.RDS",PREFIX,Branch,i,r,cs)
 		saveRDS(s,file=sampleFile)
+		## free up memory for next sample
 		rm(s)
 		gc()
 		pbdMPI::barrier()
-		f <- dir(pattern=sprintf("^%s-Sample-cycle-%i-rank-.*-of-%02i[.]RDS$",PREFIX,i,cs))
+		f <- dir(pattern=sprintf("^%s-%s-branch-Sample-cycle-%i-rank-.*-of-%02i[.]RDS$",PREFIX,Branch,i,cs))
 		X <- uqsa::gatherSample(f,beta)
 		attr(X,"beta") <- beta
 		parMCMC <- as.numeric(tail(X,1))
