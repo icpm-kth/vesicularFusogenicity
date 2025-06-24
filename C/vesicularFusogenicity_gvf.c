@@ -7,7 +7,7 @@
 
 /* string.h for memset() */
 enum stateVariable { _Cag,_Cal,_Vdh,_Vdl,_Vph,_Vpl,_Np,_Nu, numStateVar }; /* state variable indexes  */
-enum param { _k1f,_k1b,_k2f,_k2b,_k3f,_k4f,_k5f,_taug,_taul,_dCagDef,_dCalDef,_KhDef,_cMutE_Kh,_c_,_p3,_p4,_cMutE,_BasuKIE,_BasuEffectCag0,_BasuEffectCal0,_BasuEffectdCag,_BasuEffectdCal,_a,_rrp_ss_dr,_cMutB,_BasuB,_BasuKIB,_Cag0Def,_Cal0Def,_RRP0,_EPSC0,_relSize,_rrp_ss,_b, numParam }; /* parameter indexes  */
+enum param { _k1f,_k1b,_k2f,_k2b,_k3f,_k4f,_k5f,_taug,_taul,_dCagDef,_dCalDef,_KhDef,_cMutE_Kh,_c_,_fus,_het,_cMutE,_BasuKIE,_BasuEffectCag0,_BasuEffectCal0,_BasuEffectdCag,_BasuEffectdCal,_a,_rrp_ss_dr,_cMutB,_BasuB,_BasuKIB,_Cag0Def,_Cal0Def,_RRP0,_EPSC0,_relSize,_rrp_ss,_b, numParam }; /* parameter indexes  */
 enum eventLabel { APCa,APV,Tsucr,Remember, numEvents }; /* event name indexes */
 enum func { _EPSC,_RRP,_RRP1,_PvR,_Ntot_rec,_p3_and_p4_are_probabilities,_pl_and_ph_are_probabilities,_cMutE_is_small, numFunc }; /* parameter indexes  */
 
@@ -37,8 +37,8 @@ int vesicularFusogenicity_vf(double t, const double y_[], double f_[], void *par
 	double KhDef=p_[11];
 	double cMutE_Kh=p_[12];
 	double c_=p_[13];
-	double p3=p_[14];
-	double p4=p_[15];
+	double fus=p_[14];
+	double het=p_[15];
 	double cMutE=p_[16];
 	double BasuKIE=p_[17];
 	double BasuEffectCag0=p_[18];
@@ -65,7 +65,7 @@ int vesicularFusogenicity_vf(double t, const double y_[], double f_[], void *par
 	double Vpl=y_[5];
 	double Np=y_[6];
 	double Nu=y_[7];
-	double kf=(1 - cMutB*cMutE + BasuKIB*BasuKIE);
+	double kf=fus*(1 - cMutB*cMutE + BasuKIB*BasuKIE);
 	double Kh=(KhDef+cMutB*cMutE_Kh);
 	double Cag0=Cag0Def*(1+BasuB*BasuEffectCag0);
 	double Cal0=Cal0Def*(1+BasuB*BasuEffectCal0);
@@ -74,6 +74,8 @@ int vesicularFusogenicity_vf(double t, const double y_[], double f_[], void *par
 	double k1f_Ca=k1f*(Cag);
 	double k2f_Ca=k2f*(Cag);
 	double k5f_Ca=k5f*(Cag);
+	double p3=(1-het)*0.5;
+	double p4=(1+het)*0.5;
 	double pl=kf*p3*pow(Cal, c_)/(pow(Cal, c_)+pow(Kh, c_));
 	double ph=kf*p4*pow(Cal, c_)/(pow(Cal, c_)+pow(Kh, c_));
 	double ReactionFlux1=Cag0/taug-Cag/taug;
@@ -116,8 +118,8 @@ int vesicularFusogenicity_event(double t, double y_[], void *par, int EventLabel
 	double KhDef=p_[11];
 	double cMutE_Kh=p_[12];
 	double c_=p_[13];
-	double p3=p_[14];
-	double p4=p_[15];
+	double fus=p_[14];
+	double het=p_[15];
 	double cMutE=p_[16];
 	double BasuKIE=p_[17];
 	double BasuEffectCag0=p_[18];
@@ -144,7 +146,7 @@ int vesicularFusogenicity_event(double t, double y_[], void *par, int EventLabel
 	double Vpl=y_[5];
 	double Np=y_[6];
 	double Nu=y_[7];
-	double kf=(1 - cMutB*cMutE + BasuKIB*BasuKIE);
+	double kf=fus*(1 - cMutB*cMutE + BasuKIB*BasuKIE);
 	double Kh=(KhDef+cMutB*cMutE_Kh);
 	double Cag0=Cag0Def*(1+BasuB*BasuEffectCag0);
 	double Cal0=Cal0Def*(1+BasuB*BasuEffectCal0);
@@ -153,6 +155,8 @@ int vesicularFusogenicity_event(double t, double y_[], void *par, int EventLabel
 	double k1f_Ca=k1f*(Cag);
 	double k2f_Ca=k2f*(Cag);
 	double k5f_Ca=k5f*(Cag);
+	double p3=(1-het)*0.5;
+	double p4=(1+het)*0.5;
 	double pl=kf*p3*pow(Cal, c_)/(pow(Cal, c_)+pow(Kh, c_));
 	double ph=kf*p4*pow(Cal, c_)/(pow(Cal, c_)+pow(Kh, c_));
 	double ReactionFlux1=Cag0/taug-Cag/taug;
@@ -206,8 +210,8 @@ int vesicularFusogenicity_jac(double t, const double y_[], double *jac_, double 
 	double KhDef=p_[11];
 	double cMutE_Kh=p_[12];
 	double c_=p_[13];
-	double p3=p_[14];
-	double p4=p_[15];
+	double fus=p_[14];
+	double het=p_[15];
 	double cMutE=p_[16];
 	double BasuKIE=p_[17];
 	double BasuEffectCag0=p_[18];
@@ -234,7 +238,7 @@ int vesicularFusogenicity_jac(double t, const double y_[], double *jac_, double 
 	double Vpl=y_[5];
 	double Np=y_[6];
 	double Nu=y_[7];
-	double kf=(1 - cMutB*cMutE + BasuKIB*BasuKIE);
+	double kf=fus*(1 - cMutB*cMutE + BasuKIB*BasuKIE);
 	double Kh=(KhDef+cMutB*cMutE_Kh);
 	double Cag0=Cag0Def*(1+BasuB*BasuEffectCag0);
 	double Cal0=Cal0Def*(1+BasuB*BasuEffectCal0);
@@ -243,6 +247,8 @@ int vesicularFusogenicity_jac(double t, const double y_[], double *jac_, double 
 	double k1f_Ca=k1f*(Cag);
 	double k2f_Ca=k2f*(Cag);
 	double k5f_Ca=k5f*(Cag);
+	double p3=(1-het)*0.5;
+	double p4=(1+het)*0.5;
 	double pl=kf*p3*pow(Cal, c_)/(pow(Cal, c_)+pow(Kh, c_));
 	double ph=kf*p4*pow(Cal, c_)/(pow(Cal, c_)+pow(Kh, c_));
 	double ReactionFlux1=Cag0/taug-Cag/taug;
@@ -309,8 +315,8 @@ int vesicularFusogenicity_jacp(double t, const double y_[], double *jacp_, doubl
 	double KhDef=p_[11];
 	double cMutE_Kh=p_[12];
 	double c_=p_[13];
-	double p3=p_[14];
-	double p4=p_[15];
+	double fus=p_[14];
+	double het=p_[15];
 	double cMutE=p_[16];
 	double BasuKIE=p_[17];
 	double BasuEffectCag0=p_[18];
@@ -337,7 +343,7 @@ int vesicularFusogenicity_jacp(double t, const double y_[], double *jacp_, doubl
 	double Vpl=y_[5];
 	double Np=y_[6];
 	double Nu=y_[7];
-	double kf=(1 - cMutB*cMutE + BasuKIB*BasuKIE);
+	double kf=fus*(1 - cMutB*cMutE + BasuKIB*BasuKIE);
 	double Kh=(KhDef+cMutB*cMutE_Kh);
 	double Cag0=Cag0Def*(1+BasuB*BasuEffectCag0);
 	double Cal0=Cal0Def*(1+BasuB*BasuEffectCal0);
@@ -346,6 +352,8 @@ int vesicularFusogenicity_jacp(double t, const double y_[], double *jacp_, doubl
 	double k1f_Ca=k1f*(Cag);
 	double k2f_Ca=k2f*(Cag);
 	double k5f_Ca=k5f*(Cag);
+	double p3=(1-het)*0.5;
+	double p4=(1+het)*0.5;
 	double pl=kf*p3*pow(Cal, c_)/(pow(Cal, c_)+pow(Kh, c_));
 	double ph=kf*p4*pow(Cal, c_)/(pow(Cal, c_)+pow(Kh, c_));
 	double ReactionFlux1=Cag0/taug-Cag/taug;
@@ -441,8 +449,8 @@ int vesicularFusogenicity_func(double t, const double y_[], double *func_, void 
 	double KhDef=p_[11];
 	double cMutE_Kh=p_[12];
 	double c_=p_[13];
-	double p3=p_[14];
-	double p4=p_[15];
+	double fus=p_[14];
+	double het=p_[15];
 	double cMutE=p_[16];
 	double BasuKIE=p_[17];
 	double BasuEffectCag0=p_[18];
@@ -469,7 +477,7 @@ int vesicularFusogenicity_func(double t, const double y_[], double *func_, void 
 	double Vpl=y_[5];
 	double Np=y_[6];
 	double Nu=y_[7];
-	double kf=(1 - cMutB*cMutE + BasuKIB*BasuKIE);
+	double kf=fus*(1 - cMutB*cMutE + BasuKIB*BasuKIE);
 	double Kh=(KhDef+cMutB*cMutE_Kh);
 	double Cag0=Cag0Def*(1+BasuB*BasuEffectCag0);
 	double Cal0=Cal0Def*(1+BasuB*BasuEffectCal0);
@@ -478,6 +486,8 @@ int vesicularFusogenicity_func(double t, const double y_[], double *func_, void 
 	double k1f_Ca=k1f*(Cag);
 	double k2f_Ca=k2f*(Cag);
 	double k5f_Ca=k5f*(Cag);
+	double p3=(1-het)*0.5;
+	double p4=(1+het)*0.5;
 	double pl=kf*p3*pow(Cal, c_)/(pow(Cal, c_)+pow(Kh, c_));
 	double ph=kf*p4*pow(Cal, c_)/(pow(Cal, c_)+pow(Kh, c_));
 	double ReactionFlux1=Cag0/taug-Cag/taug;
@@ -518,8 +528,8 @@ int vesicularFusogenicity_funcJac(double t, const double y_[], double *funcJac_,
 	double KhDef=p_[11];
 	double cMutE_Kh=p_[12];
 	double c_=p_[13];
-	double p3=p_[14];
-	double p4=p_[15];
+	double fus=p_[14];
+	double het=p_[15];
 	double cMutE=p_[16];
 	double BasuKIE=p_[17];
 	double BasuEffectCag0=p_[18];
@@ -546,7 +556,7 @@ int vesicularFusogenicity_funcJac(double t, const double y_[], double *funcJac_,
 	double Vpl=y_[5];
 	double Np=y_[6];
 	double Nu=y_[7];
-	double kf=(1 - cMutB*cMutE + BasuKIB*BasuKIE);
+	double kf=fus*(1 - cMutB*cMutE + BasuKIB*BasuKIE);
 	double Kh=(KhDef+cMutB*cMutE_Kh);
 	double Cag0=Cag0Def*(1+BasuB*BasuEffectCag0);
 	double Cal0=Cal0Def*(1+BasuB*BasuEffectCal0);
@@ -555,6 +565,8 @@ int vesicularFusogenicity_funcJac(double t, const double y_[], double *funcJac_,
 	double k1f_Ca=k1f*(Cag);
 	double k2f_Ca=k2f*(Cag);
 	double k5f_Ca=k5f*(Cag);
+	double p3=(1-het)*0.5;
+	double p4=(1+het)*0.5;
 	double pl=kf*p3*pow(Cal, c_)/(pow(Cal, c_)+pow(Kh, c_));
 	double ph=kf*p4*pow(Cal, c_)/(pow(Cal, c_)+pow(Kh, c_));
 	double ReactionFlux1=Cag0/taug-Cag/taug;
@@ -569,23 +581,23 @@ int vesicularFusogenicity_funcJac(double t, const double y_[], double *funcJac_,
 	memset(funcJac_,0,sizeof(double)*numFunc*numStateVar); /* 64 */
 /* column 1 (dF/dy_0) */
 /* column 2 (dF/dy_1) */
-	funcJac_[1] = ((pow(Cal, c_-1)*Vph*((-cMutB*cMutE)+BasuKIB*BasuKIE+1)*c_*p4)/(pow(cMutB*cMutE_Kh+KhDef, c_)+pow(Cal, c_))-(pow(Cal, 2*c_-1)*Vph*((-cMutB*cMutE)+BasuKIB*BasuKIE+1)*c_*p4)/gsl_pow_2(pow(cMutB*cMutE_Kh+KhDef, c_)+pow(Cal, c_))+(pow(Cal, c_-1)*Vpl*((-cMutB*cMutE)+BasuKIB*BasuKIE+1)*c_*p3)/(pow(cMutB*cMutE_Kh+KhDef, c_)+pow(Cal, c_))-(pow(Cal, 2*c_-1)*Vpl*((-cMutB*cMutE)+BasuKIB*BasuKIE+1)*c_*p3)/gsl_pow_2(pow(cMutB*cMutE_Kh+KhDef, c_)+pow(Cal, c_)))/EPSC0; /* [0, 1] */
-	funcJac_[25] = ((pow(Cal, c_-1)*Vph*((-cMutB*cMutE)+BasuKIB*BasuKIE+1)*c_*p4)/(pow(cMutB*cMutE_Kh+KhDef, c_)+pow(Cal, c_))-(pow(Cal, 2*c_-1)*Vph*((-cMutB*cMutE)+BasuKIB*BasuKIE+1)*c_*p4)/gsl_pow_2(pow(cMutB*cMutE_Kh+KhDef, c_)+pow(Cal, c_))+(pow(Cal, c_-1)*Vpl*((-cMutB*cMutE)+BasuKIB*BasuKIE+1)*c_*p3)/(pow(cMutB*cMutE_Kh+KhDef, c_)+pow(Cal, c_))-(pow(Cal, 2*c_-1)*Vpl*((-cMutB*cMutE)+BasuKIB*BasuKIE+1)*c_*p3)/gsl_pow_2(pow(cMutB*cMutE_Kh+KhDef, c_)+pow(Cal, c_)))/(Vpl+Vph); /* [3, 1] */
+	funcJac_[1] = ((0.5*pow(Cal, c_-1)*Vph*((-cMutB*cMutE)+BasuKIB*BasuKIE+1)*c_*fus*(het+1))/(pow(cMutB*cMutE_Kh+KhDef, c_)+pow(Cal, c_))-(0.5*pow(Cal, 2*c_-1)*Vph*((-cMutB*cMutE)+BasuKIB*BasuKIE+1)*c_*fus*(het+1))/gsl_pow_2(pow(cMutB*cMutE_Kh+KhDef, c_)+pow(Cal, c_))+(0.5*pow(Cal, c_-1)*Vpl*((-cMutB*cMutE)+BasuKIB*BasuKIE+1)*c_*fus*(1-het))/(pow(cMutB*cMutE_Kh+KhDef, c_)+pow(Cal, c_))-(0.5*pow(Cal, 2*c_-1)*Vpl*((-cMutB*cMutE)+BasuKIB*BasuKIE+1)*c_*fus*(1-het))/gsl_pow_2(pow(cMutB*cMutE_Kh+KhDef, c_)+pow(Cal, c_)))/EPSC0; /* [0, 1] */
+	funcJac_[25] = ((0.5*pow(Cal, c_-1)*Vph*((-cMutB*cMutE)+BasuKIB*BasuKIE+1)*c_*fus*(het+1))/(pow(cMutB*cMutE_Kh+KhDef, c_)+pow(Cal, c_))-(0.5*pow(Cal, 2*c_-1)*Vph*((-cMutB*cMutE)+BasuKIB*BasuKIE+1)*c_*fus*(het+1))/gsl_pow_2(pow(cMutB*cMutE_Kh+KhDef, c_)+pow(Cal, c_))+(0.5*pow(Cal, c_-1)*Vpl*((-cMutB*cMutE)+BasuKIB*BasuKIE+1)*c_*fus*(1-het))/(pow(cMutB*cMutE_Kh+KhDef, c_)+pow(Cal, c_))-(0.5*pow(Cal, 2*c_-1)*Vpl*((-cMutB*cMutE)+BasuKIB*BasuKIE+1)*c_*fus*(1-het))/gsl_pow_2(pow(cMutB*cMutE_Kh+KhDef, c_)+pow(Cal, c_)))/(Vpl+Vph); /* [3, 1] */
 /* column 3 (dF/dy_2) */
 	funcJac_[34] = 1; /* [4, 2] */
 /* column 4 (dF/dy_3) */
 	funcJac_[35] = 1; /* [4, 3] */
 /* column 5 (dF/dy_4) */
-	funcJac_[4] = (pow(Cal, c_)*((-cMutB*cMutE)+BasuKIB*BasuKIE+1)*p4)/(EPSC0*(pow(cMutB*cMutE_Kh+KhDef, c_)+pow(Cal, c_))); /* [0, 4] */
+	funcJac_[4] = (0.5*pow(Cal, c_)*((-cMutB*cMutE)+BasuKIB*BasuKIE+1)*fus*(het+1))/(EPSC0*(pow(cMutB*cMutE_Kh+KhDef, c_)+pow(Cal, c_))); /* [0, 4] */
 	funcJac_[12] = 1; /* [1, 4] */
 	funcJac_[20] = 1/RRP0; /* [2, 4] */
-	funcJac_[28] = (pow(Cal, c_)*((-cMutB*cMutE)+BasuKIB*BasuKIE+1)*p4)/((Vpl+Vph)*(pow(cMutB*cMutE_Kh+KhDef, c_)+pow(Cal, c_)))-((pow(Cal, c_)*Vph*((-cMutB*cMutE)+BasuKIB*BasuKIE+1)*p4)/(pow(cMutB*cMutE_Kh+KhDef, c_)+pow(Cal, c_))+(pow(Cal, c_)*Vpl*((-cMutB*cMutE)+BasuKIB*BasuKIE+1)*p3)/(pow(cMutB*cMutE_Kh+KhDef, c_)+pow(Cal, c_)))/gsl_pow_2(Vpl+Vph); /* [3, 4] */
+	funcJac_[28] = (0.5*pow(Cal, c_)*((-cMutB*cMutE)+BasuKIB*BasuKIE+1)*fus*(het+1))/((Vpl+Vph)*(pow(cMutB*cMutE_Kh+KhDef, c_)+pow(Cal, c_)))-((0.5*pow(Cal, c_)*Vph*((-cMutB*cMutE)+BasuKIB*BasuKIE+1)*fus*(het+1))/(pow(cMutB*cMutE_Kh+KhDef, c_)+pow(Cal, c_))+(0.5*pow(Cal, c_)*Vpl*((-cMutB*cMutE)+BasuKIB*BasuKIE+1)*fus*(1-het))/(pow(cMutB*cMutE_Kh+KhDef, c_)+pow(Cal, c_)))/gsl_pow_2(Vpl+Vph); /* [3, 4] */
 	funcJac_[36] = 1; /* [4, 4] */
 /* column 6 (dF/dy_5) */
-	funcJac_[5] = (pow(Cal, c_)*((-cMutB*cMutE)+BasuKIB*BasuKIE+1)*p3)/(EPSC0*(pow(cMutB*cMutE_Kh+KhDef, c_)+pow(Cal, c_))); /* [0, 5] */
+	funcJac_[5] = (0.5*pow(Cal, c_)*((-cMutB*cMutE)+BasuKIB*BasuKIE+1)*fus*(1-het))/(EPSC0*(pow(cMutB*cMutE_Kh+KhDef, c_)+pow(Cal, c_))); /* [0, 5] */
 	funcJac_[13] = 1; /* [1, 5] */
 	funcJac_[21] = 1/RRP0; /* [2, 5] */
-	funcJac_[29] = (pow(Cal, c_)*((-cMutB*cMutE)+BasuKIB*BasuKIE+1)*p3)/((Vpl+Vph)*(pow(cMutB*cMutE_Kh+KhDef, c_)+pow(Cal, c_)))-((pow(Cal, c_)*Vph*((-cMutB*cMutE)+BasuKIB*BasuKIE+1)*p4)/(pow(cMutB*cMutE_Kh+KhDef, c_)+pow(Cal, c_))+(pow(Cal, c_)*Vpl*((-cMutB*cMutE)+BasuKIB*BasuKIE+1)*p3)/(pow(cMutB*cMutE_Kh+KhDef, c_)+pow(Cal, c_)))/gsl_pow_2(Vpl+Vph); /* [3, 5] */
+	funcJac_[29] = (0.5*pow(Cal, c_)*((-cMutB*cMutE)+BasuKIB*BasuKIE+1)*fus*(1-het))/((Vpl+Vph)*(pow(cMutB*cMutE_Kh+KhDef, c_)+pow(Cal, c_)))-((0.5*pow(Cal, c_)*Vph*((-cMutB*cMutE)+BasuKIB*BasuKIE+1)*fus*(het+1))/(pow(cMutB*cMutE_Kh+KhDef, c_)+pow(Cal, c_))+(0.5*pow(Cal, c_)*Vpl*((-cMutB*cMutE)+BasuKIB*BasuKIE+1)*fus*(1-het))/(pow(cMutB*cMutE_Kh+KhDef, c_)+pow(Cal, c_)))/gsl_pow_2(Vpl+Vph); /* [3, 5] */
 	funcJac_[37] = 1; /* [4, 5] */
 /* column 7 (dF/dy_6) */
 	funcJac_[38] = 1; /* [4, 6] */
@@ -612,8 +624,8 @@ int vesicularFusogenicity_funcJacp(double t, const double y_[], double *funcJacp
 	double KhDef=p_[11];
 	double cMutE_Kh=p_[12];
 	double c_=p_[13];
-	double p3=p_[14];
-	double p4=p_[15];
+	double fus=p_[14];
+	double het=p_[15];
 	double cMutE=p_[16];
 	double BasuKIE=p_[17];
 	double BasuEffectCag0=p_[18];
@@ -640,7 +652,7 @@ int vesicularFusogenicity_funcJacp(double t, const double y_[], double *funcJacp
 	double Vpl=y_[5];
 	double Np=y_[6];
 	double Nu=y_[7];
-	double kf=(1 - cMutB*cMutE + BasuKIB*BasuKIE);
+	double kf=fus*(1 - cMutB*cMutE + BasuKIB*BasuKIE);
 	double Kh=(KhDef+cMutB*cMutE_Kh);
 	double Cag0=Cag0Def*(1+BasuB*BasuEffectCag0);
 	double Cal0=Cal0Def*(1+BasuB*BasuEffectCal0);
@@ -649,6 +661,8 @@ int vesicularFusogenicity_funcJacp(double t, const double y_[], double *funcJacp
 	double k1f_Ca=k1f*(Cag);
 	double k2f_Ca=k2f*(Cag);
 	double k5f_Ca=k5f*(Cag);
+	double p3=(1-het)*0.5;
+	double p4=(1+het)*0.5;
 	double pl=kf*p3*pow(Cal, c_)/(pow(Cal, c_)+pow(Kh, c_));
 	double ph=kf*p4*pow(Cal, c_)/(pow(Cal, c_)+pow(Kh, c_));
 	double ReactionFlux1=Cag0/taug-Cag/taug;
@@ -673,26 +687,26 @@ int vesicularFusogenicity_funcJacp(double t, const double y_[], double *funcJacp
 /* column 10 (dF/dp_9) */
 /* column 11 (dF/dp_10) */
 /* column 12 (dF/dp_11) */
-	funcJacp_[11] = ((-(pow(Cal, c_)*Vph*((-cMutB*cMutE)+BasuKIB*BasuKIE+1)*pow(cMutB*cMutE_Kh+KhDef, c_-1)*c_*p4)/gsl_pow_2(pow(cMutB*cMutE_Kh+KhDef, c_)+pow(Cal, c_)))-(pow(Cal, c_)*Vpl*((-cMutB*cMutE)+BasuKIB*BasuKIE+1)*pow(cMutB*cMutE_Kh+KhDef, c_-1)*c_*p3)/gsl_pow_2(pow(cMutB*cMutE_Kh+KhDef, c_)+pow(Cal, c_)))/EPSC0; /* [0, 11] */
-	funcJacp_[113] = ((-(pow(Cal, c_)*Vph*((-cMutB*cMutE)+BasuKIB*BasuKIE+1)*pow(cMutB*cMutE_Kh+KhDef, c_-1)*c_*p4)/gsl_pow_2(pow(cMutB*cMutE_Kh+KhDef, c_)+pow(Cal, c_)))-(pow(Cal, c_)*Vpl*((-cMutB*cMutE)+BasuKIB*BasuKIE+1)*pow(cMutB*cMutE_Kh+KhDef, c_-1)*c_*p3)/gsl_pow_2(pow(cMutB*cMutE_Kh+KhDef, c_)+pow(Cal, c_)))/(Vpl+Vph); /* [3, 11] */
+	funcJacp_[11] = ((-(0.5*pow(Cal, c_)*Vph*((-cMutB*cMutE)+BasuKIB*BasuKIE+1)*pow(cMutB*cMutE_Kh+KhDef, c_-1)*c_*fus*(het+1))/gsl_pow_2(pow(cMutB*cMutE_Kh+KhDef, c_)+pow(Cal, c_)))-(0.5*pow(Cal, c_)*Vpl*((-cMutB*cMutE)+BasuKIB*BasuKIE+1)*pow(cMutB*cMutE_Kh+KhDef, c_-1)*c_*fus*(1-het))/gsl_pow_2(pow(cMutB*cMutE_Kh+KhDef, c_)+pow(Cal, c_)))/EPSC0; /* [0, 11] */
+	funcJacp_[113] = ((-(0.5*pow(Cal, c_)*Vph*((-cMutB*cMutE)+BasuKIB*BasuKIE+1)*pow(cMutB*cMutE_Kh+KhDef, c_-1)*c_*fus*(het+1))/gsl_pow_2(pow(cMutB*cMutE_Kh+KhDef, c_)+pow(Cal, c_)))-(0.5*pow(Cal, c_)*Vpl*((-cMutB*cMutE)+BasuKIB*BasuKIE+1)*pow(cMutB*cMutE_Kh+KhDef, c_-1)*c_*fus*(1-het))/gsl_pow_2(pow(cMutB*cMutE_Kh+KhDef, c_)+pow(Cal, c_)))/(Vpl+Vph); /* [3, 11] */
 /* column 13 (dF/dp_12) */
-	funcJacp_[12] = ((-(pow(Cal, c_)*Vph*cMutB*((-cMutB*cMutE)+BasuKIB*BasuKIE+1)*pow(cMutB*cMutE_Kh+KhDef, c_-1)*c_*p4)/gsl_pow_2(pow(cMutB*cMutE_Kh+KhDef, c_)+pow(Cal, c_)))-(pow(Cal, c_)*Vpl*cMutB*((-cMutB*cMutE)+BasuKIB*BasuKIE+1)*pow(cMutB*cMutE_Kh+KhDef, c_-1)*c_*p3)/gsl_pow_2(pow(cMutB*cMutE_Kh+KhDef, c_)+pow(Cal, c_)))/EPSC0; /* [0, 12] */
-	funcJacp_[114] = ((-(pow(Cal, c_)*Vph*cMutB*((-cMutB*cMutE)+BasuKIB*BasuKIE+1)*pow(cMutB*cMutE_Kh+KhDef, c_-1)*c_*p4)/gsl_pow_2(pow(cMutB*cMutE_Kh+KhDef, c_)+pow(Cal, c_)))-(pow(Cal, c_)*Vpl*cMutB*((-cMutB*cMutE)+BasuKIB*BasuKIE+1)*pow(cMutB*cMutE_Kh+KhDef, c_-1)*c_*p3)/gsl_pow_2(pow(cMutB*cMutE_Kh+KhDef, c_)+pow(Cal, c_)))/(Vpl+Vph); /* [3, 12] */
+	funcJacp_[12] = ((-(0.5*pow(Cal, c_)*Vph*cMutB*((-cMutB*cMutE)+BasuKIB*BasuKIE+1)*pow(cMutB*cMutE_Kh+KhDef, c_-1)*c_*fus*(het+1))/gsl_pow_2(pow(cMutB*cMutE_Kh+KhDef, c_)+pow(Cal, c_)))-(0.5*pow(Cal, c_)*Vpl*cMutB*((-cMutB*cMutE)+BasuKIB*BasuKIE+1)*pow(cMutB*cMutE_Kh+KhDef, c_-1)*c_*fus*(1-het))/gsl_pow_2(pow(cMutB*cMutE_Kh+KhDef, c_)+pow(Cal, c_)))/EPSC0; /* [0, 12] */
+	funcJacp_[114] = ((-(0.5*pow(Cal, c_)*Vph*cMutB*((-cMutB*cMutE)+BasuKIB*BasuKIE+1)*pow(cMutB*cMutE_Kh+KhDef, c_-1)*c_*fus*(het+1))/gsl_pow_2(pow(cMutB*cMutE_Kh+KhDef, c_)+pow(Cal, c_)))-(0.5*pow(Cal, c_)*Vpl*cMutB*((-cMutB*cMutE)+BasuKIB*BasuKIE+1)*pow(cMutB*cMutE_Kh+KhDef, c_-1)*c_*fus*(1-het))/gsl_pow_2(pow(cMutB*cMutE_Kh+KhDef, c_)+pow(Cal, c_)))/(Vpl+Vph); /* [3, 12] */
 /* column 14 (dF/dp_13) */
-	funcJacp_[13] = ((pow(Cal, c_)*log(Cal)*Vph*((-cMutB*cMutE)+BasuKIB*BasuKIE+1)*p4)/(pow(cMutB*cMutE_Kh+KhDef, c_)+pow(Cal, c_))-(pow(Cal, c_)*Vph*((-cMutB*cMutE)+BasuKIB*BasuKIE+1)*(pow(cMutB*cMutE_Kh+KhDef, c_)*log(cMutB*cMutE_Kh+KhDef)+pow(Cal, c_)*log(Cal))*p4)/gsl_pow_2(pow(cMutB*cMutE_Kh+KhDef, c_)+pow(Cal, c_))+(pow(Cal, c_)*log(Cal)*Vpl*((-cMutB*cMutE)+BasuKIB*BasuKIE+1)*p3)/(pow(cMutB*cMutE_Kh+KhDef, c_)+pow(Cal, c_))-(pow(Cal, c_)*Vpl*((-cMutB*cMutE)+BasuKIB*BasuKIE+1)*(pow(cMutB*cMutE_Kh+KhDef, c_)*log(cMutB*cMutE_Kh+KhDef)+pow(Cal, c_)*log(Cal))*p3)/gsl_pow_2(pow(cMutB*cMutE_Kh+KhDef, c_)+pow(Cal, c_)))/EPSC0; /* [0, 13] */
-	funcJacp_[115] = ((pow(Cal, c_)*log(Cal)*Vph*((-cMutB*cMutE)+BasuKIB*BasuKIE+1)*p4)/(pow(cMutB*cMutE_Kh+KhDef, c_)+pow(Cal, c_))-(pow(Cal, c_)*Vph*((-cMutB*cMutE)+BasuKIB*BasuKIE+1)*(pow(cMutB*cMutE_Kh+KhDef, c_)*log(cMutB*cMutE_Kh+KhDef)+pow(Cal, c_)*log(Cal))*p4)/gsl_pow_2(pow(cMutB*cMutE_Kh+KhDef, c_)+pow(Cal, c_))+(pow(Cal, c_)*log(Cal)*Vpl*((-cMutB*cMutE)+BasuKIB*BasuKIE+1)*p3)/(pow(cMutB*cMutE_Kh+KhDef, c_)+pow(Cal, c_))-(pow(Cal, c_)*Vpl*((-cMutB*cMutE)+BasuKIB*BasuKIE+1)*(pow(cMutB*cMutE_Kh+KhDef, c_)*log(cMutB*cMutE_Kh+KhDef)+pow(Cal, c_)*log(Cal))*p3)/gsl_pow_2(pow(cMutB*cMutE_Kh+KhDef, c_)+pow(Cal, c_)))/(Vpl+Vph); /* [3, 13] */
+	funcJacp_[13] = ((0.5*pow(Cal, c_)*log(Cal)*Vph*((-cMutB*cMutE)+BasuKIB*BasuKIE+1)*fus*(het+1))/(pow(cMutB*cMutE_Kh+KhDef, c_)+pow(Cal, c_))-(0.5*pow(Cal, c_)*Vph*((-cMutB*cMutE)+BasuKIB*BasuKIE+1)*(pow(cMutB*cMutE_Kh+KhDef, c_)*log(cMutB*cMutE_Kh+KhDef)+pow(Cal, c_)*log(Cal))*fus*(het+1))/gsl_pow_2(pow(cMutB*cMutE_Kh+KhDef, c_)+pow(Cal, c_))+(0.5*pow(Cal, c_)*log(Cal)*Vpl*((-cMutB*cMutE)+BasuKIB*BasuKIE+1)*fus*(1-het))/(pow(cMutB*cMutE_Kh+KhDef, c_)+pow(Cal, c_))-(0.5*pow(Cal, c_)*Vpl*((-cMutB*cMutE)+BasuKIB*BasuKIE+1)*(pow(cMutB*cMutE_Kh+KhDef, c_)*log(cMutB*cMutE_Kh+KhDef)+pow(Cal, c_)*log(Cal))*fus*(1-het))/gsl_pow_2(pow(cMutB*cMutE_Kh+KhDef, c_)+pow(Cal, c_)))/EPSC0; /* [0, 13] */
+	funcJacp_[115] = ((0.5*pow(Cal, c_)*log(Cal)*Vph*((-cMutB*cMutE)+BasuKIB*BasuKIE+1)*fus*(het+1))/(pow(cMutB*cMutE_Kh+KhDef, c_)+pow(Cal, c_))-(0.5*pow(Cal, c_)*Vph*((-cMutB*cMutE)+BasuKIB*BasuKIE+1)*(pow(cMutB*cMutE_Kh+KhDef, c_)*log(cMutB*cMutE_Kh+KhDef)+pow(Cal, c_)*log(Cal))*fus*(het+1))/gsl_pow_2(pow(cMutB*cMutE_Kh+KhDef, c_)+pow(Cal, c_))+(0.5*pow(Cal, c_)*log(Cal)*Vpl*((-cMutB*cMutE)+BasuKIB*BasuKIE+1)*fus*(1-het))/(pow(cMutB*cMutE_Kh+KhDef, c_)+pow(Cal, c_))-(0.5*pow(Cal, c_)*Vpl*((-cMutB*cMutE)+BasuKIB*BasuKIE+1)*(pow(cMutB*cMutE_Kh+KhDef, c_)*log(cMutB*cMutE_Kh+KhDef)+pow(Cal, c_)*log(Cal))*fus*(1-het))/gsl_pow_2(pow(cMutB*cMutE_Kh+KhDef, c_)+pow(Cal, c_)))/(Vpl+Vph); /* [3, 13] */
 /* column 15 (dF/dp_14) */
-	funcJacp_[14] = (pow(Cal, c_)*Vpl*((-cMutB*cMutE)+BasuKIB*BasuKIE+1))/(EPSC0*(pow(cMutB*cMutE_Kh+KhDef, c_)+pow(Cal, c_))); /* [0, 14] */
-	funcJacp_[116] = (pow(Cal, c_)*Vpl*((-cMutB*cMutE)+BasuKIB*BasuKIE+1))/((Vpl+Vph)*(pow(cMutB*cMutE_Kh+KhDef, c_)+pow(Cal, c_))); /* [3, 14] */
+	funcJacp_[14] = ((0.5*pow(Cal, c_)*Vph*((-cMutB*cMutE)+BasuKIB*BasuKIE+1)*(het+1))/(pow(cMutB*cMutE_Kh+KhDef, c_)+pow(Cal, c_))+(0.5*pow(Cal, c_)*Vpl*((-cMutB*cMutE)+BasuKIB*BasuKIE+1)*(1-het))/(pow(cMutB*cMutE_Kh+KhDef, c_)+pow(Cal, c_)))/EPSC0; /* [0, 14] */
+	funcJacp_[116] = ((0.5*pow(Cal, c_)*Vph*((-cMutB*cMutE)+BasuKIB*BasuKIE+1)*(het+1))/(pow(cMutB*cMutE_Kh+KhDef, c_)+pow(Cal, c_))+(0.5*pow(Cal, c_)*Vpl*((-cMutB*cMutE)+BasuKIB*BasuKIE+1)*(1-het))/(pow(cMutB*cMutE_Kh+KhDef, c_)+pow(Cal, c_)))/(Vpl+Vph); /* [3, 14] */
 /* column 16 (dF/dp_15) */
-	funcJacp_[15] = (pow(Cal, c_)*Vph*((-cMutB*cMutE)+BasuKIB*BasuKIE+1))/(EPSC0*(pow(cMutB*cMutE_Kh+KhDef, c_)+pow(Cal, c_))); /* [0, 15] */
-	funcJacp_[117] = (pow(Cal, c_)*Vph*((-cMutB*cMutE)+BasuKIB*BasuKIE+1))/((Vpl+Vph)*(pow(cMutB*cMutE_Kh+KhDef, c_)+pow(Cal, c_))); /* [3, 15] */
+	funcJacp_[15] = ((0.5*pow(Cal, c_)*Vph*((-cMutB*cMutE)+BasuKIB*BasuKIE+1)*fus)/(pow(cMutB*cMutE_Kh+KhDef, c_)+pow(Cal, c_))-(0.5*pow(Cal, c_)*Vpl*((-cMutB*cMutE)+BasuKIB*BasuKIE+1)*fus)/(pow(cMutB*cMutE_Kh+KhDef, c_)+pow(Cal, c_)))/EPSC0; /* [0, 15] */
+	funcJacp_[117] = ((0.5*pow(Cal, c_)*Vph*((-cMutB*cMutE)+BasuKIB*BasuKIE+1)*fus)/(pow(cMutB*cMutE_Kh+KhDef, c_)+pow(Cal, c_))-(0.5*pow(Cal, c_)*Vpl*((-cMutB*cMutE)+BasuKIB*BasuKIE+1)*fus)/(pow(cMutB*cMutE_Kh+KhDef, c_)+pow(Cal, c_)))/(Vpl+Vph); /* [3, 15] */
 /* column 17 (dF/dp_16) */
-	funcJacp_[16] = ((-(pow(Cal, c_)*Vph*cMutB*p4)/(pow(cMutB*cMutE_Kh+KhDef, c_)+pow(Cal, c_)))-(pow(Cal, c_)*Vpl*cMutB*p3)/(pow(cMutB*cMutE_Kh+KhDef, c_)+pow(Cal, c_)))/EPSC0; /* [0, 16] */
-	funcJacp_[118] = ((-(pow(Cal, c_)*Vph*cMutB*p4)/(pow(cMutB*cMutE_Kh+KhDef, c_)+pow(Cal, c_)))-(pow(Cal, c_)*Vpl*cMutB*p3)/(pow(cMutB*cMutE_Kh+KhDef, c_)+pow(Cal, c_)))/(Vpl+Vph); /* [3, 16] */
+	funcJacp_[16] = ((-(0.5*pow(Cal, c_)*Vph*cMutB*fus*(het+1))/(pow(cMutB*cMutE_Kh+KhDef, c_)+pow(Cal, c_)))-(0.5*pow(Cal, c_)*Vpl*cMutB*fus*(1-het))/(pow(cMutB*cMutE_Kh+KhDef, c_)+pow(Cal, c_)))/EPSC0; /* [0, 16] */
+	funcJacp_[118] = ((-(0.5*pow(Cal, c_)*Vph*cMutB*fus*(het+1))/(pow(cMutB*cMutE_Kh+KhDef, c_)+pow(Cal, c_)))-(0.5*pow(Cal, c_)*Vpl*cMutB*fus*(1-het))/(pow(cMutB*cMutE_Kh+KhDef, c_)+pow(Cal, c_)))/(Vpl+Vph); /* [3, 16] */
 /* column 18 (dF/dp_17) */
-	funcJacp_[17] = ((BasuKIB*pow(Cal, c_)*Vph*p4)/(pow(cMutB*cMutE_Kh+KhDef, c_)+pow(Cal, c_))+(BasuKIB*pow(Cal, c_)*Vpl*p3)/(pow(cMutB*cMutE_Kh+KhDef, c_)+pow(Cal, c_)))/EPSC0; /* [0, 17] */
-	funcJacp_[119] = ((BasuKIB*pow(Cal, c_)*Vph*p4)/(pow(cMutB*cMutE_Kh+KhDef, c_)+pow(Cal, c_))+(BasuKIB*pow(Cal, c_)*Vpl*p3)/(pow(cMutB*cMutE_Kh+KhDef, c_)+pow(Cal, c_)))/(Vpl+Vph); /* [3, 17] */
+	funcJacp_[17] = ((0.5*BasuKIB*pow(Cal, c_)*Vph*fus*(het+1))/(pow(cMutB*cMutE_Kh+KhDef, c_)+pow(Cal, c_))+(0.5*BasuKIB*pow(Cal, c_)*Vpl*fus*(1-het))/(pow(cMutB*cMutE_Kh+KhDef, c_)+pow(Cal, c_)))/EPSC0; /* [0, 17] */
+	funcJacp_[119] = ((0.5*BasuKIB*pow(Cal, c_)*Vph*fus*(het+1))/(pow(cMutB*cMutE_Kh+KhDef, c_)+pow(Cal, c_))+(0.5*BasuKIB*pow(Cal, c_)*Vpl*fus*(1-het))/(pow(cMutB*cMutE_Kh+KhDef, c_)+pow(Cal, c_)))/(Vpl+Vph); /* [3, 17] */
 /* column 19 (dF/dp_18) */
 /* column 20 (dF/dp_19) */
 /* column 21 (dF/dp_20) */
@@ -700,18 +714,18 @@ int vesicularFusogenicity_funcJacp(double t, const double y_[], double *funcJacp
 /* column 23 (dF/dp_22) */
 /* column 24 (dF/dp_23) */
 /* column 25 (dF/dp_24) */
-	funcJacp_[24] = ((-(pow(Cal, c_)*Vph*((-cMutB*cMutE)+BasuKIB*BasuKIE+1)*cMutE_Kh*pow(cMutB*cMutE_Kh+KhDef, c_-1)*c_*p4)/gsl_pow_2(pow(cMutB*cMutE_Kh+KhDef, c_)+pow(Cal, c_)))-(pow(Cal, c_)*Vph*cMutE*p4)/(pow(cMutB*cMutE_Kh+KhDef, c_)+pow(Cal, c_))-(pow(Cal, c_)*Vpl*((-cMutB*cMutE)+BasuKIB*BasuKIE+1)*cMutE_Kh*pow(cMutB*cMutE_Kh+KhDef, c_-1)*c_*p3)/gsl_pow_2(pow(cMutB*cMutE_Kh+KhDef, c_)+pow(Cal, c_))-(pow(Cal, c_)*Vpl*cMutE*p3)/(pow(cMutB*cMutE_Kh+KhDef, c_)+pow(Cal, c_)))/EPSC0; /* [0, 24] */
-	funcJacp_[126] = ((-(pow(Cal, c_)*Vph*((-cMutB*cMutE)+BasuKIB*BasuKIE+1)*cMutE_Kh*pow(cMutB*cMutE_Kh+KhDef, c_-1)*c_*p4)/gsl_pow_2(pow(cMutB*cMutE_Kh+KhDef, c_)+pow(Cal, c_)))-(pow(Cal, c_)*Vph*cMutE*p4)/(pow(cMutB*cMutE_Kh+KhDef, c_)+pow(Cal, c_))-(pow(Cal, c_)*Vpl*((-cMutB*cMutE)+BasuKIB*BasuKIE+1)*cMutE_Kh*pow(cMutB*cMutE_Kh+KhDef, c_-1)*c_*p3)/gsl_pow_2(pow(cMutB*cMutE_Kh+KhDef, c_)+pow(Cal, c_))-(pow(Cal, c_)*Vpl*cMutE*p3)/(pow(cMutB*cMutE_Kh+KhDef, c_)+pow(Cal, c_)))/(Vpl+Vph); /* [3, 24] */
+	funcJacp_[24] = ((-(0.5*pow(Cal, c_)*Vph*((-cMutB*cMutE)+BasuKIB*BasuKIE+1)*cMutE_Kh*pow(cMutB*cMutE_Kh+KhDef, c_-1)*c_*fus*(het+1))/gsl_pow_2(pow(cMutB*cMutE_Kh+KhDef, c_)+pow(Cal, c_)))-(0.5*pow(Cal, c_)*Vph*cMutE*fus*(het+1))/(pow(cMutB*cMutE_Kh+KhDef, c_)+pow(Cal, c_))-(0.5*pow(Cal, c_)*Vpl*((-cMutB*cMutE)+BasuKIB*BasuKIE+1)*cMutE_Kh*pow(cMutB*cMutE_Kh+KhDef, c_-1)*c_*fus*(1-het))/gsl_pow_2(pow(cMutB*cMutE_Kh+KhDef, c_)+pow(Cal, c_))-(0.5*pow(Cal, c_)*Vpl*cMutE*fus*(1-het))/(pow(cMutB*cMutE_Kh+KhDef, c_)+pow(Cal, c_)))/EPSC0; /* [0, 24] */
+	funcJacp_[126] = ((-(0.5*pow(Cal, c_)*Vph*((-cMutB*cMutE)+BasuKIB*BasuKIE+1)*cMutE_Kh*pow(cMutB*cMutE_Kh+KhDef, c_-1)*c_*fus*(het+1))/gsl_pow_2(pow(cMutB*cMutE_Kh+KhDef, c_)+pow(Cal, c_)))-(0.5*pow(Cal, c_)*Vph*cMutE*fus*(het+1))/(pow(cMutB*cMutE_Kh+KhDef, c_)+pow(Cal, c_))-(0.5*pow(Cal, c_)*Vpl*((-cMutB*cMutE)+BasuKIB*BasuKIE+1)*cMutE_Kh*pow(cMutB*cMutE_Kh+KhDef, c_-1)*c_*fus*(1-het))/gsl_pow_2(pow(cMutB*cMutE_Kh+KhDef, c_)+pow(Cal, c_))-(0.5*pow(Cal, c_)*Vpl*cMutE*fus*(1-het))/(pow(cMutB*cMutE_Kh+KhDef, c_)+pow(Cal, c_)))/(Vpl+Vph); /* [3, 24] */
 /* column 26 (dF/dp_25) */
 /* column 27 (dF/dp_26) */
-	funcJacp_[26] = ((BasuKIE*pow(Cal, c_)*Vph*p4)/(pow(cMutB*cMutE_Kh+KhDef, c_)+pow(Cal, c_))+(BasuKIE*pow(Cal, c_)*Vpl*p3)/(pow(cMutB*cMutE_Kh+KhDef, c_)+pow(Cal, c_)))/EPSC0; /* [0, 26] */
-	funcJacp_[128] = ((BasuKIE*pow(Cal, c_)*Vph*p4)/(pow(cMutB*cMutE_Kh+KhDef, c_)+pow(Cal, c_))+(BasuKIE*pow(Cal, c_)*Vpl*p3)/(pow(cMutB*cMutE_Kh+KhDef, c_)+pow(Cal, c_)))/(Vpl+Vph); /* [3, 26] */
+	funcJacp_[26] = ((0.5*BasuKIE*pow(Cal, c_)*Vph*fus*(het+1))/(pow(cMutB*cMutE_Kh+KhDef, c_)+pow(Cal, c_))+(0.5*BasuKIE*pow(Cal, c_)*Vpl*fus*(1-het))/(pow(cMutB*cMutE_Kh+KhDef, c_)+pow(Cal, c_)))/EPSC0; /* [0, 26] */
+	funcJacp_[128] = ((0.5*BasuKIE*pow(Cal, c_)*Vph*fus*(het+1))/(pow(cMutB*cMutE_Kh+KhDef, c_)+pow(Cal, c_))+(0.5*BasuKIE*pow(Cal, c_)*Vpl*fus*(1-het))/(pow(cMutB*cMutE_Kh+KhDef, c_)+pow(Cal, c_)))/(Vpl+Vph); /* [3, 26] */
 /* column 28 (dF/dp_27) */
 /* column 29 (dF/dp_28) */
 /* column 30 (dF/dp_29) */
 	funcJacp_[97] = -(Vpl+Vph)/gsl_pow_2(RRP0); /* [2, 29] */
 /* column 31 (dF/dp_30) */
-	funcJacp_[30] = -((pow(Cal, c_)*Vph*((-cMutB*cMutE)+BasuKIB*BasuKIE+1)*p4)/(pow(cMutB*cMutE_Kh+KhDef, c_)+pow(Cal, c_))+(pow(Cal, c_)*Vpl*((-cMutB*cMutE)+BasuKIB*BasuKIE+1)*p3)/(pow(cMutB*cMutE_Kh+KhDef, c_)+pow(Cal, c_)))/gsl_pow_2(EPSC0); /* [0, 30] */
+	funcJacp_[30] = -((0.5*pow(Cal, c_)*Vph*((-cMutB*cMutE)+BasuKIB*BasuKIE+1)*fus*(het+1))/(pow(cMutB*cMutE_Kh+KhDef, c_)+pow(Cal, c_))+(0.5*pow(Cal, c_)*Vpl*((-cMutB*cMutE)+BasuKIB*BasuKIE+1)*fus*(1-het))/(pow(cMutB*cMutE_Kh+KhDef, c_)+pow(Cal, c_)))/gsl_pow_2(EPSC0); /* [0, 30] */
 /* column 32 (dF/dp_31) */
 /* column 33 (dF/dp_32) */
 /* column 34 (dF/dp_33) */
@@ -737,8 +751,8 @@ int vesicularFusogenicity_default(double t, void *par)
 	p_[_KhDef] = 0.0304543552868682;
 	p_[_cMutE_Kh] = 0.372993677259368;
 	p_[_c_] = 3.63654771244016;
-	p_[_p3] = 0.00790025883047471;
-	p_[_p4] = 0.0918877717188396;
+	p_[_fus] = 1;
+	p_[_het] = 0.316227766016838;
 	p_[_cMutE] = 0.567231238167812;
 	p_[_BasuKIE] = 0.641070894847267;
 	p_[_BasuEffectCag0] = 0.0229852880146413;
@@ -774,8 +788,8 @@ int vesicularFusogenicity_init(double t, double *y_, void *par)
 	double KhDef=p_[11];
 	double cMutE_Kh=p_[12];
 	double c_=p_[13];
-	double p3=p_[14];
-	double p4=p_[15];
+	double fus=p_[14];
+	double het=p_[15];
 	double cMutE=p_[16];
 	double BasuKIE=p_[17];
 	double BasuEffectCag0=p_[18];

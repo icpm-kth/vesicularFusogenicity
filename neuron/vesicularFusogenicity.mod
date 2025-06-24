@@ -1,7 +1,7 @@
 TITLE vesicularFusogenicity
 COMMENT
 	automatically generated from an SBtab file
-	date: Wed Jun 18 14:34:24 2025
+	date: Tue Jun 24 13:11:05 2025
 ENDCOMMENT
 NEURON {
 	SUFFIX vesicularFusogenicity : OR perhaps POINT_PROCESS ?
@@ -32,6 +32,8 @@ NEURON {
 	RANGE k1f_Ca : assigned
 	RANGE k2f_Ca : assigned
 	RANGE k5f_Ca : assigned
+	RANGE p3 : assigned
+	RANGE p4 : assigned
 	RANGE pl : assigned
 	RANGE ph : assigned
 	RANGE Cag, Cal, Vdh, Vdl, Vph, Vpl, Np, Nu : compound
@@ -54,8 +56,8 @@ PARAMETER {
 	KhDef = 0.0304544 (microM): does not appear in reactions.
 	cMutE_Kh = 0.372994 (microM): does not appear in reactions.
 	c_ = 3.63655 (1): does not appear in reactions.
-	p3 = 0.00790026 (1): does not appear in reactions.
-	p4 = 0.0918878 (1): does not appear in reactions.
+	fus = 1 (1): does not appear in reactions.
+	het = 0.316228 (1): does not appear in reactions.
 	cMutE = 0.567231 (/s): does not appear in reactions.
 	BasuKIE = 0.641071 (/s): does not appear in reactions.
 	BasuEffectCag0 = 0.0229853 (1): does not appear in reactions.
@@ -86,6 +88,8 @@ ASSIGNED {
 	k1f_Ca : a pre-defined algebraic expression
 	k2f_Ca : a pre-defined algebraic expression
 	k5f_Ca : a pre-defined algebraic expression
+	p3 : a pre-defined algebraic expression
+	p4 : a pre-defined algebraic expression
 	pl : a pre-defined algebraic expression
 	ph : a pre-defined algebraic expression
 	ReactionFlux1 : a flux, for use in DERIVATIVE mechanism
@@ -108,7 +112,7 @@ ASSIGNED {
 }
 PROCEDURE assign_calculated_values() {
 	time = t : an alias for the time variable, if needed.
-	kf = (1 - cMutB*cMutE + BasuKIB*BasuKIE) : assignment for expression kf
+	kf = fus*(1 - cMutB*cMutE + BasuKIB*BasuKIE) : assignment for expression kf
 	Kh = (KhDef+cMutB*cMutE_Kh) : assignment for expression Kh
 	Cag0 = Cag0Def*(1+BasuB*BasuEffectCag0) : assignment for expression Cag0
 	Cal0 = Cal0Def*(1+BasuB*BasuEffectCal0) : assignment for expression Cal0
@@ -117,6 +121,8 @@ PROCEDURE assign_calculated_values() {
 	k1f_Ca = k1f*(Cag) : assignment for expression k1f_Ca
 	k2f_Ca = k2f*(Cag) : assignment for expression k2f_Ca
 	k5f_Ca = k5f*(Cag) : assignment for expression k5f_Ca
+	p3 = (1-het)*0.5 : assignment for expression p3
+	p4 = (1+het)*0.5 : assignment for expression p4
 	pl = kf*p3*Cal^c_/(Cal^c_+Kh^c_) : assignment for expression pl
 	ph = kf*p4*Cal^c_/(Cal^c_+Kh^c_) : assignment for expression ph
 	ReactionFlux1 = Cag0/taug-Cag/taug : flux expression ReactionFlux1
