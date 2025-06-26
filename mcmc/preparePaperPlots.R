@@ -41,11 +41,21 @@ N <- length(l)
 sub <- seq(ceiling(N*0.75),N)
 res <- hadron::uwerr(data=l[sub],pl=TRUE)
 tau <- ceiling(res$tauint)
+cat("tau: ",res$tauint,"±",res$dtauint,"\n")
+
 attr(tau,"stdErr") <- ceiling(res$dtauint)
 
-
+## a simulator
 s <- simcf(ex,modelName,parMap=uqsa::log10ParMap)
-i <- seq(ceiling(N/4),N,by=tau)
+
+## Omit a small bit of the sample at the beginning,
+## to avoid buirn-in dirt,
+## and reduce the sample size for plotting using tau_int
+a <- mean(diff(sort(l))<1e-14)
+cat("average acceptance rate: ",a,"\n");
+I <- ceiling(2*tau+1/a)
+cat("using every ",I,"-th sampled point.\n");
+i <- seq(ceiling(N/4),N,by=I)
 X <- x[i,]
 L <- l[i]
 
@@ -53,6 +63,9 @@ o <- order(L,decreasing=TRUE)
 Xo <- X[o,]
 attr(Xo,"logLikelihood") <- L[o]
 
+saveRDS(Xo,file=sprintf("%s-effective-sample.RDS",prefix))
+
+if ("do.sim" %in% ls() && do.sim){
 y <- s(t(Xo))
 for (i in seq_along(y)){
 	rownames(y[[i]]$state) <- rownames(sb$Compound)
@@ -64,5 +77,6 @@ for (i in seq_along(exfine)){
 	exfine[[i]]$outputTimes <- sort(c(t_,seq(min(t_),max(t_),length.out=1321)))
 }
 sfine <- simcf(exfine,modelName,parMap=uqsa::log10ParMap)
-yfine <- sfine(t(Xo))
+yfine <- sfine(t(Xo[1:9,]))
 
+}
