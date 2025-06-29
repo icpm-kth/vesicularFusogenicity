@@ -43,9 +43,10 @@ res <- hadron::uwerr(data=l[sub],pl=TRUE)
 tau <- ceiling(res$tauint)
 attr(tau,"stdErr") <- ceiling(res$dtauint)
 
+a <- mean(as.numeric(diff(sort(l))>1e-13))
 
 s <- simcf(ex,modelName,parMap=uqsa::log10ParMap)
-i <- seq(ceiling(N/4),N,by=tau)
+i <- seq(ceiling(N/4),N,by=ceiling(tau+1.0/a))
 X <- x[i,]
 L <- l[i]
 
