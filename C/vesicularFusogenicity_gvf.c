@@ -760,7 +760,7 @@ int vesicularFusogenicity_default(double t, void *par)
 	p_[_BasuEffectdCag] = 0.026379528571262;
 	p_[_BasuEffectdCal] = 0.00242585690845051;
 	p_[_a] = 0.0164665652721248;
-	p_[_rrp_ss_dr] = 1258.0891009591;
+	p_[_rrp_ss_dr] = 1995.26231496888;
 	p_[_Cag0Def] = 0.1;
 	p_[_Cal0Def] = 0.1;
 	p_[_RRP0] = 100;

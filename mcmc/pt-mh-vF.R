@@ -127,7 +127,7 @@ sampleSize <- round(exp(seq(log(100),log(N),length.out=cycl)))
 			}
 		}
 		## This is where the main amount of work is done:
-		s <- ptMetropolis(x,sampleSize[i],0.5*h)
+		s <- ptMetropolis(x,sampleSize[i],h)
 		##
 		cat(
 			sprintf("rank %*i/%i finished %*i iterations on cycle %*i with acceptance rate of %3i %% and swap rate of %3i %% (step-size is %g).\n",

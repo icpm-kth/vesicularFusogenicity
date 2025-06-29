@@ -1,7 +1,7 @@
 TITLE vesicularFusogenicity
 COMMENT
 	automatically generated from an SBtab file
-	date: Tue Jun 24 13:11:05 2025
+	date: Sun Jun 29 16:21:04 2025
 ENDCOMMENT
 NEURON {
 	SUFFIX vesicularFusogenicity : OR perhaps POINT_PROCESS ?
@@ -65,7 +65,7 @@ PARAMETER {
 	BasuEffectdCag = 0.0263795 (1): does not appear in reactions.
 	BasuEffectdCal = 0.00242586 (1): does not appear in reactions.
 	a = 0.0164666 (1): does not appear in reactions.
-	rrp_ss_dr = 1258.09 (1): does not appear in reactions.
+	rrp_ss_dr = 1995.26 (1): does not appear in reactions.
 	cMutB  = 0 (1) : an input
 	BasuB  = 0 (1) : an input
 	BasuKIB  = 0 (1) : an input
