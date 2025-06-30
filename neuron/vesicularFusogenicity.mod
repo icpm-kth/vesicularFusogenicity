@@ -1,7 +1,7 @@
 TITLE vesicularFusogenicity
 COMMENT
 	automatically generated from an SBtab file
-	date: Sun Jun 29 16:21:04 2025
+	date: Mon Jun 30 19:45:48 2025
 ENDCOMMENT
 NEURON {
 	SUFFIX vesicularFusogenicity : OR perhaps POINT_PROCESS ?
@@ -42,30 +42,30 @@ NEURON {
 CONSTANT {
 }
 PARAMETER {
-	k1f = 0.828177 (/s): does not appear in reactions.
-	k1b = 0.10528 (/s): Np<=>Vdh, Np<=>Vdl
-	k2f = 0.661371 (/s): does not appear in reactions.
-	k2b = 0.0406895 (1): Vdh<=>Vph, Vdl<=>Vpl
-	k3f = 0.00188157 (/s): Vpl<=>Nu
-	k4f = 0.00143356 (/s): Vph<=>Nu
-	k5f = 2.91604 (/s): does not appear in reactions.
-	taug = 0.0586303 (s): NULL <=>Cag
-	taul = 0.0100766 (s): NULL <=>Cal
-	dCagDef = 0.287744 (microM): does not appear in reactions.
-	dCalDef = 0.111395 (microM): does not appear in reactions.
-	KhDef = 0.0304544 (microM): does not appear in reactions.
-	cMutE_Kh = 0.372994 (microM): does not appear in reactions.
-	c_ = 3.63655 (1): does not appear in reactions.
-	fus = 1 (1): does not appear in reactions.
-	het = 0.316228 (1): does not appear in reactions.
-	cMutE = 0.567231 (/s): does not appear in reactions.
-	BasuKIE = 0.641071 (/s): does not appear in reactions.
-	BasuEffectCag0 = 0.0229853 (1): does not appear in reactions.
-	BasuEffectCal0 = 1.39082 (1): does not appear in reactions.
-	BasuEffectdCag = 0.0263795 (1): does not appear in reactions.
-	BasuEffectdCal = 0.00242586 (1): does not appear in reactions.
-	a = 0.0164666 (1): does not appear in reactions.
-	rrp_ss_dr = 1995.26 (1): does not appear in reactions.
+	k1f = 0.828177 (/s): a kinetic parameter
+	k1b = 0.10528 (/s): a kinetic parameter
+	k2f = 0.661371 (/s): a kinetic parameter
+	k2b = 0.0406895 (1): a kinetic parameter
+	k3f = 0.00188157 (/s): a kinetic parameter
+	k4f = 0.00143356 (/s): a kinetic parameter
+	k5f = 2.91604 (/s): a kinetic parameter
+	taug = 0.0586303 (s): a kinetic parameter
+	taul = 0.0100766 (s): a kinetic parameter
+	dCagDef = 0.287744 (microM): a kinetic parameter
+	dCalDef = 0.111395 (microM): a kinetic parameter
+	KhDef = 0.0304544 (microM): a kinetic parameter
+	cMutE_Kh = 0.372994 (microM): a kinetic parameter
+	c_ = 3.63655 (1): a kinetic parameter
+	fus = 1 (1): a kinetic parameter
+	het = 0.316228 (1): a kinetic parameter
+	cMutE = 0.567231 (/s): a kinetic parameter
+	BasuKIE = 0.641071 (/s): a kinetic parameter
+	BasuEffectCag0 = 0.0229853 (1): a kinetic parameter
+	BasuEffectCal0 = 1.39082 (1): a kinetic parameter
+	BasuEffectdCag = 0.0263795 (1): a kinetic parameter
+	BasuEffectdCal = 0.00242586 (1): a kinetic parameter
+	a = 0.0164666 (1): a kinetic parameter
+	rrp_ss_dr = 1995.26 (1): a kinetic parameter
 	cMutB  = 0 (1) : an input
 	BasuB  = 0 (1) : an input
 	BasuKIB  = 0 (1) : an input
