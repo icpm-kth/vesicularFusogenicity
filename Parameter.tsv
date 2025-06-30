@@ -24,3 +24,4 @@ BasuEffectdCag	-1.57873297	1.1505	log10	-2	-0.849485002168	0.301029995664	1	Effe
 BasuEffectdCal	-2.61513482	1.1505	log10	-2	-0.849485002168	0.301029995664	1	Effect of local Ca-spike-height increase
 a	-1.78339698	1.2386	log10	-2	-0.7614393726402	0.4771212547197	1	Estimate for the cell size correction
 rrp_ss_dr	3.3	1.5	log10	2	3	4	1	rrp correction for DuttaRoy Experiments
+s	0	2	log10	-3	0	3	1	k1f Calcium dependence

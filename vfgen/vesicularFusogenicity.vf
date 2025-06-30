@@ -24,6 +24,7 @@
  <Parameter Name="BasuEffectdCal" Description="independent parameter" DefaultValue="0.00242586"/>
  <Parameter Name="a" Description="independent parameter" DefaultValue="0.0164666"/>
  <Parameter Name="rrp_ss_dr" Description="independent parameter" DefaultValue="1995.26"/>
+ <Parameter Name="s" Description="independent parameter" DefaultValue="1"/>
  <Parameter Name="cMutB" Description="input parameter" DefaultValue="0"/>
  <Parameter Name="BasuB" Description="input parameter" DefaultValue="0"/>
  <Parameter Name="BasuKIB" Description="input parameter" DefaultValue="0"/>
@@ -40,9 +41,10 @@
  <Expression Name="Cal0" Description="defined expression" Formula="Cal0Def*(1+BasuB*BasuEffectCal0)"/>
  <Expression Name="dCag" Description="defined expression" Formula="dCagDef*(1+BasuB*BasuEffectdCag)"/>
  <Expression Name="dCal" Description="defined expression" Formula="dCalDef*(1+BasuB*BasuEffectdCal)"/>
- <Expression Name="k1f_Ca" Description="defined expression" Formula="k1f*(Cag)"/>
- <Expression Name="k2f_Ca" Description="defined expression" Formula="k2f*(Cag)"/>
- <Expression Name="k5f_Ca" Description="defined expression" Formula="k5f*(Cag)"/>
+ <Expression Name="Cag_Cag0" Description="defined expression" Formula="sqrt((Cag-Cag0)*(Cag-Cag0))"/>
+ <Expression Name="k1f_Ca" Description="defined expression" Formula="k1f+s*Cag_Cag0 + BasuKIB*BasuKIE"/>
+ <Expression Name="k2f_Ca" Description="defined expression" Formula="k2f+s*Cag_Cag0"/>
+ <Expression Name="k5f_Ca" Description="defined expression" Formula="k5f+s*Cag_Cag0"/>
  <Expression Name="p3" Description="defined expression" Formula="(1-het)*0.5"/>
  <Expression Name="p4" Description="defined expression" Formula="(1+het)*0.5"/>
  <Expression Name="pl" Description="defined expression" Formula="kf*p3*Cal^c_/(Cal^c_+Kh^c_)"/>
@@ -99,6 +101,7 @@
   <Assign Name="BasuEffectdCal" Type="par" Formula="BasuEffectdCal"/>
   <Assign Name="a" Type="par" Formula="a"/>
   <Assign Name="rrp_ss_dr" Type="par" Formula="rrp_ss_dr"/>
+  <Assign Name="s" Type="par" Formula="s"/>
   <Assign Name="cMutB" Type="par" Formula="cMutB"/>
   <Assign Name="BasuB" Type="par" Formula="BasuB"/>
   <Assign Name="BasuKIB" Type="par" Formula="BasuKIB"/>
@@ -142,6 +145,7 @@
   <Assign Name="BasuEffectdCal" Type="par" Formula="BasuEffectdCal"/>
   <Assign Name="a" Type="par" Formula="a"/>
   <Assign Name="rrp_ss_dr" Type="par" Formula="rrp_ss_dr"/>
+  <Assign Name="s" Type="par" Formula="s"/>
   <Assign Name="cMutB" Type="par" Formula="cMutB"/>
   <Assign Name="BasuB" Type="par" Formula="BasuB"/>
   <Assign Name="BasuKIB" Type="par" Formula="BasuKIB"/>
@@ -185,6 +189,7 @@
   <Assign Name="BasuEffectdCal" Type="par" Formula="BasuEffectdCal"/>
   <Assign Name="a" Type="par" Formula="a"/>
   <Assign Name="rrp_ss_dr" Type="par" Formula="rrp_ss_dr"/>
+  <Assign Name="s" Type="par" Formula="s"/>
   <Assign Name="cMutB" Type="par" Formula="cMutB"/>
   <Assign Name="BasuB" Type="par" Formula="BasuB"/>
   <Assign Name="BasuKIB" Type="par" Formula="BasuKIB"/>
@@ -228,6 +233,7 @@
   <Assign Name="BasuEffectdCal" Type="par" Formula="BasuEffectdCal"/>
   <Assign Name="a" Type="par" Formula="a"/>
   <Assign Name="rrp_ss_dr" Type="par" Formula="rrp_ss_dr"/>
+  <Assign Name="s" Type="par" Formula="s"/>
   <Assign Name="cMutB" Type="par" Formula="cMutB"/>
   <Assign Name="BasuB" Type="par" Formula="BasuB"/>
   <Assign Name="BasuKIB" Type="par" Formula="BasuKIB"/>

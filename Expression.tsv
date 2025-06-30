@@ -6,9 +6,10 @@ Cag0	Cag0Def*(1+BasuB*BasuEffectCag0)	microM
 Cal0	Cal0Def*(1+BasuB*BasuEffectCal0)	microM	
 dCag	dCagDef*(1+BasuB*BasuEffectdCag)	microM	
 dCal	dCalDef*(1+BasuB*BasuEffectdCal)	microM	
-k1f_Ca	k1f*(Cag)	1/s	
-k2f_Ca	k2f*(Cag)	1/s	
-k5f_Ca	k5f*(Cag)	1/s	
+Cag_Cag0	sqrt((Cag-Cag0)*(Cag-Cag0))	microM	
+k1f_Ca	k1f+s*Cag_Cag0 + BasuKIB*BasuKIE	1/s	
+k2f_Ca	k2f+s*Cag_Cag0	1/s	
+k5f_Ca	k5f+s*Cag_Cag0	1/s	
 p3	(1-het)*0.5	1	
 p4	(1+het)*0.5	1	
 pl	kf*p3*Cal^c_/(Cal^c_+Kh^c_)	1/s	
