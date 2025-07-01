@@ -6,7 +6,7 @@ Cag0	Cag0Def*(1+BasuB*BasuEffectCag0)	microM
 Cal0	Cal0Def*(1+BasuB*BasuEffectCal0)	microM	
 dCag	dCagDef*(1+BasuB*BasuEffectdCag)	microM	
 dCal	dCalDef*(1+BasuB*BasuEffectdCal)	microM	
-Cag_Cag0	(Cag/Cag0)	microM	
+Cag_Cag0	(Cag-Cag0)	microM	
 k1f_Ca	k1f*(2*Cag0/(CagPHYS+Cag0)) + s*Cag_Cag0	1/s	
 k2f_Ca	k2f*(2*Cag0/(CagPHYS+Cag0)) + s*Cag_Cag0	1/s	
 k5f_Ca	k5f*(2*Cag0/(CagPHYS+Cag0)) + s*Cag_Cag0	1/s	

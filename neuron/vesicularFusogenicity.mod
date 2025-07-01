@@ -1,7 +1,7 @@
 TITLE vesicularFusogenicity
 COMMENT
 	automatically generated from an SBtab file
-	date: Tue Jul  1 14:46:01 2025
+	date: Tue Jul  1 18:03:58 2025
 ENDCOMMENT
 NEURON {
 	SUFFIX vesicularFusogenicity : OR perhaps POINT_PROCESS ?
@@ -63,10 +63,10 @@ PARAMETER {
 	het = 0.316228 (1): a kinetic parameter
 	cMutE = 0.567231 (/s): a kinetic parameter
 	BasuKIE = 0.641071 (/s): a kinetic parameter
-	BasuEffectCag0 = 0.0229853 (1): a kinetic parameter
-	BasuEffectCal0 = 1.39082 (1): a kinetic parameter
-	BasuEffectdCag = 0.0263795 (1): a kinetic parameter
-	BasuEffectdCal = 0.00242586 (1): a kinetic parameter
+	BasuEffectCag0 = 1.58489 (1): a kinetic parameter
+	BasuEffectCal0 = 1.25893 (1): a kinetic parameter
+	BasuEffectdCag = 1 (1): a kinetic parameter
+	BasuEffectdCal = 1 (1): a kinetic parameter
 	a = 0.0164666 (1): a kinetic parameter
 	rrp_ss_dr = 1995.26 (1): a kinetic parameter
 	s = 1 (microM^-1): a kinetic parameter
@@ -124,7 +124,7 @@ PROCEDURE assign_calculated_values() {
 	Cal0 = Cal0Def*(1+BasuB*BasuEffectCal0) : assignment for expression Cal0
 	dCag = dCagDef*(1+BasuB*BasuEffectdCag) : assignment for expression dCag
 	dCal = dCalDef*(1+BasuB*BasuEffectdCal) : assignment for expression dCal
-	Cag_Cag0 = (Cag/Cag0) : assignment for expression Cag_Cag0
+	Cag_Cag0 = (Cag-Cag0) : assignment for expression Cag_Cag0
 	k1f_Ca = k1f*(2*Cag0/(CagPHYS+Cag0)) + s*Cag_Cag0 : assignment for expression k1f_Ca
 	k2f_Ca = k2f*(2*Cag0/(CagPHYS+Cag0)) + s*Cag_Cag0 : assignment for expression k2f_Ca
 	k5f_Ca = k5f*(2*Cag0/(CagPHYS+Cag0)) + s*Cag_Cag0 : assignment for expression k5f_Ca

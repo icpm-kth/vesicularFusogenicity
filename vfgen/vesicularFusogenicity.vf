@@ -19,10 +19,10 @@
  <Parameter Name="het" Description="independent parameter" DefaultValue="0.316228"/>
  <Parameter Name="cMutE" Description="independent parameter" DefaultValue="0.567231"/>
  <Parameter Name="BasuKIE" Description="independent parameter" DefaultValue="0.641071"/>
- <Parameter Name="BasuEffectCag0" Description="independent parameter" DefaultValue="0.0229853"/>
- <Parameter Name="BasuEffectCal0" Description="independent parameter" DefaultValue="1.39082"/>
- <Parameter Name="BasuEffectdCag" Description="independent parameter" DefaultValue="0.0263795"/>
- <Parameter Name="BasuEffectdCal" Description="independent parameter" DefaultValue="0.00242586"/>
+ <Parameter Name="BasuEffectCag0" Description="independent parameter" DefaultValue="1.58489"/>
+ <Parameter Name="BasuEffectCal0" Description="independent parameter" DefaultValue="1.25893"/>
+ <Parameter Name="BasuEffectdCag" Description="independent parameter" DefaultValue="1"/>
+ <Parameter Name="BasuEffectdCal" Description="independent parameter" DefaultValue="1"/>
  <Parameter Name="a" Description="independent parameter" DefaultValue="0.0164666"/>
  <Parameter Name="rrp_ss_dr" Description="independent parameter" DefaultValue="1995.26"/>
  <Parameter Name="s" Description="independent parameter" DefaultValue="1"/>
@@ -42,7 +42,7 @@
  <Expression Name="Cal0" Description="defined expression" Formula="Cal0Def*(1+BasuB*BasuEffectCal0)"/>
  <Expression Name="dCag" Description="defined expression" Formula="dCagDef*(1+BasuB*BasuEffectdCag)"/>
  <Expression Name="dCal" Description="defined expression" Formula="dCalDef*(1+BasuB*BasuEffectdCal)"/>
- <Expression Name="Cag_Cag0" Description="defined expression" Formula="(Cag/Cag0)"/>
+ <Expression Name="Cag_Cag0" Description="defined expression" Formula="(Cag-Cag0)"/>
  <Expression Name="k1f_Ca" Description="defined expression" Formula="k1f*(2*Cag0/(CagPHYS+Cag0)) + s*Cag_Cag0"/>
  <Expression Name="k2f_Ca" Description="defined expression" Formula="k2f*(2*Cag0/(CagPHYS+Cag0)) + s*Cag_Cag0"/>
  <Expression Name="k5f_Ca" Description="defined expression" Formula="k5f*(2*Cag0/(CagPHYS+Cag0)) + s*Cag_Cag0"/>

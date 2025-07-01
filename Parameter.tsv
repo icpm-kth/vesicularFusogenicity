@@ -18,10 +18,10 @@ fus	0	1	log10	-2	0	2	1	Fusogenicity factor
 het	-0.5	0.5	log10	-3	-0.3	0	1	Heterogeneity
 cMutE	-0.24623986	0.2386	log10	-0.602059991328	-0.3634993639681	-0.1249387366083	1/s	Effect (size) of kf global fusogenicity (complexin) mutation
 BasuKIE	-0.19309394	1	log10	-2	0	2	1/s	Effect of Munc13
-BasuEffectCag0	-1.63855005	1.1505	log10	-2	-0.849485002168	0.301029995664	1	Effect of global Ca-base-level increase
-BasuEffectCal0	0.14327237	1.1505	log10	-2	-0.849485002168	0.301029995664	1	Effect of local Ca-base-level increase
-BasuEffectdCag	-1.57873297	1.1505	log10	-2	-0.849485002168	0.301029995664	1	Effect of global Ca-spike-height increase
-BasuEffectdCal	-2.61513482	1.1505	log10	-2	-0.849485002168	0.301029995664	1	Effect of local Ca-spike-height increase
+BasuEffectCag0	0.2	1.1505	log10	-2	0	0.301029995664	1	Effect of global Ca-base-level increase
+BasuEffectCal0	0.1	1.1505	log10	-2	0	0.301029995664	1	Effect of local Ca-base-level increase
+BasuEffectdCag	0	1.1505	log10	-2	0	0.301029995664	1	Effect of global Ca-spike-height increase
+BasuEffectdCal	0	1.1505	log10	-2	0	0.301029995664	1	Effect of local Ca-spike-height increase
 a	-1.78339698	1.2386	log10	-2	-0.7614393726402	0.4771212547197	1	Estimate for the cell size correction
 rrp_ss_dr	3.3	1.5	log10	2	3	4	1	rrp correction for DuttaRoy Experiments
 s	0	2	log10	-3	0	3	microM^-1	k1f Calcium dependence
