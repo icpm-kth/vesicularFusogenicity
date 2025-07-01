@@ -114,7 +114,7 @@ sampleSize <- round(exp(seq(log(100),log(N),length.out=cycl)))
 				s <- mhmcmc(x,100,h)
 				ar <- attr(s,"acceptanceRate")
 				message(
-					sprintf("[r%0*ic%0*ik%i] h=%6g, a=%3f, beta=%g",
+					sprintf("[r%0*ic%0*ik%i] h=%6g, a=%.2f, beta=%g",
 						as.integer(round(log10(cs)))+1,as.integer(r),
 						as.integer(round(log10(cycl)))+1,as.integer(i),
 						k,

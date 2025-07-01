@@ -144,7 +144,7 @@ for (i in seq(cycl)){
 			s <- serialSMMALA(x,100,h)
 			ar <- attr(s,"acceptanceRate")
 			message(
-				sprintf("[r%0*ic%0*ik%i] h=%6g, a=%3f, beta=%g",
+				sprintf("[r%0*ic%0*ik%i] h=%6g, a=%.2f, beta=%g",
 					scale(cs),as.integer(r),
 					scale(cycl),as.integer(i),
 					k,
