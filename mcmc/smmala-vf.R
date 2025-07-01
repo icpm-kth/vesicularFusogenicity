@@ -6,7 +6,7 @@ library(rgsl)
 library(SBtabVFGEN)
 library(pbdMPI)
 
-## THis is the serial version, no swapping
+## This is the serial version, no swapping
 
 Branch <- system2("git",c("branch","--show-current"),stdout=TRUE)
 start_time <- Sys.time()                         # measure sampling time
@@ -87,7 +87,7 @@ dprior <- dNormalPrior(mean=Median,sd=stdv)
 rprior <- rNormalPrior(mean=Median,sd=stdv)
 gprior <- gradLog_NormalPrior(mean=Median,sd=stdv)
 
-parMCMC <- as.numeric(rprior(1)) ## random start
+#parMCMC <- as.numeric(rprior(1)) ## random start
 
 ## log-likelihood
 llf <- function(parMCMC){
@@ -163,24 +163,28 @@ for (i in seq(cycl)){
 	## This is where the main amount of work is done:
 	s <- serialSMMALA(x,sampleSize[i],h)
 	x <- attr(s,"lastPoint")
-	ar <- round(100*attr(s,"acceptanceRate")
+	ml <- max(attr(s,"logLikelihood"))
+	ar <- round(100*attr(s,"acceptanceRate"))
 	##
 	cat(
-		sprintf("rank %*i/%i finished %*i iterations on cycle %*i with acceptance rate of %3i %% (step-size is %g).\n",
+		sprintf("rank %*i/%i finished %*i iterations on cycle %*i with acceptance rate of %3i %% (step-size is %g, β=%g, ml=%g).\n",
 			scale(cs),r,cs,
 			scale(tail(sampleSize,1)),sampleSize[i],
-			scale(cycl),i,ar),
-			h
-		)
+			scale(cycl),i,
+			ar,
+			h,
+			beta,
+			ml)
 	)
 	if (ar>0.1){
 		sampleFile=sprintf("%s-%s-branch-Sample-cycle-%02i-rank-%02i-of-%02i.RDS",PREFIX,Branch,i,r,cs)
 		saveRDS(s,file=sampleFile)
 	} else {
-		message("acceptance rate too low to save the file").
+		message("acceptance rate too low to save the file")
 	}
 	## free up memory for next sample
 }
+saveRDS(X,file=sprintf("%s-final-sample-%i-%i-lb100-%i.RDS",PREFIX,r,cs,round(log(beta)*100)))
 time_ <- difftime(Sys.time(),start_time,units="min")
 print(time_)
 finalize()
