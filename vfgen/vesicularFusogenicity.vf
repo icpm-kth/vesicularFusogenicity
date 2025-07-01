@@ -1,5 +1,6 @@
 <?xml version="1.0" ?>
 <VectorField Name="vesicularFusogenicity" Description="model created by an R script «sbtab_to_vfgen.R» (https://github.com/a-kramer/SBtabVFGEN)">
+ <Constant Name="CagPHYS" Description="constant" Value="0.1"/>
  <Parameter Name="k1f" Description="independent parameter" DefaultValue="0.828177"/>
  <Parameter Name="k1b" Description="independent parameter" DefaultValue="0.10528"/>
  <Parameter Name="k2f" Description="independent parameter" DefaultValue="0.661371"/>
@@ -41,12 +42,13 @@
  <Expression Name="Cal0" Description="defined expression" Formula="Cal0Def*(1+BasuB*BasuEffectCal0)"/>
  <Expression Name="dCag" Description="defined expression" Formula="dCagDef*(1+BasuB*BasuEffectdCag)"/>
  <Expression Name="dCal" Description="defined expression" Formula="dCalDef*(1+BasuB*BasuEffectdCal)"/>
- <Expression Name="Cag_Cag0" Description="defined expression" Formula="sqrt((Cag-Cag0)*(Cag-Cag0))"/>
- <Expression Name="k1f_Ca" Description="defined expression" Formula="k1f+s*Cag_Cag0 + BasuKIB*BasuKIE"/>
- <Expression Name="k2f_Ca" Description="defined expression" Formula="k2f+s*Cag_Cag0"/>
- <Expression Name="k5f_Ca" Description="defined expression" Formula="k5f+s*Cag_Cag0"/>
- <Expression Name="p3" Description="defined expression" Formula="(1-het)*0.5"/>
- <Expression Name="p4" Description="defined expression" Formula="(1+het)*0.5"/>
+ <Expression Name="Cag_Cag0" Description="defined expression" Formula="(Cag/Cag0)"/>
+ <Expression Name="k1f_Ca" Description="defined expression" Formula="k1f*(2*Cag0/(CagPHYS+Cag0)) + s*Cag_Cag0"/>
+ <Expression Name="k2f_Ca" Description="defined expression" Formula="k2f*(2*Cag0/(CagPHYS+Cag0)) + s*Cag_Cag0"/>
+ <Expression Name="k5f_Ca" Description="defined expression" Formula="k5f*(2*Cag0/(CagPHYS+Cag0)) + s*Cag_Cag0"/>
+ <Expression Name="notKIB" Description="defined expression" Formula="(1-BasuKIB)"/>
+ <Expression Name="p3" Description="defined expression" Formula="(1-het*notKIB)*0.5"/>
+ <Expression Name="p4" Description="defined expression" Formula="(1+het*notKIB)*0.5"/>
  <Expression Name="pl" Description="defined expression" Formula="kf*p3*Cal^c_/(Cal^c_+Kh^c_)"/>
  <Expression Name="ph" Description="defined expression" Formula="kf*p4*Cal^c_/(Cal^c_+Kh^c_)"/>
  <Expression Name="ReactionFlux1" Description="flux" Formula="Cag0/taug-Cag/taug"/>

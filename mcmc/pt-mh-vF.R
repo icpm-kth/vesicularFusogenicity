@@ -127,7 +127,7 @@ sampleSize <- round(exp(seq(log(100),log(N),length.out=cycl)))
 			}
 		}
 		## This is where the main amount of work is done:
-		s <- ptMetropolis(x,sampleSize[i],h)
+		s <- ptMetropolis(x,sampleSize[i],h/4)
 		##
 		cat(
 			sprintf("rank %*i/%i finished %*i iterations on cycle %*i with acceptance rate of %3i %% and swap rate of %3i %% (step-size is %g).\n",
@@ -138,13 +138,25 @@ sampleSize <- round(exp(seq(log(100),log(N),length.out=cycl)))
 				h
 			)
 		)
-		sampleFile=sprintf("%s-%s-branch-Sample-%s-cycle-%0*i-rank-%0*i-of-%0*i.RDS",PREFIX,Branch,shortHash,scale(cycl),i,scale(cs),r,scale(cs),cs)
+		sampleFile=sprintf("%s-%s-branch-Sample-%s-cycle-%0*i-rank-%0*i-of-%0*i.RDS",
+			PREFIX,
+			Branch,
+			shortHash,
+			scale(cycl),i,
+			scale(cs),r,
+			scale(cs),cs)
 		saveRDS(s,file=sampleFile)
 		## free up memory for next sample
 		rm(s)
 		gc()
 		pbdMPI::barrier()
-		f <- dir(pattern=sprintf("^%s-%s-branch-Sample-%s-cycle-%0*i-rank-.*-of-%0*i[.]RDS$",PREFIX,Branch,shortHash,scale(cycl),i,scale(cs),cs))
+		f <- dir(pattern=sprintf("^%s-%s-branch-Sample-%s-cycle-%0*i-rank-.*-of-%0*i[.]RDS$",
+			PREFIX,
+			Branch,
+			shortHash,
+			scale(cycl),i,
+			scale(cs),cs)
+		)
 		X <- uqsa::gatherSample(f,beta)
 		attr(X,"beta") <- beta
 		parMCMC <- as.numeric(tail(X,1))

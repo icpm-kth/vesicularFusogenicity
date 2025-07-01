@@ -181,7 +181,6 @@ for (i in seq(cycl)){
 	}
 	## free up memory for next sample
 }
-saveRDS(X,file=sprintf("%s-final-sample-%i-%i-lb100-%i.RDS",PREFIX,r,cs,round(log(beta)*100)))
 time_ <- difftime(Sys.time(),start_time,units="min")
 print(time_)
 finalize()

@@ -159,7 +159,7 @@ for (i in seq(cycl)){
 	}
 	pbdMPI::barrier()
 	## This is where the main amount of work is done:
-	s <- ptSMMALA(x,sampleSize[i],0.5*h)
+	s <- ptSMMALA(x,sampleSize[i],0.25*h)
 	pbdMPI::barrier()
 	##
 	cat(

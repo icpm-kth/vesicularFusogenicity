@@ -23,6 +23,7 @@ int vesicularFusogenicity_vf(double t, const double y_[], double f_[], void *par
 {
 	double *p_=par;
 	if (!y_ || !f_) return 8;
+	double CagPHYS=0.1;
 	double k1f=p_[0];
 	double k1b=p_[1];
 	double k2f=p_[2];
@@ -72,12 +73,13 @@ int vesicularFusogenicity_vf(double t, const double y_[], double f_[], void *par
 	double Cal0=Cal0Def*(1+BasuB*BasuEffectCal0);
 	double dCag=dCagDef*(1+BasuB*BasuEffectdCag);
 	double dCal=dCalDef*(1+BasuB*BasuEffectdCal);
-	double Cag_Cag0=sqrt((Cag-Cag0)*(Cag-Cag0));
-	double k1f_Ca=k1f+s*Cag_Cag0 + BasuKIB*BasuKIE;
-	double k2f_Ca=k2f+s*Cag_Cag0;
-	double k5f_Ca=k5f+s*Cag_Cag0;
-	double p3=(1-het)*0.5;
-	double p4=(1+het)*0.5;
+	double Cag_Cag0=(Cag/Cag0);
+	double k1f_Ca=k1f*(2*Cag0/(CagPHYS+Cag0)) + s*Cag_Cag0;
+	double k2f_Ca=k2f*(2*Cag0/(CagPHYS+Cag0)) + s*Cag_Cag0;
+	double k5f_Ca=k5f*(2*Cag0/(CagPHYS+Cag0)) + s*Cag_Cag0;
+	double notKIB=(1-BasuKIB);
+	double p3=(1-het*notKIB)*0.5;
+	double p4=(1+het*notKIB)*0.5;
 	double pl=kf*p3*pow(Cal,c_)/(pow(Cal,c_)+pow(Kh,c_));
 	double ph=kf*p4*pow(Cal,c_)/(pow(Cal,c_)+pow(Kh,c_));
 	double ReactionFlux1=Cag0/taug-Cag/taug;
@@ -106,6 +108,7 @@ int vesicularFusogenicity_event(double t, double y_[], void *par, int EventLabel
 {
 	double *p_=par;
 	if (!y_ || !par || EventLabel<0) return 4;
+	double CagPHYS=0.1;
 	double k1f=p_[0];
 	double k1b=p_[1];
 	double k2f=p_[2];
@@ -155,12 +158,13 @@ int vesicularFusogenicity_event(double t, double y_[], void *par, int EventLabel
 	double Cal0=Cal0Def*(1+BasuB*BasuEffectCal0);
 	double dCag=dCagDef*(1+BasuB*BasuEffectdCag);
 	double dCal=dCalDef*(1+BasuB*BasuEffectdCal);
-	double Cag_Cag0=sqrt((Cag-Cag0)*(Cag-Cag0));
-	double k1f_Ca=k1f+s*Cag_Cag0 + BasuKIB*BasuKIE;
-	double k2f_Ca=k2f+s*Cag_Cag0;
-	double k5f_Ca=k5f+s*Cag_Cag0;
-	double p3=(1-het)*0.5;
-	double p4=(1+het)*0.5;
+	double Cag_Cag0=(Cag/Cag0);
+	double k1f_Ca=k1f*(2*Cag0/(CagPHYS+Cag0)) + s*Cag_Cag0;
+	double k2f_Ca=k2f*(2*Cag0/(CagPHYS+Cag0)) + s*Cag_Cag0;
+	double k5f_Ca=k5f*(2*Cag0/(CagPHYS+Cag0)) + s*Cag_Cag0;
+	double notKIB=(1-BasuKIB);
+	double p3=(1-het*notKIB)*0.5;
+	double p4=(1+het*notKIB)*0.5;
 	double pl=kf*p3*pow(Cal,c_)/(pow(Cal,c_)+pow(Kh,c_));
 	double ph=kf*p4*pow(Cal,c_)/(pow(Cal,c_)+pow(Kh,c_));
 	double ReactionFlux1=Cag0/taug-Cag/taug;
@@ -200,6 +204,7 @@ int vesicularFusogenicity_jac(double t, const double y_[], double *jac_, double 
 {
 	double *p_=par;
 	if (!y_ || !jac_) return 8*8;
+	double CagPHYS=0.1;
 	double k1f=p_[0];
 	double k1b=p_[1];
 	double k2f=p_[2];
@@ -249,12 +254,13 @@ int vesicularFusogenicity_jac(double t, const double y_[], double *jac_, double 
 	double Cal0=Cal0Def*(1+BasuB*BasuEffectCal0);
 	double dCag=dCagDef*(1+BasuB*BasuEffectdCag);
 	double dCal=dCalDef*(1+BasuB*BasuEffectdCal);
-	double Cag_Cag0=sqrt((Cag-Cag0)*(Cag-Cag0));
-	double k1f_Ca=k1f+s*Cag_Cag0 + BasuKIB*BasuKIE;
-	double k2f_Ca=k2f+s*Cag_Cag0;
-	double k5f_Ca=k5f+s*Cag_Cag0;
-	double p3=(1-het)*0.5;
-	double p4=(1+het)*0.5;
+	double Cag_Cag0=(Cag/Cag0);
+	double k1f_Ca=k1f*(2*Cag0/(CagPHYS+Cag0)) + s*Cag_Cag0;
+	double k2f_Ca=k2f*(2*Cag0/(CagPHYS+Cag0)) + s*Cag_Cag0;
+	double k5f_Ca=k5f*(2*Cag0/(CagPHYS+Cag0)) + s*Cag_Cag0;
+	double notKIB=(1-BasuKIB);
+	double p3=(1-het*notKIB)*0.5;
+	double p4=(1+het*notKIB)*0.5;
 	double pl=kf*p3*pow(Cal,c_)/(pow(Cal,c_)+pow(Kh,c_));
 	double ph=kf*p4*pow(Cal,c_)/(pow(Cal,c_)+pow(Kh,c_));
 	double ReactionFlux1=Cag0/taug-Cag/taug;
@@ -301,6 +307,7 @@ int vesicularFusogenicity_jacp(double t, const double y_[], double *jacp_, doubl
 {
 	double *p_=par;
 	if (!y_ || !jacp_) return 8*35;
+	double CagPHYS=0.1;
 	double k1f=p_[0];
 	double k1b=p_[1];
 	double k2f=p_[2];
@@ -350,12 +357,13 @@ int vesicularFusogenicity_jacp(double t, const double y_[], double *jacp_, doubl
 	double Cal0=Cal0Def*(1+BasuB*BasuEffectCal0);
 	double dCag=dCagDef*(1+BasuB*BasuEffectdCag);
 	double dCal=dCalDef*(1+BasuB*BasuEffectdCal);
-	double Cag_Cag0=sqrt((Cag-Cag0)*(Cag-Cag0));
-	double k1f_Ca=k1f+s*Cag_Cag0 + BasuKIB*BasuKIE;
-	double k2f_Ca=k2f+s*Cag_Cag0;
-	double k5f_Ca=k5f+s*Cag_Cag0;
-	double p3=(1-het)*0.5;
-	double p4=(1+het)*0.5;
+	double Cag_Cag0=(Cag/Cag0);
+	double k1f_Ca=k1f*(2*Cag0/(CagPHYS+Cag0)) + s*Cag_Cag0;
+	double k2f_Ca=k2f*(2*Cag0/(CagPHYS+Cag0)) + s*Cag_Cag0;
+	double k5f_Ca=k5f*(2*Cag0/(CagPHYS+Cag0)) + s*Cag_Cag0;
+	double notKIB=(1-BasuKIB);
+	double p3=(1-het*notKIB)*0.5;
+	double p4=(1+het*notKIB)*0.5;
 	double pl=kf*p3*pow(Cal,c_)/(pow(Cal,c_)+pow(Kh,c_));
 	double ph=kf*p4*pow(Cal,c_)/(pow(Cal,c_)+pow(Kh,c_));
 	double ReactionFlux1=Cag0/taug-Cag/taug;
@@ -423,6 +431,7 @@ int vesicularFusogenicity_func(double t, const double y_[], double *func_, void 
 {
 	double *p_=par;
 	if (!y_ || !func_) return 8;
+	double CagPHYS=0.1;
 	double k1f=p_[0];
 	double k1b=p_[1];
 	double k2f=p_[2];
@@ -472,12 +481,13 @@ int vesicularFusogenicity_func(double t, const double y_[], double *func_, void 
 	double Cal0=Cal0Def*(1+BasuB*BasuEffectCal0);
 	double dCag=dCagDef*(1+BasuB*BasuEffectdCag);
 	double dCal=dCalDef*(1+BasuB*BasuEffectdCal);
-	double Cag_Cag0=sqrt((Cag-Cag0)*(Cag-Cag0));
-	double k1f_Ca=k1f+s*Cag_Cag0 + BasuKIB*BasuKIE;
-	double k2f_Ca=k2f+s*Cag_Cag0;
-	double k5f_Ca=k5f+s*Cag_Cag0;
-	double p3=(1-het)*0.5;
-	double p4=(1+het)*0.5;
+	double Cag_Cag0=(Cag/Cag0);
+	double k1f_Ca=k1f*(2*Cag0/(CagPHYS+Cag0)) + s*Cag_Cag0;
+	double k2f_Ca=k2f*(2*Cag0/(CagPHYS+Cag0)) + s*Cag_Cag0;
+	double k5f_Ca=k5f*(2*Cag0/(CagPHYS+Cag0)) + s*Cag_Cag0;
+	double notKIB=(1-BasuKIB);
+	double p3=(1-het*notKIB)*0.5;
+	double p4=(1+het*notKIB)*0.5;
 	double pl=kf*p3*pow(Cal,c_)/(pow(Cal,c_)+pow(Kh,c_));
 	double ph=kf*p4*pow(Cal,c_)/(pow(Cal,c_)+pow(Kh,c_));
 	double ReactionFlux1=Cag0/taug-Cag/taug;
@@ -504,6 +514,7 @@ int vesicularFusogenicity_funcJac(double t, const double y_[], double *funcJac_,
 {
 	double *p_=par;
 	if (!y_ || !funcJac_) return 64;
+	double CagPHYS=0.1;
 	double k1f=p_[0];
 	double k1b=p_[1];
 	double k2f=p_[2];
@@ -553,12 +564,13 @@ int vesicularFusogenicity_funcJac(double t, const double y_[], double *funcJac_,
 	double Cal0=Cal0Def*(1+BasuB*BasuEffectCal0);
 	double dCag=dCagDef*(1+BasuB*BasuEffectdCag);
 	double dCal=dCalDef*(1+BasuB*BasuEffectdCal);
-	double Cag_Cag0=sqrt((Cag-Cag0)*(Cag-Cag0));
-	double k1f_Ca=k1f+s*Cag_Cag0 + BasuKIB*BasuKIE;
-	double k2f_Ca=k2f+s*Cag_Cag0;
-	double k5f_Ca=k5f+s*Cag_Cag0;
-	double p3=(1-het)*0.5;
-	double p4=(1+het)*0.5;
+	double Cag_Cag0=(Cag/Cag0);
+	double k1f_Ca=k1f*(2*Cag0/(CagPHYS+Cag0)) + s*Cag_Cag0;
+	double k2f_Ca=k2f*(2*Cag0/(CagPHYS+Cag0)) + s*Cag_Cag0;
+	double k5f_Ca=k5f*(2*Cag0/(CagPHYS+Cag0)) + s*Cag_Cag0;
+	double notKIB=(1-BasuKIB);
+	double p3=(1-het*notKIB)*0.5;
+	double p4=(1+het*notKIB)*0.5;
 	double pl=kf*p3*pow(Cal,c_)/(pow(Cal,c_)+pow(Kh,c_));
 	double ph=kf*p4*pow(Cal,c_)/(pow(Cal,c_)+pow(Kh,c_));
 	double ReactionFlux1=Cag0/taug-Cag/taug;
@@ -602,6 +614,7 @@ int vesicularFusogenicity_funcJacp(double t, const double y_[], double *funcJacp
 {
 	double *p_=par;
 	if (!y_ || !funcJacp_) return 280;
+	double CagPHYS=0.1;
 	double k1f=p_[0];
 	double k1b=p_[1];
 	double k2f=p_[2];
@@ -651,12 +664,13 @@ int vesicularFusogenicity_funcJacp(double t, const double y_[], double *funcJacp
 	double Cal0=Cal0Def*(1+BasuB*BasuEffectCal0);
 	double dCag=dCagDef*(1+BasuB*BasuEffectdCag);
 	double dCal=dCalDef*(1+BasuB*BasuEffectdCal);
-	double Cag_Cag0=sqrt((Cag-Cag0)*(Cag-Cag0));
-	double k1f_Ca=k1f+s*Cag_Cag0 + BasuKIB*BasuKIE;
-	double k2f_Ca=k2f+s*Cag_Cag0;
-	double k5f_Ca=k5f+s*Cag_Cag0;
-	double p3=(1-het)*0.5;
-	double p4=(1+het)*0.5;
+	double Cag_Cag0=(Cag/Cag0);
+	double k1f_Ca=k1f*(2*Cag0/(CagPHYS+Cag0)) + s*Cag_Cag0;
+	double k2f_Ca=k2f*(2*Cag0/(CagPHYS+Cag0)) + s*Cag_Cag0;
+	double k5f_Ca=k5f*(2*Cag0/(CagPHYS+Cag0)) + s*Cag_Cag0;
+	double notKIB=(1-BasuKIB);
+	double p3=(1-het*notKIB)*0.5;
+	double p4=(1+het*notKIB)*0.5;
 	double pl=kf*p3*pow(Cal,c_)/(pow(Cal,c_)+pow(Kh,c_));
 	double ph=kf*p4*pow(Cal,c_)/(pow(Cal,c_)+pow(Kh,c_));
 	double ReactionFlux1=Cag0/taug-Cag/taug;
@@ -715,6 +729,7 @@ int vesicularFusogenicity_default(double t, void *par)
 {
 	double *p_=par;
 	if (!p_) return 35;
+	double CagPHYS=0.1;
 	memset(p_,0,sizeof(double)*numParam);
 	p_[_k1f] = 0.828177276170896;
 	p_[_k1b] = 0.105280316045722;
@@ -754,6 +769,7 @@ int vesicularFusogenicity_init(double t, double *y_, void *par)
 {
 	double *p_=par;
 	if (!y_) return 8;
+	double CagPHYS=0.1;
 	double k1f=p_[0];
 	double k1b=p_[1];
 	double k2f=p_[2];

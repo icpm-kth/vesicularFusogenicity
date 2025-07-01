@@ -3,6 +3,7 @@
 # ode vector field: y'=f(t,y;p)
 vesicularFusogenicity_vf <- function(t, state, parameters)
 {
+	CagPHYS <- 0.1
 	k1f <- parameters[1]
 	k1b <- parameters[2]
 	k2f <- parameters[3]
@@ -52,12 +53,13 @@ vesicularFusogenicity_vf <- function(t, state, parameters)
 	Cal0 <- Cal0Def*(1+BasuB*BasuEffectCal0)
 	dCag <- dCagDef*(1+BasuB*BasuEffectdCag)
 	dCal <- dCalDef*(1+BasuB*BasuEffectdCal)
-	Cag_Cag0 <- sqrt((Cag-Cag0)*(Cag-Cag0))
-	k1f_Ca <- k1f+s*Cag_Cag0 + BasuKIB*BasuKIE
-	k2f_Ca <- k2f+s*Cag_Cag0
-	k5f_Ca <- k5f+s*Cag_Cag0
-	p3 <- (1-het)*0.5
-	p4 <- (1+het)*0.5
+	Cag_Cag0 <- (Cag/Cag0)
+	k1f_Ca <- k1f*(2*Cag0/(CagPHYS+Cag0)) + s*Cag_Cag0
+	k2f_Ca <- k2f*(2*Cag0/(CagPHYS+Cag0)) + s*Cag_Cag0
+	k5f_Ca <- k5f*(2*Cag0/(CagPHYS+Cag0)) + s*Cag_Cag0
+	notKIB <- (1-BasuKIB)
+	p3 <- (1-het*notKIB)*0.5
+	p4 <- (1+het*notKIB)*0.5
 	pl <- kf*p3*Cal^c_/(Cal^c_+Kh^c_)
 	ph <- kf*p4*Cal^c_/(Cal^c_+Kh^c_)
 	ReactionFlux1 <- Cag0/taug-Cag/taug
@@ -85,6 +87,7 @@ vesicularFusogenicity_vf <- function(t, state, parameters)
 # ode Jacobian df(t,y;p)/dy
 vesicularFusogenicity_jac<-function(t, state, parameters)
 {
+	CagPHYS <- 0.1
 	k1f <- parameters[1]
 	k1b <- parameters[2]
 	k2f <- parameters[3]
@@ -134,12 +137,13 @@ vesicularFusogenicity_jac<-function(t, state, parameters)
 	Cal0 <- Cal0Def*(1+BasuB*BasuEffectCal0)
 	dCag <- dCagDef*(1+BasuB*BasuEffectdCag)
 	dCal <- dCalDef*(1+BasuB*BasuEffectdCal)
-	Cag_Cag0 <- sqrt((Cag-Cag0)*(Cag-Cag0))
-	k1f_Ca <- k1f+s*Cag_Cag0 + BasuKIB*BasuKIE
-	k2f_Ca <- k2f+s*Cag_Cag0
-	k5f_Ca <- k5f+s*Cag_Cag0
-	p3 <- (1-het)*0.5
-	p4 <- (1+het)*0.5
+	Cag_Cag0 <- (Cag/Cag0)
+	k1f_Ca <- k1f*(2*Cag0/(CagPHYS+Cag0)) + s*Cag_Cag0
+	k2f_Ca <- k2f*(2*Cag0/(CagPHYS+Cag0)) + s*Cag_Cag0
+	k5f_Ca <- k5f*(2*Cag0/(CagPHYS+Cag0)) + s*Cag_Cag0
+	notKIB <- (1-BasuKIB)
+	p3 <- (1-het*notKIB)*0.5
+	p4 <- (1+het*notKIB)*0.5
 	pl <- kf*p3*Cal^c_/(Cal^c_+Kh^c_)
 	ph <- kf*p4*Cal^c_/(Cal^c_+Kh^c_)
 	ReactionFlux1 <- Cag0/taug-Cag/taug
@@ -186,6 +190,7 @@ vesicularFusogenicity_jac<-function(t, state, parameters)
 # ode parameter Jacobian df(t,y;p)/dp
 vesicularFusogenicity_jacp<-function(t, state, parameters)
 {
+	CagPHYS <- 0.1
 	k1f <- parameters[1]
 	k1b <- parameters[2]
 	k2f <- parameters[3]
@@ -235,12 +240,13 @@ vesicularFusogenicity_jacp<-function(t, state, parameters)
 	Cal0<-Cal0Def*(1+BasuB*BasuEffectCal0)
 	dCag<-dCagDef*(1+BasuB*BasuEffectdCag)
 	dCal<-dCalDef*(1+BasuB*BasuEffectdCal)
-	Cag_Cag0<-sqrt((Cag-Cag0)*(Cag-Cag0))
-	k1f_Ca<-k1f+s*Cag_Cag0 + BasuKIB*BasuKIE
-	k2f_Ca<-k2f+s*Cag_Cag0
-	k5f_Ca<-k5f+s*Cag_Cag0
-	p3<-(1-het)*0.5
-	p4<-(1+het)*0.5
+	Cag_Cag0<-(Cag/Cag0)
+	k1f_Ca<-k1f*(2*Cag0/(CagPHYS+Cag0)) + s*Cag_Cag0
+	k2f_Ca<-k2f*(2*Cag0/(CagPHYS+Cag0)) + s*Cag_Cag0
+	k5f_Ca<-k5f*(2*Cag0/(CagPHYS+Cag0)) + s*Cag_Cag0
+	notKIB<-(1-BasuKIB)
+	p3<-(1-het*notKIB)*0.5
+	p4<-(1+het*notKIB)*0.5
 	pl<-kf*p3*Cal^c_/(Cal^c_+Kh^c_)
 	ph<-kf*p4*Cal^c_/(Cal^c_+Kh^c_)
 	ReactionFlux1<-Cag0/taug-Cag/taug
@@ -308,6 +314,7 @@ vesicularFusogenicity_jacp<-function(t, state, parameters)
 # ode Functions F(t,y;p)
 vesicularFusogenicity_func<-function(t, state, parameters)
 {
+	CagPHYS <- 0.1
 	k1f <- parameters[1]
 	k1b <- parameters[2]
 	k2f <- parameters[3]
@@ -357,12 +364,13 @@ vesicularFusogenicity_func<-function(t, state, parameters)
 	Cal0 <- Cal0Def*(1+BasuB*BasuEffectCal0)
 	dCag <- dCagDef*(1+BasuB*BasuEffectdCag)
 	dCal <- dCalDef*(1+BasuB*BasuEffectdCal)
-	Cag_Cag0 <- sqrt((Cag-Cag0)*(Cag-Cag0))
-	k1f_Ca <- k1f+s*Cag_Cag0 + BasuKIB*BasuKIE
-	k2f_Ca <- k2f+s*Cag_Cag0
-	k5f_Ca <- k5f+s*Cag_Cag0
-	p3 <- (1-het)*0.5
-	p4 <- (1+het)*0.5
+	Cag_Cag0 <- (Cag/Cag0)
+	k1f_Ca <- k1f*(2*Cag0/(CagPHYS+Cag0)) + s*Cag_Cag0
+	k2f_Ca <- k2f*(2*Cag0/(CagPHYS+Cag0)) + s*Cag_Cag0
+	k5f_Ca <- k5f*(2*Cag0/(CagPHYS+Cag0)) + s*Cag_Cag0
+	notKIB <- (1-BasuKIB)
+	p3 <- (1-het*notKIB)*0.5
+	p4 <- (1+het*notKIB)*0.5
 	pl <- kf*p3*Cal^c_/(Cal^c_+Kh^c_)
 	ph <- kf*p4*Cal^c_/(Cal^c_+Kh^c_)
 	ReactionFlux1 <- Cag0/taug-Cag/taug
@@ -389,6 +397,7 @@ vesicularFusogenicity_func<-function(t, state, parameters)
 # output function Jacobian dF(t,y;p)/dp
 vesicularFusogenicity_funcJac<-function(t, state, parameters)
 {
+	CagPHYS <- 0.1
 	k1f <- parameters[1]
 	k1b <- parameters[2]
 	k2f <- parameters[3]
@@ -438,12 +447,13 @@ vesicularFusogenicity_funcJac<-function(t, state, parameters)
 	Cal0<-Cal0Def*(1+BasuB*BasuEffectCal0)
 	dCag<-dCagDef*(1+BasuB*BasuEffectdCag)
 	dCal<-dCalDef*(1+BasuB*BasuEffectdCal)
-	Cag_Cag0<-sqrt((Cag-Cag0)*(Cag-Cag0))
-	k1f_Ca<-k1f+s*Cag_Cag0 + BasuKIB*BasuKIE
-	k2f_Ca<-k2f+s*Cag_Cag0
-	k5f_Ca<-k5f+s*Cag_Cag0
-	p3<-(1-het)*0.5
-	p4<-(1+het)*0.5
+	Cag_Cag0<-(Cag/Cag0)
+	k1f_Ca<-k1f*(2*Cag0/(CagPHYS+Cag0)) + s*Cag_Cag0
+	k2f_Ca<-k2f*(2*Cag0/(CagPHYS+Cag0)) + s*Cag_Cag0
+	k5f_Ca<-k5f*(2*Cag0/(CagPHYS+Cag0)) + s*Cag_Cag0
+	notKIB<-(1-BasuKIB)
+	p3<-(1-het*notKIB)*0.5
+	p4<-(1+het*notKIB)*0.5
 	pl<-kf*p3*Cal^c_/(Cal^c_+Kh^c_)
 	ph<-kf*p4*Cal^c_/(Cal^c_+Kh^c_)
 	ReactionFlux1<-Cag0/taug-Cag/taug
@@ -487,6 +497,7 @@ vesicularFusogenicity_funcJac<-function(t, state, parameters)
 # output function parameter Jacobian dF(t,y;p)/dp
 vesicularFusogenicity_funcJacp<-function(t, state, parameters)
 {
+	CagPHYS <- 0.1
 	k1f <- parameters[1]
 	k1b <- parameters[2]
 	k2f <- parameters[3]
@@ -536,12 +547,13 @@ vesicularFusogenicity_funcJacp<-function(t, state, parameters)
 	Cal0<-Cal0Def*(1+BasuB*BasuEffectCal0)
 	dCag<-dCagDef*(1+BasuB*BasuEffectdCag)
 	dCal<-dCalDef*(1+BasuB*BasuEffectdCal)
-	Cag_Cag0<-sqrt((Cag-Cag0)*(Cag-Cag0))
-	k1f_Ca<-k1f+s*Cag_Cag0 + BasuKIB*BasuKIE
-	k2f_Ca<-k2f+s*Cag_Cag0
-	k5f_Ca<-k5f+s*Cag_Cag0
-	p3<-(1-het)*0.5
-	p4<-(1+het)*0.5
+	Cag_Cag0<-(Cag/Cag0)
+	k1f_Ca<-k1f*(2*Cag0/(CagPHYS+Cag0)) + s*Cag_Cag0
+	k2f_Ca<-k2f*(2*Cag0/(CagPHYS+Cag0)) + s*Cag_Cag0
+	k5f_Ca<-k5f*(2*Cag0/(CagPHYS+Cag0)) + s*Cag_Cag0
+	notKIB<-(1-BasuKIB)
+	p3<-(1-het*notKIB)*0.5
+	p4<-(1+het*notKIB)*0.5
 	pl<-kf*p3*Cal^c_/(Cal^c_+Kh^c_)
 	ph<-kf*p4*Cal^c_/(Cal^c_+Kh^c_)
 	ReactionFlux1<-Cag0/taug-Cag/taug
@@ -600,6 +612,7 @@ vesicularFusogenicity_funcJacp<-function(t, state, parameters)
 # ode default parameters; can depend on constants, and time  of initialization
 vesicularFusogenicity_default<-function(t=0.0)
 {
+	CagPHYS <- 0.1
 	parameters <- vector(mode='numeric',len=35)
 	parameters[1] <- 0.828177276170896
 	parameters[2] <- 0.105280316045722
@@ -642,6 +655,7 @@ vesicularFusogenicity_default<-function(t=0.0)
 # ode initial values
 vesicularFusogenicity_init<-function(t=0.0, parameters=NA)
 {
+	CagPHYS<-0.1
 	k1f <- parameters[1]
 	k1b <- parameters[2]
 	k2f <- parameters[3]
