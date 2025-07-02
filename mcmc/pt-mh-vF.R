@@ -87,80 +87,90 @@ X <- NULL # this is to suppress one intial warning
 sampleSize <- round(exp(seq(log(100),log(N),length.out=cycl)))
 
 ## ----sample-------------------------------------------------------------------
-	metropolis <- mcmcUpdate(
+metropolis <- mcmcUpdate(
+	simulate=sim,
+	experiments=experiments,
+	logLikelihood=llf,
+	dprior=dprior
+)
+mhmcmc <- mcmc(metropolis) # no-swap version for step-size tuning
+ptMetropolis <- mcmc_mpi(
+	metropolis,
+	comm=comm,
+	swapDelay=0,
+	swapFunc=pbdMPI_bcast_reduce_temperatures
+)
+for (i in seq(cycl)){
+	rm(X)
+	x <- mcmcInit(
+		beta,
+		parMCMC,
 		simulate=sim,
-		experiments=experiments,
 		logLikelihood=llf,
-		dprior=dprior
+		dprior
 	)
-	mhmcmc <- mcmc(metropolis) # no-swap version for step-size tuning
-	ptMetropolis <- mcmc_mpi(
-		metropolis,
-		comm=comm,
-		swapDelay=0,
-		swapFunc=pbdMPI_bcast_reduce_temperatures
-	)
-	for (i in seq(cycl)){
-		rm(X)
-		x <- mcmcInit(
-			beta,
-			parMCMC,
-			simulate=sim,
-			logLikelihood=llf,
-			dprior
-		)
-		if (i < round(cycl/2)){
-			for (k in seq(5)){
-				s <- mhmcmc(x,100,h)
-				ar <- attr(s,"acceptanceRate")
-				message(
-					sprintf("[r%0*ic%0*ik%i] h=%6g, a=%.2f, beta=%g",
-						as.integer(round(log10(cs)))+1,as.integer(r),
-						as.integer(round(log10(cycl)))+1,as.integer(i),
-						k,
-						h,
-						ar,
-						beta
-					)
+	if (i < round(cycl/2)){
+		for (k in seq(5)){
+			s <- mhmcmc(x,100,h)
+			ar <- attr(s,"acceptanceRate")
+			ml <- max(attr(s,"logLikelihood"))
+			message(
+				sprintf("[r%0*ic%0*ik%i] h=%6g, a=%.2f, β=%g, ml=%g",
+					as.integer(round(log10(cs)))+1,as.integer(r),
+					as.integer(round(log10(cycl)))+1,as.integer(i),
+					k,
+					h,
+					ar,
+					beta,
+					ml
 				)
-				h <- h * (0.5 + ar^4/(0.25^4 + ar^4)) # 0.25 is the target acceptance value
-			}
-		}
-		## This is where the main amount of work is done:
-		s <- ptMetropolis(x,sampleSize[i],h/4)
-		##
-		cat(
-			sprintf("rank %*i/%i finished %*i iterations on cycle %*i with acceptance rate of %3i %% and swap rate of %3i %% (step-size is %g).\n",
-				round(log10(cs))+1,r,cs,
-				round(log10(tail(sampleSize,1)))+1,sampleSize[i],
-				round(log10(cycl)),i,round(100*attr(s,"acceptanceRate")),
-				round(100*attr(s,"swapRate")),
-				h
 			)
-		)
-		sampleFile=sprintf("%s-%s-branch-Sample-%s-cycle-%0*i-rank-%0*i-of-%0*i.RDS",
-			PREFIX,
-			Branch,
-			shortHash,
-			scale(cycl),i,
-			scale(cs),r,
-			scale(cs),cs)
-		saveRDS(s,file=sampleFile)
-		## free up memory for next sample
-		rm(s)
-		gc()
-		pbdMPI::barrier()
-		f <- dir(pattern=sprintf("^%s-%s-branch-Sample-%s-cycle-%0*i-rank-.*-of-%0*i[.]RDS$",
-			PREFIX,
-			Branch,
-			shortHash,
-			scale(cycl),i,
-			scale(cs),cs)
-		)
-		X <- uqsa::gatherSample(f,beta)
-		attr(X,"beta") <- beta
-		parMCMC <- as.numeric(tail(X,1))
+			h <- h * (0.5 + ar^4/(0.25^4 + ar^4)) # 0.25 is the target acceptance value
+		}
 	}
+	## This is where the main amount of work is done:
+	s <- ptMetropolis(x,sampleSize[i],h/4)
+	##
+	sampleFile=sprintf("%s-%s-branch-Sample-%s-cycle-%0*i-rank-%0*i-of-%0*i.RDS",
+		PREFIX,
+		Branch,
+		shortHash,
+		scale(cycl),i,
+		scale(cs),r,
+		scale(cs),cs)
+	saveRDS(s,file=sampleFile)
+	## free up memory for next sample
+	pbdMPI::barrier()
+	f <- dir(pattern=sprintf("^%s-%s-branch-Sample-%s-cycle-%0*i-rank-.*-of-%0*i[.]RDS$",
+		PREFIX,
+		Branch,
+		shortHash,
+		scale(cycl),i,
+		scale(cs),cs)
+	)
+	ar <- as.integer(round(100*attr(s,"acceptanceRate")))
+	sr <- as.integer(round(100*attr(s,"swapRate")))
+	rm(s)
+	gc()
+
+	X <- uqsa::gatherSample(f,beta)
+	effar <- as.integer(round(100*mean(diff(sort(attr(X,"logLikelihood")))>1e-14)))
+	attr(X,"beta") <- beta
+	parMCMC <- as.numeric(tail(X,1))
+	cat(
+		sprintf("rank %*i/%i finished %*i iterations on cycle %*i with acc. rate of %3i %% and swap rate of %3i %% (step-size is %g) and %3i %% for β=%g.\n",
+			scale(cs),r,
+			cs,
+			scale(tail(sampleSize,1)),sampleSize[i],
+			scale(cycl),i,
+			ar,
+			sr,
+			h,
+			effar,
+			beta
+		)
+	)
+}
 saveRDS(X,file=sprintf("%s-final-sample-%i-%i-lb100-%i.RDS",PREFIX,r,cs,round(log(beta)*100)))
 time_ <- difftime(Sys.time(),start_time,units="min")
 print(time_)
