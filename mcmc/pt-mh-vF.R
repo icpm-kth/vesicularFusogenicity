@@ -86,6 +86,15 @@ llf <- logLikelihoodFunc(experiments)
 X <- NULL # this is to suppress one intial warning
 sampleSize <- round(exp(seq(log(100),log(N),length.out=cycl)))
 
+## save the chosen settings for this run
+save(
+	R,dprior,rprior,Median,parMCMC,stdv,experiments,sim,llf,sb,sampleSize,Branch,a,
+	file=sprintf("%s-%s-branch-%s-settings.Rdata",
+		PREFIX,
+		Branch,
+		shortHash)
+)
+
 ## ----sample-------------------------------------------------------------------
 metropolis <- mcmcUpdate(
 	simulate=sim,
@@ -115,7 +124,7 @@ for (i in seq(cycl)){
 			ar <- attr(s,"acceptanceRate")
 			ml <- max(attr(s,"logLikelihood"))
 			message(
-				sprintf("[r%0*ic%0*ik%i] h=%6g, a=%.2f, β=%g, ml=%g",
+				sprintf("[r%0*ic%0*ik%i] h=%6g, a=%.2f, β=%7g, ml=%g",
 					as.integer(round(log10(cs)))+1,as.integer(r),
 					as.integer(round(log10(cycl)))+1,as.integer(i),
 					k,
@@ -158,21 +167,21 @@ for (i in seq(cycl)){
 	attr(X,"beta") <- beta
 	parMCMC <- as.numeric(tail(X,1))
 	cat(
-		sprintf("rank %*i/%i finished %*i iterations on cycle %*i with acc. rate of %3i %% and swap rate of %3i %% (step-size is %g) and %3i %% for β=%g.\n",
+		sprintf("rank %*i/%i finished %*i iterations on cycle %*i with acc. rate of %3i %% and swap rate of %3i %% (log10(step-size) is %5.4f) and acc. rate %3i %% for β=%g.\n",
 			scale(cs),r,
 			cs,
 			scale(tail(sampleSize,1)),sampleSize[i],
 			scale(cycl),i,
 			ar,
 			sr,
-			h,
+			log10(h),
 			effar,
 			beta
 		)
 	)
 }
-saveRDS(X,file=sprintf("%s-final-sample-%i-%i-lb100-%i.RDS",PREFIX,r,cs,round(log(beta)*100)))
 time_ <- difftime(Sys.time(),start_time,units="min")
+saveRDS(X,file=sprintf("%s-final-sample-%i-%i-lb100-%i-duration-%i-minutes.RDS",PREFIX,r,cs,round(log(beta)*100),time_))
 print(time_)
 finalize()
 print(warnings())
