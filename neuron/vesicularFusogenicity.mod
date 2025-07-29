@@ -1,7 +1,7 @@
 TITLE vesicularFusogenicity
 COMMENT
 	automatically generated from an SBtab file
-	date: Tue Jul 29 16:48:00 2025
+	date: Tue Jul 29 17:13:01 2025
 ENDCOMMENT
 NEURON {
 	SUFFIX vesicularFusogenicity : OR perhaps POINT_PROCESS ?
@@ -51,8 +51,7 @@ PARAMETER {
 	k1b = 0.0228024 (/s): a kinetic parameter
 	k2f = 1.7619 (/s): a kinetic parameter
 	k2b = 0.0235434 (1): a kinetic parameter
-	k3fBase = 0.00115306 (/s): a kinetic parameter
-	k4fBase = 0.00132872 (/s): a kinetic parameter
+	k34Base = 0.00115306 (/s): a kinetic parameter
 	k5f = 0.275677 (/s): a kinetic parameter
 	taug = 0.0260766 (s): a kinetic parameter
 	taul = 0.184988 (s): a kinetic parameter
@@ -133,12 +132,12 @@ PROCEDURE assign_calculated_values() {
 	k2f_Ca = k2f*(2*Cag0/(CagPHYS+Cag0)) + s*Cag_Cag0 : assignment for expression k2f_Ca
 	k5f_Ca = k5f*(2*Cag0/(CagPHYS+Cag0)) + s*Cag_Cag0 : assignment for expression k5f_Ca
 	notKIB = (1-BasuKIB) : assignment for expression notKIB
-	k3f = kf*(1-het*notKIB)*0.5*k3fBase : assignment for expression k3f
-	k4f = kf*(1+het*notKIB)*0.5*k4fBase : assignment for expression k4f
-	p3 = (1-het*notKIB)*0.5 : assignment for expression p3
-	p4 = (1+het*notKIB)*0.5 : assignment for expression p4
-	pl = kf*p3*Cal^c_/(Cal^c_+Kh^c_) : assignment for expression pl
-	ph = kf*p4*Cal^c_/(Cal^c_+Kh^c_) : assignment for expression ph
+	k3f = kf*(1-het*notKIB)*0.5*k34Base : assignment for expression k3f
+	k4f = kf*(1+het*notKIB)*0.5*k34Base : assignment for expression k4f
+	p3 = kf*(1-het*notKIB)*0.5 : assignment for expression p3
+	p4 = kf*(1+het*notKIB)*0.5 : assignment for expression p4
+	pl = p3*Cal^c_/(Cal^c_+Kh^c_) : assignment for expression pl
+	ph = p4*Cal^c_/(Cal^c_+Kh^c_) : assignment for expression ph
 	ReactionFlux1 = Cag0/taug-Cag/taug : flux expression ReactionFlux1
 	ReactionFlux2 = Cal0/taul-Cal/taul : flux expression ReactionFlux2
 	ReactionFlux3 = k1f_Ca*Np-k1b*Vdh : flux expression ReactionFlux3

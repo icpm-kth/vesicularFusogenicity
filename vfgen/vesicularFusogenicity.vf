@@ -5,8 +5,7 @@
  <Parameter Name="k1b" Description="independent parameter" DefaultValue="0.0228024"/>
  <Parameter Name="k2f" Description="independent parameter" DefaultValue="1.7619"/>
  <Parameter Name="k2b" Description="independent parameter" DefaultValue="0.0235434"/>
- <Parameter Name="k3fBase" Description="independent parameter" DefaultValue="0.00115306"/>
- <Parameter Name="k4fBase" Description="independent parameter" DefaultValue="0.00132872"/>
+ <Parameter Name="k34Base" Description="independent parameter" DefaultValue="0.00115306"/>
  <Parameter Name="k5f" Description="independent parameter" DefaultValue="0.275677"/>
  <Parameter Name="taug" Description="independent parameter" DefaultValue="0.0260766"/>
  <Parameter Name="taul" Description="independent parameter" DefaultValue="0.184988"/>
@@ -47,12 +46,12 @@
  <Expression Name="k2f_Ca" Description="defined expression" Formula="k2f*(2*Cag0/(CagPHYS+Cag0)) + s*Cag_Cag0"/>
  <Expression Name="k5f_Ca" Description="defined expression" Formula="k5f*(2*Cag0/(CagPHYS+Cag0)) + s*Cag_Cag0"/>
  <Expression Name="notKIB" Description="defined expression" Formula="(1-BasuKIB)"/>
- <Expression Name="k3f" Description="defined expression" Formula="kf*(1-het*notKIB)*0.5*k3fBase"/>
- <Expression Name="k4f" Description="defined expression" Formula="kf*(1+het*notKIB)*0.5*k4fBase"/>
- <Expression Name="p3" Description="defined expression" Formula="(1-het*notKIB)*0.5"/>
- <Expression Name="p4" Description="defined expression" Formula="(1+het*notKIB)*0.5"/>
- <Expression Name="pl" Description="defined expression" Formula="kf*p3*Cal^c_/(Cal^c_+Kh^c_)"/>
- <Expression Name="ph" Description="defined expression" Formula="kf*p4*Cal^c_/(Cal^c_+Kh^c_)"/>
+ <Expression Name="k3f" Description="defined expression" Formula="kf*(1-het*notKIB)*0.5*k34Base"/>
+ <Expression Name="k4f" Description="defined expression" Formula="kf*(1+het*notKIB)*0.5*k34Base"/>
+ <Expression Name="p3" Description="defined expression" Formula="kf*(1-het*notKIB)*0.5"/>
+ <Expression Name="p4" Description="defined expression" Formula="kf*(1+het*notKIB)*0.5"/>
+ <Expression Name="pl" Description="defined expression" Formula="p3*Cal^c_/(Cal^c_+Kh^c_)"/>
+ <Expression Name="ph" Description="defined expression" Formula="p4*Cal^c_/(Cal^c_+Kh^c_)"/>
  <Expression Name="ReactionFlux1" Description="flux" Formula="Cag0/taug-Cag/taug"/>
  <Expression Name="ReactionFlux2" Description="flux" Formula="Cal0/taul-Cal/taul"/>
  <Expression Name="ReactionFlux3" Description="flux" Formula="k1f_Ca*Np-k1b*Vdh"/>
@@ -85,8 +84,7 @@
   <Assign Name="k1b" Type="par" Formula="k1b"/>
   <Assign Name="k2f" Type="par" Formula="k2f"/>
   <Assign Name="k2b" Type="par" Formula="k2b"/>
-  <Assign Name="k3fBase" Type="par" Formula="k3fBase"/>
-  <Assign Name="k4fBase" Type="par" Formula="k4fBase"/>
+  <Assign Name="k34Base" Type="par" Formula="k34Base"/>
   <Assign Name="k5f" Type="par" Formula="k5f"/>
   <Assign Name="taug" Type="par" Formula="taug"/>
   <Assign Name="taul" Type="par" Formula="taul"/>
@@ -129,8 +127,7 @@
   <Assign Name="k1f" Type="par" Formula="k1f"/>
   <Assign Name="k2f" Type="par" Formula="k2f"/>
   <Assign Name="k2b" Type="par" Formula="k2b"/>
-  <Assign Name="k3fBase" Type="par" Formula="k3fBase"/>
-  <Assign Name="k4fBase" Type="par" Formula="k4fBase"/>
+  <Assign Name="k34Base" Type="par" Formula="k34Base"/>
   <Assign Name="k5f" Type="par" Formula="k5f"/>
   <Assign Name="taug" Type="par" Formula="taug"/>
   <Assign Name="taul" Type="par" Formula="taul"/>
@@ -173,8 +170,7 @@
   <Assign Name="k1f" Type="par" Formula="k1f"/>
   <Assign Name="k1b" Type="par" Formula="k1b"/>
   <Assign Name="k2b" Type="par" Formula="k2b"/>
-  <Assign Name="k3fBase" Type="par" Formula="k3fBase"/>
-  <Assign Name="k4fBase" Type="par" Formula="k4fBase"/>
+  <Assign Name="k34Base" Type="par" Formula="k34Base"/>
   <Assign Name="k5f" Type="par" Formula="k5f"/>
   <Assign Name="taug" Type="par" Formula="taug"/>
   <Assign Name="taul" Type="par" Formula="taul"/>
@@ -217,8 +213,7 @@
   <Assign Name="k1f" Type="par" Formula="k1f"/>
   <Assign Name="k1b" Type="par" Formula="k1b"/>
   <Assign Name="k2f" Type="par" Formula="k2f"/>
-  <Assign Name="k3fBase" Type="par" Formula="k3fBase"/>
-  <Assign Name="k4fBase" Type="par" Formula="k4fBase"/>
+  <Assign Name="k34Base" Type="par" Formula="k34Base"/>
   <Assign Name="k5f" Type="par" Formula="k5f"/>
   <Assign Name="taug" Type="par" Formula="taug"/>
   <Assign Name="taul" Type="par" Formula="taul"/>
