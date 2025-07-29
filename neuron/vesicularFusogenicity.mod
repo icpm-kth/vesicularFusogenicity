@@ -1,7 +1,7 @@
 TITLE vesicularFusogenicity
 COMMENT
 	automatically generated from an SBtab file
-	date: Tue Jul  1 18:03:58 2025
+	date: Tue Jul 29 16:48:00 2025
 ENDCOMMENT
 NEURON {
 	SUFFIX vesicularFusogenicity : OR perhaps POINT_PROCESS ?
@@ -34,6 +34,8 @@ NEURON {
 	RANGE k2f_Ca : assigned
 	RANGE k5f_Ca : assigned
 	RANGE notKIB : assigned
+	RANGE k3f : assigned
+	RANGE k4f : assigned
 	RANGE p3 : assigned
 	RANGE p4 : assigned
 	RANGE pl : assigned
@@ -45,31 +47,31 @@ CONSTANT {
 	CagPHYS = 0.1 (microM) : a constant
 }
 PARAMETER {
-	k1f = 0.828177 (/s): a kinetic parameter
-	k1b = 0.10528 (/s): a kinetic parameter
-	k2f = 0.661371 (/s): a kinetic parameter
-	k2b = 0.0406895 (1): a kinetic parameter
-	k3f = 0.00188157 (/s): a kinetic parameter
-	k4f = 0.00143356 (/s): a kinetic parameter
-	k5f = 2.91604 (/s): a kinetic parameter
-	taug = 0.0586303 (s): a kinetic parameter
-	taul = 0.0100766 (s): a kinetic parameter
-	dCagDef = 0.287744 (microM): a kinetic parameter
-	dCalDef = 0.111395 (microM): a kinetic parameter
-	KhDef = 0.0304544 (microM): a kinetic parameter
-	cMutE_Kh = 0.372994 (microM): a kinetic parameter
-	c_ = 3.63655 (1): a kinetic parameter
-	fus = 1 (1): a kinetic parameter
-	het = 0.316228 (1): a kinetic parameter
-	cMutE = 0.567231 (/s): a kinetic parameter
-	BasuKIE = 0.641071 (/s): a kinetic parameter
-	BasuEffectCag0 = 1.58489 (1): a kinetic parameter
-	BasuEffectCal0 = 1.25893 (1): a kinetic parameter
-	BasuEffectdCag = 1 (1): a kinetic parameter
-	BasuEffectdCal = 1 (1): a kinetic parameter
-	a = 0.0164666 (1): a kinetic parameter
-	rrp_ss_dr = 1995.26 (1): a kinetic parameter
-	s = 1 (microM^-1): a kinetic parameter
+	k1f = 2.66639 (/s): a kinetic parameter
+	k1b = 0.0228024 (/s): a kinetic parameter
+	k2f = 1.7619 (/s): a kinetic parameter
+	k2b = 0.0235434 (1): a kinetic parameter
+	k3fBase = 0.00115306 (/s): a kinetic parameter
+	k4fBase = 0.00132872 (/s): a kinetic parameter
+	k5f = 0.275677 (/s): a kinetic parameter
+	taug = 0.0260766 (s): a kinetic parameter
+	taul = 0.184988 (s): a kinetic parameter
+	dCagDef = 0.411479 (microM): a kinetic parameter
+	dCalDef = 0.262767 (microM): a kinetic parameter
+	KhDef = 0.057941 (microM): a kinetic parameter
+	cMutE_Kh = 0.283164 (microM): a kinetic parameter
+	c_ = 3.22093 (1): a kinetic parameter
+	fus = 0.0895932 (1): a kinetic parameter
+	het = 0.163331 (1): a kinetic parameter
+	cMutE = 0.135512 (/s): a kinetic parameter
+	BasuKIE = 4.24586 (/s): a kinetic parameter
+	BasuEffectCag0 = 2.56726 (1): a kinetic parameter
+	BasuEffectCal0 = 1.42707 (1): a kinetic parameter
+	BasuEffectdCag = 0.370013 (1): a kinetic parameter
+	BasuEffectdCal = 3.42656 (1): a kinetic parameter
+	a = 0.00311926 (1): a kinetic parameter
+	rrp_ss_dr = 2879.41 (1): a kinetic parameter
+	s = 1.32895 (microM^-1): a kinetic parameter
 	cMutB  = 0 (1) : an input
 	BasuB  = 0 (1) : an input
 	BasuKIB  = 0 (1) : an input
@@ -94,6 +96,8 @@ ASSIGNED {
 	k2f_Ca : a pre-defined algebraic expression
 	k5f_Ca : a pre-defined algebraic expression
 	notKIB : a pre-defined algebraic expression
+	k3f : a pre-defined algebraic expression
+	k4f : a pre-defined algebraic expression
 	p3 : a pre-defined algebraic expression
 	p4 : a pre-defined algebraic expression
 	pl : a pre-defined algebraic expression
@@ -129,6 +133,8 @@ PROCEDURE assign_calculated_values() {
 	k2f_Ca = k2f*(2*Cag0/(CagPHYS+Cag0)) + s*Cag_Cag0 : assignment for expression k2f_Ca
 	k5f_Ca = k5f*(2*Cag0/(CagPHYS+Cag0)) + s*Cag_Cag0 : assignment for expression k5f_Ca
 	notKIB = (1-BasuKIB) : assignment for expression notKIB
+	k3f = kf*(1-het*notKIB)*0.5*k3fBase : assignment for expression k3f
+	k4f = kf*(1+het*notKIB)*0.5*k4fBase : assignment for expression k4f
 	p3 = (1-het*notKIB)*0.5 : assignment for expression p3
 	p4 = (1+het*notKIB)*0.5 : assignment for expression p4
 	pl = kf*p3*Cal^c_/(Cal^c_+Kh^c_) : assignment for expression pl
