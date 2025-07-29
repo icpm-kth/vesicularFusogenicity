@@ -1,13 +1,13 @@
 TITLE vesicularFusogenicity
 COMMENT
 	automatically generated from an SBtab file
-	date: Tue Jul 29 17:13:01 2025
+	date: Tue Jul 29 17:21:33 2025
 ENDCOMMENT
 NEURON {
 	SUFFIX vesicularFusogenicity : OR perhaps POINT_PROCESS ?
-	RANGE cMutB : input
+	RANGE complexinMutBoolean : input
 	RANGE BasuB : input
-	RANGE BasuKIB : input
+	RANGE Munc13Boolean : input
 	RANGE Cag0Def : input
 	RANGE Cal0Def : input
 	RANGE RRP0 : input
@@ -62,8 +62,8 @@ PARAMETER {
 	c_ = 3.22093 (1): a kinetic parameter
 	fus = 0.0895932 (1): a kinetic parameter
 	het = 0.163331 (1): a kinetic parameter
-	cMutE = 0.135512 (/s): a kinetic parameter
-	BasuKIE = 4.24586 (/s): a kinetic parameter
+	complexinMutEffect = 0.135512 (/s): a kinetic parameter
+	Munc13Effect = 4.24586 (/s): a kinetic parameter
 	BasuEffectCag0 = 2.56726 (1): a kinetic parameter
 	BasuEffectCal0 = 1.42707 (1): a kinetic parameter
 	BasuEffectdCag = 0.370013 (1): a kinetic parameter
@@ -71,9 +71,9 @@ PARAMETER {
 	a = 0.00311926 (1): a kinetic parameter
 	rrp_ss_dr = 2879.41 (1): a kinetic parameter
 	s = 1.32895 (microM^-1): a kinetic parameter
-	cMutB  = 0 (1) : an input
+	complexinMutBoolean  = 0 (1) : an input
 	BasuB  = 0 (1) : an input
-	BasuKIB  = 0 (1) : an input
+	Munc13Boolean  = 0 (1) : an input
 	Cag0Def  = 0.1 (microM) : an input
 	Cal0Def  = 0.1 (microM) : an input
 	RRP0  = 100 (1) : an input
@@ -121,8 +121,8 @@ ASSIGNED {
 }
 PROCEDURE assign_calculated_values() {
 	time = t : an alias for the time variable, if needed.
-	kf = fus*(1 - cMutB*cMutE + BasuKIB*BasuKIE) : assignment for expression kf
-	Kh = (KhDef+cMutB*cMutE_Kh) : assignment for expression Kh
+	kf = fus*(1 - complexinMutBoolean*complexinMutEffect + Munc13Boolean*Munc13Effect) : assignment for expression kf
+	Kh = (KhDef+complexinMutBoolean*cMutE_Kh) : assignment for expression Kh
 	Cag0 = Cag0Def*(1+BasuB*BasuEffectCag0) : assignment for expression Cag0
 	Cal0 = Cal0Def*(1+BasuB*BasuEffectCal0) : assignment for expression Cal0
 	dCag = dCagDef*(1+BasuB*BasuEffectdCag) : assignment for expression dCag
@@ -131,7 +131,7 @@ PROCEDURE assign_calculated_values() {
 	k1f_Ca = k1f*(2*Cag0/(CagPHYS+Cag0)) + s*Cag_Cag0 : assignment for expression k1f_Ca
 	k2f_Ca = k2f*(2*Cag0/(CagPHYS+Cag0)) + s*Cag_Cag0 : assignment for expression k2f_Ca
 	k5f_Ca = k5f*(2*Cag0/(CagPHYS+Cag0)) + s*Cag_Cag0 : assignment for expression k5f_Ca
-	notKIB = (1-BasuKIB) : assignment for expression notKIB
+	notKIB = (1-Munc13Boolean) : assignment for expression notKIB
 	k3f = kf*(1-het*notKIB)*0.5*k34Base : assignment for expression k3f
 	k4f = kf*(1+het*notKIB)*0.5*k34Base : assignment for expression k4f
 	p3 = kf*(1-het*notKIB)*0.5 : assignment for expression p3
@@ -190,5 +190,5 @@ PROCEDURE observables_func() {
 	Ntot_rec = Vph+Vpl+Vdh+Vdl+Nu+Np : Output ID Ntot_rec
 	p3_and_p4_are_probabilities = (p3<=1.0)*(p4<=1.0)*(p3>=0.0)*(p4>=0.0) : Output ID p3_and_p4_are_probabilities
 	pl_and_ph_are_probabilities = (pl<=1.0)*(ph<=1.0)*(pl>=0.0)*(ph>=0.0) : Output ID pl_and_ph_are_probabilities
-	cMutE_is_small = cMutE<0.9 : Output ID cMutE_is_small
+	cMutE_is_small = complexinMutEffect<0.9 : Output ID cMutE_is_small
 }

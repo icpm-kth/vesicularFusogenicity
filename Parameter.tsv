@@ -15,8 +15,8 @@ cMutE_Kh	-0.5479623	3.5	log10	-5	-1.5	2	microM
 c_	0.5079809	0.1109	log10	0.4771212547197	0.5880456295278	0.698970004336	1	
 fus	-1.047725	1	log10	-2	0	2	1	Fusogenicity factor
 het	-0.7869312	0.5	log10	-3	-0.3	0	1	Heterogeneity
-cMutE	-0.8680229	0.2386	log10	-0.602059991328	-0.3634993639681	-0.1249387366083	1/s	Effect (size) of kf global fusogenicity (complexin) mutation
-BasuKIE	0.6279654	1	log10	-2	0	2	1/s	Effect of Munc13
+complexinMutEffect	-0.8680229	0.2386	log10	-0.602059991328	-0.3634993639681	-0.1249387366083	1/s	Effect (size) of kf global fusogenicity (complexin) mutation
+Munc13Effect	0.6279654	1	log10	-2	0	2	1/s	Effect of Munc13
 BasuEffectCag0	0.4094699	1.1505	log10	-2	0	0.301029995664	1	Effect of global Ca-base-level increase
 BasuEffectCal0	0.1544462	1.1505	log10	-2	0	0.301029995664	1	Effect of local Ca-base-level increase
 BasuEffectdCag	-0.4317826	1.1505	log10	-2	0	0.301029995664	1	Effect of global Ca-spike-height increase
