@@ -181,7 +181,7 @@ for (i in seq(cycl)){
 	)
 }
 time_ <- difftime(Sys.time(),start_time,units="min")
-saveRDS(X,file=sprintf("%s-final-sample-%i-%i-lb100-%i-duration-%i-minutes.RDS",PREFIX,r,cs,round(log(beta)*100),time_))
+saveRDS(X,file=sprintf("%s-final-sample-%i-%i-lb100-%i-duration-%i-minutes.RDS",PREFIX,r,cs,round(log(beta)*100),round(time_)))
 print(time_)
 finalize()
 print(warnings())
