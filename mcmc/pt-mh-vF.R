@@ -140,23 +140,21 @@ for (i in seq(cycl)){
 	## This is where the main amount of work is done:
 	s <- ptMetropolis(x,sampleSize[i],h/4)
 	##
-	sampleFile=sprintf("%s-%s-branch-Sample-%s-cycle-%0*i-rank-%0*i-of-%0*i.RDS",
+	commonName <- sprintf("%s-%s-branch-Sample-%03x%s-SET-%i-cycle-%0*i",
 		PREFIX,
 		Branch,
-		shortHash,
-		scale(cycl),i,
+		round(j*cs*cycl+i*cs+r),
+		shortHash,j,
+		scale(cycl),i)
+	cat(commonName,"\n")
+	sampleFile=sprintf("%s-rank-%0*i-of-%0*i.RDS",commonName,
 		scale(cs),r,
 		scale(cs),cs)
 	saveRDS(s,file=sampleFile)
 	## free up memory for next sample
 	pbdMPI::barrier()
-	f <- dir(pattern=sprintf("^%s-%s-branch-Sample-%s-cycle-%0*i-rank-.*-of-%0*i[.]RDS$",
-		PREFIX,
-		Branch,
-		shortHash,
-		scale(cycl),i,
-		scale(cs),cs)
-	)
+	f <- dir(pattern=sprintf("^%s-rank-.*-of-%0*i[.]RDS$",commonName,scale(cs),cs))
+
 	ar <- as.integer(round(100*attr(s,"acceptanceRate")))
 	sr <- as.integer(round(100*attr(s,"swapRate")))
 	rm(s)
