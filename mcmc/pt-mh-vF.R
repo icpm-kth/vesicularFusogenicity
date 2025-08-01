@@ -146,7 +146,6 @@ for (i in seq(cycl)){
 		round(j*cs*cycl+i*cs+r),
 		shortHash,j,
 		scale(cycl),i)
-	cat(commonName,"\n")
 	sampleFile=sprintf("%s-rank-%0*i-of-%0*i.RDS",commonName,
 		scale(cs),r,
 		scale(cs),cs)
