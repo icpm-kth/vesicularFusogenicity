@@ -99,11 +99,12 @@ save(
 ## ----sample-------------------------------------------------------------------
 SETS=list(grep("^(Data)?Xue",names(experiments)),seq_along(experiments))
 for (j in seq_along(SETS)){
-	llf <- logLikelihoodFunc(experiments[SETS[[j]]])
-	sim <- simcf(experiments[SETS[[j]]],modelName,log10ParMap)
+	ex <- experiments[SETS[[j]]]
+	llf <- logLikelihoodFunc(ex)
+	sim <- simcf(ex,modelName,log10ParMap)
 	metropolis <- mcmcUpdate(
 		simulate=sim,
-		experiments=experiments[SETS[[j]]],
+		experiments=ex,
 		logLikelihood=llf,
 		dprior=dprior
 	)
