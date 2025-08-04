@@ -140,11 +140,11 @@ for (i in seq(cycl)){
 	## This is where the main amount of work is done:
 	s <- ptMetropolis(x,sampleSize[i],h/4)
 	##
-	commonName <- sprintf("%s-%s-branch-Sample-%03x%s-SET-%i-cycle-%0*i",
+	commonName <- sprintf("%s-%s-branch-Sample-%03x%s-cycle-%0*i",
 		PREFIX,
 		Branch,
-		round(j*cs*cycl+i*cs+r),
-		shortHash,j,
+		round(i*cs+r),
+		shortHash,
 		scale(cycl),i)
 	sampleFile=sprintf("%s-rank-%0*i-of-%0*i.RDS",commonName,
 		scale(cs),r,

@@ -187,7 +187,7 @@ for (j in seq_along(SETS)){
 	print(dim(X))
 	C <- uqsa::fitCopula(X[seq(1,NROW(X),by=10),])
 	dprior <- dCopulaPrior(C)
-	rprior <- rCopularPrior(C)
+	rprior <- rCopulaPrior(C)
 }
 time_ <- difftime(Sys.time(),start_time,units="min")
 saveRDS(X,file=sprintf("%s-final-sample-%i-%i-lb100-%i-duration-%i-minutes.RDS",PREFIX,r,cs,round(log(beta)*100),round(time_)))
