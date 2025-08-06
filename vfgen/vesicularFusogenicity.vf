@@ -1,34 +1,33 @@
 <?xml version="1.0" ?>
 <VectorField Name="vesicularFusogenicity" Description="model created by an R script «sbtab_to_vfgen.R» (https://github.com/a-kramer/SBtabVFGEN)">
  <Constant Name="CagPHYS" Description="constant" Value="0.1"/>
- <Parameter Name="k1f" Description="independent parameter" DefaultValue="0.828177"/>
- <Parameter Name="k1b" Description="independent parameter" DefaultValue="0.10528"/>
- <Parameter Name="k2f" Description="independent parameter" DefaultValue="0.661371"/>
- <Parameter Name="k2b" Description="independent parameter" DefaultValue="0.0406895"/>
- <Parameter Name="k3f" Description="independent parameter" DefaultValue="0.00188157"/>
- <Parameter Name="k4f" Description="independent parameter" DefaultValue="0.00143356"/>
- <Parameter Name="k5f" Description="independent parameter" DefaultValue="2.91604"/>
- <Parameter Name="taug" Description="independent parameter" DefaultValue="0.0586303"/>
- <Parameter Name="taul" Description="independent parameter" DefaultValue="0.0100766"/>
- <Parameter Name="dCagDef" Description="independent parameter" DefaultValue="0.287744"/>
- <Parameter Name="dCalDef" Description="independent parameter" DefaultValue="0.111395"/>
- <Parameter Name="KhDef" Description="independent parameter" DefaultValue="0.0304544"/>
- <Parameter Name="cMutE_Kh" Description="independent parameter" DefaultValue="0.372994"/>
- <Parameter Name="c_" Description="independent parameter" DefaultValue="3.63655"/>
- <Parameter Name="fus" Description="independent parameter" DefaultValue="1"/>
- <Parameter Name="het" Description="independent parameter" DefaultValue="0.316228"/>
- <Parameter Name="cMutE" Description="independent parameter" DefaultValue="0.567231"/>
- <Parameter Name="BasuKIE" Description="independent parameter" DefaultValue="0.641071"/>
- <Parameter Name="BasuEffectCag0" Description="independent parameter" DefaultValue="1.58489"/>
- <Parameter Name="BasuEffectCal0" Description="independent parameter" DefaultValue="1.25893"/>
- <Parameter Name="BasuEffectdCag" Description="independent parameter" DefaultValue="1"/>
- <Parameter Name="BasuEffectdCal" Description="independent parameter" DefaultValue="1"/>
- <Parameter Name="a" Description="independent parameter" DefaultValue="0.0164666"/>
- <Parameter Name="rrp_ss_dr" Description="independent parameter" DefaultValue="1995.26"/>
- <Parameter Name="s" Description="independent parameter" DefaultValue="1"/>
- <Parameter Name="cMutB" Description="input parameter" DefaultValue="0"/>
+ <Parameter Name="k1f" Description="independent parameter" DefaultValue="2.66639"/>
+ <Parameter Name="k1b" Description="independent parameter" DefaultValue="0.0228024"/>
+ <Parameter Name="k2f" Description="independent parameter" DefaultValue="1.7619"/>
+ <Parameter Name="k2b" Description="independent parameter" DefaultValue="0.0235434"/>
+ <Parameter Name="k34Base" Description="independent parameter" DefaultValue="0.00115306"/>
+ <Parameter Name="k5f" Description="independent parameter" DefaultValue="0.275677"/>
+ <Parameter Name="taug" Description="independent parameter" DefaultValue="0.0260766"/>
+ <Parameter Name="taul" Description="independent parameter" DefaultValue="0.184988"/>
+ <Parameter Name="dCagDef" Description="independent parameter" DefaultValue="0.411479"/>
+ <Parameter Name="dCalDef" Description="independent parameter" DefaultValue="0.262767"/>
+ <Parameter Name="KhDef" Description="independent parameter" DefaultValue="0.057941"/>
+ <Parameter Name="complexin_Kh" Description="independent parameter" DefaultValue="0.283164"/>
+ <Parameter Name="c_" Description="independent parameter" DefaultValue="3.22093"/>
+ <Parameter Name="fus" Description="independent parameter" DefaultValue="0.0895932"/>
+ <Parameter Name="het" Description="independent parameter" DefaultValue="0.163331"/>
+ <Parameter Name="complexinMutEffect" Description="independent parameter" DefaultValue="0.135512"/>
+ <Parameter Name="Munc13Effect" Description="independent parameter" DefaultValue="4.24586"/>
+ <Parameter Name="Munc13Cag0" Description="independent parameter" DefaultValue="2.56726"/>
+ <Parameter Name="Munc13Cal0" Description="independent parameter" DefaultValue="1.42707"/>
+ <Parameter Name="Munc13_dCag" Description="independent parameter" DefaultValue="0.370013"/>
+ <Parameter Name="Munc13_dCal" Description="independent parameter" DefaultValue="3.42656"/>
+ <Parameter Name="a" Description="independent parameter" DefaultValue="0.00311926"/>
+ <Parameter Name="rrp_ss_dr" Description="independent parameter" DefaultValue="2879.41"/>
+ <Parameter Name="s" Description="independent parameter" DefaultValue="1.32895"/>
+ <Parameter Name="complexinMutBoolean" Description="input parameter" DefaultValue="0"/>
  <Parameter Name="BasuB" Description="input parameter" DefaultValue="0"/>
- <Parameter Name="BasuKIB" Description="input parameter" DefaultValue="0"/>
+ <Parameter Name="Munc13Boolean" Description="input parameter" DefaultValue="0"/>
  <Parameter Name="Cag0Def" Description="input parameter" DefaultValue="0.1"/>
  <Parameter Name="Cal0Def" Description="input parameter" DefaultValue="0.1"/>
  <Parameter Name="RRP0" Description="input parameter" DefaultValue="100"/>
@@ -36,21 +35,23 @@
  <Parameter Name="relSize" Description="input parameter" DefaultValue="1"/>
  <Parameter Name="rrp_ss" Description="input parameter" DefaultValue="10000"/>
  <Parameter Name="b" Description="input parameter" DefaultValue="0"/>
- <Expression Name="kf" Description="defined expression" Formula="fus*(1 - cMutB*cMutE + BasuKIB*BasuKIE)"/>
- <Expression Name="Kh" Description="defined expression" Formula="(KhDef+cMutB*cMutE_Kh)"/>
- <Expression Name="Cag0" Description="defined expression" Formula="Cag0Def*(1+BasuB*BasuEffectCag0)"/>
- <Expression Name="Cal0" Description="defined expression" Formula="Cal0Def*(1+BasuB*BasuEffectCal0)"/>
- <Expression Name="dCag" Description="defined expression" Formula="dCagDef*(1+BasuB*BasuEffectdCag)"/>
- <Expression Name="dCal" Description="defined expression" Formula="dCalDef*(1+BasuB*BasuEffectdCal)"/>
+ <Expression Name="kf" Description="defined expression" Formula="fus*(1 - complexinMutBoolean*complexinMutEffect + Munc13Boolean*Munc13Effect)"/>
+ <Expression Name="Kh" Description="defined expression" Formula="(KhDef+complexinMutBoolean*complexin_Kh)"/>
+ <Expression Name="Cag0" Description="defined expression" Formula="Cag0Def*(1+BasuB*Munc13Cag0)"/>
+ <Expression Name="Cal0" Description="defined expression" Formula="Cal0Def*(1+BasuB*Munc13Cal0)"/>
+ <Expression Name="dCag" Description="defined expression" Formula="dCagDef*(1+BasuB*Munc13_dCag)"/>
+ <Expression Name="dCal" Description="defined expression" Formula="dCalDef*(1+BasuB*Munc13_dCal)"/>
  <Expression Name="Cag_Cag0" Description="defined expression" Formula="(Cag-Cag0)"/>
  <Expression Name="k1f_Ca" Description="defined expression" Formula="k1f*(2*Cag0/(CagPHYS+Cag0)) + s*Cag_Cag0"/>
  <Expression Name="k2f_Ca" Description="defined expression" Formula="k2f*(2*Cag0/(CagPHYS+Cag0)) + s*Cag_Cag0"/>
  <Expression Name="k5f_Ca" Description="defined expression" Formula="k5f*(2*Cag0/(CagPHYS+Cag0)) + s*Cag_Cag0"/>
- <Expression Name="notKIB" Description="defined expression" Formula="(1-BasuKIB)"/>
- <Expression Name="p3" Description="defined expression" Formula="(1-het*notKIB)*0.5"/>
- <Expression Name="p4" Description="defined expression" Formula="(1+het*notKIB)*0.5"/>
- <Expression Name="pl" Description="defined expression" Formula="kf*p3*Cal^c_/(Cal^c_+Kh^c_)"/>
- <Expression Name="ph" Description="defined expression" Formula="kf*p4*Cal^c_/(Cal^c_+Kh^c_)"/>
+ <Expression Name="notKIB" Description="defined expression" Formula="(1-Munc13Boolean)"/>
+ <Expression Name="k3f" Description="defined expression" Formula="kf*(1-het*notKIB)*0.5*k34Base"/>
+ <Expression Name="k4f" Description="defined expression" Formula="kf*(1+het*notKIB)*0.5*k34Base"/>
+ <Expression Name="p3" Description="defined expression" Formula="kf*(1-het*notKIB)*0.5"/>
+ <Expression Name="p4" Description="defined expression" Formula="kf*(1+het*notKIB)*0.5"/>
+ <Expression Name="pl" Description="defined expression" Formula="p3*Cal^c_/(Cal^c_+Kh^c_)"/>
+ <Expression Name="ph" Description="defined expression" Formula="p4*Cal^c_/(Cal^c_+Kh^c_)"/>
  <Expression Name="ReactionFlux1" Description="flux" Formula="Cag0/taug-Cag/taug"/>
  <Expression Name="ReactionFlux2" Description="flux" Formula="Cal0/taul-Cal/taul"/>
  <Expression Name="ReactionFlux3" Description="flux" Formula="k1f_Ca*Np-k1b*Vdh"/>
@@ -75,7 +76,7 @@
  <Function Name="Ntot_rec" Description="output" Formula="Vph+Vpl+Vdh+Vdl+Nu+Np"/>
  <Function Name="p3_and_p4_are_probabilities" Description="output" Formula="(p3<=1.0)*(p4<=1.0)*(p3>=0.0)*(p4>=0.0)"/>
  <Function Name="pl_and_ph_are_probabilities" Description="output" Formula="(pl<=1.0)*(ph<=1.0)*(pl>=0.0)*(ph>=0.0)"/>
- <Function Name="cMutE_is_small" Description="output" Formula="cMutE<0.9"/>
+ <Function Name="cMutE_is_small" Description="output" Formula="complexinMutEffect<0.9"/>
 </VectorField>
 <!-- VFGEN doesn't have a Transformation mechanism, the following matter will not be parsed by the vfgen tool -->
 <Appendix>
@@ -83,30 +84,29 @@
   <Assign Name="k1b" Type="par" Formula="k1b"/>
   <Assign Name="k2f" Type="par" Formula="k2f"/>
   <Assign Name="k2b" Type="par" Formula="k2b"/>
-  <Assign Name="k3f" Type="par" Formula="k3f"/>
-  <Assign Name="k4f" Type="par" Formula="k4f"/>
+  <Assign Name="k34Base" Type="par" Formula="k34Base"/>
   <Assign Name="k5f" Type="par" Formula="k5f"/>
   <Assign Name="taug" Type="par" Formula="taug"/>
   <Assign Name="taul" Type="par" Formula="taul"/>
   <Assign Name="dCagDef" Type="par" Formula="dCagDef"/>
   <Assign Name="dCalDef" Type="par" Formula="dCalDef"/>
   <Assign Name="KhDef" Type="par" Formula="KhDef"/>
-  <Assign Name="cMutE_Kh" Type="par" Formula="cMutE_Kh"/>
+  <Assign Name="complexin_Kh" Type="par" Formula="complexin_Kh"/>
   <Assign Name="c_" Type="par" Formula="c_"/>
   <Assign Name="fus" Type="par" Formula="fus"/>
   <Assign Name="het" Type="par" Formula="het"/>
-  <Assign Name="cMutE" Type="par" Formula="cMutE"/>
-  <Assign Name="BasuKIE" Type="par" Formula="BasuKIE"/>
-  <Assign Name="BasuEffectCag0" Type="par" Formula="BasuEffectCag0"/>
-  <Assign Name="BasuEffectCal0" Type="par" Formula="BasuEffectCal0"/>
-  <Assign Name="BasuEffectdCag" Type="par" Formula="BasuEffectdCag"/>
-  <Assign Name="BasuEffectdCal" Type="par" Formula="BasuEffectdCal"/>
+  <Assign Name="complexinMutEffect" Type="par" Formula="complexinMutEffect"/>
+  <Assign Name="Munc13Effect" Type="par" Formula="Munc13Effect"/>
+  <Assign Name="Munc13Cag0" Type="par" Formula="Munc13Cag0"/>
+  <Assign Name="Munc13Cal0" Type="par" Formula="Munc13Cal0"/>
+  <Assign Name="Munc13_dCag" Type="par" Formula="Munc13_dCag"/>
+  <Assign Name="Munc13_dCal" Type="par" Formula="Munc13_dCal"/>
   <Assign Name="a" Type="par" Formula="a"/>
   <Assign Name="rrp_ss_dr" Type="par" Formula="rrp_ss_dr"/>
   <Assign Name="s" Type="par" Formula="s"/>
-  <Assign Name="cMutB" Type="par" Formula="cMutB"/>
+  <Assign Name="complexinMutBoolean" Type="par" Formula="complexinMutBoolean"/>
   <Assign Name="BasuB" Type="par" Formula="BasuB"/>
-  <Assign Name="BasuKIB" Type="par" Formula="BasuKIB"/>
+  <Assign Name="Munc13Boolean" Type="par" Formula="Munc13Boolean"/>
   <Assign Name="Cag0Def" Type="par" Formula="Cag0Def"/>
   <Assign Name="Cal0Def" Type="par" Formula="Cal0Def"/>
   <Assign Name="RRP0" Type="par" Formula="RRP0"/>
@@ -127,30 +127,29 @@
   <Assign Name="k1f" Type="par" Formula="k1f"/>
   <Assign Name="k2f" Type="par" Formula="k2f"/>
   <Assign Name="k2b" Type="par" Formula="k2b"/>
-  <Assign Name="k3f" Type="par" Formula="k3f"/>
-  <Assign Name="k4f" Type="par" Formula="k4f"/>
+  <Assign Name="k34Base" Type="par" Formula="k34Base"/>
   <Assign Name="k5f" Type="par" Formula="k5f"/>
   <Assign Name="taug" Type="par" Formula="taug"/>
   <Assign Name="taul" Type="par" Formula="taul"/>
   <Assign Name="dCagDef" Type="par" Formula="dCagDef"/>
   <Assign Name="dCalDef" Type="par" Formula="dCalDef"/>
   <Assign Name="KhDef" Type="par" Formula="KhDef"/>
-  <Assign Name="cMutE_Kh" Type="par" Formula="cMutE_Kh"/>
+  <Assign Name="complexin_Kh" Type="par" Formula="complexin_Kh"/>
   <Assign Name="c_" Type="par" Formula="c_"/>
   <Assign Name="fus" Type="par" Formula="fus"/>
   <Assign Name="het" Type="par" Formula="het"/>
-  <Assign Name="cMutE" Type="par" Formula="cMutE"/>
-  <Assign Name="BasuKIE" Type="par" Formula="BasuKIE"/>
-  <Assign Name="BasuEffectCag0" Type="par" Formula="BasuEffectCag0"/>
-  <Assign Name="BasuEffectCal0" Type="par" Formula="BasuEffectCal0"/>
-  <Assign Name="BasuEffectdCag" Type="par" Formula="BasuEffectdCag"/>
-  <Assign Name="BasuEffectdCal" Type="par" Formula="BasuEffectdCal"/>
+  <Assign Name="complexinMutEffect" Type="par" Formula="complexinMutEffect"/>
+  <Assign Name="Munc13Effect" Type="par" Formula="Munc13Effect"/>
+  <Assign Name="Munc13Cag0" Type="par" Formula="Munc13Cag0"/>
+  <Assign Name="Munc13Cal0" Type="par" Formula="Munc13Cal0"/>
+  <Assign Name="Munc13_dCag" Type="par" Formula="Munc13_dCag"/>
+  <Assign Name="Munc13_dCal" Type="par" Formula="Munc13_dCal"/>
   <Assign Name="a" Type="par" Formula="a"/>
   <Assign Name="rrp_ss_dr" Type="par" Formula="rrp_ss_dr"/>
   <Assign Name="s" Type="par" Formula="s"/>
-  <Assign Name="cMutB" Type="par" Formula="cMutB"/>
+  <Assign Name="complexinMutBoolean" Type="par" Formula="complexinMutBoolean"/>
   <Assign Name="BasuB" Type="par" Formula="BasuB"/>
-  <Assign Name="BasuKIB" Type="par" Formula="BasuKIB"/>
+  <Assign Name="Munc13Boolean" Type="par" Formula="Munc13Boolean"/>
   <Assign Name="Cag0Def" Type="par" Formula="Cag0Def"/>
   <Assign Name="Cal0Def" Type="par" Formula="Cal0Def"/>
   <Assign Name="RRP0" Type="par" Formula="RRP0"/>
@@ -171,30 +170,29 @@
   <Assign Name="k1f" Type="par" Formula="k1f"/>
   <Assign Name="k1b" Type="par" Formula="k1b"/>
   <Assign Name="k2b" Type="par" Formula="k2b"/>
-  <Assign Name="k3f" Type="par" Formula="k3f"/>
-  <Assign Name="k4f" Type="par" Formula="k4f"/>
+  <Assign Name="k34Base" Type="par" Formula="k34Base"/>
   <Assign Name="k5f" Type="par" Formula="k5f"/>
   <Assign Name="taug" Type="par" Formula="taug"/>
   <Assign Name="taul" Type="par" Formula="taul"/>
   <Assign Name="dCagDef" Type="par" Formula="dCagDef"/>
   <Assign Name="dCalDef" Type="par" Formula="dCalDef"/>
   <Assign Name="KhDef" Type="par" Formula="KhDef"/>
-  <Assign Name="cMutE_Kh" Type="par" Formula="cMutE_Kh"/>
+  <Assign Name="complexin_Kh" Type="par" Formula="complexin_Kh"/>
   <Assign Name="c_" Type="par" Formula="c_"/>
   <Assign Name="fus" Type="par" Formula="fus"/>
   <Assign Name="het" Type="par" Formula="het"/>
-  <Assign Name="cMutE" Type="par" Formula="cMutE"/>
-  <Assign Name="BasuKIE" Type="par" Formula="BasuKIE"/>
-  <Assign Name="BasuEffectCag0" Type="par" Formula="BasuEffectCag0"/>
-  <Assign Name="BasuEffectCal0" Type="par" Formula="BasuEffectCal0"/>
-  <Assign Name="BasuEffectdCag" Type="par" Formula="BasuEffectdCag"/>
-  <Assign Name="BasuEffectdCal" Type="par" Formula="BasuEffectdCal"/>
+  <Assign Name="complexinMutEffect" Type="par" Formula="complexinMutEffect"/>
+  <Assign Name="Munc13Effect" Type="par" Formula="Munc13Effect"/>
+  <Assign Name="Munc13Cag0" Type="par" Formula="Munc13Cag0"/>
+  <Assign Name="Munc13Cal0" Type="par" Formula="Munc13Cal0"/>
+  <Assign Name="Munc13_dCag" Type="par" Formula="Munc13_dCag"/>
+  <Assign Name="Munc13_dCal" Type="par" Formula="Munc13_dCal"/>
   <Assign Name="a" Type="par" Formula="a"/>
   <Assign Name="rrp_ss_dr" Type="par" Formula="rrp_ss_dr"/>
   <Assign Name="s" Type="par" Formula="s"/>
-  <Assign Name="cMutB" Type="par" Formula="cMutB"/>
+  <Assign Name="complexinMutBoolean" Type="par" Formula="complexinMutBoolean"/>
   <Assign Name="BasuB" Type="par" Formula="BasuB"/>
-  <Assign Name="BasuKIB" Type="par" Formula="BasuKIB"/>
+  <Assign Name="Munc13Boolean" Type="par" Formula="Munc13Boolean"/>
   <Assign Name="Cag0Def" Type="par" Formula="Cag0Def"/>
   <Assign Name="Cal0Def" Type="par" Formula="Cal0Def"/>
   <Assign Name="RRP0" Type="par" Formula="RRP0"/>
@@ -215,30 +213,29 @@
   <Assign Name="k1f" Type="par" Formula="k1f"/>
   <Assign Name="k1b" Type="par" Formula="k1b"/>
   <Assign Name="k2f" Type="par" Formula="k2f"/>
-  <Assign Name="k3f" Type="par" Formula="k3f"/>
-  <Assign Name="k4f" Type="par" Formula="k4f"/>
+  <Assign Name="k34Base" Type="par" Formula="k34Base"/>
   <Assign Name="k5f" Type="par" Formula="k5f"/>
   <Assign Name="taug" Type="par" Formula="taug"/>
   <Assign Name="taul" Type="par" Formula="taul"/>
   <Assign Name="dCagDef" Type="par" Formula="dCagDef"/>
   <Assign Name="dCalDef" Type="par" Formula="dCalDef"/>
   <Assign Name="KhDef" Type="par" Formula="KhDef"/>
-  <Assign Name="cMutE_Kh" Type="par" Formula="cMutE_Kh"/>
+  <Assign Name="complexin_Kh" Type="par" Formula="complexin_Kh"/>
   <Assign Name="c_" Type="par" Formula="c_"/>
   <Assign Name="fus" Type="par" Formula="fus"/>
   <Assign Name="het" Type="par" Formula="het"/>
-  <Assign Name="cMutE" Type="par" Formula="cMutE"/>
-  <Assign Name="BasuKIE" Type="par" Formula="BasuKIE"/>
-  <Assign Name="BasuEffectCag0" Type="par" Formula="BasuEffectCag0"/>
-  <Assign Name="BasuEffectCal0" Type="par" Formula="BasuEffectCal0"/>
-  <Assign Name="BasuEffectdCag" Type="par" Formula="BasuEffectdCag"/>
-  <Assign Name="BasuEffectdCal" Type="par" Formula="BasuEffectdCal"/>
+  <Assign Name="complexinMutEffect" Type="par" Formula="complexinMutEffect"/>
+  <Assign Name="Munc13Effect" Type="par" Formula="Munc13Effect"/>
+  <Assign Name="Munc13Cag0" Type="par" Formula="Munc13Cag0"/>
+  <Assign Name="Munc13Cal0" Type="par" Formula="Munc13Cal0"/>
+  <Assign Name="Munc13_dCag" Type="par" Formula="Munc13_dCag"/>
+  <Assign Name="Munc13_dCal" Type="par" Formula="Munc13_dCal"/>
   <Assign Name="a" Type="par" Formula="a"/>
   <Assign Name="rrp_ss_dr" Type="par" Formula="rrp_ss_dr"/>
   <Assign Name="s" Type="par" Formula="s"/>
-  <Assign Name="cMutB" Type="par" Formula="cMutB"/>
+  <Assign Name="complexinMutBoolean" Type="par" Formula="complexinMutBoolean"/>
   <Assign Name="BasuB" Type="par" Formula="BasuB"/>
-  <Assign Name="BasuKIB" Type="par" Formula="BasuKIB"/>
+  <Assign Name="Munc13Boolean" Type="par" Formula="Munc13Boolean"/>
   <Assign Name="Cag0Def" Type="par" Formula="Cag0Def"/>
   <Assign Name="Cal0Def" Type="par" Formula="Cal0Def"/>
   <Assign Name="RRP0" Type="par" Formula="Vph+Vpl"/>
