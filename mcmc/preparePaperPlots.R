@@ -73,3 +73,5 @@ for (i in seq_along(exfine)){
 sfine <- simcf(exfine,modelName,parMap=uqsa::log10ParMap)
 yfine <- sfine(t(Xo[1:9,]))
 
+i <- c(5,14,15,16,17,22,24)
+uqsa::showPosterior(Xo[,i],Xp[,i])
