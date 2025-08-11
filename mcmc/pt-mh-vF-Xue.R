@@ -82,8 +82,8 @@ if (is.null(stdv) || any(!is.numeric(stdv)) || any(is.na(stdv))) {
 if (file.exists("Copula.RDS") && file.exists("dprior.RDS") && file.exists("rprior.RDS")){
 	message("loading a Copula and dprior/rprior from files")
 	C <- readRDS("Copula.RDS")
-	dprior <- readRDS("dprior.RDS")
-	rprior <- readRDS("rprior.RDS")
+	dprior <- uqsa::dCopulaPrior(C)
+	rprior <- uqsa::rCopulaPrior(C)
 	ex <- experiments ## all
 } else {
 	dprior <- dNormalPrior(mean=Median,sd=stdv)
@@ -141,7 +141,7 @@ save(
 				ar <- attr(s,"acceptanceRate")
 				ml <- max(attr(s,"logLikelihood"))
 				message(
-					sprintf("[j%ir%0*ic%0*ik%i] h=%6g, a=%.2f, β=%7g, ml=%g",j,
+					sprintf("[r%0*ic%0*ik%i] h=%6g, a=%.2f, β=%7g, ml=%g",
 						as.integer(round(log10(cs)))+1,as.integer(r),
 						as.integer(round(log10(cycl)))+1,as.integer(i),
 						k,
@@ -157,12 +157,11 @@ save(
 		## This is where the main amount of work is done:
 		s <- ptMetropolis(x,sampleSize[i],h/4)
 		##                                     ... sampling is done
-		commonName <- sprintf("%s-%s-branch-Sample-%03x%s-SET-%i-cycle-%0*i",
+		commonName <- sprintf("%s-%s-branch-Sample-%03x%s-cycle-%0*i",
 			PREFIX,
 			Branch,
-			round(j*cs*cycl+i*cs+r),
+			round(i*cs+r),
 			shortHash,
-			j,
 			scale(cycl),i
 		)
 		sampleFile=sprintf("%s-rank-%0*i-of-%0*i.RDS",commonName,
@@ -200,10 +199,11 @@ save(
 	dprior <- dCopulaPrior(C)
 	rprior <- rCopulaPrior(C)
 ## save
-saveRDS(C,file="Copula.RDS")
-saveRDS(dprior,file="dprior.RDS")
-saveRDS(rprior,file="rprior.RDS")
-
+if (r==0){
+	saveRDS(C,file="Copula.RDS")
+	saveRDS(dprior,file="dprior.RDS")
+	saveRDS(rprior,file="rprior.RDS")
+}
 time_ <- difftime(Sys.time(),start_time,units="min")
 saveRDS(X,file=sprintf("%s-final-sample-%i-%i-lb100-%i-duration-%i-minutes.RDS",PREFIX,r,cs,round(log(beta)*100),round(time_)))
 print(time_)

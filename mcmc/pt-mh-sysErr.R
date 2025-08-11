@@ -83,14 +83,20 @@ sim <- simcf(experiments,modelName,log10ParMap)
 
 simpleLLF <- function(y,h,stdv,eName=NULL){
 	n <- sum(is.finite(as.vector(y)))
-	l <- -0.5*n*log(2*pi) -0.5*(n+1)
-	d <- (y-h)
-	for (j in seq(NROW(d))){
+	l <- -0.5*n*log(2*pi)
+	for (j in seq(NROW(y))){
 		## absolute size of the systematic error (prior hypothesis):
-		if (any(is.finite(d[j,]))){
-			msd <- mean(stdv[j,],na.rm=TRUE)
-			l <- l - 0.25*sum(outer(d[j,],d[j,],\(a,b) (a-b)/(sqrt(n+1)*msd))^2,na.rm=TRUE)
-				-0.5*sum((d[j,]/(sqrt(n+1)*msd))^2,na.rm=TRUE)
+		if (any(is.finite(y[j,]))){
+			if (all(y[j,]-stdv[j,] > 0,na.rm=TRUE)) { # since the data are all positive, we log transform them, so that the systematic error is multiplicative
+				d <- log(y[j,])-log(h[j,])
+				sd <- (stdv[j,]/y[j,])^2 + 0.25*(stdv[j,]/y[j,])^4
+			} else {
+				sd <- stdv[j,]
+				d <- y[j,] - h[j,]
+			}
+			eta <- max(sd,na.rm=TRUE)
+			Xi <- sum(sd^(-2),na.rm=TRUE) + eta^(-2)
+			l <- l + 0.5*sum(d/sd,na.rm=TRUE)^2/Xi - 0.5*sum((d/sd)^2,na.rm=TRUE) - sum(log(sd),na.rm=TRUE) - log(eta) - 0.5*log(Xi)
 		}
 	}
 	return(l)

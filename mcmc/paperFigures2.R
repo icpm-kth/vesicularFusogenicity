@@ -8,6 +8,7 @@ branch <- function(){
 	}
 }
 
+`%NA%` <- function(x,val) ifelse(is.na(x),val,x)
 
 errorBars <- function(x,o,e,...){
 	points(x,o,...)
@@ -22,7 +23,7 @@ textDifference <- function(txt){
 }
 
 barplotWithBoxes <- function(height,errBar,boxes, barBorder="black", barFill="lightgray", boxBorder="black", boxFill="lightgray", ...){
-	M <- max(c(height+errBar),quantile(x=boxes,probs=0.9))*1.1
+	M <- max(c(height+errBar),quantile(x=boxes,probs=0.9,na.rm=TRUE))*1.1
 	barp <- barplot(height, ylim=c(0,M), col=barFill, border=barBorder,...)
 	d <- mean(diff(barp))*0.15
 	arrows(barp-d, height, barp-d, height+errBar, angle = 90, length=0.1, col=barBorder)
@@ -34,8 +35,9 @@ barplotWithBoxes <- function(height,errBar,boxes, barBorder="black", barFill="li
 ## conversion function, where the function's name is the unit of measurement and value is what plotting functions expect
 cm <- \(l) {l/2.54} # so, this is read as cm(x) -> x in inches
 
-h <- \(s) ((90*grepl("Dutta",s) + 210*grepl("Basu",s) + 60*grepl("Hz",s)) + (as.numeric(paste0("0x",substring(sapply(s,digest::digest),9,17)))%%80))
-C <- \(o,xp,L) hcl(h(xp)%%360,20+h(o)%%80,L)
+h <- \(s) ((90*(grepl("Dutta",s) | endsWith(s,"Hz")) + 210*grepl("Basu",s)) + (as.numeric(paste0("0x",substring(sapply(s,digest::digest),9,17)))%%80) + (as.numeric(gsub("^[^0-9]*([0-9]+)[^0-9]*$","\\1",s)) %NA% 0)*4)
+ch <- \(x) as.numeric(paste0("0x",substring(sapply(x,digest::digest),9,17)))%%80
+C <- \(o,xp,L) hcl(h(xp)%%360,(20+ch(o))%%80, (round(L+ch(o)/2)))
 
 out <- c("PVR","RRP","EPSC","RRP1")
 names(out) <- out
@@ -44,11 +46,11 @@ names(xp) <- xp
 fillColor <- outer(
 	out,
 	xp,
-	FUN=C,L=85)
+	FUN=C,L=60)
 borderColor <- outer(
 	out,
 	xp,
-	FUN=C,L=30)
+	FUN=C,L=20)
 boxColor <- outer(
 	out,
 	xp,
@@ -123,11 +125,13 @@ EPSC <- function(ex,y,borderColor="red",fillColor="red3",add=FALSE,f=identity,..
 		errBar <- ex[[j]]$errorValue$EPSC
 		boxes <- t(y[[j]]$func['EPSC',,])
 		if(add) {
-			points(t_, EPSC, lwd=1, col=borderColor)
+			PCH <- 2
+			points(t_, EPSC, lwd=1, col=borderColor, pch=PCH)
 		} else {
-			plot(t_,EPSC,type="p",...)
+			PCH <- 1
+			plot(t_,EPSC,type="p",...,pch = PCH)
 		}
-		errorBars(t_,EPSC,errBar,col=borderColor)
+		errorBars(t_,EPSC,errBar,col=borderColor,pch=PCH)
 		boxp <- boxplot(boxes,at=t_,axes=FALSE,
 			add=TRUE,
 			bty="n",
@@ -140,7 +144,7 @@ EPSC <- function(ex,y,borderColor="red",fillColor="red3",add=FALSE,f=identity,..
 
 StateVars <- function(ex,y,h='EPSC',f=identity,...){
 	out <- Reduce(\(a,b) return(c(a,as.numeric(b$func[h,,]))),y,init=NULL)
-	q <- quantile(out,probs=c(0.05,0.95))
+	q <- quantile(out,probs=c(0.05,0.95),na.rm=TRUE)
 	n <- lapply(ex, \(x) {f(x$outputTimes)})
 	print(n)
 	m <- textDifference(names(y))
@@ -224,7 +228,7 @@ makeFigures <- function(ex,sb,y,x,exFine=ex,yFine=y){
 		fillColor=fillColor['EPSC','20Hz'],
 		f=seq_along,
 		add=TRUE)
-	legend("topright",legend=c("1 Hz","20 Hz"),fill=fillColor['EPSC',c('1Hz','20Hz')])
+	legend("topright",legend=c("1 Hz","20 Hz"),fill=fillColor['EPSC',c('1Hz','20Hz')],pch=c(1,2))
 	dev.off()
 	message("done with Dutta Roy EPSC")
 
