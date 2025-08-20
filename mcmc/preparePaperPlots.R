@@ -34,7 +34,7 @@ ex <- sbtab.data(sb)
 
 R <- 8
 x <- gatherSample(files,beta=1.0)
-xp <- gatherSample(files,beta=1/R^2) # nearly-prior
+xPrior <- gatherSample(files,beta=1/R^2) # nearly-prior
 colnames(x) <- rownames(sb$Parameter)
 
 l <- attr(x,"logLikelihood")
@@ -53,7 +53,7 @@ s <- simcf(ex,modelName,parMap=uqsa::log10ParMap)
 i <- seq(ceiling(N/4),N,by=ceiling(tau+1.0/a))
 X <- x[i,]
 L <- l[i]
-Xp <- xp[i,]
+Xp <- xPrior[i,]
 
 o <- order(L,decreasing=TRUE)
 Xo <- X[o,]

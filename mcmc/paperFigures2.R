@@ -59,7 +59,7 @@ boxColor <- outer(
 print(fillColor)
 print(borderColor)
 
-PVR <- function(ex,y){
+PVR <- function(ex,y,...){
 	height <- Reduce(
 	\(a,b) return(c(a,ifelse(length(b$outputValues$PvR)==1,b$outputValues$PvR[1],NA))),
 	ex,
@@ -74,12 +74,12 @@ PVR <- function(ex,y){
 	boxes
 	colnames(boxes) <- c("DuttaRoy WT","Xue WT","Xue TKO","Basu WT", "Basu KI")
 	names(height) <- colnames(boxes)
-	b<-barplotWithBoxes(height,errBar,boxes,barBorder=borderColor['PVR',colnames(boxes)],barFill=fillColor['PVR',colnames(boxes)],boxFill=boxColor['PVR',colnames(boxes)], ylab="Probability of Vesicle Release [%]",main="Model fit and data")
+	b<-barplotWithBoxes(height,errBar,boxes,barBorder=borderColor['PVR',colnames(boxes)],barFill=fillColor['PVR',colnames(boxes)],boxFill=boxColor['PVR',colnames(boxes)], ylab="Probability of Vesicle Release [%]",...)
 	mlp <- sapply(y[j],\(a) a$func['PvR',1,1])
 	points(b,100*mlp)
 }
 
-RRP <- function(ex,y){
+RRP <- function(ex,y,...){
 	## RRP General
 	height <- Reduce(
 		\(a,b) return(c(a,ifelse(length(b$outputValues$RRP)==1,b$outputValues$RRP[1],NA))),
@@ -100,17 +100,17 @@ RRP <- function(ex,y){
 	print(colnames(boxes))
 	print(names(y[j]))
 	names(height) <- colnames(boxes)
-	b<-barplotWithBoxes(height,errBar,boxes,barBorder=borderColor['RRP',colnames(boxes)],barFill=fillColor['RRP',colnames(boxes)],boxFill=boxColor['RRP',colnames(boxes)], ylab="Readily Releasable Pool [1000]",main="Model fit and data")
+	b<-barplotWithBoxes(height,errBar,boxes,barBorder=borderColor['RRP',colnames(boxes)],barFill=fillColor['RRP',colnames(boxes)],boxFill=boxColor['RRP',colnames(boxes)], ylab="Readily Releasable Pool [1000]",...)
 	mlp <- sapply(y[j],\(a) a$func['RRP',1,1])
 	points(b,1e-3*mlp)
 }
 
-RRP1 <- function(ex,y,exFine,yFine){
+RRP1 <- function(ex,y,exFine,yFine,...){
 	t_ <- ex$DataSucrose$outputTimes
 	l <- length(t_)
 	j <- seq(2,l-1,by=2)
 	rrp1 <- ex$DataSucrose$outputValues$RRP1[j]
-	plot(t_[j],rrp1,type="p",ylim=c(0,1.5))
+	plot(t_[j],rrp1,xlab="time",ylab="RRP/RRP0",type="p",ylim=c(0,1.5),...)
 	errBar <- ex$DataSucrose$errorValue$RRP1[j]
 	boxes <- t(y$DataSucrose$func['RRP1',j,])
 	errorBars(t_[j],rrp1,errBar,xlab="time",ylab="RRP/RRP0",lwd=1,main="Sucrose")
@@ -175,20 +175,20 @@ StateVars <- function(ex,y,h='EPSC',f=identity,...){
 #' @param ex a list of experiments
 #' @param y a sorted simulation, with output functions
 #' @param x a sorted sample, with decreasing likelihood
-makeFigures <- function(ex,sb,y,x,exFine=ex,yFine=y){
+makeFigures <- function(ex,sb,y,x,exFine=ex,yFine=y,sWidth=30){
 	## PvR - General
 	l <- attr(x,"logLikelihood")
 	currentBranch <- branch()
 
 	pdf(file=sprintf("%s-PVR.pdf",currentBranch),width=cm(12),height=cm(12))
 	par(bty="n",las=2,mar=c(7, 4, 4, 2) + 0.1)
-	PVR(ex,y)
+	PVR(ex,y,main=sprintf("B)%*sPvr,i%*s",sWidth," ",sWidth," "))
 	dev.off()
 	message("done with combined PvR plot")
 
 	pdf(file=sprintf("%s-RRP.pdf",currentBranch),width=cm(12),height=cm(12))
 	par(bty="n", las=2, mar=c(7, 4, 4, 2) + 0.1)
-	RRP(ex,y)
+	RRP(ex,y,main=sprintf("A)%*sRRP%*s",sWidth," ",sWidth," "))
 	dev.off()
 	message("done with combined RRP plot")
 
@@ -196,13 +196,13 @@ makeFigures <- function(ex,sb,y,x,exFine=ex,yFine=y){
 	par(bty="n")
 	EPSC(
 		ex['DataXue10HzWT'], y['DataXue10HzWT'],
-		main="Xue et-al., 2008",
+		main=sprintf("D)%*sXue et al., 2008%*s",sWidth," ",sWidth," "),
 		borderColor=borderColor['EPSC','Xue WT'],
 		fillColor=fillColor['EPSC','Xue WT'],
 		add=FALSE,xlab="time",ylab="EPSC",ylim=c(0,2),col=borderColor,lwd=1)
 	EPSC(
 		ex['DataXue10HzTKO'], y['DataXue10HzTKO'],
-		main="Xue et-al., 2008",
+		main=sprintf("D)%*sXue et al., 2008%*s",sWidth," ",sWidth," "),
 		borderColor=borderColor['EPSC','Xue TKO'],
 		fillColor=fillColor['EPSC','Xue TKO'],
 		add=TRUE)
@@ -216,14 +216,14 @@ makeFigures <- function(ex,sb,y,x,exFine=ex,yFine=y){
 	par(bty="n")
 	EPSC(
 		ex['DuttaRoy1Hz'], y['DuttaRoy1Hz'],
-		main="Dutta Roy WT",
+		main=sprintf("C)%*sDutta Roy et al.%*s",sWidth," ",sWidth," "),
 		borderColor=borderColor['EPSC','1Hz'],
 		fillColor=fillColor['EPSC','1Hz'],
 		f=seq_along,
 		add=FALSE,xlab="Action Potential",ylab="EPSC",ylim=c(0,2),col=borderColor,lwd=1)
 	EPSC(
 		ex['DuttaRoy20Hz'], y['DuttaRoy20Hz'],
-		main="Dutta Roy WT",
+		main=sprintf("C)%*sDutta Roy et al.%*s",sWidth," ",sWidth," "),
 		borderColor=borderColor['EPSC','20Hz'],
 		fillColor=fillColor['EPSC','20Hz'],
 		f=seq_along,
@@ -238,13 +238,13 @@ makeFigures <- function(ex,sb,y,x,exFine=ex,yFine=y){
 	par(bty="n")
 	EPSC(
 		ex['DataBasuWT'], y['DataBasuWT'],
-		main="Basu WT",
+		main=sprintf("E)%*sBasu et al., 2008%*s",sWidth," ",sWidth," "),
 		borderColor=borderColor['EPSC','Basu WT'],
 		fillColor=fillColor['EPSC','Basu WT'],
 		add=FALSE,ylim=c(0,2))
 	EPSC(
 		ex['DataBasuKI'], y['DataBasuKI'],
-		main="Basu KI",
+		main=sprintf("E)%*sBasu et al., 2008%*s",sWidth," ",sWidth," "),
 		borderColor=borderColor['EPSC','Basu KI'],
 		fillColor=fillColor['EPSC','Basu KI'],
 		add=TRUE)
@@ -255,7 +255,7 @@ makeFigures <- function(ex,sb,y,x,exFine=ex,yFine=y){
 	## RRP1 - Sucrose
 	pdf(file=sprintf("%s-RRP1-Sucrose.pdf",currentBranch),width=cm(20),height=cm(16))
 	par(bty="n")
-	RRP1(ex,y,exFine,yFine)
+	RRP1(ex,y,exFine,yFine,main=sprintf("F)%*sPyott et al., 2002%*s",sWidth," ",sWidth," "))
 	legend("topright",legend=c("measured data","sample (fit)"),border=c(NA,"black"),fill=c(NA,"gray"),pch=c(1,NA),lty=c(1,NA))
 	dev.off()
 	message("done with Sucrose")
