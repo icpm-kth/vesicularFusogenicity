@@ -89,7 +89,7 @@ simpleLLF <- function(y,h,stdv,eName=NULL){
 		if (any(is.finite(y[j,]))){
 			if (all(y[j,]-stdv[j,] > 0,na.rm=TRUE)) { # since the data are all positive, we log transform them, so that the systematic error is multiplicative
 				d <- log(y[j,])-log(h[j,])
-				sd <- (stdv[j,]/y[j,])^2 + 0.25*(stdv[j,]/y[j,])^4
+				sd <- sqrt((stdv[j,]/y[j,])^2 + 0.25*(stdv[j,]/y[j,])^4)
 			} else {
 				sd <- stdv[j,]
 				d <- y[j,] - h[j,]
