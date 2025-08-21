@@ -100,7 +100,11 @@ metropolis <- mcmcUpdate(
 	simulate=sim,
 	experiments=experiments,
 	logLikelihood=llf,
-	dprior=dprior
+	dprior=dprior,
+	parAcceptable=function(parMCMC){
+		p <- log10(parMCMC)
+		return(dunif(p['het'])>0)
+	}
 )
 mhmcmc <- mcmc(metropolis) # no-swap version for step-size tuning
 ptMetropolis <- mcmc_mpi(
@@ -138,7 +142,7 @@ for (i in seq(cycl)){
 		}
 	}
 	## This is where the main amount of work is done:
-	s <- ptMetropolis(x,sampleSize[i],h/4)
+	s <- ptMetropolis(x,sampleSize[i],h/2)
 	##
 	commonName <- sprintf("%s-%s-branch-Sample-%03x%s-cycle-%0*i",
 		PREFIX,

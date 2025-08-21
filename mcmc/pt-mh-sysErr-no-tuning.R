@@ -26,7 +26,7 @@ set.seed(137*r + 1337*cs)
 R <- round(cs/2)
 
 N <- 10000
-h <- 1e-1
+h <- 1e-3
 cycl <- 7
 PREFIX <- "main"
 ## possibly adjust sampling-settings
@@ -71,6 +71,8 @@ n <- length(experiments[[1]]$input)
 stopifnot(all(startsWith(trimws(sb$Parameter[["!Scale"]]),"log10")))
 Median <- sb$Parameter[["!Median"]]
 parMCMC <- sb$Parameter[["!DefaultValue"]]  # this already is in log10-space
+names(parMCMC) <- rownames(sb$Parameter)
+stopifnot(!is.null(names(parMCMC)))
 stdv <- sb$Parameter[["!Std"]]              # this as well
 if (is.null(stdv) || any(!is.numeric(stdv)) || any(is.na(stdv))) {
 	warning("no standard error («!Std» field) in 'SBtab$Parameter'")
@@ -83,14 +85,15 @@ sim <- simcf(experiments,modelName,log10ParMap)
 
 simpleLLF <- function(y,h,stdv,eName=NULL){
 	n <- sum(is.finite(as.vector(y)))
-	l <- -0.5*n*log(2*pi) -0.5*(n+1)
-	d <- (y-h)
-	for (j in seq(NROW(d))){
+	l <- -0.5*n*log(2*pi)
+	for (j in seq(NROW(y))){
 		## absolute size of the systematic error (prior hypothesis):
-		if (any(is.finite(d[j,]))){
-			msd <- mean(stdv[j,],na.rm=TRUE)
-			l <- l - 0.25*sum(outer(d[j,],d[j,],\(a,b) (a-b)/(sqrt(n+1)*msd))^2,na.rm=TRUE)
-				-0.5*sum((d[j,]/(sqrt(n+1)*msd))^2,na.rm=TRUE)
+		if (any(is.finite(y[j,]))){
+			sd <- stdv[j,]
+			d <- y[j,] - h[j,]
+			eta <- max(sd,na.rm=TRUE)
+			Xi <- sum(sd^(-2),na.rm=TRUE) + eta^(-2)
+			l <- l + 0.5*sum(d/sd,na.rm=TRUE)^2/Xi - 0.5*sum((d/sd)^2,na.rm=TRUE) - sum(log(sd),na.rm=TRUE) - log(eta) - 0.5*log(Xi)
 		}
 	}
 	return(l)
@@ -115,7 +118,11 @@ metropolis <- mcmcUpdate(
 	simulate=sim,
 	experiments=experiments,
 	logLikelihood=llf,
-	dprior=dprior
+	dprior=dprior,
+	parAcceptable=function(parMCMC) {
+		p <- 10^parMCMC
+		return(dunif(p['het'])>0)
+	}
 )
 mhmcmc <- mcmc(metropolis) # no-swap version for step-size tuning
 ptMetropolis <- mcmc_mpi(
@@ -133,7 +140,9 @@ for (i in seq(cycl)){
 		logLikelihood=llf,
 		dprior
 	)
-	s <- ptMetropolis(x,sampleSize[i],h/4)
+	names(x) <- rownames(sb$Parameter)
+	stopifnot(!is.null(names(x)))
+	s <- ptMetropolis(x,sampleSize[i],h)
 	##
 	commonName <- sprintf("%s-%s-branch-Sample-%03x%s-cycle-%0*i",
 		PREFIX,

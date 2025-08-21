@@ -89,7 +89,7 @@ simpleLLF <- function(y,h,stdv,eName=NULL){
 		if (any(is.finite(y[j,]))){
 			if (all(y[j,]-stdv[j,] > 0,na.rm=TRUE)) { # since the data are all positive, we log transform them, so that the systematic error is multiplicative
 				d <- log(y[j,])-log(h[j,])
-				sd <- (stdv[j,]/y[j,])^2 + 0.25*(stdv[j,]/y[j,])^4
+				sd <- sqrt((stdv[j,]/y[j,])^2 + 0.25*(stdv[j,]/y[j,])^4)
 			} else {
 				sd <- stdv[j,]
 				d <- y[j,] - h[j,]
@@ -117,11 +117,15 @@ save(
 )
 
 ## ----sample-------------------------------------------------------------------
+p_het <- which(rownames(sb$Parameter)=='het')
 metropolis <- mcmcUpdate(
 	simulate=sim,
 	experiments=experiments,
 	logLikelihood=llf,
-	dprior=dprior
+	dprior=dprior,
+	parAcceptable=function(parMCMC) {
+		p <- 10^parMCMC
+		return(dunif(p[p_het])>0)}
 )
 mhmcmc <- mcmc(metropolis) # no-swap version for step-size tuning
 ptMetropolis <- mcmc_mpi(
@@ -159,7 +163,7 @@ for (i in seq(cycl)){
 		}
 	}
 	## This is where the main amount of work is done:
-	s <- ptMetropolis(x,sampleSize[i],h/4)
+	s <- ptMetropolis(x,sampleSize[i],h)
 	##
 	commonName <- sprintf("%s-%s-branch-Sample-%03x%s-cycle-%0*i",
 		PREFIX,
