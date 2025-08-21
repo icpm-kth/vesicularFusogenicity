@@ -75,3 +75,14 @@ yfine <- sfine(t(Xo[1:9,]))
 
 i <- c(5,14,15,16,17,22,24)
 uqsa::showPosterior(Xo[,i],Xp[,i])
+
+png(file="posterior-selection-fus-het-and-mutations.png",res=150,width=1920,height=1920)
+uqsa::showPosterior(Xo[,i],Xp[,i])
+dev.off()
+
+i <- which(startsWith(colnames(Xo),"k"))
+png(file="posterior-selection-k_i-fb.png",res=150,width=1920,height=1920)
+uqsa::showPosterior(Xo[,i],Xp[,i])
+dev.off()
+
+
