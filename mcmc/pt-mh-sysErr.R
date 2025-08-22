@@ -71,6 +71,7 @@ n <- length(experiments[[1]]$input)
 stopifnot(all(startsWith(trimws(sb$Parameter[["!Scale"]]),"log10")))
 Median <- sb$Parameter[["!Median"]]
 parMCMC <- sb$Parameter[["!DefaultValue"]]  # this already is in log10-space
+names(parMCMC) <- rownames(sb$Parameter)
 stdv <- sb$Parameter[["!Std"]]              # this as well
 if (is.null(stdv) || any(!is.numeric(stdv)) || any(is.na(stdv))) {
 	warning("no standard error («!Std» field) in 'SBtab$Parameter'")
@@ -143,6 +144,7 @@ for (i in seq(cycl)){
 		logLikelihood=llf,
 		dprior
 	)
+	names(x) <- rownames(sb$Parameter)
 	if (i < round(cycl/2)){
 		for (k in seq(5)){
 			s <- mhmcmc(x,100,h)

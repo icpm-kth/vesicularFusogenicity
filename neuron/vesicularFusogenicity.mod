@@ -1,7 +1,7 @@
 TITLE vesicularFusogenicity
 COMMENT
 	automatically generated from an SBtab file
-	date: Wed Aug  6 13:12:21 2025
+	date: Fri Aug 22 14:18:45 2025
 ENDCOMMENT
 NEURON {
 	SUFFIX vesicularFusogenicity : OR perhaps POINT_PROCESS ?
@@ -30,6 +30,7 @@ NEURON {
 	RANGE dCag : assigned
 	RANGE dCal : assigned
 	RANGE Cag_Cag0 : assigned
+	RANGE CagPhysRatio : assigned
 	RANGE k1f_Ca : assigned
 	RANGE k2f_Ca : assigned
 	RANGE k5f_Ca : assigned
@@ -47,30 +48,30 @@ CONSTANT {
 	CagPHYS = 0.1 (microM) : a constant
 }
 PARAMETER {
-	k1f = 2.66639 (/s): does not appear in reactions.
-	k1b = 0.0228024 (/s): Np<=>Vdh, Np<=>Vdl
-	k2f = 1.7619 (/s): does not appear in reactions.
-	k2b = 0.0235434 (1): Vdh<=>Vph, Vdl<=>Vpl
-	k34Base = 0.00115306 (/s): does not appear in reactions.
-	k5f = 0.275677 (/s): does not appear in reactions.
-	taug = 0.0260766 (s): NULL <=>Cag
-	taul = 0.184988 (s): NULL <=>Cal
-	dCagDef = 0.411479 (microM): does not appear in reactions.
-	dCalDef = 0.262767 (microM): does not appear in reactions.
-	KhDef = 0.057941 (microM): does not appear in reactions.
-	complexin_Kh = 0.283164 (microM): does not appear in reactions.
-	c_ = 3.22093 (1): does not appear in reactions.
-	fus = 0.0895932 (1): does not appear in reactions.
-	het = 0.163331 (1): does not appear in reactions.
-	complexinMutEffect = 0.135512 (/s): does not appear in reactions.
-	Munc13Effect = 4.24586 (/s): does not appear in reactions.
-	Munc13Cag0 = 2.56726 (1): does not appear in reactions.
-	Munc13Cal0 = 1.42707 (1): does not appear in reactions.
-	Munc13_dCag = 0.370013 (1): does not appear in reactions.
-	Munc13_dCal = 3.42656 (1): does not appear in reactions.
-	a = 0.00311926 (1): does not appear in reactions.
-	rrp_ss_dr = 2879.41 (1): does not appear in reactions.
-	s = 1.32895 (microM^-1): does not appear in reactions.
+	k1f = 2.66639 (/s): a kinetic parameter
+	k1b = 0.0228024 (/s): a kinetic parameter
+	k2f = 1.7619 (/s): a kinetic parameter
+	k2b = 0.0235434 (1): a kinetic parameter
+	k34Base = 0.00115306 (/s): a kinetic parameter
+	k5f = 0.275677 (/s): a kinetic parameter
+	taug = 0.0260766 (s): a kinetic parameter
+	taul = 0.184988 (s): a kinetic parameter
+	dCagDef = 0.411479 (microM): a kinetic parameter
+	dCalDef = 0.262767 (microM): a kinetic parameter
+	KhDef = 0.057941 (microM): a kinetic parameter
+	complexin_Kh = 0.283164 (microM): a kinetic parameter
+	c_ = 3.22093 (1): a kinetic parameter
+	fus = 0.0895932 (1): a kinetic parameter
+	het = 0.163331 (1): a kinetic parameter
+	complexinMutEffect = 0.135512 (/s): a kinetic parameter
+	Munc13Effect = 4.24586 (/s): a kinetic parameter
+	Munc13Cag0 = 2.56726 (1): a kinetic parameter
+	Munc13Cal0 = 1.42707 (1): a kinetic parameter
+	Munc13_dCag = 0.370013 (1): a kinetic parameter
+	Munc13_dCal = 3.42656 (1): a kinetic parameter
+	a = 0.00311926 (1): a kinetic parameter
+	rrp_ss_dr = 2879.41 (1): a kinetic parameter
+	s = 1.32895 (microM^-1): a kinetic parameter
 	complexinMutBoolean  = 0 (1) : an input
 	BasuB  = 0 (1) : an input
 	Munc13Boolean  = 0 (1) : an input
@@ -91,6 +92,7 @@ ASSIGNED {
 	dCag : a pre-defined algebraic expression
 	dCal : a pre-defined algebraic expression
 	Cag_Cag0 : a pre-defined algebraic expression
+	CagPhysRatio : a pre-defined algebraic expression
 	k1f_Ca : a pre-defined algebraic expression
 	k2f_Ca : a pre-defined algebraic expression
 	k5f_Ca : a pre-defined algebraic expression
@@ -128,9 +130,10 @@ PROCEDURE assign_calculated_values() {
 	dCag = dCagDef*(1+BasuB*Munc13_dCag) : assignment for expression dCag
 	dCal = dCalDef*(1+BasuB*Munc13_dCal) : assignment for expression dCal
 	Cag_Cag0 = (Cag-Cag0) : assignment for expression Cag_Cag0
-	k1f_Ca = k1f*(2*Cag0/(CagPHYS+Cag0)) + s*Cag_Cag0 : assignment for expression k1f_Ca
-	k2f_Ca = k2f*(2*Cag0/(CagPHYS+Cag0)) + s*Cag_Cag0 : assignment for expression k2f_Ca
-	k5f_Ca = k5f*(2*Cag0/(CagPHYS+Cag0)) + s*Cag_Cag0 : assignment for expression k5f_Ca
+	CagPhysRatio = (2*Cag0/(CagPHYS+Cag0)) : assignment for expression CagPhysRatio
+	k1f_Ca = k1f*(CagPhysRatio + s*Cag_Cag0) : assignment for expression k1f_Ca
+	k2f_Ca = k2f*(CagPhysRatio + s*Cag_Cag0) : assignment for expression k2f_Ca
+	k5f_Ca = k5f*(CagPhysRatio + s*Cag_Cag0) : assignment for expression k5f_Ca
 	notKIB = (1-Munc13Boolean) : assignment for expression notKIB
 	k3f = kf*(1-het*notKIB)*0.5*k34Base : assignment for expression k3f
 	k4f = kf*(1+het*notKIB)*0.5*k34Base : assignment for expression k4f

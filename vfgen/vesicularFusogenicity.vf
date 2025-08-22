@@ -42,9 +42,10 @@
  <Expression Name="dCag" Description="defined expression" Formula="dCagDef*(1+BasuB*Munc13_dCag)"/>
  <Expression Name="dCal" Description="defined expression" Formula="dCalDef*(1+BasuB*Munc13_dCal)"/>
  <Expression Name="Cag_Cag0" Description="defined expression" Formula="(Cag-Cag0)"/>
- <Expression Name="k1f_Ca" Description="defined expression" Formula="k1f*(2*Cag0/(CagPHYS+Cag0)) + s*Cag_Cag0"/>
- <Expression Name="k2f_Ca" Description="defined expression" Formula="k2f*(2*Cag0/(CagPHYS+Cag0)) + s*Cag_Cag0"/>
- <Expression Name="k5f_Ca" Description="defined expression" Formula="k5f*(2*Cag0/(CagPHYS+Cag0)) + s*Cag_Cag0"/>
+ <Expression Name="CagPhysRatio" Description="defined expression" Formula="(2*Cag0/(CagPHYS+Cag0))"/>
+ <Expression Name="k1f_Ca" Description="defined expression" Formula="k1f*(CagPhysRatio + s*Cag_Cag0)"/>
+ <Expression Name="k2f_Ca" Description="defined expression" Formula="k2f*(CagPhysRatio + s*Cag_Cag0)"/>
+ <Expression Name="k5f_Ca" Description="defined expression" Formula="k5f*(CagPhysRatio + s*Cag_Cag0)"/>
  <Expression Name="notKIB" Description="defined expression" Formula="(1-Munc13Boolean)"/>
  <Expression Name="k3f" Description="defined expression" Formula="kf*(1-het*notKIB)*0.5*k34Base"/>
  <Expression Name="k4f" Description="defined expression" Formula="kf*(1+het*notKIB)*0.5*k34Base"/>

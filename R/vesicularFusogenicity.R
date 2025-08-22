@@ -53,9 +53,10 @@ vesicularFusogenicity_vf <- function(t, state, parameters)
 	dCag <- dCagDef*(1+BasuB*Munc13_dCag)
 	dCal <- dCalDef*(1+BasuB*Munc13_dCal)
 	Cag_Cag0 <- (Cag-Cag0)
-	k1f_Ca <- k1f*(2*Cag0/(CagPHYS+Cag0)) + s*Cag_Cag0
-	k2f_Ca <- k2f*(2*Cag0/(CagPHYS+Cag0)) + s*Cag_Cag0
-	k5f_Ca <- k5f*(2*Cag0/(CagPHYS+Cag0)) + s*Cag_Cag0
+	CagPhysRatio <- (2*Cag0/(CagPHYS+Cag0))
+	k1f_Ca <- k1f*(CagPhysRatio + s*Cag_Cag0)
+	k2f_Ca <- k2f*(CagPhysRatio + s*Cag_Cag0)
+	k5f_Ca <- k5f*(CagPhysRatio + s*Cag_Cag0)
 	notKIB <- (1-Munc13Boolean)
 	k3f <- kf*(1-het*notKIB)*0.5*k34Base
 	k4f <- kf*(1+het*notKIB)*0.5*k34Base
@@ -138,9 +139,10 @@ vesicularFusogenicity_jac<-function(t, state, parameters)
 	dCag <- dCagDef*(1+BasuB*Munc13_dCag)
 	dCal <- dCalDef*(1+BasuB*Munc13_dCal)
 	Cag_Cag0 <- (Cag-Cag0)
-	k1f_Ca <- k1f*(2*Cag0/(CagPHYS+Cag0)) + s*Cag_Cag0
-	k2f_Ca <- k2f*(2*Cag0/(CagPHYS+Cag0)) + s*Cag_Cag0
-	k5f_Ca <- k5f*(2*Cag0/(CagPHYS+Cag0)) + s*Cag_Cag0
+	CagPhysRatio <- (2*Cag0/(CagPHYS+Cag0))
+	k1f_Ca <- k1f*(CagPhysRatio + s*Cag_Cag0)
+	k2f_Ca <- k2f*(CagPhysRatio + s*Cag_Cag0)
+	k5f_Ca <- k5f*(CagPhysRatio + s*Cag_Cag0)
 	notKIB <- (1-Munc13Boolean)
 	k3f <- kf*(1-het*notKIB)*0.5*k34Base
 	k4f <- kf*(1+het*notKIB)*0.5*k34Base
@@ -160,37 +162,31 @@ vesicularFusogenicity_jac<-function(t, state, parameters)
 	jac_ <- matrix(0.0,8,8)
 # column 1
 	jac_[1,1] <- -1/taug
-	jac_[3,1] <- Np*s-Vdh*s
-	jac_[4,1] <- Np*s-Vdl*s
-	jac_[5,1] <- Vdh*s
-	jac_[6,1] <- Vdl*s
-	jac_[7,1] <- Nu*s-2*Np*s
-	jac_[8,1] <- -Nu*s
 # column 2
 	jac_[2,2] <- -1/taul
 # column 3
-	jac_[3,3] <- (-(Cag-Cag0Def*(BasuB*Munc13Cag0+1))*s)-(2*Cag0Def*(BasuB*Munc13Cag0+1)*k2f)/(Cag0Def*(BasuB*Munc13Cag0+1)+CagPHYS)-k1b
-	jac_[5,3] <- (Cag-Cag0Def*(BasuB*Munc13Cag0+1))*s+(2*Cag0Def*(BasuB*Munc13Cag0+1)*k2f)/(Cag0Def*(BasuB*Munc13Cag0+1)+CagPHYS)
+	jac_[3,3] <- (-k2f_Ca)-k1b
+	jac_[5,3] <- k2f_Ca
 	jac_[7,3] <- k1b
 # column 4
-	jac_[4,4] <- (-(Cag-Cag0Def*(BasuB*Munc13Cag0+1))*s)-(2*Cag0Def*(BasuB*Munc13Cag0+1)*k2f)/(Cag0Def*(BasuB*Munc13Cag0+1)+CagPHYS)-k1b
-	jac_[6,4] <- (Cag-Cag0Def*(BasuB*Munc13Cag0+1))*s+(2*Cag0Def*(BasuB*Munc13Cag0+1)*k2f)/(Cag0Def*(BasuB*Munc13Cag0+1)+CagPHYS)
+	jac_[4,4] <- (-k2f_Ca)-k1b
+	jac_[6,4] <- k2f_Ca
 	jac_[7,4] <- k1b
 # column 5
 	jac_[3,5] <- k2b
-	jac_[5,5] <- (-0.5*((-complexinMutBoolean*complexinMutEffect)+Munc13Boolean*Munc13Effect+1)*fus*((1-Munc13Boolean)*het+1)*k34Base)-k2b
-	jac_[8,5] <- 0.5*((-complexinMutBoolean*complexinMutEffect)+Munc13Boolean*Munc13Effect+1)*fus*((1-Munc13Boolean)*het+1)*k34Base
+	jac_[5,5] <- (-k4f)-k2b
+	jac_[8,5] <- k4f
 # column 6
 	jac_[4,6] <- k2b
-	jac_[6,6] <- (-0.5*((-complexinMutBoolean*complexinMutEffect)+Munc13Boolean*Munc13Effect+1)*fus*(1-(1-Munc13Boolean)*het)*k34Base)-k2b
-	jac_[8,6] <- 0.5*((-complexinMutBoolean*complexinMutEffect)+Munc13Boolean*Munc13Effect+1)*fus*(1-(1-Munc13Boolean)*het)*k34Base
+	jac_[6,6] <- (-k3f)-k2b
+	jac_[8,6] <- k3f
 # column 7
-	jac_[3,7] <- (Cag-Cag0Def*(BasuB*Munc13Cag0+1))*s+(2*Cag0Def*(BasuB*Munc13Cag0+1)*k1f)/(Cag0Def*(BasuB*Munc13Cag0+1)+CagPHYS)
-	jac_[4,7] <- (Cag-Cag0Def*(BasuB*Munc13Cag0+1))*s+(2*Cag0Def*(BasuB*Munc13Cag0+1)*k1f)/(Cag0Def*(BasuB*Munc13Cag0+1)+CagPHYS)
-	jac_[7,7] <- -2*((Cag-Cag0Def*(BasuB*Munc13Cag0+1))*s+(2*Cag0Def*(BasuB*Munc13Cag0+1)*k1f)/(Cag0Def*(BasuB*Munc13Cag0+1)+CagPHYS))
+	jac_[3,7] <- k1f_Ca
+	jac_[4,7] <- k1f_Ca
+	jac_[7,7] <- -2*k1f_Ca
 # column 8
-	jac_[7,8] <- (Cag-Cag0Def*(BasuB*Munc13Cag0+1))*s+(2*Cag0Def*(BasuB*Munc13Cag0+1)*k5f)/(Cag0Def*(BasuB*Munc13Cag0+1)+CagPHYS)
-	jac_[8,8] <- (-(Cag-Cag0Def*(BasuB*Munc13Cag0+1))*s)-(2*Cag0Def*(BasuB*Munc13Cag0+1)*k5f)/(Cag0Def*(BasuB*Munc13Cag0+1)+CagPHYS)
+	jac_[7,8] <- k5f_Ca
+	jac_[8,8] <- -k5f_Ca
 	rownames(jac_) <- c("Cag", "Cal", "Vdh", "Vdl", "Vph", "Vpl", "Np", "Nu")
 	colnames(jac_) <- c("Cag", "Cal", "Vdh", "Vdl", "Vph", "Vpl", "Np", "Nu")
 	return(jac_)
@@ -248,9 +244,10 @@ vesicularFusogenicity_jacp<-function(t, state, parameters)
 	dCag<-dCagDef*(1+BasuB*Munc13_dCag)
 	dCal<-dCalDef*(1+BasuB*Munc13_dCal)
 	Cag_Cag0<-(Cag-Cag0)
-	k1f_Ca<-k1f*(2*Cag0/(CagPHYS+Cag0)) + s*Cag_Cag0
-	k2f_Ca<-k2f*(2*Cag0/(CagPHYS+Cag0)) + s*Cag_Cag0
-	k5f_Ca<-k5f*(2*Cag0/(CagPHYS+Cag0)) + s*Cag_Cag0
+	CagPhysRatio<-(2*Cag0/(CagPHYS+Cag0))
+	k1f_Ca<-k1f*(CagPhysRatio + s*Cag_Cag0)
+	k2f_Ca<-k2f*(CagPhysRatio + s*Cag_Cag0)
+	k5f_Ca<-k5f*(CagPhysRatio + s*Cag_Cag0)
 	notKIB<-(1-Munc13Boolean)
 	k3f<-kf*(1-het*notKIB)*0.5*k34Base
 	k4f<-kf*(1+het*notKIB)*0.5*k34Base
@@ -269,103 +266,43 @@ vesicularFusogenicity_jacp<-function(t, state, parameters)
 	ReactionFlux9<-k3f*Vpl
 	jacp_ <- matrix(0.0,8,34)
 # column 1
-	jacp_[3,1] <- (2*Cag0Def*(BasuB*Munc13Cag0+1)*Np)/(Cag0Def*(BasuB*Munc13Cag0+1)+CagPHYS)
-	jacp_[4,1] <- (2*Cag0Def*(BasuB*Munc13Cag0+1)*Np)/(Cag0Def*(BasuB*Munc13Cag0+1)+CagPHYS)
-	jacp_[7,1] <- -(4*Cag0Def*(BasuB*Munc13Cag0+1)*Np)/(Cag0Def*(BasuB*Munc13Cag0+1)+CagPHYS)
 # column 2
 	jacp_[3,2] <- -Vdh
 	jacp_[4,2] <- -Vdl
 	jacp_[7,2] <- Vdl+Vdh
 # column 3
-	jacp_[3,3] <- -(2*Cag0Def*(BasuB*Munc13Cag0+1)*Vdh)/(Cag0Def*(BasuB*Munc13Cag0+1)+CagPHYS)
-	jacp_[4,3] <- -(2*Cag0Def*(BasuB*Munc13Cag0+1)*Vdl)/(Cag0Def*(BasuB*Munc13Cag0+1)+CagPHYS)
-	jacp_[5,3] <- (2*Cag0Def*(BasuB*Munc13Cag0+1)*Vdh)/(Cag0Def*(BasuB*Munc13Cag0+1)+CagPHYS)
-	jacp_[6,3] <- (2*Cag0Def*(BasuB*Munc13Cag0+1)*Vdl)/(Cag0Def*(BasuB*Munc13Cag0+1)+CagPHYS)
 # column 4
 	jacp_[3,4] <- Vph
 	jacp_[4,4] <- Vpl
 	jacp_[5,4] <- -Vph
 	jacp_[6,4] <- -Vpl
 # column 5
-	jacp_[5,5] <- -0.5*Vph*((-complexinMutBoolean*complexinMutEffect)+Munc13Boolean*Munc13Effect+1)*fus*((1-Munc13Boolean)*het+1)
-	jacp_[6,5] <- -0.5*Vpl*((-complexinMutBoolean*complexinMutEffect)+Munc13Boolean*Munc13Effect+1)*fus*(1-(1-Munc13Boolean)*het)
-	jacp_[8,5] <- 0.5*Vph*((-complexinMutBoolean*complexinMutEffect)+Munc13Boolean*Munc13Effect+1)*fus*((1-Munc13Boolean)*het+1)+0.5*Vpl*((-complexinMutBoolean*complexinMutEffect)+Munc13Boolean*Munc13Effect+1)*fus*(1-(1-Munc13Boolean)*het)
 # column 6
-	jacp_[7,6] <- (2*Cag0Def*(BasuB*Munc13Cag0+1)*Nu)/(Cag0Def*(BasuB*Munc13Cag0+1)+CagPHYS)
-	jacp_[8,6] <- -(2*Cag0Def*(BasuB*Munc13Cag0+1)*Nu)/(Cag0Def*(BasuB*Munc13Cag0+1)+CagPHYS)
 # column 7
-	jacp_[1,7] <- Cag/gsl_pow_2(taug)-(Cag0Def*(BasuB*Munc13Cag0+1))/gsl_pow_2(taug)
+	jacp_[1,7] <- Cag/taug^2-Cag0/taug^2
 # column 8
-	jacp_[2,8] <- Cal/gsl_pow_2(taul)-(Cal0Def*(BasuB*Munc13Cal0+1))/gsl_pow_2(taul)
+	jacp_[2,8] <- Cal/taul^2-Cal0/taul^2
 # column 9
 # column 10
 # column 11
 # column 12
 # column 13
 # column 14
-	jacp_[5,14] <- -0.5*Vph*((-complexinMutBoolean*complexinMutEffect)+Munc13Boolean*Munc13Effect+1)*((1-Munc13Boolean)*het+1)*k34Base
-	jacp_[6,14] <- -0.5*Vpl*((-complexinMutBoolean*complexinMutEffect)+Munc13Boolean*Munc13Effect+1)*(1-(1-Munc13Boolean)*het)*k34Base
-	jacp_[8,14] <- 0.5*Vph*((-complexinMutBoolean*complexinMutEffect)+Munc13Boolean*Munc13Effect+1)*((1-Munc13Boolean)*het+1)*k34Base+0.5*Vpl*((-complexinMutBoolean*complexinMutEffect)+Munc13Boolean*Munc13Effect+1)*(1-(1-Munc13Boolean)*het)*k34Base
 # column 15
-	jacp_[5,15] <- -0.5*(1-Munc13Boolean)*Vph*((-complexinMutBoolean*complexinMutEffect)+Munc13Boolean*Munc13Effect+1)*fus*k34Base
-	jacp_[6,15] <- -0.5*(Munc13Boolean-1)*Vpl*((-complexinMutBoolean*complexinMutEffect)+Munc13Boolean*Munc13Effect+1)*fus*k34Base
-	jacp_[8,15] <- 0.5*(Munc13Boolean-1)*Vpl*((-complexinMutBoolean*complexinMutEffect)+Munc13Boolean*Munc13Effect+1)*fus*k34Base+0.5*(1-Munc13Boolean)*Vph*((-complexinMutBoolean*complexinMutEffect)+Munc13Boolean*Munc13Effect+1)*fus*k34Base
 # column 16
-	jacp_[5,16] <- 0.5*Vph*complexinMutBoolean*fus*((1-Munc13Boolean)*het+1)*k34Base
-	jacp_[6,16] <- 0.5*Vpl*complexinMutBoolean*fus*(1-(1-Munc13Boolean)*het)*k34Base
-	jacp_[8,16] <- (-0.5*Vph*complexinMutBoolean*fus*((1-Munc13Boolean)*het+1)*k34Base)-0.5*Vpl*complexinMutBoolean*fus*(1-(1-Munc13Boolean)*het)*k34Base
 # column 17
-	jacp_[5,17] <- -0.5*Munc13Boolean*Vph*fus*((1-Munc13Boolean)*het+1)*k34Base
-	jacp_[6,17] <- -0.5*Munc13Boolean*Vpl*fus*(1-(1-Munc13Boolean)*het)*k34Base
-	jacp_[8,17] <- 0.5*Munc13Boolean*Vph*fus*((1-Munc13Boolean)*het+1)*k34Base+0.5*Munc13Boolean*Vpl*fus*(1-(1-Munc13Boolean)*het)*k34Base
 # column 18
-	jacp_[1,18] <- (BasuB*Cag0Def)/taug
-	jacp_[3,18] <- Np*((-BasuB*Cag0Def*s)+(2*BasuB*Cag0Def*k1f)/(Cag0Def*(BasuB*Munc13Cag0+1)+CagPHYS)-(2*BasuB*gsl_pow_2(Cag0Def)*(BasuB*Munc13Cag0+1)*k1f)/gsl_pow_2(Cag0Def*(BasuB*Munc13Cag0+1)+CagPHYS))-Vdh*((-BasuB*Cag0Def*s)+(2*BasuB*Cag0Def*k2f)/(Cag0Def*(BasuB*Munc13Cag0+1)+CagPHYS)-(2*BasuB*gsl_pow_2(Cag0Def)*(BasuB*Munc13Cag0+1)*k2f)/gsl_pow_2(Cag0Def*(BasuB*Munc13Cag0+1)+CagPHYS))
-	jacp_[4,18] <- Np*((-BasuB*Cag0Def*s)+(2*BasuB*Cag0Def*k1f)/(Cag0Def*(BasuB*Munc13Cag0+1)+CagPHYS)-(2*BasuB*gsl_pow_2(Cag0Def)*(BasuB*Munc13Cag0+1)*k1f)/gsl_pow_2(Cag0Def*(BasuB*Munc13Cag0+1)+CagPHYS))-Vdl*((-BasuB*Cag0Def*s)+(2*BasuB*Cag0Def*k2f)/(Cag0Def*(BasuB*Munc13Cag0+1)+CagPHYS)-(2*BasuB*gsl_pow_2(Cag0Def)*(BasuB*Munc13Cag0+1)*k2f)/gsl_pow_2(Cag0Def*(BasuB*Munc13Cag0+1)+CagPHYS))
-	jacp_[5,18] <- Vdh*((-BasuB*Cag0Def*s)+(2*BasuB*Cag0Def*k2f)/(Cag0Def*(BasuB*Munc13Cag0+1)+CagPHYS)-(2*BasuB*gsl_pow_2(Cag0Def)*(BasuB*Munc13Cag0+1)*k2f)/gsl_pow_2(Cag0Def*(BasuB*Munc13Cag0+1)+CagPHYS))
-	jacp_[6,18] <- Vdl*((-BasuB*Cag0Def*s)+(2*BasuB*Cag0Def*k2f)/(Cag0Def*(BasuB*Munc13Cag0+1)+CagPHYS)-(2*BasuB*gsl_pow_2(Cag0Def)*(BasuB*Munc13Cag0+1)*k2f)/gsl_pow_2(Cag0Def*(BasuB*Munc13Cag0+1)+CagPHYS))
-	jacp_[7,18] <- Nu*((-BasuB*Cag0Def*s)+(2*BasuB*Cag0Def*k5f)/(Cag0Def*(BasuB*Munc13Cag0+1)+CagPHYS)-(2*BasuB*gsl_pow_2(Cag0Def)*(BasuB*Munc13Cag0+1)*k5f)/gsl_pow_2(Cag0Def*(BasuB*Munc13Cag0+1)+CagPHYS))-2*Np*((-BasuB*Cag0Def*s)+(2*BasuB*Cag0Def*k1f)/(Cag0Def*(BasuB*Munc13Cag0+1)+CagPHYS)-(2*BasuB*gsl_pow_2(Cag0Def)*(BasuB*Munc13Cag0+1)*k1f)/gsl_pow_2(Cag0Def*(BasuB*Munc13Cag0+1)+CagPHYS))
-	jacp_[8,18] <- -Nu*((-BasuB*Cag0Def*s)+(2*BasuB*Cag0Def*k5f)/(Cag0Def*(BasuB*Munc13Cag0+1)+CagPHYS)-(2*BasuB*gsl_pow_2(Cag0Def)*(BasuB*Munc13Cag0+1)*k5f)/gsl_pow_2(Cag0Def*(BasuB*Munc13Cag0+1)+CagPHYS))
 # column 19
-	jacp_[2,19] <- (BasuB*Cal0Def)/taul
 # column 20
 # column 21
 # column 22
 # column 23
 # column 24
-	jacp_[3,24] <- (Cag-Cag0Def*(BasuB*Munc13Cag0+1))*Np-(Cag-Cag0Def*(BasuB*Munc13Cag0+1))*Vdh
-	jacp_[4,24] <- (Cag-Cag0Def*(BasuB*Munc13Cag0+1))*Np-(Cag-Cag0Def*(BasuB*Munc13Cag0+1))*Vdl
-	jacp_[5,24] <- (Cag-Cag0Def*(BasuB*Munc13Cag0+1))*Vdh
-	jacp_[6,24] <- (Cag-Cag0Def*(BasuB*Munc13Cag0+1))*Vdl
-	jacp_[7,24] <- (Cag-Cag0Def*(BasuB*Munc13Cag0+1))*Nu-2*(Cag-Cag0Def*(BasuB*Munc13Cag0+1))*Np
-	jacp_[8,24] <- -(Cag-Cag0Def*(BasuB*Munc13Cag0+1))*Nu
 # column 25
-	jacp_[5,25] <- 0.5*Vph*complexinMutEffect*fus*((1-Munc13Boolean)*het+1)*k34Base
-	jacp_[6,25] <- 0.5*Vpl*complexinMutEffect*fus*(1-(1-Munc13Boolean)*het)*k34Base
-	jacp_[8,25] <- (-0.5*Vph*complexinMutEffect*fus*((1-Munc13Boolean)*het+1)*k34Base)-0.5*Vpl*complexinMutEffect*fus*(1-(1-Munc13Boolean)*het)*k34Base
 # column 26
-	jacp_[1,26] <- (Cag0Def*Munc13Cag0)/taug
-	jacp_[2,26] <- (Cal0Def*Munc13Cal0)/taul
-	jacp_[3,26] <- Np*((-Cag0Def*Munc13Cag0*s)+(2*Cag0Def*Munc13Cag0*k1f)/(Cag0Def*(BasuB*Munc13Cag0+1)+CagPHYS)-(2*gsl_pow_2(Cag0Def)*Munc13Cag0*(BasuB*Munc13Cag0+1)*k1f)/gsl_pow_2(Cag0Def*(BasuB*Munc13Cag0+1)+CagPHYS))-Vdh*((-Cag0Def*Munc13Cag0*s)+(2*Cag0Def*Munc13Cag0*k2f)/(Cag0Def*(BasuB*Munc13Cag0+1)+CagPHYS)-(2*gsl_pow_2(Cag0Def)*Munc13Cag0*(BasuB*Munc13Cag0+1)*k2f)/gsl_pow_2(Cag0Def*(BasuB*Munc13Cag0+1)+CagPHYS))
-	jacp_[4,26] <- Np*((-Cag0Def*Munc13Cag0*s)+(2*Cag0Def*Munc13Cag0*k1f)/(Cag0Def*(BasuB*Munc13Cag0+1)+CagPHYS)-(2*gsl_pow_2(Cag0Def)*Munc13Cag0*(BasuB*Munc13Cag0+1)*k1f)/gsl_pow_2(Cag0Def*(BasuB*Munc13Cag0+1)+CagPHYS))-Vdl*((-Cag0Def*Munc13Cag0*s)+(2*Cag0Def*Munc13Cag0*k2f)/(Cag0Def*(BasuB*Munc13Cag0+1)+CagPHYS)-(2*gsl_pow_2(Cag0Def)*Munc13Cag0*(BasuB*Munc13Cag0+1)*k2f)/gsl_pow_2(Cag0Def*(BasuB*Munc13Cag0+1)+CagPHYS))
-	jacp_[5,26] <- Vdh*((-Cag0Def*Munc13Cag0*s)+(2*Cag0Def*Munc13Cag0*k2f)/(Cag0Def*(BasuB*Munc13Cag0+1)+CagPHYS)-(2*gsl_pow_2(Cag0Def)*Munc13Cag0*(BasuB*Munc13Cag0+1)*k2f)/gsl_pow_2(Cag0Def*(BasuB*Munc13Cag0+1)+CagPHYS))
-	jacp_[6,26] <- Vdl*((-Cag0Def*Munc13Cag0*s)+(2*Cag0Def*Munc13Cag0*k2f)/(Cag0Def*(BasuB*Munc13Cag0+1)+CagPHYS)-(2*gsl_pow_2(Cag0Def)*Munc13Cag0*(BasuB*Munc13Cag0+1)*k2f)/gsl_pow_2(Cag0Def*(BasuB*Munc13Cag0+1)+CagPHYS))
-	jacp_[7,26] <- Nu*((-Cag0Def*Munc13Cag0*s)+(2*Cag0Def*Munc13Cag0*k5f)/(Cag0Def*(BasuB*Munc13Cag0+1)+CagPHYS)-(2*gsl_pow_2(Cag0Def)*Munc13Cag0*(BasuB*Munc13Cag0+1)*k5f)/gsl_pow_2(Cag0Def*(BasuB*Munc13Cag0+1)+CagPHYS))-2*Np*((-Cag0Def*Munc13Cag0*s)+(2*Cag0Def*Munc13Cag0*k1f)/(Cag0Def*(BasuB*Munc13Cag0+1)+CagPHYS)-(2*gsl_pow_2(Cag0Def)*Munc13Cag0*(BasuB*Munc13Cag0+1)*k1f)/gsl_pow_2(Cag0Def*(BasuB*Munc13Cag0+1)+CagPHYS))
-	jacp_[8,26] <- -Nu*((-Cag0Def*Munc13Cag0*s)+(2*Cag0Def*Munc13Cag0*k5f)/(Cag0Def*(BasuB*Munc13Cag0+1)+CagPHYS)-(2*gsl_pow_2(Cag0Def)*Munc13Cag0*(BasuB*Munc13Cag0+1)*k5f)/gsl_pow_2(Cag0Def*(BasuB*Munc13Cag0+1)+CagPHYS))
 # column 27
-	jacp_[5,27] <- 0.5*Vph*((-complexinMutBoolean*complexinMutEffect)+Munc13Boolean*Munc13Effect+1)*fus*het*k34Base-0.5*Munc13Effect*Vph*fus*((1-Munc13Boolean)*het+1)*k34Base
-	jacp_[6,27] <- (-0.5*Munc13Effect*Vpl*fus*(1-(1-Munc13Boolean)*het)*k34Base)-0.5*Vpl*((-complexinMutBoolean*complexinMutEffect)+Munc13Boolean*Munc13Effect+1)*fus*het*k34Base
-	jacp_[8,27] <- 0.5*Munc13Effect*Vph*fus*((1-Munc13Boolean)*het+1)*k34Base+0.5*Munc13Effect*Vpl*fus*(1-(1-Munc13Boolean)*het)*k34Base+0.5*Vpl*((-complexinMutBoolean*complexinMutEffect)+Munc13Boolean*Munc13Effect+1)*fus*het*k34Base-0.5*Vph*((-complexinMutBoolean*complexinMutEffect)+Munc13Boolean*Munc13Effect+1)*fus*het*k34Base
 # column 28
-	jacp_[1,28] <- (BasuB*Munc13Cag0+1)/taug
-	jacp_[3,28] <- Np*(((-BasuB*Munc13Cag0)-1)*s+(2*(BasuB*Munc13Cag0+1)*k1f)/(Cag0Def*(BasuB*Munc13Cag0+1)+CagPHYS)-(2*Cag0Def*gsl_pow_2(BasuB*Munc13Cag0+1)*k1f)/gsl_pow_2(Cag0Def*(BasuB*Munc13Cag0+1)+CagPHYS))-Vdh*(((-BasuB*Munc13Cag0)-1)*s+(2*(BasuB*Munc13Cag0+1)*k2f)/(Cag0Def*(BasuB*Munc13Cag0+1)+CagPHYS)-(2*Cag0Def*gsl_pow_2(BasuB*Munc13Cag0+1)*k2f)/gsl_pow_2(Cag0Def*(BasuB*Munc13Cag0+1)+CagPHYS))
-	jacp_[4,28] <- Np*(((-BasuB*Munc13Cag0)-1)*s+(2*(BasuB*Munc13Cag0+1)*k1f)/(Cag0Def*(BasuB*Munc13Cag0+1)+CagPHYS)-(2*Cag0Def*gsl_pow_2(BasuB*Munc13Cag0+1)*k1f)/gsl_pow_2(Cag0Def*(BasuB*Munc13Cag0+1)+CagPHYS))-Vdl*(((-BasuB*Munc13Cag0)-1)*s+(2*(BasuB*Munc13Cag0+1)*k2f)/(Cag0Def*(BasuB*Munc13Cag0+1)+CagPHYS)-(2*Cag0Def*gsl_pow_2(BasuB*Munc13Cag0+1)*k2f)/gsl_pow_2(Cag0Def*(BasuB*Munc13Cag0+1)+CagPHYS))
-	jacp_[5,28] <- Vdh*(((-BasuB*Munc13Cag0)-1)*s+(2*(BasuB*Munc13Cag0+1)*k2f)/(Cag0Def*(BasuB*Munc13Cag0+1)+CagPHYS)-(2*Cag0Def*gsl_pow_2(BasuB*Munc13Cag0+1)*k2f)/gsl_pow_2(Cag0Def*(BasuB*Munc13Cag0+1)+CagPHYS))
-	jacp_[6,28] <- Vdl*(((-BasuB*Munc13Cag0)-1)*s+(2*(BasuB*Munc13Cag0+1)*k2f)/(Cag0Def*(BasuB*Munc13Cag0+1)+CagPHYS)-(2*Cag0Def*gsl_pow_2(BasuB*Munc13Cag0+1)*k2f)/gsl_pow_2(Cag0Def*(BasuB*Munc13Cag0+1)+CagPHYS))
-	jacp_[7,28] <- Nu*(((-BasuB*Munc13Cag0)-1)*s+(2*(BasuB*Munc13Cag0+1)*k5f)/(Cag0Def*(BasuB*Munc13Cag0+1)+CagPHYS)-(2*Cag0Def*gsl_pow_2(BasuB*Munc13Cag0+1)*k5f)/gsl_pow_2(Cag0Def*(BasuB*Munc13Cag0+1)+CagPHYS))-2*Np*(((-BasuB*Munc13Cag0)-1)*s+(2*(BasuB*Munc13Cag0+1)*k1f)/(Cag0Def*(BasuB*Munc13Cag0+1)+CagPHYS)-(2*Cag0Def*gsl_pow_2(BasuB*Munc13Cag0+1)*k1f)/gsl_pow_2(Cag0Def*(BasuB*Munc13Cag0+1)+CagPHYS))
-	jacp_[8,28] <- -Nu*(((-BasuB*Munc13Cag0)-1)*s+(2*(BasuB*Munc13Cag0+1)*k5f)/(Cag0Def*(BasuB*Munc13Cag0+1)+CagPHYS)-(2*Cag0Def*gsl_pow_2(BasuB*Munc13Cag0+1)*k5f)/gsl_pow_2(Cag0Def*(BasuB*Munc13Cag0+1)+CagPHYS))
 # column 29
-	jacp_[2,29] <- (BasuB*Munc13Cal0+1)/taul
 # column 30
 # column 31
 # column 32
@@ -428,9 +365,10 @@ vesicularFusogenicity_func<-function(t, state, parameters)
 	dCag <- dCagDef*(1+BasuB*Munc13_dCag)
 	dCal <- dCalDef*(1+BasuB*Munc13_dCal)
 	Cag_Cag0 <- (Cag-Cag0)
-	k1f_Ca <- k1f*(2*Cag0/(CagPHYS+Cag0)) + s*Cag_Cag0
-	k2f_Ca <- k2f*(2*Cag0/(CagPHYS+Cag0)) + s*Cag_Cag0
-	k5f_Ca <- k5f*(2*Cag0/(CagPHYS+Cag0)) + s*Cag_Cag0
+	CagPhysRatio <- (2*Cag0/(CagPHYS+Cag0))
+	k1f_Ca <- k1f*(CagPhysRatio + s*Cag_Cag0)
+	k2f_Ca <- k2f*(CagPhysRatio + s*Cag_Cag0)
+	k5f_Ca <- k5f*(CagPhysRatio + s*Cag_Cag0)
 	notKIB <- (1-Munc13Boolean)
 	k3f <- kf*(1-het*notKIB)*0.5*k34Base
 	k4f <- kf*(1+het*notKIB)*0.5*k34Base
@@ -512,9 +450,10 @@ vesicularFusogenicity_funcJac<-function(t, state, parameters)
 	dCag<-dCagDef*(1+BasuB*Munc13_dCag)
 	dCal<-dCalDef*(1+BasuB*Munc13_dCal)
 	Cag_Cag0<-(Cag-Cag0)
-	k1f_Ca<-k1f*(2*Cag0/(CagPHYS+Cag0)) + s*Cag_Cag0
-	k2f_Ca<-k2f*(2*Cag0/(CagPHYS+Cag0)) + s*Cag_Cag0
-	k5f_Ca<-k5f*(2*Cag0/(CagPHYS+Cag0)) + s*Cag_Cag0
+	CagPhysRatio<-(2*Cag0/(CagPHYS+Cag0))
+	k1f_Ca<-k1f*(CagPhysRatio + s*Cag_Cag0)
+	k2f_Ca<-k2f*(CagPhysRatio + s*Cag_Cag0)
+	k5f_Ca<-k5f*(CagPhysRatio + s*Cag_Cag0)
 	notKIB<-(1-Munc13Boolean)
 	k3f<-kf*(1-het*notKIB)*0.5*k34Base
 	k4f<-kf*(1+het*notKIB)*0.5*k34Base
@@ -534,23 +473,23 @@ vesicularFusogenicity_funcJac<-function(t, state, parameters)
 	fjac_ <- matrix(0.0,8,8)
 # column 1
 # column 2
-	fjac_[1,2] <- ((0.5*pow(Cal, c_-1)*Vph*c_*((-complexinMutBoolean*complexinMutEffect)+Munc13Boolean*Munc13Effect+1)*fus*((1-Munc13Boolean)*het+1))/(pow(complexinMutBoolean*complexin_Kh+KhDef, c_)+pow(Cal, c_))-(0.5*pow(Cal, 2*c_-1)*Vph*c_*((-complexinMutBoolean*complexinMutEffect)+Munc13Boolean*Munc13Effect+1)*fus*((1-Munc13Boolean)*het+1))/gsl_pow_2(pow(complexinMutBoolean*complexin_Kh+KhDef, c_)+pow(Cal, c_))+(0.5*pow(Cal, c_-1)*Vpl*c_*((-complexinMutBoolean*complexinMutEffect)+Munc13Boolean*Munc13Effect+1)*fus*(1-(1-Munc13Boolean)*het))/(pow(complexinMutBoolean*complexin_Kh+KhDef, c_)+pow(Cal, c_))-(0.5*pow(Cal, 2*c_-1)*Vpl*c_*((-complexinMutBoolean*complexinMutEffect)+Munc13Boolean*Munc13Effect+1)*fus*(1-(1-Munc13Boolean)*het))/gsl_pow_2(pow(complexinMutBoolean*complexin_Kh+KhDef, c_)+pow(Cal, c_)))/EPSC0
-	fjac_[4,2] <- ((0.5*pow(Cal, c_-1)*Vph*c_*((-complexinMutBoolean*complexinMutEffect)+Munc13Boolean*Munc13Effect+1)*fus*((1-Munc13Boolean)*het+1))/(pow(complexinMutBoolean*complexin_Kh+KhDef, c_)+pow(Cal, c_))-(0.5*pow(Cal, 2*c_-1)*Vph*c_*((-complexinMutBoolean*complexinMutEffect)+Munc13Boolean*Munc13Effect+1)*fus*((1-Munc13Boolean)*het+1))/gsl_pow_2(pow(complexinMutBoolean*complexin_Kh+KhDef, c_)+pow(Cal, c_))+(0.5*pow(Cal, c_-1)*Vpl*c_*((-complexinMutBoolean*complexinMutEffect)+Munc13Boolean*Munc13Effect+1)*fus*(1-(1-Munc13Boolean)*het))/(pow(complexinMutBoolean*complexin_Kh+KhDef, c_)+pow(Cal, c_))-(0.5*pow(Cal, 2*c_-1)*Vpl*c_*((-complexinMutBoolean*complexinMutEffect)+Munc13Boolean*Munc13Effect+1)*fus*(1-(1-Munc13Boolean)*het))/gsl_pow_2(pow(complexinMutBoolean*complexin_Kh+KhDef, c_)+pow(Cal, c_)))/(Vpl+Vph)
+	fjac_[1,2] <- ((Cal^(c_-1)*Vph*c_*p4)/(Kh^c_+Cal^c_)-(Cal^(2*c_-1)*Vph*c_*p4)/(Kh^c_+Cal^c_)^2+(Cal^(c_-1)*Vpl*c_*p3)/(Kh^c_+Cal^c_)-(Cal^(2*c_-1)*Vpl*c_*p3)/(Kh^c_+Cal^c_)^2)/EPSC0
+	fjac_[4,2] <- ((Cal^(c_-1)*Vph*c_*p4)/(Kh^c_+Cal^c_)-(Cal^(2*c_-1)*Vph*c_*p4)/(Kh^c_+Cal^c_)^2+(Cal^(c_-1)*Vpl*c_*p3)/(Kh^c_+Cal^c_)-(Cal^(2*c_-1)*Vpl*c_*p3)/(Kh^c_+Cal^c_)^2)/(Vpl+Vph)
 # column 3
 	fjac_[5,3] <- 1
 # column 4
 	fjac_[5,4] <- 1
 # column 5
-	fjac_[1,5] <- (0.5*pow(Cal, c_)*((-complexinMutBoolean*complexinMutEffect)+Munc13Boolean*Munc13Effect+1)*fus*((1-Munc13Boolean)*het+1))/(EPSC0*(pow(complexinMutBoolean*complexin_Kh+KhDef, c_)+pow(Cal, c_)))
+	fjac_[1,5] <- (Cal^c_*p4)/(EPSC0*(Kh^c_+Cal^c_))
 	fjac_[2,5] <- 1
 	fjac_[3,5] <- 1/RRP0
-	fjac_[4,5] <- (0.5*pow(Cal, c_)*((-complexinMutBoolean*complexinMutEffect)+Munc13Boolean*Munc13Effect+1)*fus*((1-Munc13Boolean)*het+1))/((Vpl+Vph)*(pow(complexinMutBoolean*complexin_Kh+KhDef, c_)+pow(Cal, c_)))-((0.5*pow(Cal, c_)*Vph*((-complexinMutBoolean*complexinMutEffect)+Munc13Boolean*Munc13Effect+1)*fus*((1-Munc13Boolean)*het+1))/(pow(complexinMutBoolean*complexin_Kh+KhDef, c_)+pow(Cal, c_))+(0.5*pow(Cal, c_)*Vpl*((-complexinMutBoolean*complexinMutEffect)+Munc13Boolean*Munc13Effect+1)*fus*(1-(1-Munc13Boolean)*het))/(pow(complexinMutBoolean*complexin_Kh+KhDef, c_)+pow(Cal, c_)))/gsl_pow_2(Vpl+Vph)
+	fjac_[4,5] <- (Cal^c_*p4)/((Kh^c_+Cal^c_)*(Vpl+Vph))-((Cal^c_*Vph*p4)/(Kh^c_+Cal^c_)+(Cal^c_*Vpl*p3)/(Kh^c_+Cal^c_))/(Vpl+Vph)^2
 	fjac_[5,5] <- 1
 # column 6
-	fjac_[1,6] <- (0.5*pow(Cal, c_)*((-complexinMutBoolean*complexinMutEffect)+Munc13Boolean*Munc13Effect+1)*fus*(1-(1-Munc13Boolean)*het))/(EPSC0*(pow(complexinMutBoolean*complexin_Kh+KhDef, c_)+pow(Cal, c_)))
+	fjac_[1,6] <- (Cal^c_*p3)/(EPSC0*(Kh^c_+Cal^c_))
 	fjac_[2,6] <- 1
 	fjac_[3,6] <- 1/RRP0
-	fjac_[4,6] <- (0.5*pow(Cal, c_)*((-complexinMutBoolean*complexinMutEffect)+Munc13Boolean*Munc13Effect+1)*fus*(1-(1-Munc13Boolean)*het))/((Vpl+Vph)*(pow(complexinMutBoolean*complexin_Kh+KhDef, c_)+pow(Cal, c_)))-((0.5*pow(Cal, c_)*Vph*((-complexinMutBoolean*complexinMutEffect)+Munc13Boolean*Munc13Effect+1)*fus*((1-Munc13Boolean)*het+1))/(pow(complexinMutBoolean*complexin_Kh+KhDef, c_)+pow(Cal, c_))+(0.5*pow(Cal, c_)*Vpl*((-complexinMutBoolean*complexinMutEffect)+Munc13Boolean*Munc13Effect+1)*fus*(1-(1-Munc13Boolean)*het))/(pow(complexinMutBoolean*complexin_Kh+KhDef, c_)+pow(Cal, c_)))/gsl_pow_2(Vpl+Vph)
+	fjac_[4,6] <- (Cal^c_*p3)/((Kh^c_+Cal^c_)*(Vpl+Vph))-((Cal^c_*Vph*p4)/(Kh^c_+Cal^c_)+(Cal^c_*Vpl*p3)/(Kh^c_+Cal^c_))/(Vpl+Vph)^2
 	fjac_[5,6] <- 1
 # column 7
 	fjac_[5,7] <- 1
@@ -613,9 +552,10 @@ vesicularFusogenicity_funcJacp<-function(t, state, parameters)
 	dCag<-dCagDef*(1+BasuB*Munc13_dCag)
 	dCal<-dCalDef*(1+BasuB*Munc13_dCal)
 	Cag_Cag0<-(Cag-Cag0)
-	k1f_Ca<-k1f*(2*Cag0/(CagPHYS+Cag0)) + s*Cag_Cag0
-	k2f_Ca<-k2f*(2*Cag0/(CagPHYS+Cag0)) + s*Cag_Cag0
-	k5f_Ca<-k5f*(2*Cag0/(CagPHYS+Cag0)) + s*Cag_Cag0
+	CagPhysRatio<-(2*Cag0/(CagPHYS+Cag0))
+	k1f_Ca<-k1f*(CagPhysRatio + s*Cag_Cag0)
+	k2f_Ca<-k2f*(CagPhysRatio + s*Cag_Cag0)
+	k5f_Ca<-k5f*(CagPhysRatio + s*Cag_Cag0)
 	notKIB<-(1-Munc13Boolean)
 	k3f<-kf*(1-het*notKIB)*0.5*k34Base
 	k4f<-kf*(1+het*notKIB)*0.5*k34Base
@@ -644,26 +584,14 @@ vesicularFusogenicity_funcJacp<-function(t, state, parameters)
 # column 9
 # column 10
 # column 11
-	fjacp_[1,11] <- ((-(0.5*pow(Cal, c_)*Vph*c_*((-complexinMutBoolean*complexinMutEffect)+Munc13Boolean*Munc13Effect+1)*pow(complexinMutBoolean*complexin_Kh+KhDef, c_-1)*fus*((1-Munc13Boolean)*het+1))/gsl_pow_2(pow(complexinMutBoolean*complexin_Kh+KhDef, c_)+pow(Cal, c_)))-(0.5*pow(Cal, c_)*Vpl*c_*((-complexinMutBoolean*complexinMutEffect)+Munc13Boolean*Munc13Effect+1)*pow(complexinMutBoolean*complexin_Kh+KhDef, c_-1)*fus*(1-(1-Munc13Boolean)*het))/gsl_pow_2(pow(complexinMutBoolean*complexin_Kh+KhDef, c_)+pow(Cal, c_)))/EPSC0
-	fjacp_[4,11] <- ((-(0.5*pow(Cal, c_)*Vph*c_*((-complexinMutBoolean*complexinMutEffect)+Munc13Boolean*Munc13Effect+1)*pow(complexinMutBoolean*complexin_Kh+KhDef, c_-1)*fus*((1-Munc13Boolean)*het+1))/gsl_pow_2(pow(complexinMutBoolean*complexin_Kh+KhDef, c_)+pow(Cal, c_)))-(0.5*pow(Cal, c_)*Vpl*c_*((-complexinMutBoolean*complexinMutEffect)+Munc13Boolean*Munc13Effect+1)*pow(complexinMutBoolean*complexin_Kh+KhDef, c_-1)*fus*(1-(1-Munc13Boolean)*het))/gsl_pow_2(pow(complexinMutBoolean*complexin_Kh+KhDef, c_)+pow(Cal, c_)))/(Vpl+Vph)
 # column 12
-	fjacp_[1,12] <- ((-(0.5*pow(Cal, c_)*Vph*c_*complexinMutBoolean*((-complexinMutBoolean*complexinMutEffect)+Munc13Boolean*Munc13Effect+1)*pow(complexinMutBoolean*complexin_Kh+KhDef, c_-1)*fus*((1-Munc13Boolean)*het+1))/gsl_pow_2(pow(complexinMutBoolean*complexin_Kh+KhDef, c_)+pow(Cal, c_)))-(0.5*pow(Cal, c_)*Vpl*c_*complexinMutBoolean*((-complexinMutBoolean*complexinMutEffect)+Munc13Boolean*Munc13Effect+1)*pow(complexinMutBoolean*complexin_Kh+KhDef, c_-1)*fus*(1-(1-Munc13Boolean)*het))/gsl_pow_2(pow(complexinMutBoolean*complexin_Kh+KhDef, c_)+pow(Cal, c_)))/EPSC0
-	fjacp_[4,12] <- ((-(0.5*pow(Cal, c_)*Vph*c_*complexinMutBoolean*((-complexinMutBoolean*complexinMutEffect)+Munc13Boolean*Munc13Effect+1)*pow(complexinMutBoolean*complexin_Kh+KhDef, c_-1)*fus*((1-Munc13Boolean)*het+1))/gsl_pow_2(pow(complexinMutBoolean*complexin_Kh+KhDef, c_)+pow(Cal, c_)))-(0.5*pow(Cal, c_)*Vpl*c_*complexinMutBoolean*((-complexinMutBoolean*complexinMutEffect)+Munc13Boolean*Munc13Effect+1)*pow(complexinMutBoolean*complexin_Kh+KhDef, c_-1)*fus*(1-(1-Munc13Boolean)*het))/gsl_pow_2(pow(complexinMutBoolean*complexin_Kh+KhDef, c_)+pow(Cal, c_)))/(Vpl+Vph)
 # column 13
-	fjacp_[1,13] <- ((-(0.5*pow(Cal, c_)*Vph*((-complexinMutBoolean*complexinMutEffect)+Munc13Boolean*Munc13Effect+1)*(pow(complexinMutBoolean*complexin_Kh+KhDef, c_)*log(complexinMutBoolean*complexin_Kh+KhDef)+pow(Cal, c_)*log(Cal))*fus*((1-Munc13Boolean)*het+1))/gsl_pow_2(pow(complexinMutBoolean*complexin_Kh+KhDef, c_)+pow(Cal, c_)))+(0.5*pow(Cal, c_)*log(Cal)*Vph*((-complexinMutBoolean*complexinMutEffect)+Munc13Boolean*Munc13Effect+1)*fus*((1-Munc13Boolean)*het+1))/(pow(complexinMutBoolean*complexin_Kh+KhDef, c_)+pow(Cal, c_))-(0.5*pow(Cal, c_)*Vpl*((-complexinMutBoolean*complexinMutEffect)+Munc13Boolean*Munc13Effect+1)*(pow(complexinMutBoolean*complexin_Kh+KhDef, c_)*log(complexinMutBoolean*complexin_Kh+KhDef)+pow(Cal, c_)*log(Cal))*fus*(1-(1-Munc13Boolean)*het))/gsl_pow_2(pow(complexinMutBoolean*complexin_Kh+KhDef, c_)+pow(Cal, c_))+(0.5*pow(Cal, c_)*log(Cal)*Vpl*((-complexinMutBoolean*complexinMutEffect)+Munc13Boolean*Munc13Effect+1)*fus*(1-(1-Munc13Boolean)*het))/(pow(complexinMutBoolean*complexin_Kh+KhDef, c_)+pow(Cal, c_)))/EPSC0
-	fjacp_[4,13] <- ((-(0.5*pow(Cal, c_)*Vph*((-complexinMutBoolean*complexinMutEffect)+Munc13Boolean*Munc13Effect+1)*(pow(complexinMutBoolean*complexin_Kh+KhDef, c_)*log(complexinMutBoolean*complexin_Kh+KhDef)+pow(Cal, c_)*log(Cal))*fus*((1-Munc13Boolean)*het+1))/gsl_pow_2(pow(complexinMutBoolean*complexin_Kh+KhDef, c_)+pow(Cal, c_)))+(0.5*pow(Cal, c_)*log(Cal)*Vph*((-complexinMutBoolean*complexinMutEffect)+Munc13Boolean*Munc13Effect+1)*fus*((1-Munc13Boolean)*het+1))/(pow(complexinMutBoolean*complexin_Kh+KhDef, c_)+pow(Cal, c_))-(0.5*pow(Cal, c_)*Vpl*((-complexinMutBoolean*complexinMutEffect)+Munc13Boolean*Munc13Effect+1)*(pow(complexinMutBoolean*complexin_Kh+KhDef, c_)*log(complexinMutBoolean*complexin_Kh+KhDef)+pow(Cal, c_)*log(Cal))*fus*(1-(1-Munc13Boolean)*het))/gsl_pow_2(pow(complexinMutBoolean*complexin_Kh+KhDef, c_)+pow(Cal, c_))+(0.5*pow(Cal, c_)*log(Cal)*Vpl*((-complexinMutBoolean*complexinMutEffect)+Munc13Boolean*Munc13Effect+1)*fus*(1-(1-Munc13Boolean)*het))/(pow(complexinMutBoolean*complexin_Kh+KhDef, c_)+pow(Cal, c_)))/(Vpl+Vph)
+	fjacp_[1,13] <- ((Cal^c_*log(Cal)*Vph*p4)/(Kh^c_+Cal^c_)-(Cal^c_*(Kh^c_*log(Kh)+Cal^c_*log(Cal))*Vph*p4)/(Kh^c_+Cal^c_)^2+(Cal^c_*log(Cal)*Vpl*p3)/(Kh^c_+Cal^c_)-(Cal^c_*(Kh^c_*log(Kh)+Cal^c_*log(Cal))*Vpl*p3)/(Kh^c_+Cal^c_)^2)/EPSC0
+	fjacp_[4,13] <- ((Cal^c_*log(Cal)*Vph*p4)/(Kh^c_+Cal^c_)-(Cal^c_*(Kh^c_*log(Kh)+Cal^c_*log(Cal))*Vph*p4)/(Kh^c_+Cal^c_)^2+(Cal^c_*log(Cal)*Vpl*p3)/(Kh^c_+Cal^c_)-(Cal^c_*(Kh^c_*log(Kh)+Cal^c_*log(Cal))*Vpl*p3)/(Kh^c_+Cal^c_)^2)/(Vpl+Vph)
 # column 14
-	fjacp_[1,14] <- ((0.5*pow(Cal, c_)*Vph*((-complexinMutBoolean*complexinMutEffect)+Munc13Boolean*Munc13Effect+1)*((1-Munc13Boolean)*het+1))/(pow(complexinMutBoolean*complexin_Kh+KhDef, c_)+pow(Cal, c_))+(0.5*pow(Cal, c_)*Vpl*((-complexinMutBoolean*complexinMutEffect)+Munc13Boolean*Munc13Effect+1)*(1-(1-Munc13Boolean)*het))/(pow(complexinMutBoolean*complexin_Kh+KhDef, c_)+pow(Cal, c_)))/EPSC0
-	fjacp_[4,14] <- ((0.5*pow(Cal, c_)*Vph*((-complexinMutBoolean*complexinMutEffect)+Munc13Boolean*Munc13Effect+1)*((1-Munc13Boolean)*het+1))/(pow(complexinMutBoolean*complexin_Kh+KhDef, c_)+pow(Cal, c_))+(0.5*pow(Cal, c_)*Vpl*((-complexinMutBoolean*complexinMutEffect)+Munc13Boolean*Munc13Effect+1)*(1-(1-Munc13Boolean)*het))/(pow(complexinMutBoolean*complexin_Kh+KhDef, c_)+pow(Cal, c_)))/(Vpl+Vph)
 # column 15
-	fjacp_[1,15] <- ((0.5*pow(Cal, c_)*(Munc13Boolean-1)*Vpl*((-complexinMutBoolean*complexinMutEffect)+Munc13Boolean*Munc13Effect+1)*fus)/(pow(complexinMutBoolean*complexin_Kh+KhDef, c_)+pow(Cal, c_))+(0.5*pow(Cal, c_)*(1-Munc13Boolean)*Vph*((-complexinMutBoolean*complexinMutEffect)+Munc13Boolean*Munc13Effect+1)*fus)/(pow(complexinMutBoolean*complexin_Kh+KhDef, c_)+pow(Cal, c_)))/EPSC0
-	fjacp_[4,15] <- ((0.5*pow(Cal, c_)*(Munc13Boolean-1)*Vpl*((-complexinMutBoolean*complexinMutEffect)+Munc13Boolean*Munc13Effect+1)*fus)/(pow(complexinMutBoolean*complexin_Kh+KhDef, c_)+pow(Cal, c_))+(0.5*pow(Cal, c_)*(1-Munc13Boolean)*Vph*((-complexinMutBoolean*complexinMutEffect)+Munc13Boolean*Munc13Effect+1)*fus)/(pow(complexinMutBoolean*complexin_Kh+KhDef, c_)+pow(Cal, c_)))/(Vpl+Vph)
 # column 16
-	fjacp_[1,16] <- ((-(0.5*pow(Cal, c_)*Vph*complexinMutBoolean*fus*((1-Munc13Boolean)*het+1))/(pow(complexinMutBoolean*complexin_Kh+KhDef, c_)+pow(Cal, c_)))-(0.5*pow(Cal, c_)*Vpl*complexinMutBoolean*fus*(1-(1-Munc13Boolean)*het))/(pow(complexinMutBoolean*complexin_Kh+KhDef, c_)+pow(Cal, c_)))/EPSC0
-	fjacp_[4,16] <- ((-(0.5*pow(Cal, c_)*Vph*complexinMutBoolean*fus*((1-Munc13Boolean)*het+1))/(pow(complexinMutBoolean*complexin_Kh+KhDef, c_)+pow(Cal, c_)))-(0.5*pow(Cal, c_)*Vpl*complexinMutBoolean*fus*(1-(1-Munc13Boolean)*het))/(pow(complexinMutBoolean*complexin_Kh+KhDef, c_)+pow(Cal, c_)))/(Vpl+Vph)
 # column 17
-	fjacp_[1,17] <- ((0.5*pow(Cal, c_)*Munc13Boolean*Vph*fus*((1-Munc13Boolean)*het+1))/(pow(complexinMutBoolean*complexin_Kh+KhDef, c_)+pow(Cal, c_))+(0.5*pow(Cal, c_)*Munc13Boolean*Vpl*fus*(1-(1-Munc13Boolean)*het))/(pow(complexinMutBoolean*complexin_Kh+KhDef, c_)+pow(Cal, c_)))/EPSC0
-	fjacp_[4,17] <- ((0.5*pow(Cal, c_)*Munc13Boolean*Vph*fus*((1-Munc13Boolean)*het+1))/(pow(complexinMutBoolean*complexin_Kh+KhDef, c_)+pow(Cal, c_))+(0.5*pow(Cal, c_)*Munc13Boolean*Vpl*fus*(1-(1-Munc13Boolean)*het))/(pow(complexinMutBoolean*complexin_Kh+KhDef, c_)+pow(Cal, c_)))/(Vpl+Vph)
 # column 18
 # column 19
 # column 20
@@ -672,18 +600,14 @@ vesicularFusogenicity_funcJacp<-function(t, state, parameters)
 # column 23
 # column 24
 # column 25
-	fjacp_[1,25] <- ((-(0.5*pow(Cal, c_)*Vph*complexinMutEffect*fus*((1-Munc13Boolean)*het+1))/(pow(complexinMutBoolean*complexin_Kh+KhDef, c_)+pow(Cal, c_)))-(0.5*pow(Cal, c_)*Vph*c_*((-complexinMutBoolean*complexinMutEffect)+Munc13Boolean*Munc13Effect+1)*complexin_Kh*pow(complexinMutBoolean*complexin_Kh+KhDef, c_-1)*fus*((1-Munc13Boolean)*het+1))/gsl_pow_2(pow(complexinMutBoolean*complexin_Kh+KhDef, c_)+pow(Cal, c_))-(0.5*pow(Cal, c_)*Vpl*complexinMutEffect*fus*(1-(1-Munc13Boolean)*het))/(pow(complexinMutBoolean*complexin_Kh+KhDef, c_)+pow(Cal, c_))-(0.5*pow(Cal, c_)*Vpl*c_*((-complexinMutBoolean*complexinMutEffect)+Munc13Boolean*Munc13Effect+1)*complexin_Kh*pow(complexinMutBoolean*complexin_Kh+KhDef, c_-1)*fus*(1-(1-Munc13Boolean)*het))/gsl_pow_2(pow(complexinMutBoolean*complexin_Kh+KhDef, c_)+pow(Cal, c_)))/EPSC0
-	fjacp_[4,25] <- ((-(0.5*pow(Cal, c_)*Vph*complexinMutEffect*fus*((1-Munc13Boolean)*het+1))/(pow(complexinMutBoolean*complexin_Kh+KhDef, c_)+pow(Cal, c_)))-(0.5*pow(Cal, c_)*Vph*c_*((-complexinMutBoolean*complexinMutEffect)+Munc13Boolean*Munc13Effect+1)*complexin_Kh*pow(complexinMutBoolean*complexin_Kh+KhDef, c_-1)*fus*((1-Munc13Boolean)*het+1))/gsl_pow_2(pow(complexinMutBoolean*complexin_Kh+KhDef, c_)+pow(Cal, c_))-(0.5*pow(Cal, c_)*Vpl*complexinMutEffect*fus*(1-(1-Munc13Boolean)*het))/(pow(complexinMutBoolean*complexin_Kh+KhDef, c_)+pow(Cal, c_))-(0.5*pow(Cal, c_)*Vpl*c_*((-complexinMutBoolean*complexinMutEffect)+Munc13Boolean*Munc13Effect+1)*complexin_Kh*pow(complexinMutBoolean*complexin_Kh+KhDef, c_-1)*fus*(1-(1-Munc13Boolean)*het))/gsl_pow_2(pow(complexinMutBoolean*complexin_Kh+KhDef, c_)+pow(Cal, c_)))/(Vpl+Vph)
 # column 26
 # column 27
-	fjacp_[1,27] <- ((0.5*pow(Cal, c_)*Munc13Effect*Vph*fus*((1-Munc13Boolean)*het+1))/(pow(complexinMutBoolean*complexin_Kh+KhDef, c_)+pow(Cal, c_))+(0.5*pow(Cal, c_)*Munc13Effect*Vpl*fus*(1-(1-Munc13Boolean)*het))/(pow(complexinMutBoolean*complexin_Kh+KhDef, c_)+pow(Cal, c_))+(0.5*pow(Cal, c_)*Vpl*((-complexinMutBoolean*complexinMutEffect)+Munc13Boolean*Munc13Effect+1)*fus*het)/(pow(complexinMutBoolean*complexin_Kh+KhDef, c_)+pow(Cal, c_))-(0.5*pow(Cal, c_)*Vph*((-complexinMutBoolean*complexinMutEffect)+Munc13Boolean*Munc13Effect+1)*fus*het)/(pow(complexinMutBoolean*complexin_Kh+KhDef, c_)+pow(Cal, c_)))/EPSC0
-	fjacp_[4,27] <- ((0.5*pow(Cal, c_)*Munc13Effect*Vph*fus*((1-Munc13Boolean)*het+1))/(pow(complexinMutBoolean*complexin_Kh+KhDef, c_)+pow(Cal, c_))+(0.5*pow(Cal, c_)*Munc13Effect*Vpl*fus*(1-(1-Munc13Boolean)*het))/(pow(complexinMutBoolean*complexin_Kh+KhDef, c_)+pow(Cal, c_))+(0.5*pow(Cal, c_)*Vpl*((-complexinMutBoolean*complexinMutEffect)+Munc13Boolean*Munc13Effect+1)*fus*het)/(pow(complexinMutBoolean*complexin_Kh+KhDef, c_)+pow(Cal, c_))-(0.5*pow(Cal, c_)*Vph*((-complexinMutBoolean*complexinMutEffect)+Munc13Boolean*Munc13Effect+1)*fus*het)/(pow(complexinMutBoolean*complexin_Kh+KhDef, c_)+pow(Cal, c_)))/(Vpl+Vph)
 # column 28
 # column 29
 # column 30
-	fjacp_[3,30] <- -(Vpl+Vph)/gsl_pow_2(RRP0)
+	fjacp_[3,30] <- -(Vpl+Vph)/RRP0^2
 # column 31
-	fjacp_[1,31] <- -((0.5*pow(Cal, c_)*Vph*((-complexinMutBoolean*complexinMutEffect)+Munc13Boolean*Munc13Effect+1)*fus*((1-Munc13Boolean)*het+1))/(pow(complexinMutBoolean*complexin_Kh+KhDef, c_)+pow(Cal, c_))+(0.5*pow(Cal, c_)*Vpl*((-complexinMutBoolean*complexinMutEffect)+Munc13Boolean*Munc13Effect+1)*fus*(1-(1-Munc13Boolean)*het))/(pow(complexinMutBoolean*complexin_Kh+KhDef, c_)+pow(Cal, c_)))/gsl_pow_2(EPSC0)
+	fjacp_[1,31] <- -((Cal^c_*Vph*p4)/(Kh^c_+Cal^c_)+(Cal^c_*Vpl*p3)/(Kh^c_+Cal^c_))/EPSC0^2
 # column 32
 # column 33
 # column 34
