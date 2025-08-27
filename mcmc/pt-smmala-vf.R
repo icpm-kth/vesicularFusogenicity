@@ -43,6 +43,10 @@ if (!is.null(a) && length(a)>0 && length(a) %% 2 == 0){
 	}
 }
 beta <- (1.0 - ((r %% R)/R))^2
+scale <- \(x) return(round(log10(x))+1)
+
+Hash <- digest::sha1(x=c(N,R,cycl,r,cs,beta))
+shortHash <- substr(Hash,1,8)
 
 ## ----label="SBtab content"----------------------------------------------------
 modelFiles <- dir("..",pattern="[.]tsv$",full.names=TRUE)
@@ -68,6 +72,10 @@ for (i in seq_along(experiments)){
 	experiments[[i]]$data <- D
 	experiments[[i]]$stdv <- SD
 }
+
+##use a subset
+eNames<-names(experiments)
+experiments <- experiments[c(startsWith(eNames,"DuttaRoy"),startsWith(eNames,"DataXue"),"DataSucrose")]
 
 options(mc.cores = length(experiments))
 ## ----default------------------------------------------------------------------
@@ -143,14 +151,16 @@ for (i in seq(cycl)){
 		for (k in seq(5)){
 			s <- serialSMMALA(x,100,h)
 			ar <- attr(s,"acceptanceRate")
+			ml <- max(attr(s,"logLikelihood"))
 			message(
-				sprintf("[r%0*ic%0*ik%i] h=%6g, a=%.2f, beta=%g",
-					scale(cs),as.integer(r),
-					scale(cycl),as.integer(i),
+				sprintf("[smmala-r%0*ic%0*ik%i] h=%6g, a=%.2f, β=%7g, ml=%g",
+					as.integer(round(log10(cs)))+1,as.integer(r),
+					as.integer(round(log10(cycl)))+1,as.integer(i),
 					k,
 					h,
 					ar,
-					beta
+					beta,
+					ml
 				)
 			)
 			h <- h * (0.5 + ar^4/(0.5^4 + ar^4)) # 0.25 is the target acceptance value
@@ -171,16 +181,41 @@ for (i in seq(cycl)){
 			h
 		)
 	)
-	sampleFile=sprintf("%s-%s-branch-Sample-cycle-%02i-rank-%02i-of-%02i.RDS",PREFIX,Branch,i,r,cs)
+	commonName <- sprintf("%s-%s-branch-Sample-%03x%s-cycle-%0*i",
+		PREFIX,
+		Branch,
+		round(i*cs+r),
+		shortHash,
+		scale(cycl),i)
+	sampleFile=sprintf("%s-rank-%0*i-of-%0*i.RDS",commonName,
+		scale(cs),r,
+		scale(cs),cs)
+	saveRDS(s,file=sampleFile)
 	saveRDS(s,file=sampleFile)
 	## free up memory for next sample
+	ar <- as.integer(round(100*attr(s,"acceptanceRate")))
+	sr <- as.integer(round(100*attr(s,"swapRate")))
 	rm(s)
 	gc()
 	pbdMPI::barrier()
-	f <- dir(pattern=sprintf("^%s-%s-branch-Sample-cycle-%02i-rank-.*-of-%02i[.]RDS$",PREFIX,Branch,i,cs))
+	f <- dir(pattern=sprintf("^%s-rank-.*-of-%0*i[.]RDS$",commonName,scale(cs),cs))
 	X <- uqsa::gatherSample(f,beta)
+	effar <- as.integer(round(100*mean(diff(sort(attr(X,"logLikelihood")))>1e-14)))
 	attr(X,"beta") <- beta
 	parMCMC <- as.numeric(tail(X,1))
+	cat(
+		sprintf("rank %*i/%i finished %*i iterations on cycle %*i with acc. rate of %3i %% and swap rate of %3i %% (log10(step-size) is %5.4f) and acc. rate %3i %% for β=%g.\n",
+			scale(cs),r,
+			cs,
+			scale(tail(sampleSize,1)),sampleSize[i],
+			scale(cycl),i,
+			ar,
+			sr,
+			log10(h),
+			effar,
+			beta
+		)
+	)
 }
 saveRDS(X,file=sprintf("%s-final-sample-%i-%i-lb100-%i.RDS",PREFIX,r,cs,round(log(beta)*100)))
 time_ <- difftime(Sys.time(),start_time,units="min")

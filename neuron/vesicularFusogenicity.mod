@@ -1,7 +1,7 @@
 TITLE vesicularFusogenicity
 COMMENT
 	automatically generated from an SBtab file
-	date: Fri Aug 22 14:18:45 2025
+	date: Wed Aug 27 09:31:19 2025
 ENDCOMMENT
 NEURON {
 	SUFFIX vesicularFusogenicity : OR perhaps POINT_PROCESS ?
@@ -48,17 +48,20 @@ CONSTANT {
 	CagPHYS = 0.1 (microM) : a constant
 }
 PARAMETER {
-	k1f = 2.66639 (/s): a kinetic parameter
+	k1f0 = 2.66639 (/s): a kinetic parameter
+	k1f = 10 (/s): a kinetic parameter
 	k1b = 0.0228024 (/s): a kinetic parameter
-	k2f = 1.7619 (/s): a kinetic parameter
+	k2f0 = 1.7619 (/s): a kinetic parameter
+	k2f = 10 (/s): a kinetic parameter
 	k2b = 0.0235434 (1): a kinetic parameter
 	k34Base = 0.00115306 (/s): a kinetic parameter
-	k5f = 0.275677 (/s): a kinetic parameter
+	k5f0 = 0.275677 (/s): a kinetic parameter
+	k5f = 10 (/s): a kinetic parameter
 	taug = 0.0260766 (s): a kinetic parameter
 	taul = 0.184988 (s): a kinetic parameter
 	dCagDef = 0.411479 (microM): a kinetic parameter
 	dCalDef = 0.262767 (microM): a kinetic parameter
-	KhDef = 0.057941 (microM): a kinetic parameter
+	KhDef = 1 (microM): a kinetic parameter
 	complexin_Kh = 0.283164 (microM): a kinetic parameter
 	c_ = 3.22093 (1): a kinetic parameter
 	fus = 0.0895932 (1): a kinetic parameter
@@ -131,9 +134,9 @@ PROCEDURE assign_calculated_values() {
 	dCal = dCalDef*(1+BasuB*Munc13_dCal) : assignment for expression dCal
 	Cag_Cag0 = (Cag-Cag0) : assignment for expression Cag_Cag0
 	CagPhysRatio = (2*Cag0/(CagPHYS+Cag0)) : assignment for expression CagPhysRatio
-	k1f_Ca = k1f*(CagPhysRatio + s*Cag_Cag0) : assignment for expression k1f_Ca
-	k2f_Ca = k2f*(CagPhysRatio + s*Cag_Cag0) : assignment for expression k2f_Ca
-	k5f_Ca = k5f*(CagPhysRatio + s*Cag_Cag0) : assignment for expression k5f_Ca
+	k1f_Ca = k1f0*CagPhysRatio + k1f*Cag_Cag0 : assignment for expression k1f_Ca
+	k2f_Ca = k2f0*CagPhysRatio + k2f*Cag_Cag0 : assignment for expression k2f_Ca
+	k5f_Ca = k5f0*CagPhysRatio + k5f*Cag_Cag0 : assignment for expression k5f_Ca
 	notKIB = (1-Munc13Boolean) : assignment for expression notKIB
 	k3f = kf*(1-het*notKIB)*0.5*k34Base : assignment for expression k3f
 	k4f = kf*(1+het*notKIB)*0.5*k34Base : assignment for expression k4f

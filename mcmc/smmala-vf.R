@@ -71,6 +71,10 @@ for (i in seq_along(experiments)){
 	experiments[[i]]$stdv <- SD
 }
 
+##use a subset
+eNames<-names(experiments)
+experiments <- experiments[c(startsWith(eNames,"DuttaRoy"),startsWith(eNames,"DataXue"),"DataSucrose")]
+
 options(mc.cores = length(experiments))
 ## ----default------------------------------------------------------------------
 n <- length(experiments[[1]]$input)

@@ -1,17 +1,20 @@
 <?xml version="1.0" ?>
 <VectorField Name="vesicularFusogenicity" Description="model created by an R script «sbtab_to_vfgen.R» (https://github.com/a-kramer/SBtabVFGEN)">
  <Constant Name="CagPHYS" Description="constant" Value="0.1"/>
- <Parameter Name="k1f" Description="independent parameter" DefaultValue="2.66639"/>
+ <Parameter Name="k1f0" Description="independent parameter" DefaultValue="2.66639"/>
+ <Parameter Name="k1f" Description="independent parameter" DefaultValue="10"/>
  <Parameter Name="k1b" Description="independent parameter" DefaultValue="0.0228024"/>
- <Parameter Name="k2f" Description="independent parameter" DefaultValue="1.7619"/>
+ <Parameter Name="k2f0" Description="independent parameter" DefaultValue="1.7619"/>
+ <Parameter Name="k2f" Description="independent parameter" DefaultValue="10"/>
  <Parameter Name="k2b" Description="independent parameter" DefaultValue="0.0235434"/>
  <Parameter Name="k34Base" Description="independent parameter" DefaultValue="0.00115306"/>
- <Parameter Name="k5f" Description="independent parameter" DefaultValue="0.275677"/>
+ <Parameter Name="k5f0" Description="independent parameter" DefaultValue="0.275677"/>
+ <Parameter Name="k5f" Description="independent parameter" DefaultValue="10"/>
  <Parameter Name="taug" Description="independent parameter" DefaultValue="0.0260766"/>
  <Parameter Name="taul" Description="independent parameter" DefaultValue="0.184988"/>
  <Parameter Name="dCagDef" Description="independent parameter" DefaultValue="0.411479"/>
  <Parameter Name="dCalDef" Description="independent parameter" DefaultValue="0.262767"/>
- <Parameter Name="KhDef" Description="independent parameter" DefaultValue="0.057941"/>
+ <Parameter Name="KhDef" Description="independent parameter" DefaultValue="1"/>
  <Parameter Name="complexin_Kh" Description="independent parameter" DefaultValue="0.283164"/>
  <Parameter Name="c_" Description="independent parameter" DefaultValue="3.22093"/>
  <Parameter Name="fus" Description="independent parameter" DefaultValue="0.0895932"/>
@@ -43,9 +46,9 @@
  <Expression Name="dCal" Description="defined expression" Formula="dCalDef*(1+BasuB*Munc13_dCal)"/>
  <Expression Name="Cag_Cag0" Description="defined expression" Formula="(Cag-Cag0)"/>
  <Expression Name="CagPhysRatio" Description="defined expression" Formula="(2*Cag0/(CagPHYS+Cag0))"/>
- <Expression Name="k1f_Ca" Description="defined expression" Formula="k1f*(CagPhysRatio + s*Cag_Cag0)"/>
- <Expression Name="k2f_Ca" Description="defined expression" Formula="k2f*(CagPhysRatio + s*Cag_Cag0)"/>
- <Expression Name="k5f_Ca" Description="defined expression" Formula="k5f*(CagPhysRatio + s*Cag_Cag0)"/>
+ <Expression Name="k1f_Ca" Description="defined expression" Formula="k1f0*CagPhysRatio + k1f*Cag_Cag0"/>
+ <Expression Name="k2f_Ca" Description="defined expression" Formula="k2f0*CagPhysRatio + k2f*Cag_Cag0"/>
+ <Expression Name="k5f_Ca" Description="defined expression" Formula="k5f0*CagPhysRatio + k5f*Cag_Cag0"/>
  <Expression Name="notKIB" Description="defined expression" Formula="(1-Munc13Boolean)"/>
  <Expression Name="k3f" Description="defined expression" Formula="kf*(1-het*notKIB)*0.5*k34Base"/>
  <Expression Name="k4f" Description="defined expression" Formula="kf*(1+het*notKIB)*0.5*k34Base"/>
@@ -82,10 +85,13 @@
 <!-- VFGEN doesn't have a Transformation mechanism, the following matter will not be parsed by the vfgen tool -->
 <Appendix>
  <Transformation Name="APCa">
+  <Assign Name="k1f" Type="par" Formula="k1f"/>
   <Assign Name="k1b" Type="par" Formula="k1b"/>
+  <Assign Name="k2f0" Type="par" Formula="k2f0"/>
   <Assign Name="k2f" Type="par" Formula="k2f"/>
   <Assign Name="k2b" Type="par" Formula="k2b"/>
   <Assign Name="k34Base" Type="par" Formula="k34Base"/>
+  <Assign Name="k5f0" Type="par" Formula="k5f0"/>
   <Assign Name="k5f" Type="par" Formula="k5f"/>
   <Assign Name="taug" Type="par" Formula="taug"/>
   <Assign Name="taul" Type="par" Formula="taul"/>
@@ -125,10 +131,13 @@
   <Assign Name="Nu" Type="var" Formula="Nu"/>
  </Transformation>
  <Transformation Name="APV">
-  <Assign Name="k1f" Type="par" Formula="k1f"/>
+  <Assign Name="k1f0" Type="par" Formula="k1f0"/>
+  <Assign Name="k1b" Type="par" Formula="k1b"/>
+  <Assign Name="k2f0" Type="par" Formula="k2f0"/>
   <Assign Name="k2f" Type="par" Formula="k2f"/>
   <Assign Name="k2b" Type="par" Formula="k2b"/>
   <Assign Name="k34Base" Type="par" Formula="k34Base"/>
+  <Assign Name="k5f0" Type="par" Formula="k5f0"/>
   <Assign Name="k5f" Type="par" Formula="k5f"/>
   <Assign Name="taug" Type="par" Formula="taug"/>
   <Assign Name="taul" Type="par" Formula="taul"/>
@@ -168,10 +177,13 @@
   <Assign Name="Nu" Type="var" Formula="Nu+ph*Vph+pl*Vpl"/>
  </Transformation>
  <Transformation Name="Tsucr">
+  <Assign Name="k1f0" Type="par" Formula="k1f0"/>
   <Assign Name="k1f" Type="par" Formula="k1f"/>
-  <Assign Name="k1b" Type="par" Formula="k1b"/>
+  <Assign Name="k2f0" Type="par" Formula="k2f0"/>
+  <Assign Name="k2f" Type="par" Formula="k2f"/>
   <Assign Name="k2b" Type="par" Formula="k2b"/>
   <Assign Name="k34Base" Type="par" Formula="k34Base"/>
+  <Assign Name="k5f0" Type="par" Formula="k5f0"/>
   <Assign Name="k5f" Type="par" Formula="k5f"/>
   <Assign Name="taug" Type="par" Formula="taug"/>
   <Assign Name="taul" Type="par" Formula="taul"/>
@@ -211,10 +223,13 @@
   <Assign Name="Nu" Type="var" Formula="Nu+Vph+Vpl"/>
  </Transformation>
  <Transformation Name="Remember">
+  <Assign Name="k1f0" Type="par" Formula="k1f0"/>
   <Assign Name="k1f" Type="par" Formula="k1f"/>
   <Assign Name="k1b" Type="par" Formula="k1b"/>
   <Assign Name="k2f" Type="par" Formula="k2f"/>
+  <Assign Name="k2b" Type="par" Formula="k2b"/>
   <Assign Name="k34Base" Type="par" Formula="k34Base"/>
+  <Assign Name="k5f0" Type="par" Formula="k5f0"/>
   <Assign Name="k5f" Type="par" Formula="k5f"/>
   <Assign Name="taug" Type="par" Formula="taug"/>
   <Assign Name="taul" Type="par" Formula="taul"/>
