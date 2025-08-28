@@ -30,17 +30,16 @@ vesicularFusogenicity_vf <- function(t, state, parameters)
 	Munc13_dCal <- parameters[24]
 	a <- parameters[25]
 	rrp_ss_dr <- parameters[26]
-	s <- parameters[27]
-	complexinMutBoolean <- parameters[28]
-	BasuB <- parameters[29]
-	Munc13Boolean <- parameters[30]
-	Cag0Def <- parameters[31]
-	Cal0Def <- parameters[32]
-	RRP0 <- parameters[33]
-	EPSC0 <- parameters[34]
-	relSize <- parameters[35]
-	rrp_ss <- parameters[36]
-	b <- parameters[37]
+	complexinMutBoolean <- parameters[27]
+	BasuB <- parameters[28]
+	Munc13Boolean <- parameters[29]
+	Cag0Def <- parameters[30]
+	Cal0Def <- parameters[31]
+	RRP0 <- parameters[32]
+	EPSC0 <- parameters[33]
+	relSize <- parameters[34]
+	rrp_ss <- parameters[35]
+	b <- parameters[36]
 	Cag <- state[1]
 	Cal <- state[2]
 	Vdh <- state[3]
@@ -119,17 +118,16 @@ vesicularFusogenicity_jac<-function(t, state, parameters)
 	Munc13_dCal <- parameters[24]
 	a <- parameters[25]
 	rrp_ss_dr <- parameters[26]
-	s <- parameters[27]
-	complexinMutBoolean <- parameters[28]
-	BasuB <- parameters[29]
-	Munc13Boolean <- parameters[30]
-	Cag0Def <- parameters[31]
-	Cal0Def <- parameters[32]
-	RRP0 <- parameters[33]
-	EPSC0 <- parameters[34]
-	relSize <- parameters[35]
-	rrp_ss <- parameters[36]
-	b <- parameters[37]
+	complexinMutBoolean <- parameters[27]
+	BasuB <- parameters[28]
+	Munc13Boolean <- parameters[29]
+	Cag0Def <- parameters[30]
+	Cal0Def <- parameters[31]
+	RRP0 <- parameters[32]
+	EPSC0 <- parameters[33]
+	relSize <- parameters[34]
+	rrp_ss <- parameters[35]
+	b <- parameters[36]
 	Cag <- state[1]
 	Cal <- state[2]
 	Vdh <- state[3]
@@ -227,17 +225,16 @@ vesicularFusogenicity_jacp<-function(t, state, parameters)
 	Munc13_dCal <- parameters[24]
 	a <- parameters[25]
 	rrp_ss_dr <- parameters[26]
-	s <- parameters[27]
-	complexinMutBoolean <- parameters[28]
-	BasuB <- parameters[29]
-	Munc13Boolean <- parameters[30]
-	Cag0Def <- parameters[31]
-	Cal0Def <- parameters[32]
-	RRP0 <- parameters[33]
-	EPSC0 <- parameters[34]
-	relSize <- parameters[35]
-	rrp_ss <- parameters[36]
-	b <- parameters[37]
+	complexinMutBoolean <- parameters[27]
+	BasuB <- parameters[28]
+	Munc13Boolean <- parameters[29]
+	Cag0Def <- parameters[30]
+	Cal0Def <- parameters[31]
+	RRP0 <- parameters[32]
+	EPSC0 <- parameters[33]
+	relSize <- parameters[34]
+	rrp_ss <- parameters[35]
+	b <- parameters[36]
 	Cag <- state[1]
 	Cal <- state[2]
 	Vdh <- state[3]
@@ -273,7 +270,7 @@ vesicularFusogenicity_jacp<-function(t, state, parameters)
 	ReactionFlux7<-k1f_Ca*Np-k1b*Vdl
 	ReactionFlux8<-k2f_Ca*Vdl-k2b*Vpl
 	ReactionFlux9<-k3f*Vpl
-	jacp_ <- matrix(0.0,8,37)
+	jacp_ <- matrix(0.0,8,36)
 # column 1
 # column 2
 # column 3
@@ -319,9 +316,8 @@ vesicularFusogenicity_jacp<-function(t, state, parameters)
 # column 34
 # column 35
 # column 36
-# column 37
 	rownames(jacp_) <- c("Cag", "Cal", "Vdh", "Vdl", "Vph", "Vpl", "Np", "Nu")
-	colnames(jacp_) <- c("k1f0", "k1f", "k1b", "k2f0", "k2f", "k2b", "k34Base", "k5f0", "k5f", "taug", "taul", "dCagDef", "dCalDef", "KhDef", "complexin_Kh", "c_", "fus", "het", "complexinMutEffect", "Munc13Effect", "Munc13Cag0", "Munc13Cal0", "Munc13_dCag", "Munc13_dCal", "a", "rrp_ss_dr", "s", "complexinMutBoolean", "BasuB", "Munc13Boolean", "Cag0Def", "Cal0Def", "RRP0", "EPSC0", "relSize", "rrp_ss", "b")
+	colnames(jacp_) <- c("k1f0", "k1f", "k1b", "k2f0", "k2f", "k2b", "k34Base", "k5f0", "k5f", "taug", "taul", "dCagDef", "dCalDef", "KhDef", "complexin_Kh", "c_", "fus", "het", "complexinMutEffect", "Munc13Effect", "Munc13Cag0", "Munc13Cal0", "Munc13_dCag", "Munc13_dCal", "a", "rrp_ss_dr", "complexinMutBoolean", "BasuB", "Munc13Boolean", "Cag0Def", "Cal0Def", "RRP0", "EPSC0", "relSize", "rrp_ss", "b")
 	return(jacp_)
 }
 # ode Functions F(t,y;p)
@@ -354,17 +350,16 @@ vesicularFusogenicity_func<-function(t, state, parameters)
 	Munc13_dCal <- parameters[24]
 	a <- parameters[25]
 	rrp_ss_dr <- parameters[26]
-	s <- parameters[27]
-	complexinMutBoolean <- parameters[28]
-	BasuB <- parameters[29]
-	Munc13Boolean <- parameters[30]
-	Cag0Def <- parameters[31]
-	Cal0Def <- parameters[32]
-	RRP0 <- parameters[33]
-	EPSC0 <- parameters[34]
-	relSize <- parameters[35]
-	rrp_ss <- parameters[36]
-	b <- parameters[37]
+	complexinMutBoolean <- parameters[27]
+	BasuB <- parameters[28]
+	Munc13Boolean <- parameters[29]
+	Cag0Def <- parameters[30]
+	Cal0Def <- parameters[31]
+	RRP0 <- parameters[32]
+	EPSC0 <- parameters[33]
+	relSize <- parameters[34]
+	rrp_ss <- parameters[35]
+	b <- parameters[36]
 	Cag <- state[1]
 	Cal <- state[2]
 	Vdh <- state[3]
@@ -442,17 +437,16 @@ vesicularFusogenicity_funcJac<-function(t, state, parameters)
 	Munc13_dCal <- parameters[24]
 	a <- parameters[25]
 	rrp_ss_dr <- parameters[26]
-	s <- parameters[27]
-	complexinMutBoolean <- parameters[28]
-	BasuB <- parameters[29]
-	Munc13Boolean <- parameters[30]
-	Cag0Def <- parameters[31]
-	Cal0Def <- parameters[32]
-	RRP0 <- parameters[33]
-	EPSC0 <- parameters[34]
-	relSize <- parameters[35]
-	rrp_ss <- parameters[36]
-	b <- parameters[37]
+	complexinMutBoolean <- parameters[27]
+	BasuB <- parameters[28]
+	Munc13Boolean <- parameters[29]
+	Cag0Def <- parameters[30]
+	Cal0Def <- parameters[31]
+	RRP0 <- parameters[32]
+	EPSC0 <- parameters[33]
+	relSize <- parameters[34]
+	rrp_ss <- parameters[35]
+	b <- parameters[36]
 	Cag <- state[1]
 	Cal <- state[2]
 	Vdh <- state[3]
@@ -547,17 +541,16 @@ vesicularFusogenicity_funcJacp<-function(t, state, parameters)
 	Munc13_dCal <- parameters[24]
 	a <- parameters[25]
 	rrp_ss_dr <- parameters[26]
-	s <- parameters[27]
-	complexinMutBoolean <- parameters[28]
-	BasuB <- parameters[29]
-	Munc13Boolean <- parameters[30]
-	Cag0Def <- parameters[31]
-	Cal0Def <- parameters[32]
-	RRP0 <- parameters[33]
-	EPSC0 <- parameters[34]
-	relSize <- parameters[35]
-	rrp_ss <- parameters[36]
-	b <- parameters[37]
+	complexinMutBoolean <- parameters[27]
+	BasuB <- parameters[28]
+	Munc13Boolean <- parameters[29]
+	Cag0Def <- parameters[30]
+	Cal0Def <- parameters[31]
+	RRP0 <- parameters[32]
+	EPSC0 <- parameters[33]
+	relSize <- parameters[34]
+	rrp_ss <- parameters[35]
+	b <- parameters[36]
 	Cag <- state[1]
 	Cal <- state[2]
 	Vdh <- state[3]
@@ -593,7 +586,7 @@ vesicularFusogenicity_funcJacp<-function(t, state, parameters)
 	ReactionFlux7<-k1f_Ca*Np-k1b*Vdl
 	ReactionFlux8<-k2f_Ca*Vdl-k2b*Vpl
 	ReactionFlux9<-k3f*Vpl
-	fjacp_ <- matrix(0.0,8,37)
+	fjacp_ <- matrix(0.0,8,36)
 # column 1
 # column 2
 # column 3
@@ -628,22 +621,21 @@ vesicularFusogenicity_funcJacp<-function(t, state, parameters)
 # column 30
 # column 31
 # column 32
+	fjacp_[3,32] <- -(Vpl+Vph)/RRP0^2
 # column 33
-	fjacp_[3,33] <- -(Vpl+Vph)/RRP0^2
+	fjacp_[1,33] <- -((Cal^c_*Vph*p4)/(Kh^c_+Cal^c_)+(Cal^c_*Vpl*p3)/(Kh^c_+Cal^c_))/EPSC0^2
 # column 34
-	fjacp_[1,34] <- -((Cal^c_*Vph*p4)/(Kh^c_+Cal^c_)+(Cal^c_*Vpl*p3)/(Kh^c_+Cal^c_))/EPSC0^2
 # column 35
 # column 36
-# column 37
 	rownames(fjacp_) <- c("EPSC", "RRP", "RRP1", "PvR", "Ntot_rec", "p3_and_p4_are_probabilities", "pl_and_ph_are_probabilities", "cMutE_is_small")
-	colnames(fjacp_) <- c("k1f0", "k1f", "k1b", "k2f0", "k2f", "k2b", "k34Base", "k5f0", "k5f", "taug", "taul", "dCagDef", "dCalDef", "KhDef", "complexin_Kh", "c_", "fus", "het", "complexinMutEffect", "Munc13Effect", "Munc13Cag0", "Munc13Cal0", "Munc13_dCag", "Munc13_dCal", "a", "rrp_ss_dr", "s", "complexinMutBoolean", "BasuB", "Munc13Boolean", "Cag0Def", "Cal0Def", "RRP0", "EPSC0", "relSize", "rrp_ss", "b")
+	colnames(fjacp_) <- c("k1f0", "k1f", "k1b", "k2f0", "k2f", "k2b", "k34Base", "k5f0", "k5f", "taug", "taul", "dCagDef", "dCalDef", "KhDef", "complexin_Kh", "c_", "fus", "het", "complexinMutEffect", "Munc13Effect", "Munc13Cag0", "Munc13Cal0", "Munc13_dCag", "Munc13_dCal", "a", "rrp_ss_dr", "complexinMutBoolean", "BasuB", "Munc13Boolean", "Cag0Def", "Cal0Def", "RRP0", "EPSC0", "relSize", "rrp_ss", "b")
 	return(fjacp_)
 }
 # ode default parameters; can depend on constants, and time  of initialization
 vesicularFusogenicity_default<-function(t=0.0)
 {
 	CagPHYS <- 0.1
-	parameters <- vector(mode='numeric',len=37)
+	parameters <- vector(mode='numeric',len=36)
 	parameters[1] <- 2.66639324242845
 	parameters[2] <- 10
 	parameters[3] <- 0.0228024441141283
@@ -670,18 +662,17 @@ vesicularFusogenicity_default<-function(t=0.0)
 	parameters[24] <- 3.4265557328453
 	parameters[25] <- 0.00311926448137607
 	parameters[26] <- 2879.41193204352
-	parameters[27] <- 1.32895446307771
+	parameters[27] <- 0
 	parameters[28] <- 0
 	parameters[29] <- 0
-	parameters[30] <- 0
+	parameters[30] <- 0.1
 	parameters[31] <- 0.1
-	parameters[32] <- 0.1
+	parameters[32] <- 100
 	parameters[33] <- 100
-	parameters[34] <- 100
-	parameters[35] <- 1
-	parameters[36] <- 10000
-	parameters[37] <- 0
-	names(parameters) <- c("k1f0", "k1f", "k1b", "k2f0", "k2f", "k2b", "k34Base", "k5f0", "k5f", "taug", "taul", "dCagDef", "dCalDef", "KhDef", "complexin_Kh", "c_", "fus", "het", "complexinMutEffect", "Munc13Effect", "Munc13Cag0", "Munc13Cal0", "Munc13_dCag", "Munc13_dCal", "a", "rrp_ss_dr", "s", "complexinMutBoolean", "BasuB", "Munc13Boolean", "Cag0Def", "Cal0Def", "RRP0", "EPSC0", "relSize", "rrp_ss", "b")
+	parameters[34] <- 1
+	parameters[35] <- 10000
+	parameters[36] <- 0
+	names(parameters) <- c("k1f0", "k1f", "k1b", "k2f0", "k2f", "k2b", "k34Base", "k5f0", "k5f", "taug", "taul", "dCagDef", "dCalDef", "KhDef", "complexin_Kh", "c_", "fus", "het", "complexinMutEffect", "Munc13Effect", "Munc13Cag0", "Munc13Cal0", "Munc13_dCag", "Munc13_dCal", "a", "rrp_ss_dr", "complexinMutBoolean", "BasuB", "Munc13Boolean", "Cag0Def", "Cal0Def", "RRP0", "EPSC0", "relSize", "rrp_ss", "b")
 	return(parameters);
 }
 # ode initial values
@@ -714,17 +705,16 @@ vesicularFusogenicity_init<-function(t=0.0, parameters=NA)
 	Munc13_dCal <- parameters[24]
 	a <- parameters[25]
 	rrp_ss_dr <- parameters[26]
-	s <- parameters[27]
-	complexinMutBoolean <- parameters[28]
-	BasuB <- parameters[29]
-	Munc13Boolean <- parameters[30]
-	Cag0Def <- parameters[31]
-	Cal0Def <- parameters[32]
-	RRP0 <- parameters[33]
-	EPSC0 <- parameters[34]
-	relSize <- parameters[35]
-	rrp_ss <- parameters[36]
-	b <- parameters[37]
+	complexinMutBoolean <- parameters[27]
+	BasuB <- parameters[28]
+	Munc13Boolean <- parameters[29]
+	Cag0Def <- parameters[30]
+	Cal0Def <- parameters[31]
+	RRP0 <- parameters[32]
+	EPSC0 <- parameters[33]
+	relSize <- parameters[34]
+	rrp_ss <- parameters[35]
+	b <- parameters[36]
 	# the initial value may depend on the parameters. 
 	state<-vector(mode='numeric',len=8)
 	state[1] <- 0.1

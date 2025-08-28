@@ -73,10 +73,6 @@ for (i in seq_along(experiments)){
 	experiments[[i]]$stdv <- SD
 }
 
-##use a subset
-eNames<-names(experiments)
-experiments <- experiments[c(startsWith(eNames,"DuttaRoy"),startsWith(eNames,"DataXue"),"DataSucrose")]
-
 options(mc.cores = length(experiments))
 ## ----default------------------------------------------------------------------
 n <- length(experiments[[1]]$input)
@@ -172,15 +168,6 @@ for (i in seq(cycl)){
 	s <- ptSMMALA(x,sampleSize[i],0.25*h)
 	pbdMPI::barrier()
 	##
-	cat(
-		sprintf("rank %*i/%i finished %*i iterations on cycle %*i with acceptance rate of %3i %% and swap rate of %3i %% (step-size is %g).\n",
-			scale(cs),r,cs,
-			scale(tail(sampleSize,1)),sampleSize[i],
-			scale(cycl),i,round(100*attr(s,"acceptanceRate")),
-			round(100*attr(s,"swapRate")),
-			h
-		)
-	)
 	commonName <- sprintf("%s-%s-branch-Sample-%03x%s-cycle-%0*i",
 		PREFIX,
 		Branch,

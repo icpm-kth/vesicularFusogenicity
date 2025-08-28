@@ -27,7 +27,6 @@
  <Parameter Name="Munc13_dCal" Description="independent parameter" DefaultValue="3.42656"/>
  <Parameter Name="a" Description="independent parameter" DefaultValue="0.00311926"/>
  <Parameter Name="rrp_ss_dr" Description="independent parameter" DefaultValue="2879.41"/>
- <Parameter Name="s" Description="independent parameter" DefaultValue="1.32895"/>
  <Parameter Name="complexinMutBoolean" Description="input parameter" DefaultValue="0"/>
  <Parameter Name="BasuB" Description="input parameter" DefaultValue="0"/>
  <Parameter Name="Munc13Boolean" Description="input parameter" DefaultValue="0"/>
@@ -110,7 +109,6 @@
   <Assign Name="Munc13_dCal" Type="par" Formula="Munc13_dCal"/>
   <Assign Name="a" Type="par" Formula="a"/>
   <Assign Name="rrp_ss_dr" Type="par" Formula="rrp_ss_dr"/>
-  <Assign Name="s" Type="par" Formula="s"/>
   <Assign Name="complexinMutBoolean" Type="par" Formula="complexinMutBoolean"/>
   <Assign Name="BasuB" Type="par" Formula="BasuB"/>
   <Assign Name="Munc13Boolean" Type="par" Formula="Munc13Boolean"/>
@@ -156,7 +154,6 @@
   <Assign Name="Munc13_dCal" Type="par" Formula="Munc13_dCal"/>
   <Assign Name="a" Type="par" Formula="a"/>
   <Assign Name="rrp_ss_dr" Type="par" Formula="rrp_ss_dr"/>
-  <Assign Name="s" Type="par" Formula="s"/>
   <Assign Name="complexinMutBoolean" Type="par" Formula="complexinMutBoolean"/>
   <Assign Name="BasuB" Type="par" Formula="BasuB"/>
   <Assign Name="Munc13Boolean" Type="par" Formula="Munc13Boolean"/>
@@ -202,7 +199,6 @@
   <Assign Name="Munc13_dCal" Type="par" Formula="Munc13_dCal"/>
   <Assign Name="a" Type="par" Formula="a"/>
   <Assign Name="rrp_ss_dr" Type="par" Formula="rrp_ss_dr"/>
-  <Assign Name="s" Type="par" Formula="s"/>
   <Assign Name="complexinMutBoolean" Type="par" Formula="complexinMutBoolean"/>
   <Assign Name="BasuB" Type="par" Formula="BasuB"/>
   <Assign Name="Munc13Boolean" Type="par" Formula="Munc13Boolean"/>
@@ -248,7 +244,6 @@
   <Assign Name="Munc13_dCal" Type="par" Formula="Munc13_dCal"/>
   <Assign Name="a" Type="par" Formula="a"/>
   <Assign Name="rrp_ss_dr" Type="par" Formula="rrp_ss_dr"/>
-  <Assign Name="s" Type="par" Formula="s"/>
   <Assign Name="complexinMutBoolean" Type="par" Formula="complexinMutBoolean"/>
   <Assign Name="BasuB" Type="par" Formula="BasuB"/>
   <Assign Name="Munc13Boolean" Type="par" Formula="Munc13Boolean"/>

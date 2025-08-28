@@ -161,8 +161,8 @@ StateVars <- function(ex,y,h='EPSC',f=identity,...){
 
 	for (j in seq(NROW(y[[1]]$state))){
 		for (i in seq_along(y)){
-		yl <- quantile(c(as.numeric(y[[1]]$state[j,,]),as.numeric(y[[2]]$state[j,,])),probs=c(0.05,0.95))
-		bw <- mean(diff(n[[i]]))
+		yl <- quantile(c(as.numeric(y[[1]]$state[j,,]),as.numeric(y[[2]]$state[j,,])),probs=c(0.05,0.95),na.rm=TRUE)
+		bw <- mean(diff(n[[i]]),na.rm=TRUE)
 
 		boxplot(t(y[[i]]$state[j,,]),at=n[[i]],bty="n",outline=FALSE,main=m[i],ylab=rownames(y[[i]]$state)[j],ylim=yl,boxwex=bw/2,names=n[[i]],...)
 		lines(n[[i]],y[[i]]$state[j,,1],col="red4")

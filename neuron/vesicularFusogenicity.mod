@@ -1,7 +1,7 @@
 TITLE vesicularFusogenicity
 COMMENT
 	automatically generated from an SBtab file
-	date: Wed Aug 27 09:31:19 2025
+	date: Wed Aug 27 15:59:12 2025
 ENDCOMMENT
 NEURON {
 	SUFFIX vesicularFusogenicity : OR perhaps POINT_PROCESS ?
@@ -74,7 +74,6 @@ PARAMETER {
 	Munc13_dCal = 3.42656 (1): a kinetic parameter
 	a = 0.00311926 (1): a kinetic parameter
 	rrp_ss_dr = 2879.41 (1): a kinetic parameter
-	s = 1.32895 (microM^-1): a kinetic parameter
 	complexinMutBoolean  = 0 (1) : an input
 	BasuB  = 0 (1) : an input
 	Munc13Boolean  = 0 (1) : an input
