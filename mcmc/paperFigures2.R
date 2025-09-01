@@ -105,7 +105,7 @@ RRP <- function(ex,y,...){
 	points(b,1e-3*mlp)
 }
 
-RRP1 <- function(ex,y,exFine,yFine,...){
+RRP1 <- function(ex,y,exFine,yFine,v=NULL,...){
 	t_ <- ex$DataSucrose$outputTimes
 	l <- length(t_)
 	j <- seq(2,l-1,by=2)
@@ -116,9 +116,12 @@ RRP1 <- function(ex,y,exFine,yFine,...){
 	errorBars(t_[j],rrp1,errBar,xlab="time",ylab="RRP/RRP0",lwd=1,main="Sucrose")
 	boxp <- boxplot(boxes,at=t_[j],axes=FALSE,add=TRUE,bty="n",outline=FALSE,boxwex=16)
 	lines(exFine$DataSucrose$outputTimes,yFine$DataSucrose$func['RRP1',,1])
+	if (!missing(v)){
+		points(t_,y$DataSucrose$func['RRP1',,head(order(v[,'DataSucrose']),1)],col="red3")
+	}
 }
 
-EPSC <- function(ex,y,borderColor="red",fillColor="red3",add=FALSE,f=identity,...){
+EPSC <- function(ex,y,borderColor="red",fillColor="red3",add=FALSE,f=identity,v=NULL,...){
 	for (j in seq_along(ex) ){
 		t_ <- f(ex[[j]]$outputTimes)
 		EPSC <- ex[[j]]$outputValues$EPSC
@@ -139,10 +142,13 @@ EPSC <- function(ex,y,borderColor="red",fillColor="red3",add=FALSE,f=identity,..
 			boxwex=mean(diff(t_))/2,
 			col=fillColor)
 		lines(t_,y[[j]]$func['EPSC',,1],col=borderColor)
+		if (!missing(v)){
+			lines(t_,y[[j]]$func['EPSC',,head(order(v[,j]),1)],col="blue3")
+		}
 	}
 }
 
-StateVars <- function(ex,y,h='EPSC',f=identity,...){
+StateVars <- function(ex,y,h='EPSC',f=identity,v=NULL,...){
 	out <- Reduce(\(a,b) return(c(a,as.numeric(b$func[h,,]))),y,init=NULL)
 	q <- quantile(out,probs=c(0.05,0.95),na.rm=TRUE)
 	n <- lapply(ex, \(x) {f(x$outputTimes)})
@@ -157,12 +163,15 @@ StateVars <- function(ex,y,h='EPSC',f=identity,...){
 		lines(n[[i]],y[[i]]$func[h,,1],col="red4")
 		errorBars(n[[i]],o,e)
 		points(n[[i]],ex[[i]]$outputValues[,h])
+		if (!missing(v)){
+			lines(n[[i]],y[[i]]$func[h,,head(order(v[,i]),1)],col="blue3")
+		}
 	}
 
 	for (j in seq(NROW(y[[1]]$state))){
 		for (i in seq_along(y)){
-		yl <- quantile(c(as.numeric(y[[1]]$state[j,,]),as.numeric(y[[2]]$state[j,,])),probs=c(0.05,0.95),na.rm=TRUE)
-		bw <- mean(diff(n[[i]]),na.rm=TRUE)
+		yl <- quantile(c(as.numeric(y[[1]]$state[j,,]),as.numeric(y[[2]]$state[j,,])),probs=c(0.05,0.95))
+		bw <- mean(diff(n[[i]]))
 
 		boxplot(t(y[[i]]$state[j,,]),at=n[[i]],bty="n",outline=FALSE,main=m[i],ylab=rownames(y[[i]]$state)[j],ylim=yl,boxwex=bw/2,names=n[[i]],...)
 		lines(n[[i]],y[[i]]$state[j,,1],col="red4")
@@ -178,6 +187,7 @@ StateVars <- function(ex,y,h='EPSC',f=identity,...){
 makeFigures <- function(ex,sb,y,x,exFine=ex,yFine=y,sWidth=30){
 	## PvR - General
 	l <- attr(x,"logLikelihood")
+	v <- attr(x,"vllf") # vector likelihood function: NROW(Xo)×length(ex)
 	currentBranch <- branch()
 
 	pdf(file=sprintf("%s-PVR.pdf",currentBranch),width=cm(12),height=cm(12))
@@ -196,12 +206,14 @@ makeFigures <- function(ex,sb,y,x,exFine=ex,yFine=y,sWidth=30){
 	par(bty="n")
 	EPSC(
 		ex['DataXue10HzWT'], y['DataXue10HzWT'],
+		v=v,
 		main=sprintf("D)%*sXue et al., 2008%*s",sWidth," ",sWidth," "),
 		borderColor=borderColor['EPSC','Xue WT'],
 		fillColor=fillColor['EPSC','Xue WT'],
 		add=FALSE,xlab="time",ylab="EPSC",ylim=c(0,2),col=borderColor,lwd=1)
 	EPSC(
 		ex['DataXue10HzTKO'], y['DataXue10HzTKO'],
+		v=v,
 		main=sprintf("D)%*sXue et al., 2008%*s",sWidth," ",sWidth," "),
 		borderColor=borderColor['EPSC','Xue TKO'],
 		fillColor=fillColor['EPSC','Xue TKO'],
@@ -216,6 +228,7 @@ makeFigures <- function(ex,sb,y,x,exFine=ex,yFine=y,sWidth=30){
 	par(bty="n")
 	EPSC(
 		ex['DuttaRoy1Hz'], y['DuttaRoy1Hz'],
+		v=v,
 		main=sprintf("C)%*sDutta Roy et al.%*s",sWidth," ",sWidth," "),
 		borderColor=borderColor['EPSC','1Hz'],
 		fillColor=fillColor['EPSC','1Hz'],
@@ -223,6 +236,7 @@ makeFigures <- function(ex,sb,y,x,exFine=ex,yFine=y,sWidth=30){
 		add=FALSE,xlab="Action Potential",ylab="EPSC",ylim=c(0,2),col=borderColor,lwd=1)
 	EPSC(
 		ex['DuttaRoy20Hz'], y['DuttaRoy20Hz'],
+		v=v,
 		main=sprintf("C)%*sDutta Roy et al.%*s",sWidth," ",sWidth," "),
 		borderColor=borderColor['EPSC','20Hz'],
 		fillColor=fillColor['EPSC','20Hz'],
@@ -238,12 +252,14 @@ makeFigures <- function(ex,sb,y,x,exFine=ex,yFine=y,sWidth=30){
 	par(bty="n")
 	EPSC(
 		ex['DataBasuWT'], y['DataBasuWT'],
+		v=v,
 		main=sprintf("E)%*sBasu et al., 2008%*s",sWidth," ",sWidth," "),
 		borderColor=borderColor['EPSC','Basu WT'],
 		fillColor=fillColor['EPSC','Basu WT'],
 		add=FALSE,ylim=c(0,2))
 	EPSC(
 		ex['DataBasuKI'], y['DataBasuKI'],
+		v=v,
 		main=sprintf("E)%*sBasu et al., 2008%*s",sWidth," ",sWidth," "),
 		borderColor=borderColor['EPSC','Basu KI'],
 		fillColor=fillColor['EPSC','Basu KI'],
@@ -255,7 +271,7 @@ makeFigures <- function(ex,sb,y,x,exFine=ex,yFine=y,sWidth=30){
 	## RRP1 - Sucrose
 	pdf(file=sprintf("%s-RRP1-Sucrose.pdf",currentBranch),width=cm(20),height=cm(16))
 	par(bty="n")
-	RRP1(ex,y,exFine,yFine,main=sprintf("F)%*sPyott et al., 2002%*s",sWidth," ",sWidth," "))
+	RRP1(ex,y,exFine,yFine,v=v,main=sprintf("F)%*sPyott et al., 2002%*s",sWidth," ",sWidth," "))
 	legend("topright",legend=c("measured data","sample (fit)"),border=c(NA,"black"),fill=c(NA,"gray"),pch=c(1,NA),lty=c(1,NA))
 	dev.off()
 	message("done with Sucrose")
@@ -264,19 +280,19 @@ makeFigures <- function(ex,sb,y,x,exFine=ex,yFine=y,sWidth=30){
 	## State Variables DR
 	pdf(file=sprintf("%s-StateVarsDuttaRoy.pdf",currentBranch),width=cm(60),height=cm(20))
 	par(mfrow=c(3,6))
-	StateVars(ex[c("DuttaRoy1Hz","DuttaRoy20Hz")],y[c("DuttaRoy1Hz","DuttaRoy20Hz")],f=seq_along,h='EPSC',xlab='AP number')
+	StateVars(ex[c("DuttaRoy1Hz","DuttaRoy20Hz")],y[c("DuttaRoy1Hz","DuttaRoy20Hz")],f=seq_along,h='EPSC',xlab='AP number',v=v)
 	dev.off()
 
 	## State Variables for Xue
 	pdf(file=sprintf("%s-StateVarsXue.pdf",currentBranch),width=cm(60),height=cm(20))
 	par(mfrow=c(3,6))
-	StateVars(ex[c("DataXue10HzWT","DataXue10HzTKO")],y[c("DataXue10HzWT","DataXue10HzTKO")],h='EPSC',xlab='time',xlim=c(0.0,4.9))
+	StateVars(ex[c("DataXue10HzWT","DataXue10HzTKO")],y[c("DataXue10HzWT","DataXue10HzTKO")],h='EPSC',xlab='time',xlim=c(0.0,4.9),v=v)
 	dev.off()
-	
+
 	## State Variables for Basu
 	pdf(file=sprintf("%s-StateVarsBasu.pdf",currentBranch),width=cm(60),height=cm(20))
 	par(mfrow=c(3,6))
-	StateVars(ex[c("DataBasuWT","DataBasuKI")],y[c("DataBasuWT","DataBasuKI")],h='EPSC',xlab='time',xlim=c(0.0,4.9))
+	StateVars(ex[c("DataBasuWT","DataBasuKI")],y[c("DataBasuWT","DataBasuKI")],h='EPSC',xlab='time',xlim=c(0.0,4.9),v=v)
 	dev.off()
 
 	## The Parameters themselves
@@ -294,8 +310,8 @@ makeFigures <- function(ex,sb,y,x,exFine=ex,yFine=y,sWidth=30){
 	png(file="SampleParallelCoordinates.png",width=4000,height=1000,res=150)
 	pI <- seq(NCOL(x))
 	m <- sb$Parameter[['!Median']]
-	u <- sb$Parameter[['!Max']]
-	l <- sb$Parameter[['!Min']]
+	u <- m+sb$Parameter[['!Std']]
+	l <- m-sb$Parameter[['!Std']]
 	par(las=2,xpd=TRUE,mar=c(7, 4, 4, 2) + 0.1)
 	names(pI) <- colnames(x)
 	matplot(pI,t(x),type="l",lty=1,col=rgb(0.1,0.1,0.5,0.05),main="Sample in logarithmic space",xlab=NA,ylab="log10(par)",axes = FALSE,lw=3)
@@ -308,5 +324,4 @@ makeFigures <- function(ex,sb,y,x,exFine=ex,yFine=y,sWidth=30){
 	axis(2)
 	axis(1,at=pI,labels=colnames(x),xpd=TRUE)
 	dev.off()
-
 }
