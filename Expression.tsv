@@ -16,5 +16,7 @@ k3f	kf*(1-het*notKIB)*0.5*k34Base	1/s
 k4f	kf*(1+het*notKIB)*0.5*k34Base	1/s	
 p3	kf*(1-het*notKIB)*0.5	1	
 p4	kf*(1+het*notKIB)*0.5	1	
-pl	p3*Cal^c_/(Cal^c_+Kh^c_)	1	
-ph	p4*Cal^c_/(Cal^c_+Kh^c_)	1	
+c1	(1+c0)	1
+CaStep	Cal^c1/(Cal^c1+Kh^c1)	1	
+pl	p3*CaStep	1	
+ph	p4*CaStep	1	

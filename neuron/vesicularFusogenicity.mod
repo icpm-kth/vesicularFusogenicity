@@ -1,7 +1,7 @@
 TITLE vesicularFusogenicity
 COMMENT
 	automatically generated from an SBtab file
-	date: Wed Aug 27 15:59:12 2025
+	date: Mon Sep  1 15:23:36 2025
 ENDCOMMENT
 NEURON {
 	SUFFIX vesicularFusogenicity : OR perhaps POINT_PROCESS ?
@@ -39,6 +39,8 @@ NEURON {
 	RANGE k4f : assigned
 	RANGE p3 : assigned
 	RANGE p4 : assigned
+	RANGE c1 : assigned
+	RANGE CaStep : assigned
 	RANGE pl : assigned
 	RANGE ph : assigned
 	RANGE Cag, Cal, Vdh, Vdl, Vph, Vpl, Np, Nu : compound
@@ -48,32 +50,32 @@ CONSTANT {
 	CagPHYS = 0.1 (microM) : a constant
 }
 PARAMETER {
-	k1f0 = 2.66639 (/s): a kinetic parameter
-	k1f = 10 (/s): a kinetic parameter
-	k1b = 0.0228024 (/s): a kinetic parameter
-	k2f0 = 1.7619 (/s): a kinetic parameter
-	k2f = 10 (/s): a kinetic parameter
-	k2b = 0.0235434 (1): a kinetic parameter
-	k34Base = 0.00115306 (/s): a kinetic parameter
-	k5f0 = 0.275677 (/s): a kinetic parameter
-	k5f = 10 (/s): a kinetic parameter
-	taug = 0.0260766 (s): a kinetic parameter
-	taul = 0.184988 (s): a kinetic parameter
-	dCagDef = 0.411479 (microM): a kinetic parameter
-	dCalDef = 0.262767 (microM): a kinetic parameter
-	KhDef = 1 (microM): a kinetic parameter
-	complexin_Kh = 0.283164 (microM): a kinetic parameter
-	c_ = 3.22093 (1): a kinetic parameter
-	fus = 0.0895932 (1): a kinetic parameter
-	het = 0.163331 (1): a kinetic parameter
-	complexinMutEffect = 0.135512 (/s): a kinetic parameter
-	Munc13Effect = 4.24586 (/s): a kinetic parameter
-	Munc13Cag0 = 2.56726 (1): a kinetic parameter
-	Munc13Cal0 = 1.42707 (1): a kinetic parameter
-	Munc13_dCag = 0.370013 (1): a kinetic parameter
-	Munc13_dCal = 3.42656 (1): a kinetic parameter
-	a = 0.00311926 (1): a kinetic parameter
-	rrp_ss_dr = 2879.41 (1): a kinetic parameter
+	k1f0 = 2.66639 (/s): does not appear in reactions.
+	k1f = 10 (/s): does not appear in reactions.
+	k1b = 0.0228024 (/s): Np<=>Vdh, Np<=>Vdl
+	k2f0 = 1.7619 (/s): does not appear in reactions.
+	k2f = 10 (/s): does not appear in reactions.
+	k2b = 0.0235434 (1): Vdh<=>Vph, Vdl<=>Vpl
+	k34Base = 0.00115306 (/s): does not appear in reactions.
+	k5f0 = 0.275677 (/s): does not appear in reactions.
+	k5f = 10 (/s): does not appear in reactions.
+	taug = 0.0260766 (s): NULL <=>Cag
+	taul = 0.184988 (s): NULL <=>Cal
+	dCagDef = 0.411479 (microM): does not appear in reactions.
+	dCalDef = 0.262767 (microM): does not appear in reactions.
+	KhDef = 10 (microM): does not appear in reactions.
+	complexin_Kh = 0.283164 (microM): does not appear in reactions.
+	c0 = 1.99526 (1): does not appear in reactions.
+	fus = 0.0895932 (1): does not appear in reactions.
+	het = 0.163331 (1): does not appear in reactions.
+	complexinMutEffect = 0.135512 (/s): does not appear in reactions.
+	Munc13Effect = 4.24586 (/s): does not appear in reactions.
+	Munc13Cag0 = 2.56726 (1): does not appear in reactions.
+	Munc13Cal0 = 1.42707 (1): does not appear in reactions.
+	Munc13_dCag = 0.370013 (1): does not appear in reactions.
+	Munc13_dCal = 3.42656 (1): does not appear in reactions.
+	a = 0.00311926 (1): does not appear in reactions.
+	rrp_ss_dr = 2879.41 (1): does not appear in reactions.
 	complexinMutBoolean  = 0 (1) : an input
 	BasuB  = 0 (1) : an input
 	Munc13Boolean  = 0 (1) : an input
@@ -103,6 +105,8 @@ ASSIGNED {
 	k4f : a pre-defined algebraic expression
 	p3 : a pre-defined algebraic expression
 	p4 : a pre-defined algebraic expression
+	c1 : a pre-defined algebraic expression
+	CaStep : a pre-defined algebraic expression
 	pl : a pre-defined algebraic expression
 	ph : a pre-defined algebraic expression
 	ReactionFlux1 : a flux, for use in DERIVATIVE mechanism
@@ -141,8 +145,10 @@ PROCEDURE assign_calculated_values() {
 	k4f = kf*(1+het*notKIB)*0.5*k34Base : assignment for expression k4f
 	p3 = kf*(1-het*notKIB)*0.5 : assignment for expression p3
 	p4 = kf*(1+het*notKIB)*0.5 : assignment for expression p4
-	pl = p3*Cal^c_/(Cal^c_+Kh^c_) : assignment for expression pl
-	ph = p4*Cal^c_/(Cal^c_+Kh^c_) : assignment for expression ph
+	c1 = (1+c0) : assignment for expression c1
+	CaStep = Cal^c1/(Cal^c1+Kh^c1) : assignment for expression CaStep
+	pl = p3*CaStep : assignment for expression pl
+	ph = p4*CaStep : assignment for expression ph
 	ReactionFlux1 = Cag0/taug-Cag/taug : flux expression ReactionFlux1
 	ReactionFlux2 = Cal0/taul-Cal/taul : flux expression ReactionFlux2
 	ReactionFlux3 = k1f_Ca*Np-k1b*Vdh : flux expression ReactionFlux3

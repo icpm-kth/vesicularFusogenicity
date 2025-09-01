@@ -14,9 +14,9 @@
  <Parameter Name="taul" Description="independent parameter" DefaultValue="0.184988"/>
  <Parameter Name="dCagDef" Description="independent parameter" DefaultValue="0.411479"/>
  <Parameter Name="dCalDef" Description="independent parameter" DefaultValue="0.262767"/>
- <Parameter Name="KhDef" Description="independent parameter" DefaultValue="1"/>
+ <Parameter Name="KhDef" Description="independent parameter" DefaultValue="10"/>
  <Parameter Name="complexin_Kh" Description="independent parameter" DefaultValue="0.283164"/>
- <Parameter Name="c_" Description="independent parameter" DefaultValue="3.22093"/>
+ <Parameter Name="c0" Description="independent parameter" DefaultValue="1.99526"/>
  <Parameter Name="fus" Description="independent parameter" DefaultValue="0.0895932"/>
  <Parameter Name="het" Description="independent parameter" DefaultValue="0.163331"/>
  <Parameter Name="complexinMutEffect" Description="independent parameter" DefaultValue="0.135512"/>
@@ -53,8 +53,10 @@
  <Expression Name="k4f" Description="defined expression" Formula="kf*(1+het*notKIB)*0.5*k34Base"/>
  <Expression Name="p3" Description="defined expression" Formula="kf*(1-het*notKIB)*0.5"/>
  <Expression Name="p4" Description="defined expression" Formula="kf*(1+het*notKIB)*0.5"/>
- <Expression Name="pl" Description="defined expression" Formula="p3*Cal^c_/(Cal^c_+Kh^c_)"/>
- <Expression Name="ph" Description="defined expression" Formula="p4*Cal^c_/(Cal^c_+Kh^c_)"/>
+ <Expression Name="c1" Description="defined expression" Formula="(1+c0)"/>
+ <Expression Name="CaStep" Description="defined expression" Formula="Cal^c1/(Cal^c1+Kh^c1)"/>
+ <Expression Name="pl" Description="defined expression" Formula="p3*CaStep"/>
+ <Expression Name="ph" Description="defined expression" Formula="p4*CaStep"/>
  <Expression Name="ReactionFlux1" Description="flux" Formula="Cag0/taug-Cag/taug"/>
  <Expression Name="ReactionFlux2" Description="flux" Formula="Cal0/taul-Cal/taul"/>
  <Expression Name="ReactionFlux3" Description="flux" Formula="k1f_Ca*Np-k1b*Vdh"/>
@@ -98,7 +100,7 @@
   <Assign Name="dCalDef" Type="par" Formula="dCalDef"/>
   <Assign Name="KhDef" Type="par" Formula="KhDef"/>
   <Assign Name="complexin_Kh" Type="par" Formula="complexin_Kh"/>
-  <Assign Name="c_" Type="par" Formula="c_"/>
+  <Assign Name="c0" Type="par" Formula="c0"/>
   <Assign Name="fus" Type="par" Formula="fus"/>
   <Assign Name="het" Type="par" Formula="het"/>
   <Assign Name="complexinMutEffect" Type="par" Formula="complexinMutEffect"/>
@@ -143,7 +145,7 @@
   <Assign Name="dCalDef" Type="par" Formula="dCalDef"/>
   <Assign Name="KhDef" Type="par" Formula="KhDef"/>
   <Assign Name="complexin_Kh" Type="par" Formula="complexin_Kh"/>
-  <Assign Name="c_" Type="par" Formula="c_"/>
+  <Assign Name="c0" Type="par" Formula="c0"/>
   <Assign Name="fus" Type="par" Formula="fus"/>
   <Assign Name="het" Type="par" Formula="het"/>
   <Assign Name="complexinMutEffect" Type="par" Formula="complexinMutEffect"/>
@@ -188,7 +190,7 @@
   <Assign Name="dCalDef" Type="par" Formula="dCalDef"/>
   <Assign Name="KhDef" Type="par" Formula="KhDef"/>
   <Assign Name="complexin_Kh" Type="par" Formula="complexin_Kh"/>
-  <Assign Name="c_" Type="par" Formula="c_"/>
+  <Assign Name="c0" Type="par" Formula="c0"/>
   <Assign Name="fus" Type="par" Formula="fus"/>
   <Assign Name="het" Type="par" Formula="het"/>
   <Assign Name="complexinMutEffect" Type="par" Formula="complexinMutEffect"/>
@@ -233,7 +235,7 @@
   <Assign Name="dCalDef" Type="par" Formula="dCalDef"/>
   <Assign Name="KhDef" Type="par" Formula="KhDef"/>
   <Assign Name="complexin_Kh" Type="par" Formula="complexin_Kh"/>
-  <Assign Name="c_" Type="par" Formula="c_"/>
+  <Assign Name="c0" Type="par" Formula="c0"/>
   <Assign Name="fus" Type="par" Formula="fus"/>
   <Assign Name="het" Type="par" Formula="het"/>
   <Assign Name="complexinMutEffect" Type="par" Formula="complexinMutEffect"/>
