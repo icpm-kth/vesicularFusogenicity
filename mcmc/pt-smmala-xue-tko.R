@@ -20,7 +20,7 @@ scale <- \(x) as.integer(round(log10(x))+1)
 # random number seed:
 
 set.seed(137*r + 1337*cs)
-R <- round(cs/2)
+R <- round(cs)
 
 N <- 10000
 h <- 1e-6
@@ -85,6 +85,7 @@ n <- length(experiments[[1]]$input)
 stopifnot(all(startsWith(trimws(sb$Parameter[["!Scale"]]),"log10")))
 Median <- sb$Parameter[["!Median"]]
 parMCMC <- sb$Parameter[["!DefaultValue"]]  # this already is in log10-space
+names(parMCMC) <- rownames(sb$Parameter)
 stdv <- sb$Parameter[["!Std"]]              # this as well
 if (is.null(stdv) || any(!is.numeric(stdv)) || any(is.na(stdv))) {
 	warning("no standard error («!Std» field) in 'SBtab$Parameter'")
@@ -148,6 +149,7 @@ for (i in seq(cycl)){
 		gprior,
 		fi
 	)
+	names(x) <- rownames(sb$Parameter)
 	if (i < round(cycl/2)){
 		for (k in seq(5)){
 			s <- serialSMMALA(x,100,h)
@@ -190,7 +192,17 @@ for (i in seq(cycl)){
 	rm(s)
 	gc()
 	pbdMPI::barrier()
-	f <- dir(pattern=sprintf("^%s-rank-.*-of-%0*i[.]RDS$",commonName,scale(cs),cs))
+	f <- dir(pattern=sprintf("^%s-%s-branch-Sample-.*-cycle-%0*i-rank-.*-of-%0*i[.]RDS$",
+			PREFIX,
+			Branch,
+			scale(cycl),i,
+			scale(cs),cs))
+	if (cs!=length(f)){
+		warning(sprintf("cs!=length(f): %i != %i\n",cs,length(f)))
+		print(f)
+		print(cs)
+	}
+	stopifnot(cs==length(f))
 	X <- uqsa::gatherSample(f,beta)
 	effar <- as.integer(round(100*mean(diff(sort(attr(X,"logLikelihood")))>1e-14)))
 	attr(X,"beta") <- beta
@@ -209,8 +221,7 @@ for (i in seq(cycl)){
 		)
 	)
 }
-saveRDS(X,file=sprintf("%s-final-sample-%i-%i-lb100-%i.RDS",PREFIX,r,cs,round(log(beta)*100)))
 time_ <- difftime(Sys.time(),start_time,units="min")
+saveRDS(X,file=sprintf("%s-final-sample-%i-%i-lb100-%i-duration-%i-minutes.RDS",PREFIX,r,cs,round(log(beta)*100),round(time_)))
 print(time_)
 finalize()
-print(warnings())

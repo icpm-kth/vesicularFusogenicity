@@ -66,6 +66,11 @@ suppressMessages(
 )
 
 experiments <- sbtab.data(sb)
+subset <- grep("tko|TKO",names(experiments))
+if (0==r) print(subset)
+experiments <- experiments[subset]
+if (0==r) print(names(experiments))
+
 options(mc.cores = length(experiments))
 ## ----default------------------------------------------------------------------
 n <- length(experiments[[1]]$input)
@@ -157,21 +162,20 @@ save(
 		## This is where the main amount of work is done:
 		s <- ptMetropolis(x,sampleSize[i],h/4)
 		##                                     ... sampling is done
-		commonName <- sprintf("%s-%s-branch-Sample-%03x%s-cycle-%0*i",
+		commonName <- sprintf("%s-%s-branch-Sample-",
 			PREFIX,
-			Branch,
-			round(i*cs+r),
-			shortHash,
-			scale(cycl),i
+			Branch
 		)
-		sampleFile=sprintf("%s-rank-%0*i-of-%0*i.RDS",commonName,
+		sampleFile=sprintf("%s-%03x%s-cycle-%0*irank-%0*i-of-%0*i.RDS",commonName,
+			round(i*cs+r),shortHash,
+			scale(cycl),i,
 			scale(cs),r,
 			scale(cs),cs
 		)
 		saveRDS(s,file=sampleFile)
 		## free up memory for next sample
 		pbdMPI::barrier()
-		f <- dir(pattern=sprintf("^%s-rank-.*-of-%0*i[.]RDS$",commonName,scale(cs),cs))
+		f <- dir(pattern=sprintf("^%s-.*-rank-.*-of-%0*i[.]RDS$",commonName,scale(cs),cs))
 		ar <- as.integer(round(100*attr(s,"acceptanceRate")))
 		sr <- as.integer(round(100*attr(s,"swapRate")))
 		rm(s)

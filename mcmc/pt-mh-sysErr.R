@@ -82,19 +82,20 @@ rprior <- rNormalPrior(mean=Median,sd=stdv)
 ## ----simulate-----------------------------------------------------------------
 sim <- simcf(experiments,modelName,log10ParMap)
 
+
+## the log-transform isn't a good idea for logical data
+## (p4>p3 etc.) this can easily be 0 and violations are
+## filtered away with na.rm=TRUE after turning FALSE into
+## NaN with log(FALSE)
+
 simpleLLF <- function(y,h,stdv,eName=NULL){
 	n <- sum(is.finite(as.vector(y)))
 	l <- -0.5*n*log(2*pi)
 	for (j in seq(NROW(y))){
 		## absolute size of the systematic error (prior hypothesis):
 		if (any(is.finite(y[j,]))){
-			if (all(y[j,]-stdv[j,] > 0,na.rm=TRUE)) { # since the data are all positive, we log transform them, so that the systematic error is multiplicative
-				d <- log(y[j,])-log(h[j,])
-				sd <- sqrt((stdv[j,]/y[j,])^2 + 0.25*(stdv[j,]/y[j,])^4)
-			} else {
-				sd <- stdv[j,]
-				d <- y[j,] - h[j,]
-			}
+			sd <- stdv[j,]
+			d <- y[j,] - h[j,]
 			eta <- max(sd,na.rm=TRUE)
 			Xi <- sum(sd^(-2),na.rm=TRUE) + eta^(-2)
 			l <- l + 0.5*sum(d/sd,na.rm=TRUE)^2/Xi - 0.5*sum((d/sd)^2,na.rm=TRUE) - sum(log(sd),na.rm=TRUE) - log(eta) - 0.5*log(Xi)
@@ -118,7 +119,6 @@ save(
 )
 
 ## ----sample-------------------------------------------------------------------
-p_het <- which(rownames(sb$Parameter)=='het')
 metropolis <- mcmcUpdate(
 	simulate=sim,
 	experiments=experiments,
@@ -126,7 +126,7 @@ metropolis <- mcmcUpdate(
 	dprior=dprior,
 	parAcceptable=function(parMCMC) {
 		p <- 10^parMCMC
-		return(dunif(p[p_het])>0)}
+		return(dunif(p['het'])>0)}
 )
 mhmcmc <- mcmc(metropolis) # no-swap version for step-size tuning
 ptMetropolis <- mcmc_mpi(
@@ -167,20 +167,21 @@ for (i in seq(cycl)){
 	## This is where the main amount of work is done:
 	s <- ptMetropolis(x,sampleSize[i],h)
 	##
-	commonName <- sprintf("%s-%s-branch-Sample-%03x%s-cycle-%0*i",
+	commonName <- sprintf("%s-%s-branch-Sample",
 		PREFIX,
-		Branch,
+		Branch
+	)
+	sampleFile=sprintf("%s-%03x%s-cycle-%0*i-rank-%0*i-of-%0*i.RDS",commonName,
 		round(i*cs+r),
 		shortHash,
-		scale(cycl),i)
-	sampleFile=sprintf("%s-rank-%0*i-of-%0*i.RDS",commonName,
+		scale(cycl),i,
 		scale(cs),r,
 		scale(cs),cs)
 	saveRDS(s,file=sampleFile)
 	## free up memory for next sample
 	pbdMPI::barrier()
-	f <- dir(pattern=sprintf("^%s-rank-.*-of-%0*i[.]RDS$",commonName,scale(cs),cs))
-
+	f <- dir(pattern=sprintf("^%s-.*-rank-.*-of-%0*i[.]RDS$",commonName,scale(cs),cs))
+	stopifnot(length(f)==cs)
 	ar <- as.integer(round(100*attr(s,"acceptanceRate")))
 	sr <- as.integer(round(100*attr(s,"swapRate")))
 	rm(s)

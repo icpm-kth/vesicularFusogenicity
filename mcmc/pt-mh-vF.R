@@ -71,6 +71,7 @@ n <- length(experiments[[1]]$input)
 stopifnot(all(startsWith(trimws(sb$Parameter[["!Scale"]]),"log10")))
 Median <- sb$Parameter[["!Median"]]
 parMCMC <- sb$Parameter[["!DefaultValue"]]  # this already is in log10-space
+names(parMCMC) <- rownames(sb$Parameter)
 stdv <- sb$Parameter[["!Std"]]              # this as well
 if (is.null(stdv) || any(!is.numeric(stdv)) || any(is.na(stdv))) {
 	warning("no standard error («!Std» field) in 'SBtab$Parameter'")
@@ -102,7 +103,7 @@ metropolis <- mcmcUpdate(
 	logLikelihood=llf,
 	dprior=dprior,
 	parAcceptable=function(parMCMC){
-		p <- log10(parMCMC)
+		p <- 10^parMCMC
 		return(dunif(p['het'])>0)
 	}
 )
@@ -122,6 +123,7 @@ for (i in seq(cycl)){
 		logLikelihood=llf,
 		dprior
 	)
+	names(x) <- names(parMCMC)
 	if (i < round(cycl/2)){
 		for (k in seq(5)){
 			s <- mhmcmc(x,100,h)
@@ -144,20 +146,21 @@ for (i in seq(cycl)){
 	## This is where the main amount of work is done:
 	s <- ptMetropolis(x,sampleSize[i],h/2)
 	##
-	commonName <- sprintf("%s-%s-branch-Sample-%03x%s-cycle-%0*i",
+	commonName <- sprintf("%s-%s-branch-Sample",
 		PREFIX,
-		Branch,
+		Branch
+	)
+	sampleFile=sprintf("%s-%03x%s-cycle-%0*i-rank-%0*i-of-%0*i.RDS",commonName,
 		round(i*cs+r),
 		shortHash,
-		scale(cycl),i)
-	sampleFile=sprintf("%s-rank-%0*i-of-%0*i.RDS",commonName,
+		scale(cycl),i,
 		scale(cs),r,
 		scale(cs),cs)
 	saveRDS(s,file=sampleFile)
 	## free up memory for next sample
 	pbdMPI::barrier()
-	f <- dir(pattern=sprintf("^%s-rank-.*-of-%0*i[.]RDS$",commonName,scale(cs),cs))
-
+	f <- dir(pattern=sprintf("^%s-.*-cycle-%0*i-rank-[0-9]*-of-%0*i[.]RDS$",commonName,scale(cycl),i,scale(cs),cs))
+	stopifnot(length(f)==cs)
 	ar <- as.integer(round(100*attr(s,"acceptanceRate")))
 	sr <- as.integer(round(100*attr(s,"swapRate")))
 	rm(s)
@@ -167,6 +170,7 @@ for (i in seq(cycl)){
 	effar <- as.integer(round(100*mean(diff(sort(attr(X,"logLikelihood")))>1e-14)))
 	attr(X,"beta") <- beta
 	parMCMC <- as.numeric(tail(X,1))
+	names(parMCMC) <- rownames(sb$Parameter)
 	cat(
 		sprintf("rank %*i/%i finished %*i iterations on cycle %*i with acc. rate of %3i %% and swap rate of %3i %% (log10(step-size) is %5.4f) and acc. rate %3i %% for β=%g.\n",
 			scale(cs),r,

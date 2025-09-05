@@ -32,7 +32,7 @@ comment(modelName) <- "./vesicularFusogenicity.so"
 sb <- sbtab_from_tsv(dir("..",pattern="tsv$",full.names=TRUE))
 ex <- sbtab.data(sb)
 
-R <- 8
+R <- parallel::detectCores()
 x <- gatherSample(files,beta=1.0)
 xPrior <- gatherSample(files,beta=1/R^2) # nearly-prior
 colnames(x) <- rownames(sb$Parameter)
@@ -63,6 +63,30 @@ attr(Xo,"logLikelihood") <- L[o]
 y <- s(t(Xo))
 for (i in seq_along(y)){
 	rownames(y[[i]]$state) <- rownames(sb$Compound)
+}
+
+## check for inequality violations (p3<p4, etc.)
+message(sprintf("violated inequalities;\n%12s %40s %30s %12s %6s","inequality","output","experiment","parameter","value"))
+for (i in seq_along(y)){
+	d <- dim(y[[i]]$func)
+	ineq <- which(!as.logical(y[[i]]$func))
+	if (length(ineq)>0){
+		O <- ineq %% d[1]
+		T <- (ineq %/% 3) %% d[2]
+		P <- ineq %/% (d[1]*d[2])
+		for (j in seq_along(ineq)){
+			## ineq is O + (T + P*nt)*no
+			message(
+				sprintf("%12i %40s %30s %12i %i",
+					O[j],
+					rownames(y[[i]]$func)[O[j]],
+					names(y)[i],
+					P[j],
+					as.logical(y[[i]]$func[ineq[j]])
+				)
+			)
+		}
+	}
 }
 
 exfine <- ex
