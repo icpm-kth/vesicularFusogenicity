@@ -20,7 +20,7 @@ scale <- \(x) as.integer(round(log10(x))+1)
 # random number seed:
 
 set.seed(137*r + 1337*cs)
-R <- round(cs/2)
+R <- cs
 
 N <- 10000
 h <- 1e-6
@@ -73,6 +73,12 @@ for (i in seq_along(experiments)){
 	experiments[[i]]$stdv <- SD
 }
 
+subset <- function(ex){
+	i <- c(grep("DataXue",names(ex)),grep("DataBasu",names(ex)),grep("DataSucrose",names(ex)))
+	return(ex[i])
+}
+experiments <- subset(experiments)
+
 options(mc.cores = length(experiments))
 ## ----default------------------------------------------------------------------
 n <- length(experiments[[1]]$input)
@@ -80,6 +86,7 @@ n <- length(experiments[[1]]$input)
 stopifnot(all(startsWith(trimws(sb$Parameter[["!Scale"]]),"log10")))
 Median <- sb$Parameter[["!Median"]]
 parMCMC <- sb$Parameter[["!DefaultValue"]]  # this already is in log10-space
+names(parMCMC) <- rownames(sb$Parameter)
 stdv <- sb$Parameter[["!Std"]]              # this as well
 if (is.null(stdv) || any(!is.numeric(stdv)) || any(is.na(stdv))) {
 	warning("no standard error («!Std» field) in 'SBtab$Parameter'")
@@ -88,6 +95,8 @@ if (is.null(stdv) || any(!is.numeric(stdv)) || any(is.na(stdv))) {
 dprior <- dNormalPrior(mean=Median,sd=stdv)
 rprior <- rNormalPrior(mean=Median,sd=stdv)
 gprior <- gradLog_NormalPrior(mean=Median,sd=stdv)
+
+#parMCMC <- as.numeric(rprior(1)) ## random start
 
 ## log-likelihood
 llf <- function(parMCMC){
@@ -161,6 +170,7 @@ for (i in seq(cycl)){
 			)
 			h <- h * (0.5 + ar^4/(0.5^4 + ar^4)) # 0.25 is the target acceptance value
 			x <- attr(s,"lastPoint")
+			names(x) <- names(parMCMC)
 		}
 	}
 	pbdMPI::barrier()
@@ -168,13 +178,14 @@ for (i in seq(cycl)){
 	s <- ptSMMALA(x,sampleSize[i],0.25*h)
 	pbdMPI::barrier()
 	##
-	commonName <- sprintf("%s-%s-branch-Sample-%03x%s-cycle-%0*i",
+	commonName <- sprintf("%s-%s-branch-Sample",
 		PREFIX,
-		Branch,
+		Branch
+	)
+	sampleFile=sprintf("%s-%03x%s-cycle-%0*i-rank-%0*i-of-%0*i.RDS",commonName,
 		round(i*cs+r),
 		shortHash,
-		scale(cycl),i)
-	sampleFile=sprintf("%s-rank-%0*i-of-%0*i.RDS",commonName,
+		scale(cycl),i,
 		scale(cs),r,
 		scale(cs),cs)
 	saveRDS(s,file=sampleFile)
@@ -185,7 +196,15 @@ for (i in seq(cycl)){
 	rm(s)
 	gc()
 	pbdMPI::barrier()
-	f <- dir(pattern=sprintf("^%s-rank-.*-of-%0*i[.]RDS$",commonName,scale(cs),cs))
+	f <- dir(pattern=sprintf(
+			"^%s-[0-9a-f]+-cycle-%0*i-rank-[0-9]*-of-%0*i[.]RDS$",
+			commonName,
+			scale(cycl),i,
+			scale(cs),cs
+		)
+	)
+	if (cs!=length(f)) print(f)
+	stopifnot(cs==length(f))
 	X <- uqsa::gatherSample(f,beta)
 	effar <- as.integer(round(100*mean(diff(sort(attr(X,"logLikelihood")))>1e-14)))
 	attr(X,"beta") <- beta

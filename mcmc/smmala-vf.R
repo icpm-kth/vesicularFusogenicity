@@ -22,11 +22,11 @@ scale <- \(x) as.integer(round(log10(x))+1)
 # random number seed:
 
 set.seed(137*r + 1337*cs)
-R <- round(cs/2)
+R <- cs
 
-N <- 10000
-h <- 1e-6
-cycl <- 7
+N <- 50000
+h <- 1e-5
+cycl <- 12
 PREFIX <- "main"
 ## possibly adjust sampling-settings
 a <- commandArgs(trailingOnly=TRUE)
@@ -82,6 +82,7 @@ n <- length(experiments[[1]]$input)
 stopifnot(all(startsWith(trimws(sb$Parameter[["!Scale"]]),"log10")))
 Median <- sb$Parameter[["!Median"]]
 parMCMC <- sb$Parameter[["!DefaultValue"]]  # this already is in log10-space
+names(parMCMC) <- rownames(sb$Parameter)
 stdv <- sb$Parameter[["!Std"]]              # this as well
 if (is.null(stdv) || any(!is.numeric(stdv)) || any(is.na(stdv))) {
 	warning("no standard error («!Std» field) in 'SBtab$Parameter'")
@@ -144,6 +145,7 @@ x <- mcmcInit(
 	gprior,
 	fi
 )
+names(x) <- names(parMCMC)
 
 for (i in seq(cycl)){
 	if (i < round(cycl/2)){
@@ -151,17 +153,19 @@ for (i in seq(cycl)){
 			s <- serialSMMALA(x,100,h)
 			ar <- attr(s,"acceptanceRate")
 			message(
-				sprintf("[r%0*ic%0*ik%i] h=%6g, a=%.2f, beta=%g",
+				sprintf("[r%0*ic%0*ik%i] h=%6g, a=%.2f, beta=%g, ml=%g",
 					scale(cs),as.integer(r),
 					scale(cycl),as.integer(i),
 					k,
 					h,
 					ar,
-					beta
+					beta,
+					max(attr(s,"logLikelihood"))
 				)
 			)
 			h <- h * (0.5 + ar^4/(0.5^4 + ar^4)) # 0.25 is the target acceptance value
 			x <- attr(s,"lastPoint")
+			names(x) <- names(parMCMC)
 		}
 	}
 	## This is where the main amount of work is done:
@@ -171,8 +175,7 @@ for (i in seq(cycl)){
 	ar <- round(100*attr(s,"acceptanceRate"))
 	##
 	cat(
-		sprintf("rank %*i/%i finished %*i iterations on cycle %*i with acceptance rate of %3i %% (step-size is %g, β=%g, ml=%g).\n",
-			scale(cs),r,cs,
+		sprintf("finished %*i iterations on cycle %*i with acceptance rate of %3i %% (step-size is %g, β=%g, ml=%g).\n",
 			scale(tail(sampleSize,1)),sampleSize[i],
 			scale(cycl),i,
 			ar,
@@ -188,7 +191,6 @@ for (i in seq(cycl)){
 	}
 	## free up memory for next sample
 }
-saveRDS(X,file=sprintf("%s-final-sample-%i-%i-lb100-%i.RDS",PREFIX,r,cs,round(log(beta)*100)))
 time_ <- difftime(Sys.time(),start_time,units="min")
 print(time_)
 finalize()

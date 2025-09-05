@@ -636,32 +636,32 @@ vesicularFusogenicity_default<-function(t=0.0)
 {
 	CagPHYS <- 0.1
 	parameters <- vector(mode='numeric',len=36)
-	parameters[1] <- 2.66639324242845
-	parameters[2] <- 10
-	parameters[3] <- 0.0228024441141283
-	parameters[4] <- 1.76189896320201
-	parameters[5] <- 10
-	parameters[6] <- 0.0235433684871793
-	parameters[7] <- 0.00115306184101007
-	parameters[8] <- 0.275676914936715
-	parameters[9] <- 10
-	parameters[10] <- 0.026076632109932
-	parameters[11] <- 0.184987762730133
-	parameters[12] <- 0.411478738768377
-	parameters[13] <- 0.262767167737283
-	parameters[14] <- 1
-	parameters[15] <- 0.283163779240949
-	parameters[16] <- 3.2209271338053
-	parameters[17] <- 0.089593189981798
-	parameters[18] <- 0.163331067297283
-	parameters[19] <- 0.135511795618326
-	parameters[20] <- 4.24585736089191
-	parameters[21] <- 2.56726027074958
-	parameters[22] <- 1.42707303472271
-	parameters[23] <- 0.370013355453805
-	parameters[24] <- 3.4265557328453
-	parameters[25] <- 0.00311926448137607
-	parameters[26] <- 2879.41193204352
+	parameters[1] <- 2.04591732499576
+	parameters[2] <- 26.8608301085312
+	parameters[3] <- 0.0172126358131675
+	parameters[4] <- 3.8758750690055
+	parameters[5] <- 2.89954758214226
+	parameters[6] <- 0.0541495871744161
+	parameters[7] <- 0.00128664293612495
+	parameters[8] <- 59.4194243387221
+	parameters[9] <- 9.32079336288952
+	parameters[10] <- 0.503192894635444
+	parameters[11] <- 0.101875883944767
+	parameters[12] <- 0.319103141685249
+	parameters[13] <- 44.8663995954884
+	parameters[14] <- 0.524805091764001
+	parameters[15] <- 50.7125758172721
+	parameters[16] <- 2.60462425191375
+	parameters[17] <- 0.212426644975888
+	parameters[18] <- 0.745991639050428
+	parameters[19] <- 0.325674998637396
+	parameters[20] <- 0.0201993446792048
+	parameters[21] <- 57.1334184664975
+	parameters[22] <- 0.806720364084982
+	parameters[23] <- 0.919745835343837
+	parameters[24] <- 7.60300156706869
+	parameters[25] <- 0.242215410022719
+	parameters[26] <- 454.419667937265
 	parameters[27] <- 0
 	parameters[28] <- 0
 	parameters[29] <- 0

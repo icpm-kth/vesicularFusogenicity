@@ -46,7 +46,6 @@ if (!is.null(a) && length(a)>0 && length(a) %% 2 == 0){
 	}
 }
 beta <- (1.0 - ((r %% R)/R))^2
-
 scale <- \(x) return(round(log10(x))+1)
 
 Hash <- digest::sha1(x=c(N,R,cycl,r,cs,beta))
@@ -64,6 +63,14 @@ suppressMessages(
 )
 
 experiments <- sbtab.data(sb)
+subset <- c(
+	grep("Xue",names(experiments)),
+#	grep("Basu",names(experiments)),
+	grep("Sucrose",names(experiments))
+)
+experiments <- experiments[subset]
+if (1==r) print(names(experiments))
+
 options(mc.cores = length(experiments))
 ## ----default------------------------------------------------------------------
 n <- length(experiments[[1]]$input)
@@ -88,13 +95,8 @@ simpleLLF <- function(y,h,stdv,eName=NULL){
 	for (j in seq(NROW(y))){
 		## absolute size of the systematic error (prior hypothesis):
 		if (any(is.finite(y[j,]))){
-			if (all(y[j,]-stdv[j,] > 0,na.rm=TRUE)) { # since the data are all positive, we log transform them, so that the systematic error is multiplicative
-				d <- log(y[j,])-log(h[j,])
-				sd <- sqrt((stdv[j,]/y[j,])^2 + 0.25*(stdv[j,]/y[j,])^4)
-			} else {
-				sd <- stdv[j,]
-				d <- y[j,] - h[j,]
-			}
+			sd <- stdv[j,]
+			d <- y[j,] - h[j,]
 			eta <- max(sd,na.rm=TRUE)
 			Xi <- sum(sd^(-2),na.rm=TRUE) + eta^(-2)
 			l <- l + 0.5*sum(d/sd,na.rm=TRUE)^2/Xi - 0.5*sum((d/sd)^2,na.rm=TRUE) - sum(log(sd),na.rm=TRUE) - log(eta) - 0.5*log(Xi)
@@ -118,7 +120,6 @@ save(
 )
 
 ## ----sample-------------------------------------------------------------------
-p_het <- which(rownames(sb$Parameter)=='het')
 metropolis <- mcmcUpdate(
 	simulate=sim,
 	experiments=experiments,
@@ -126,7 +127,7 @@ metropolis <- mcmcUpdate(
 	dprior=dprior,
 	parAcceptable=function(parMCMC) {
 		p <- 10^parMCMC
-		return(dunif(p[p_het])>0)}
+		return(dunif(p['het'])>0)}
 )
 mhmcmc <- mcmc(metropolis) # no-swap version for step-size tuning
 ptMetropolis <- mcmc_mpi(
@@ -173,19 +174,23 @@ for (i in seq(cycl)){
 		round(i*cs+r),
 		shortHash,
 		scale(cycl),i)
-	sampleFile=sprintf("%s-rank-%0*i-of-%0*i.RDS",commonName,
+	sampleFile=sprintf("%s-rank-%0*i-of-%0*i.RDS",
+		commonName,
 		scale(cs),r,
 		scale(cs),cs)
 	saveRDS(s,file=sampleFile)
 	## free up memory for next sample
-	pbdMPI::barrier()
-	f <- dir(pattern=sprintf("^%s-rank-.*-of-%0*i[.]RDS$",commonName,scale(cs),cs))
-
 	ar <- as.integer(round(100*attr(s,"acceptanceRate")))
 	sr <- as.integer(round(100*attr(s,"swapRate")))
 	rm(s)
 	gc()
-
+	pbdMPI::barrier()
+	f <- dir(pattern=sprintf(
+		"^%s-%s-branch-Sample-.*-cycle-%0*i.*RDS$",
+		PREFIX,
+		Branch,
+		scale(cycl),i)
+	)
 	X <- uqsa::gatherSample(f,beta)
 	effar <- as.integer(round(100*mean(diff(sort(attr(X,"logLikelihood")))>1e-14)))
 	attr(X,"beta") <- beta

@@ -1,7 +1,7 @@
 TITLE vesicularFusogenicity
 COMMENT
 	automatically generated from an SBtab file
-	date: Wed Aug 27 15:59:12 2025
+	date: Tue Sep  2 20:13:01 2025
 ENDCOMMENT
 NEURON {
 	SUFFIX vesicularFusogenicity : OR perhaps POINT_PROCESS ?
@@ -48,32 +48,32 @@ CONSTANT {
 	CagPHYS = 0.1 (microM) : a constant
 }
 PARAMETER {
-	k1f0 = 2.66639 (/s): a kinetic parameter
-	k1f = 10 (/s): a kinetic parameter
-	k1b = 0.0228024 (/s): a kinetic parameter
-	k2f0 = 1.7619 (/s): a kinetic parameter
-	k2f = 10 (/s): a kinetic parameter
-	k2b = 0.0235434 (1): a kinetic parameter
-	k34Base = 0.00115306 (/s): a kinetic parameter
-	k5f0 = 0.275677 (/s): a kinetic parameter
-	k5f = 10 (/s): a kinetic parameter
-	taug = 0.0260766 (s): a kinetic parameter
-	taul = 0.184988 (s): a kinetic parameter
-	dCagDef = 0.411479 (microM): a kinetic parameter
-	dCalDef = 0.262767 (microM): a kinetic parameter
-	KhDef = 1 (microM): a kinetic parameter
-	complexin_Kh = 0.283164 (microM): a kinetic parameter
-	c_ = 3.22093 (1): a kinetic parameter
-	fus = 0.0895932 (1): a kinetic parameter
-	het = 0.163331 (1): a kinetic parameter
-	complexinMutEffect = 0.135512 (/s): a kinetic parameter
-	Munc13Effect = 4.24586 (/s): a kinetic parameter
-	Munc13Cag0 = 2.56726 (1): a kinetic parameter
-	Munc13Cal0 = 1.42707 (1): a kinetic parameter
-	Munc13_dCag = 0.370013 (1): a kinetic parameter
-	Munc13_dCal = 3.42656 (1): a kinetic parameter
-	a = 0.00311926 (1): a kinetic parameter
-	rrp_ss_dr = 2879.41 (1): a kinetic parameter
+	k1f0 = 2.04592 (/s): a kinetic parameter
+	k1f = 26.8608 (/s): a kinetic parameter
+	k1b = 0.0172126 (/s): a kinetic parameter
+	k2f0 = 3.87588 (/s): a kinetic parameter
+	k2f = 2.89955 (/s): a kinetic parameter
+	k2b = 0.0541496 (1): a kinetic parameter
+	k34Base = 0.00128664 (/s): a kinetic parameter
+	k5f0 = 59.4194 (/s): a kinetic parameter
+	k5f = 9.32079 (/s): a kinetic parameter
+	taug = 0.503193 (s): a kinetic parameter
+	taul = 0.101876 (s): a kinetic parameter
+	dCagDef = 0.319103 (microM): a kinetic parameter
+	dCalDef = 44.8664 (microM): a kinetic parameter
+	KhDef = 0.524805 (microM): a kinetic parameter
+	complexin_Kh = 50.7126 (microM): a kinetic parameter
+	c_ = 2.60462 (1): a kinetic parameter
+	fus = 0.212427 (1): a kinetic parameter
+	het = 0.745992 (1): a kinetic parameter
+	complexinMutEffect = 0.325675 (/s): a kinetic parameter
+	Munc13Effect = 0.0201993 (/s): a kinetic parameter
+	Munc13Cag0 = 57.1334 (1): a kinetic parameter
+	Munc13Cal0 = 0.80672 (1): a kinetic parameter
+	Munc13_dCag = 0.919746 (1): a kinetic parameter
+	Munc13_dCal = 7.603 (1): a kinetic parameter
+	a = 0.242215 (1): a kinetic parameter
+	rrp_ss_dr = 454.42 (1): a kinetic parameter
 	complexinMutBoolean  = 0 (1) : an input
 	BasuB  = 0 (1) : an input
 	Munc13Boolean  = 0 (1) : an input

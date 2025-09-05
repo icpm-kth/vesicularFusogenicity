@@ -15,8 +15,6 @@ pbdMPI::init()
 attr(comm,"rank") <- r
 attr(comm,"size") <- cs
 
-scale <- \(x) as.integer(round(log10(x))+1)
-
 # random number seed:
 
 set.seed(137*r + 1337*cs)
@@ -73,7 +71,7 @@ for (i in seq_along(experiments)){
 	experiments[[i]]$stdv <- SD
 }
 
-subset <- grep("Xue",names(experiments))
+subset <- c(grep("Xue",names(experiments)),grep("Basu",names(experiments)),grep("Sucrose",names(experiments)))
 experiments <- experiments[subset]
 if (1==r) print(names(experiments))
 
@@ -84,6 +82,7 @@ n <- length(experiments[[1]]$input)
 stopifnot(all(startsWith(trimws(sb$Parameter[["!Scale"]]),"log10")))
 Median <- sb$Parameter[["!Median"]]
 parMCMC <- sb$Parameter[["!DefaultValue"]]  # this already is in log10-space
+names(parMCMC) <- rownames(sb$Parameter)
 stdv <- sb$Parameter[["!Std"]]              # this as well
 if (is.null(stdv) || any(!is.numeric(stdv)) || any(is.na(stdv))) {
 	warning("no standard error («!Std» field) in 'SBtab$Parameter'")
@@ -147,6 +146,7 @@ for (i in seq(cycl)){
 		gprior,
 		fi
 	)
+	names(x) <- rownames(sb$Parameter)
 	if (i < round(cycl/2)){
 		for (k in seq(5)){
 			s <- serialSMMALA(x,100,h)
@@ -170,7 +170,6 @@ for (i in seq(cycl)){
 	pbdMPI::barrier()
 	## This is where the main amount of work is done:
 	s <- ptSMMALA(x,sampleSize[i],0.25*h)
-	pbdMPI::barrier()
 	##
 	commonName <- sprintf("%s-%s-branch-Sample-%03x%s-cycle-%0*i",
 		PREFIX,
@@ -181,7 +180,6 @@ for (i in seq(cycl)){
 	sampleFile=sprintf("%s-rank-%0*i-of-%0*i.RDS",commonName,
 		scale(cs),r,
 		scale(cs),cs)
-	saveRDS(s,file=sampleFile)
 	saveRDS(s,file=sampleFile)
 	## free up memory for next sample
 	ar <- as.integer(round(100*attr(s,"acceptanceRate")))
@@ -208,8 +206,8 @@ for (i in seq(cycl)){
 		)
 	)
 }
-saveRDS(X,file=sprintf("%s-final-sample-%i-%i-lb100-%i.RDS",PREFIX,r,cs,round(log(beta)*100)))
 time_ <- difftime(Sys.time(),start_time,units="min")
+saveRDS(X,file=sprintf("%s-final-sample-%i-%i-lb100-%i-duration-%i-minutes.RDS",PREFIX,r,cs,round(log(beta)*100),round(time_)))
 print(time_)
 finalize()
 print(warnings())

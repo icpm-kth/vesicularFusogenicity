@@ -46,7 +46,6 @@ if (!is.null(a) && length(a)>0 && length(a) %% 2 == 0){
 	}
 }
 beta <- (1.0 - ((r %% R)/R))^2
-
 scale <- \(x) return(round(log10(x))+1)
 
 Hash <- digest::sha1(x=c(N,R,cycl,r,cs,beta))
@@ -71,6 +70,7 @@ n <- length(experiments[[1]]$input)
 stopifnot(all(startsWith(trimws(sb$Parameter[["!Scale"]]),"log10")))
 Median <- sb$Parameter[["!Median"]]
 parMCMC <- sb$Parameter[["!DefaultValue"]]  # this already is in log10-space
+names(parMCMC) <- rownames(sb$Parameter)
 stdv <- sb$Parameter[["!Std"]]              # this as well
 if (is.null(stdv) || any(!is.numeric(stdv)) || any(is.na(stdv))) {
 	warning("no standard error («!Std» field) in 'SBtab$Parameter'")
@@ -101,10 +101,9 @@ metropolis <- mcmcUpdate(
 	experiments=experiments,
 	logLikelihood=llf,
 	dprior=dprior,
-	parAcceptable=function(parMCMC){
-		p <- log10(parMCMC)
-		return(dunif(p['het'])>0)
-	}
+	parAcceptable=function(parMCMC) {
+		p <- 10^parMCMC
+		return(dunif(p['het'])>0)}
 )
 mhmcmc <- mcmc(metropolis) # no-swap version for step-size tuning
 ptMetropolis <- mcmc_mpi(
@@ -122,6 +121,7 @@ for (i in seq(cycl)){
 		logLikelihood=llf,
 		dprior
 	)
+	names(x) <- rownames(sb$Parameter)
 	if (i < round(cycl/2)){
 		for (k in seq(5)){
 			s <- mhmcmc(x,100,h)
@@ -155,14 +155,17 @@ for (i in seq(cycl)){
 		scale(cs),cs)
 	saveRDS(s,file=sampleFile)
 	## free up memory for next sample
-	pbdMPI::barrier()
-	f <- dir(pattern=sprintf("^%s-rank-.*-of-%0*i[.]RDS$",commonName,scale(cs),cs))
-
 	ar <- as.integer(round(100*attr(s,"acceptanceRate")))
 	sr <- as.integer(round(100*attr(s,"swapRate")))
 	rm(s)
 	gc()
-
+	pbdMPI::barrier()
+	f <- dir(pattern=sprintf(
+		"^%s-%s-branch-Sample-.*-cycle-%0*i.*RDS$",
+		PREFIX,
+		Branch,
+		scale(cycl),i)
+	)
 	X <- uqsa::gatherSample(f,beta)
 	effar <- as.integer(round(100*mean(diff(sort(attr(X,"logLikelihood")))>1e-14)))
 	attr(X,"beta") <- beta
