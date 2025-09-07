@@ -1,7 +1,7 @@
 TITLE vesicularFusogenicity
 COMMENT
 	automatically generated from an SBtab file
-	date: Fri Sep  5 13:13:26 2025
+	date: Fri Sep  5 17:48:17 2025
 ENDCOMMENT
 NEURON {
 	SUFFIX vesicularFusogenicity : OR perhaps POINT_PROCESS ?
@@ -50,32 +50,32 @@ CONSTANT {
 	CagPHYS = 0.1 (microM) : a constant
 }
 PARAMETER {
-	k1f0 = 4.48383 (/s): does not appear in reactions.
-	k1f = 25.7066 (/s): does not appear in reactions.
-	k1b = 0.0217172 (/s): Np<=>Vdh, Np<=>Vdl
-	k2f0 = 11.5425 (/s): does not appear in reactions.
-	k2f = 818.915 (/s): does not appear in reactions.
-	k2b = 0.0121394 (1): Vdh<=>Vph, Vdl<=>Vpl
-	k34Base = 0.00115559 (/s): does not appear in reactions.
-	k5f0 = 0.167874 (/s): does not appear in reactions.
-	k5f = 1.46988 (/s): does not appear in reactions.
-	taug = 0.0364305 (s): NULL <=>Cag
-	taul = 0.173323 (s): NULL <=>Cal
-	dCagDef = 0.568615 (microM): does not appear in reactions.
-	dCalDef = 6.73208 (microM): does not appear in reactions.
-	KhDef = 2.90121 (microM): does not appear in reactions.
-	complexin_Kh = 2.89597 (microM): does not appear in reactions.
-	c0 = 2.87528 (1): does not appear in reactions.
-	fus = 0.109568 (1): does not appear in reactions.
-	het = 0.179603 (1): does not appear in reactions.
-	complexinMutEffect = 0.572006 (/s): does not appear in reactions.
-	Munc13Effect = 4.72242 (/s): does not appear in reactions.
-	Munc13Cag0 = 0.294789 (1): does not appear in reactions.
-	Munc13Cal0 = 5.81891 (1): does not appear in reactions.
-	Munc13_dCag = 0.102497 (1): does not appear in reactions.
-	Munc13_dCal = 0.0712947 (1): does not appear in reactions.
-	a = 0.0218654 (1): does not appear in reactions.
-	rrp_ss_dr = 11715.9 (1): does not appear in reactions.
+	k1f0 = 3.24144 (/s): does not appear in reactions.
+	k1f = 0.756835 (/s): does not appear in reactions.
+	k1b = 0.0970304 (/s): Np<=>Vdh, Np<=>Vdl
+	k2f0 = 128.043 (/s): does not appear in reactions.
+	k2f = 35.8288 (/s): does not appear in reactions.
+	k2b = 0.0103983 (1): Vdh<=>Vph, Vdl<=>Vpl
+	k34Base = 0.000705958 (/s): does not appear in reactions.
+	k5f0 = 0.204597 (/s): does not appear in reactions.
+	k5f = 0.220482 (/s): does not appear in reactions.
+	taug = 0.111781 (s): NULL <=>Cag
+	taul = 0.316142 (s): NULL <=>Cal
+	dCagDef = 0.339892 (microM): does not appear in reactions.
+	dCalDef = 1.01314 (microM): does not appear in reactions.
+	KhDef = 0.256825 (microM): does not appear in reactions.
+	complexin_Kh = 0.774047 (microM): does not appear in reactions.
+	c0 = 0.807858 (1): does not appear in reactions.
+	fus = 0.110726 (1): does not appear in reactions.
+	het = 0.273317 (1): does not appear in reactions.
+	complexinMutEffect = 0.346742 (/s): does not appear in reactions.
+	Munc13Effect = 3.26607 (/s): does not appear in reactions.
+	Munc13Cag0 = 0.594428 (1): does not appear in reactions.
+	Munc13Cal0 = 0.0350889 (1): does not appear in reactions.
+	Munc13_dCag = 1.91465 (1): does not appear in reactions.
+	Munc13_dCal = 0.965023 (1): does not appear in reactions.
+	a = 0.0239511 (1): does not appear in reactions.
+	rrp_ss_dr = 917.233 (1): does not appear in reactions.
 	complexinMutBoolean  = 0 (1) : an input
 	BasuB  = 0 (1) : an input
 	Munc13Boolean  = 0 (1) : an input

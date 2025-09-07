@@ -1,32 +1,32 @@
 <?xml version="1.0" ?>
 <VectorField Name="vesicularFusogenicity" Description="model created by an R script «sbtab_to_vfgen.R» (https://github.com/a-kramer/SBtabVFGEN)">
  <Constant Name="CagPHYS" Description="constant" Value="0.1"/>
- <Parameter Name="k1f0" Description="independent parameter" DefaultValue="4.48383"/>
- <Parameter Name="k1f" Description="independent parameter" DefaultValue="25.7066"/>
- <Parameter Name="k1b" Description="independent parameter" DefaultValue="0.0217172"/>
- <Parameter Name="k2f0" Description="independent parameter" DefaultValue="11.5425"/>
- <Parameter Name="k2f" Description="independent parameter" DefaultValue="818.915"/>
- <Parameter Name="k2b" Description="independent parameter" DefaultValue="0.0121394"/>
- <Parameter Name="k34Base" Description="independent parameter" DefaultValue="0.00115559"/>
- <Parameter Name="k5f0" Description="independent parameter" DefaultValue="0.167874"/>
- <Parameter Name="k5f" Description="independent parameter" DefaultValue="1.46988"/>
- <Parameter Name="taug" Description="independent parameter" DefaultValue="0.0364305"/>
- <Parameter Name="taul" Description="independent parameter" DefaultValue="0.173323"/>
- <Parameter Name="dCagDef" Description="independent parameter" DefaultValue="0.568615"/>
- <Parameter Name="dCalDef" Description="independent parameter" DefaultValue="6.73208"/>
- <Parameter Name="KhDef" Description="independent parameter" DefaultValue="2.90121"/>
- <Parameter Name="complexin_Kh" Description="independent parameter" DefaultValue="2.89597"/>
- <Parameter Name="c0" Description="independent parameter" DefaultValue="2.87528"/>
- <Parameter Name="fus" Description="independent parameter" DefaultValue="0.109568"/>
- <Parameter Name="het" Description="independent parameter" DefaultValue="0.179603"/>
- <Parameter Name="complexinMutEffect" Description="independent parameter" DefaultValue="0.572006"/>
- <Parameter Name="Munc13Effect" Description="independent parameter" DefaultValue="4.72242"/>
- <Parameter Name="Munc13Cag0" Description="independent parameter" DefaultValue="0.294789"/>
- <Parameter Name="Munc13Cal0" Description="independent parameter" DefaultValue="5.81891"/>
- <Parameter Name="Munc13_dCag" Description="independent parameter" DefaultValue="0.102497"/>
- <Parameter Name="Munc13_dCal" Description="independent parameter" DefaultValue="0.0712947"/>
- <Parameter Name="a" Description="independent parameter" DefaultValue="0.0218654"/>
- <Parameter Name="rrp_ss_dr" Description="independent parameter" DefaultValue="11715.9"/>
+ <Parameter Name="k1f0" Description="independent parameter" DefaultValue="3.24144"/>
+ <Parameter Name="k1f" Description="independent parameter" DefaultValue="0.756835"/>
+ <Parameter Name="k1b" Description="independent parameter" DefaultValue="0.0970304"/>
+ <Parameter Name="k2f0" Description="independent parameter" DefaultValue="128.043"/>
+ <Parameter Name="k2f" Description="independent parameter" DefaultValue="35.8288"/>
+ <Parameter Name="k2b" Description="independent parameter" DefaultValue="0.0103983"/>
+ <Parameter Name="k34Base" Description="independent parameter" DefaultValue="0.000705958"/>
+ <Parameter Name="k5f0" Description="independent parameter" DefaultValue="0.204597"/>
+ <Parameter Name="k5f" Description="independent parameter" DefaultValue="0.220482"/>
+ <Parameter Name="taug" Description="independent parameter" DefaultValue="0.111781"/>
+ <Parameter Name="taul" Description="independent parameter" DefaultValue="0.316142"/>
+ <Parameter Name="dCagDef" Description="independent parameter" DefaultValue="0.339892"/>
+ <Parameter Name="dCalDef" Description="independent parameter" DefaultValue="1.01314"/>
+ <Parameter Name="KhDef" Description="independent parameter" DefaultValue="0.256825"/>
+ <Parameter Name="complexin_Kh" Description="independent parameter" DefaultValue="0.774047"/>
+ <Parameter Name="c0" Description="independent parameter" DefaultValue="0.807858"/>
+ <Parameter Name="fus" Description="independent parameter" DefaultValue="0.110726"/>
+ <Parameter Name="het" Description="independent parameter" DefaultValue="0.273317"/>
+ <Parameter Name="complexinMutEffect" Description="independent parameter" DefaultValue="0.346742"/>
+ <Parameter Name="Munc13Effect" Description="independent parameter" DefaultValue="3.26607"/>
+ <Parameter Name="Munc13Cag0" Description="independent parameter" DefaultValue="0.594428"/>
+ <Parameter Name="Munc13Cal0" Description="independent parameter" DefaultValue="0.0350889"/>
+ <Parameter Name="Munc13_dCag" Description="independent parameter" DefaultValue="1.91465"/>
+ <Parameter Name="Munc13_dCal" Description="independent parameter" DefaultValue="0.965023"/>
+ <Parameter Name="a" Description="independent parameter" DefaultValue="0.0239511"/>
+ <Parameter Name="rrp_ss_dr" Description="independent parameter" DefaultValue="917.233"/>
  <Parameter Name="complexinMutBoolean" Description="input parameter" DefaultValue="0"/>
  <Parameter Name="BasuB" Description="input parameter" DefaultValue="0"/>
  <Parameter Name="Munc13Boolean" Description="input parameter" DefaultValue="0"/>
