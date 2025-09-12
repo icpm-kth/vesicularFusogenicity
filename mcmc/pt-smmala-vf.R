@@ -59,25 +59,25 @@ suppressMessages(
 	)
 )
 
-experiments <- sbtab.data(sb)
-
-for (i in seq_along(experiments)){
-	t_ <- experiments[[i]]$outputTimes
-	nt <- length(t_)
-	D <- t(experiments[[i]]$outputValues)
-	D[is.na(D)] <- 0.0
-	SD <- t(experiments[[i]]$errorValues) ## or: D*0.05+apply(D,1,FUN=max,na.rm=TRUE)*0.05
-	SD[is.na(SD)] <- Inf
-	experiments[[i]]$time <- t_
-	experiments[[i]]$data <- D
-	experiments[[i]]$stdv <- SD
+## this adds the 'data' and 'stdv' fields; as matrices rather than data.frames
+## potentially, this function could also reduce the number of time-points (but doesn't).
+makeSMMALAcompatible <- function(ex){
+	for (i in seq_along(ex)){
+		t_ <- ex[[i]]$outputTimes
+		nt <- length(t_)
+		D <- t(ex[[i]]$outputValues)
+		D[is.na(D)] <- 0.0
+		SD <- t(ex[[i]]$errorValues) ## or: D*0.05+apply(D,1,FUN=max,na.rm=TRUE)*0.05
+		SD[is.na(SD)] <- Inf
+		ex[[i]]$time <- t_
+		ex[[i]]$data <- D
+		ex[[i]]$stdv <- SD
+	}
+	return(ex)
 }
 
-subset <- function(ex){
-	i <- c(grep("DataXue",names(ex)),grep("DataBasu",names(ex)),grep("DataSucrose",names(ex)))
-	return(ex[i])
-}
-experiments <- subset(experiments)
+experiments <- makeSMMALAcompatible(sbtab.data(sb))
+
 
 options(mc.cores = length(experiments))
 ## ----default------------------------------------------------------------------
@@ -95,8 +95,6 @@ if (is.null(stdv) || any(!is.numeric(stdv)) || any(is.na(stdv))) {
 dprior <- dNormalPrior(mean=Median,sd=stdv)
 rprior <- rNormalPrior(mean=Median,sd=stdv)
 gprior <- gradLog_NormalPrior(mean=Median,sd=stdv)
-
-#parMCMC <- as.numeric(rprior(1)) ## random start
 
 ## log-likelihood
 llf <- function(parMCMC){
@@ -127,6 +125,7 @@ X <- NULL # this is to suppress one intial warning
 sampleSize <- round(exp(seq(log(1000),log(N),length.out=cycl)))
 
 ## ----sample-------------------------------------------------------------------
+fh <- which(names(parMCMC) %in% c("fus","het"))
 smmala <- mcmcUpdate(
 	simulate=sim,
 	experiments=experiments,
@@ -135,7 +134,11 @@ smmala <- mcmcUpdate(
 	gradLogLikelihood=gllf,
 	gprior=gprior,
 	fisherInformation=fi,
-	fisherInformationPrior=fiPrior
+	fisherInformationPrior=fiPrior,
+	parAcceptable=function(p){
+		return(all(dunif(10^p[fh])>0))
+	}
+
 )
 serialSMMALA <- mcmc(smmala)
 ptSMMALA <- mcmc_mpi(smmala,comm=comm,swapFunc=pbdMPI_bcast_reduce_temperatures)
@@ -152,6 +155,7 @@ for (i in seq(cycl)){
 		gprior,
 		fi
 	)
+	names(x) <- rownames(sb$Parameter)
 	if (i < round(cycl/2)){
 		for (k in seq(5)){
 			s <- serialSMMALA(x,100,h)
@@ -170,7 +174,7 @@ for (i in seq(cycl)){
 			)
 			h <- h * (0.5 + ar^4/(0.5^4 + ar^4)) # 0.25 is the target acceptance value
 			x <- attr(s,"lastPoint")
-			names(x) <- names(parMCMC)
+			names(x) <- rownames(sb$Parameter)
 		}
 	}
 	pbdMPI::barrier()
@@ -180,8 +184,7 @@ for (i in seq(cycl)){
 	##
 	commonName <- sprintf("%s-%s-branch-Sample",
 		PREFIX,
-		Branch
-	)
+		Branch)
 	sampleFile=sprintf("%s-%03x%s-cycle-%0*i-rank-%0*i-of-%0*i.RDS",commonName,
 		round(i*cs+r),
 		shortHash,
@@ -196,19 +199,12 @@ for (i in seq(cycl)){
 	rm(s)
 	gc()
 	pbdMPI::barrier()
-	f <- dir(pattern=sprintf(
-			"^%s-[0-9a-f]+-cycle-%0*i-rank-[0-9]*-of-%0*i[.]RDS$",
-			commonName,
-			scale(cycl),i,
-			scale(cs),cs
-		)
-	)
-	if (cs!=length(f)) print(f)
-	stopifnot(cs==length(f))
+	f <- dir(pattern=sprintf("^%s-.*-rank-[0-9]*-of-%0*i[.]RDS$",commonName,scale(cs),cs))
 	X <- uqsa::gatherSample(f,beta)
 	effar <- as.integer(round(100*mean(diff(sort(attr(X,"logLikelihood")))>1e-14)))
 	attr(X,"beta") <- beta
 	parMCMC <- as.numeric(tail(X,1))
+	names(parMCMC) <- rownames(sb$Parameter)
 	cat(
 		sprintf("rank %*i/%i finished %*i iterations on cycle %*i with acc. rate of %3i %% and swap rate of %3i %% (log10(step-size) is %5.4f) and acc. rate %3i %% for β=%g.\n",
 			scale(cs),r,
@@ -227,4 +223,3 @@ saveRDS(X,file=sprintf("%s-final-sample-%i-%i-lb100-%i.RDS",PREFIX,r,cs,round(lo
 time_ <- difftime(Sys.time(),start_time,units="min")
 print(time_)
 finalize()
-print(warnings())

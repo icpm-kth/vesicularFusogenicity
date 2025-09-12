@@ -18,7 +18,7 @@ attr(comm,"size") <- cs
 # random number seed:
 
 set.seed(137*r + 1337*cs)
-R <- round(cs/2)
+R <- round(cs)
 
 N <- 10000
 h <- 1e-6
@@ -73,7 +73,7 @@ for (i in seq_along(experiments)){
 
 subset <- c(grep("Xue",names(experiments)),grep("Basu",names(experiments)),grep("Sucrose",names(experiments)))
 experiments <- experiments[subset]
-if (1==r) print(names(experiments))
+if (0==r) print(names(experiments))
 
 options(mc.cores = length(experiments))
 ## ----default------------------------------------------------------------------
@@ -187,7 +187,17 @@ for (i in seq(cycl)){
 	rm(s)
 	gc()
 	pbdMPI::barrier()
-	f <- dir(pattern=sprintf("^%s-rank-.*-of-%0*i[.]RDS$",commonName,scale(cs),cs))
+	f <- dir(pattern=sprintf("^%s-%s-branch-Sample-.*-cycle-%0*i-rank-.*-of-%0*i[.]RDS$",
+			PREFIX,
+			Branch,
+			scale(cycl),i,
+			scale(cs),cs))
+	if (cs!=length(f)){
+		warning(sprintf("cs!=length(f): %i != %i\n",cs,length(f)))
+		print(f)
+		print(cs)
+	}
+	stopifnot(cs==length(f))
 	X <- uqsa::gatherSample(f,beta)
 	effar <- as.integer(round(100*mean(diff(sort(attr(X,"logLikelihood")))>1e-14)))
 	attr(X,"beta") <- beta
@@ -210,4 +220,3 @@ time_ <- difftime(Sys.time(),start_time,units="min")
 saveRDS(X,file=sprintf("%s-final-sample-%i-%i-lb100-%i-duration-%i-minutes.RDS",PREFIX,r,cs,round(log(beta)*100),round(time_)))
 print(time_)
 finalize()
-print(warnings())

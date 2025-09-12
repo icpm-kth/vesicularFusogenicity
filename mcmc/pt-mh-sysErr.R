@@ -46,6 +46,7 @@ if (!is.null(a) && length(a)>0 && length(a) %% 2 == 0){
 	}
 }
 beta <- (1.0 - ((r %% R)/R))^2
+
 scale <- \(x) return(round(log10(x))+1)
 
 Hash <- digest::sha1(x=c(N,R,cycl,r,cs,beta))
@@ -63,14 +64,6 @@ suppressMessages(
 )
 
 experiments <- sbtab.data(sb)
-subset <- c(
-	grep("Xue",names(experiments)),
-#	grep("Basu",names(experiments)),
-	grep("Sucrose",names(experiments))
-)
-experiments <- experiments[subset]
-if (1==r) print(names(experiments))
-
 options(mc.cores = length(experiments))
 ## ----default------------------------------------------------------------------
 n <- length(experiments[[1]]$input)
@@ -88,6 +81,12 @@ dprior <- dNormalPrior(mean=Median,sd=stdv)
 rprior <- rNormalPrior(mean=Median,sd=stdv)
 ## ----simulate-----------------------------------------------------------------
 sim <- simcf(experiments,modelName,log10ParMap)
+
+
+## the log-transform isn't a good idea for logical data
+## (p4>p3 etc.) this can easily be 0 and violations are
+## filtered away with na.rm=TRUE after turning FALSE into
+## NaN with log(FALSE)
 
 simpleLLF <- function(y,h,stdv,eName=NULL){
 	n <- sum(is.finite(as.vector(y)))
@@ -168,29 +167,26 @@ for (i in seq(cycl)){
 	## This is where the main amount of work is done:
 	s <- ptMetropolis(x,sampleSize[i],h)
 	##
-	commonName <- sprintf("%s-%s-branch-Sample-%03x%s-cycle-%0*i",
+	commonName <- sprintf("%s-%s-branch-Sample",
 		PREFIX,
-		Branch,
+		Branch
+	)
+	sampleFile=sprintf("%s-%03x%s-cycle-%0*i-rank-%0*i-of-%0*i.RDS",commonName,
 		round(i*cs+r),
 		shortHash,
-		scale(cycl),i)
-	sampleFile=sprintf("%s-rank-%0*i-of-%0*i.RDS",
-		commonName,
+		scale(cycl),i,
 		scale(cs),r,
 		scale(cs),cs)
 	saveRDS(s,file=sampleFile)
 	## free up memory for next sample
+	pbdMPI::barrier()
+	f <- dir(pattern=sprintf("^%s-.*-rank-.*-of-%0*i[.]RDS$",commonName,scale(cs),cs))
+	stopifnot(length(f)==cs)
 	ar <- as.integer(round(100*attr(s,"acceptanceRate")))
 	sr <- as.integer(round(100*attr(s,"swapRate")))
 	rm(s)
 	gc()
-	pbdMPI::barrier()
-	f <- dir(pattern=sprintf(
-		"^%s-%s-branch-Sample-.*-cycle-%0*i.*RDS$",
-		PREFIX,
-		Branch,
-		scale(cycl),i)
-	)
+
 	X <- uqsa::gatherSample(f,beta)
 	effar <- as.integer(round(100*mean(diff(sort(attr(X,"logLikelihood")))>1e-14)))
 	attr(X,"beta") <- beta

@@ -1,32 +1,32 @@
 <?xml version="1.0" ?>
 <VectorField Name="vesicularFusogenicity" Description="model created by an R script «sbtab_to_vfgen.R» (https://github.com/a-kramer/SBtabVFGEN)">
  <Constant Name="CagPHYS" Description="constant" Value="0.1"/>
- <Parameter Name="k1f0" Description="independent parameter" DefaultValue="2.04592"/>
- <Parameter Name="k1f" Description="independent parameter" DefaultValue="26.8608"/>
- <Parameter Name="k1b" Description="independent parameter" DefaultValue="0.0172126"/>
- <Parameter Name="k2f0" Description="independent parameter" DefaultValue="3.87588"/>
- <Parameter Name="k2f" Description="independent parameter" DefaultValue="2.89955"/>
- <Parameter Name="k2b" Description="independent parameter" DefaultValue="0.0541496"/>
- <Parameter Name="k34Base" Description="independent parameter" DefaultValue="0.00128664"/>
- <Parameter Name="k5f0" Description="independent parameter" DefaultValue="59.4194"/>
- <Parameter Name="k5f" Description="independent parameter" DefaultValue="9.32079"/>
- <Parameter Name="taug" Description="independent parameter" DefaultValue="0.503193"/>
- <Parameter Name="taul" Description="independent parameter" DefaultValue="0.101876"/>
- <Parameter Name="dCagDef" Description="independent parameter" DefaultValue="0.319103"/>
- <Parameter Name="dCalDef" Description="independent parameter" DefaultValue="44.8664"/>
- <Parameter Name="KhDef" Description="independent parameter" DefaultValue="0.524805"/>
- <Parameter Name="complexin_Kh" Description="independent parameter" DefaultValue="50.7126"/>
- <Parameter Name="c_" Description="independent parameter" DefaultValue="2.60462"/>
- <Parameter Name="fus" Description="independent parameter" DefaultValue="0.212427"/>
- <Parameter Name="het" Description="independent parameter" DefaultValue="0.745992"/>
- <Parameter Name="complexinMutEffect" Description="independent parameter" DefaultValue="0.325675"/>
- <Parameter Name="Munc13Effect" Description="independent parameter" DefaultValue="0.0201993"/>
- <Parameter Name="Munc13Cag0" Description="independent parameter" DefaultValue="57.1334"/>
- <Parameter Name="Munc13Cal0" Description="independent parameter" DefaultValue="0.80672"/>
- <Parameter Name="Munc13_dCag" Description="independent parameter" DefaultValue="0.919746"/>
- <Parameter Name="Munc13_dCal" Description="independent parameter" DefaultValue="7.603"/>
- <Parameter Name="a" Description="independent parameter" DefaultValue="0.242215"/>
- <Parameter Name="rrp_ss_dr" Description="independent parameter" DefaultValue="454.42"/>
+ <Parameter Name="k1f0" Description="independent parameter" DefaultValue="3.24144"/>
+ <Parameter Name="k1f" Description="independent parameter" DefaultValue="0.756835"/>
+ <Parameter Name="k1b" Description="independent parameter" DefaultValue="0.0970304"/>
+ <Parameter Name="k2f0" Description="independent parameter" DefaultValue="128.043"/>
+ <Parameter Name="k2f" Description="independent parameter" DefaultValue="35.8288"/>
+ <Parameter Name="k2b" Description="independent parameter" DefaultValue="0.0103983"/>
+ <Parameter Name="k34Base" Description="independent parameter" DefaultValue="0.000705958"/>
+ <Parameter Name="k5f0" Description="independent parameter" DefaultValue="0.204597"/>
+ <Parameter Name="k5f" Description="independent parameter" DefaultValue="0.220482"/>
+ <Parameter Name="taug" Description="independent parameter" DefaultValue="0.111781"/>
+ <Parameter Name="taul" Description="independent parameter" DefaultValue="0.316142"/>
+ <Parameter Name="dCagDef" Description="independent parameter" DefaultValue="0.339892"/>
+ <Parameter Name="dCalDef" Description="independent parameter" DefaultValue="1.01314"/>
+ <Parameter Name="KhDef" Description="independent parameter" DefaultValue="0.256825"/>
+ <Parameter Name="complexin_Kh" Description="independent parameter" DefaultValue="0.774047"/>
+ <Parameter Name="c0" Description="independent parameter" DefaultValue="0.807858"/>
+ <Parameter Name="fus" Description="independent parameter" DefaultValue="0.110726"/>
+ <Parameter Name="het" Description="independent parameter" DefaultValue="0.273317"/>
+ <Parameter Name="complexinMutEffect" Description="independent parameter" DefaultValue="0.346742"/>
+ <Parameter Name="Munc13Effect" Description="independent parameter" DefaultValue="3.26607"/>
+ <Parameter Name="Munc13Cag0" Description="independent parameter" DefaultValue="0.594428"/>
+ <Parameter Name="Munc13Cal0" Description="independent parameter" DefaultValue="0.0350889"/>
+ <Parameter Name="Munc13_dCag" Description="independent parameter" DefaultValue="1.91465"/>
+ <Parameter Name="Munc13_dCal" Description="independent parameter" DefaultValue="0.965023"/>
+ <Parameter Name="a" Description="independent parameter" DefaultValue="0.0239511"/>
+ <Parameter Name="rrp_ss_dr" Description="independent parameter" DefaultValue="917.233"/>
  <Parameter Name="complexinMutBoolean" Description="input parameter" DefaultValue="0"/>
  <Parameter Name="BasuB" Description="input parameter" DefaultValue="0"/>
  <Parameter Name="Munc13Boolean" Description="input parameter" DefaultValue="0"/>
@@ -53,8 +53,10 @@
  <Expression Name="k4f" Description="defined expression" Formula="kf*(1+het*notKIB)*0.5*k34Base"/>
  <Expression Name="p3" Description="defined expression" Formula="kf*(1-het*notKIB)*0.5"/>
  <Expression Name="p4" Description="defined expression" Formula="kf*(1+het*notKIB)*0.5"/>
- <Expression Name="pl" Description="defined expression" Formula="p3*Cal^c_/(Cal^c_+Kh^c_)"/>
- <Expression Name="ph" Description="defined expression" Formula="p4*Cal^c_/(Cal^c_+Kh^c_)"/>
+ <Expression Name="c1" Description="defined expression" Formula="(1+c0)"/>
+ <Expression Name="CaStep" Description="defined expression" Formula="Cal^c1/(Cal^c1+Kh^c1)"/>
+ <Expression Name="pl" Description="defined expression" Formula="p3*CaStep"/>
+ <Expression Name="ph" Description="defined expression" Formula="p4*CaStep"/>
  <Expression Name="ReactionFlux1" Description="flux" Formula="Cag0/taug-Cag/taug"/>
  <Expression Name="ReactionFlux2" Description="flux" Formula="Cal0/taul-Cal/taul"/>
  <Expression Name="ReactionFlux3" Description="flux" Formula="k1f_Ca*Np-k1b*Vdh"/>
@@ -98,7 +100,7 @@
   <Assign Name="dCalDef" Type="par" Formula="dCalDef"/>
   <Assign Name="KhDef" Type="par" Formula="KhDef"/>
   <Assign Name="complexin_Kh" Type="par" Formula="complexin_Kh"/>
-  <Assign Name="c_" Type="par" Formula="c_"/>
+  <Assign Name="c0" Type="par" Formula="c0"/>
   <Assign Name="fus" Type="par" Formula="fus"/>
   <Assign Name="het" Type="par" Formula="het"/>
   <Assign Name="complexinMutEffect" Type="par" Formula="complexinMutEffect"/>
@@ -143,7 +145,7 @@
   <Assign Name="dCalDef" Type="par" Formula="dCalDef"/>
   <Assign Name="KhDef" Type="par" Formula="KhDef"/>
   <Assign Name="complexin_Kh" Type="par" Formula="complexin_Kh"/>
-  <Assign Name="c_" Type="par" Formula="c_"/>
+  <Assign Name="c0" Type="par" Formula="c0"/>
   <Assign Name="fus" Type="par" Formula="fus"/>
   <Assign Name="het" Type="par" Formula="het"/>
   <Assign Name="complexinMutEffect" Type="par" Formula="complexinMutEffect"/>
@@ -188,7 +190,7 @@
   <Assign Name="dCalDef" Type="par" Formula="dCalDef"/>
   <Assign Name="KhDef" Type="par" Formula="KhDef"/>
   <Assign Name="complexin_Kh" Type="par" Formula="complexin_Kh"/>
-  <Assign Name="c_" Type="par" Formula="c_"/>
+  <Assign Name="c0" Type="par" Formula="c0"/>
   <Assign Name="fus" Type="par" Formula="fus"/>
   <Assign Name="het" Type="par" Formula="het"/>
   <Assign Name="complexinMutEffect" Type="par" Formula="complexinMutEffect"/>
@@ -233,7 +235,7 @@
   <Assign Name="dCalDef" Type="par" Formula="dCalDef"/>
   <Assign Name="KhDef" Type="par" Formula="KhDef"/>
   <Assign Name="complexin_Kh" Type="par" Formula="complexin_Kh"/>
-  <Assign Name="c_" Type="par" Formula="c_"/>
+  <Assign Name="c0" Type="par" Formula="c0"/>
   <Assign Name="fus" Type="par" Formula="fus"/>
   <Assign Name="het" Type="par" Formula="het"/>
   <Assign Name="complexinMutEffect" Type="par" Formula="complexinMutEffect"/>
