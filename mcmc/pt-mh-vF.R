@@ -64,6 +64,13 @@ suppressMessages(
 )
 
 experiments <- sbtab.data(sb)
+subset <- c(
+	grep("Xue",names(experiments)),
+	grep("Basu",names(experiments)),
+	grep("Sucrose",names(experiments))
+)
+experiments <- experiments[subset]
+
 options(mc.cores = length(experiments))
 ## ----default------------------------------------------------------------------
 n <- length(experiments[[1]]$input)
