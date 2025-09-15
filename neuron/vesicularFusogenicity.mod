@@ -1,7 +1,7 @@
 TITLE vesicularFusogenicity
 COMMENT
 	automatically generated from an SBtab file
-	date: Fri Sep  5 17:48:17 2025
+	date: Mon Sep 15 13:19:22 2025
 ENDCOMMENT
 NEURON {
 	SUFFIX vesicularFusogenicity : OR perhaps POINT_PROCESS ?
@@ -54,7 +54,7 @@ PARAMETER {
 	k1f = 0.756835 (/s): does not appear in reactions.
 	k1b = 0.0970304 (/s): Np<=>Vdh, Np<=>Vdl
 	k2f0 = 128.043 (/s): does not appear in reactions.
-	k2f = 35.8288 (/s): does not appear in reactions.
+	k2f = 1 (/s): does not appear in reactions.
 	k2b = 0.0103983 (1): Vdh<=>Vph, Vdl<=>Vpl
 	k34Base = 0.000705958 (/s): does not appear in reactions.
 	k5f0 = 0.204597 (/s): does not appear in reactions.

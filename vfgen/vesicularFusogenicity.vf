@@ -5,7 +5,7 @@
  <Parameter Name="k1f" Description="independent parameter" DefaultValue="0.756835"/>
  <Parameter Name="k1b" Description="independent parameter" DefaultValue="0.0970304"/>
  <Parameter Name="k2f0" Description="independent parameter" DefaultValue="128.043"/>
- <Parameter Name="k2f" Description="independent parameter" DefaultValue="35.8288"/>
+ <Parameter Name="k2f" Description="independent parameter" DefaultValue="1"/>
  <Parameter Name="k2b" Description="independent parameter" DefaultValue="0.0103983"/>
  <Parameter Name="k34Base" Description="independent parameter" DefaultValue="0.000705958"/>
  <Parameter Name="k5f0" Description="independent parameter" DefaultValue="0.204597"/>
