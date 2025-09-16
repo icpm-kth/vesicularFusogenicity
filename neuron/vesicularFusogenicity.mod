@@ -1,7 +1,7 @@
 TITLE vesicularFusogenicity
 COMMENT
 	automatically generated from an SBtab file
-	date: Tue Sep 16 23:40:18 2025
+	date: Tue Sep 16 23:54:06 2025
 ENDCOMMENT
 NEURON {
 	SUFFIX vesicularFusogenicity : OR perhaps POINT_PROCESS ?
@@ -47,7 +47,7 @@ PARAMETER {
 	k1f = 0.756835 (/s): a kinetic parameter
 	k1b = 0.0970304 (/s): a kinetic parameter
 	k2f0 = 128.043 (/s): a kinetic parameter
-	k2f = 35.8288 (/s): a kinetic parameter
+	k2f = 1 (/s): a kinetic parameter
 	k2b = 0.0103983 (1): a kinetic parameter
 	k34Base = 0.000705958 (/s): a kinetic parameter
 	k5f0 = 0.204597 (/s): a kinetic parameter

@@ -67,7 +67,7 @@ experiments <- sbtab.data(sb)
 subset <- c(
 	grep("Xue",names(experiments)),
 	grep("Basu",names(experiments)),
-	grep("Sucrose",names(experiments))
+	grep("Pyott",names(experiments))
 )
 experiments <- experiments[subset]
 
