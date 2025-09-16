@@ -1,4 +1,4 @@
-!!SBtab	Document='vesicularFusogenicity' TableName='EventsSucrose'			
+!!SBtab	Document='vesicularFusogenicity' TableName='EventsPyott'			
 !ID	!Pairings	!Time	!Transformation	!Dose
 SucMem	NONE	0	Remember	0
 SucP11	0	0.0001	Tsucr	0

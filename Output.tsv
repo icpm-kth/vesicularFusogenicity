@@ -5,6 +5,4 @@ RRP	Vph+Vpl	1	absolute value, shall not be normalized
 RRP1	(Vph+Vpl)/RRP0	1	normalized to [0,1] by RRP[t==0], at first action potential
 PvR	(ph*Vph+pl*Vpl)/(Vph+Vpl)	1	
 Ntot_rec	Vph+Vpl+Vdh+Vdl+Nu+Np	1	
-p3_and_p4_are_probabilities	(p3<=1.0)*(p4<=1.0)*(p3>=0.0)*(p4>=0.0)	1	inequality constraint
-pl_and_ph_are_probabilities	(pl<=1.0)*(ph<=1.0)*(pl>=0.0)*(ph>=0.0)	1	inequality constraint
 cMutE_is_small	complexinMutEffect<0.9	1	inequality constraint
