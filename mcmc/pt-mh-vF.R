@@ -109,10 +109,6 @@ metropolis <- mcmcUpdate(
 	experiments=experiments,
 	logLikelihood=llf,
 	dprior=dprior,
-	parAcceptable=function(parMCMC){
-		p <- 10^parMCMC
-		return(dunif(p['het'])>0)
-	}
 )
 mhmcmc <- mcmc(metropolis) # no-swap version for step-size tuning
 ptMetropolis <- mcmc_mpi(

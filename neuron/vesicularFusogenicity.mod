@@ -1,7 +1,7 @@
 TITLE vesicularFusogenicity
 COMMENT
 	automatically generated from an SBtab file
-	date: Tue Sep 16 23:54:06 2025
+	date: Thu Sep 18 21:15:09 2025
 ENDCOMMENT
 NEURON {
 	SUFFIX vesicularFusogenicity : OR perhaps POINT_PROCESS ?
@@ -41,6 +41,7 @@ NEURON {
 }
 CONSTANT {
 	CagPHYS = 0.1 (microM) : a constant
+	het = 0 (1) : a constant
 }
 PARAMETER {
 	k1f0 = 3.24144 (/s): a kinetic parameter
@@ -60,7 +61,6 @@ PARAMETER {
 	complexin_Kh = 0.774047 (microM): a kinetic parameter
 	c0 = 0.807858 (1): a kinetic parameter
 	fus = 0.110726 (1): a kinetic parameter
-	het = 0.273317 (1): a kinetic parameter
 	complexinMutEffect = 0.346742 (/s): a kinetic parameter
 	Munc13Effect = 3.26607 (/s): a kinetic parameter
 	Munc13Cag0 = 0.594428 (1): a kinetic parameter

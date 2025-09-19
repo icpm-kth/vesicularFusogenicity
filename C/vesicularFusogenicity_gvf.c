@@ -7,7 +7,7 @@
 
 /* string.h for memset() */
 enum stateVariable { _Cag,_Cal,_Vdh,_Vdl,_Vph,_Vpl,_Np,_Nu, numStateVar }; /* state variable indexes  */
-enum param { _k1f0,_k1f,_k1b,_k2f0,_k2f,_k2b,_k34Base,_k5f0,_k5f,_taug,_taul,_dCagDef,_dCalDef,_KhDef,_complexin_Kh,_c0,_fus,_het,_complexinMutEffect,_Munc13Effect,_Munc13Cag0,_Munc13Cal0,_Munc13_dCag,_Munc13_dCal,_a,_rrp_ss_dr,_complexinMutBoolean,_BasuB,_Munc13Boolean,_Cag0Def,_Cal0Def,_RRP0,_EPSC0,_relSize,_rrp_ss,_b, numParam }; /* parameter indexes  */
+enum param { _k1f0,_k1f,_k1b,_k2f0,_k2f,_k2b,_k34Base,_k5f0,_k5f,_taug,_taul,_dCagDef,_dCalDef,_KhDef,_complexin_Kh,_c0,_fus,_complexinMutEffect,_Munc13Effect,_Munc13Cag0,_Munc13Cal0,_Munc13_dCag,_Munc13_dCal,_a,_rrp_ss_dr,_complexinMutBoolean,_BasuB,_Munc13Boolean,_Cag0Def,_Cal0Def,_RRP0,_EPSC0,_relSize,_rrp_ss,_b, numParam }; /* parameter indexes  */
 enum eventLabel { APCa,APV,Tsucr,Remember, numEvents }; /* event name indexes */
 enum func { _EPSC,_RRP,_RRP1,_PvR,_Ntot_rec,_cMutE_is_small, numFunc }; /* parameter indexes  */
 
@@ -24,6 +24,7 @@ int vesicularFusogenicity_vf(double t, const double y_[], double f_[], void *par
 	double *p_=par;
 	if (!y_ || !f_) return 8;
 	double CagPHYS=0.1;
+	double het=0;
 	double k1f0=p_[0];
 	double k1f=p_[1];
 	double k1b=p_[2];
@@ -41,25 +42,24 @@ int vesicularFusogenicity_vf(double t, const double y_[], double f_[], void *par
 	double complexin_Kh=p_[14];
 	double c0=p_[15];
 	double fus=p_[16];
-	double het=p_[17];
-	double complexinMutEffect=p_[18];
-	double Munc13Effect=p_[19];
-	double Munc13Cag0=p_[20];
-	double Munc13Cal0=p_[21];
-	double Munc13_dCag=p_[22];
-	double Munc13_dCal=p_[23];
-	double a=p_[24];
-	double rrp_ss_dr=p_[25];
-	double complexinMutBoolean=p_[26];
-	double BasuB=p_[27];
-	double Munc13Boolean=p_[28];
-	double Cag0Def=p_[29];
-	double Cal0Def=p_[30];
-	double RRP0=p_[31];
-	double EPSC0=p_[32];
-	double relSize=p_[33];
-	double rrp_ss=p_[34];
-	double b=p_[35];
+	double complexinMutEffect=p_[17];
+	double Munc13Effect=p_[18];
+	double Munc13Cag0=p_[19];
+	double Munc13Cal0=p_[20];
+	double Munc13_dCag=p_[21];
+	double Munc13_dCal=p_[22];
+	double a=p_[23];
+	double rrp_ss_dr=p_[24];
+	double complexinMutBoolean=p_[25];
+	double BasuB=p_[26];
+	double Munc13Boolean=p_[27];
+	double Cag0Def=p_[28];
+	double Cal0Def=p_[29];
+	double RRP0=p_[30];
+	double EPSC0=p_[31];
+	double relSize=p_[32];
+	double rrp_ss=p_[33];
+	double b=p_[34];
 	double Cag=y_[0];
 	double Cal=y_[1];
 	double Vdh=y_[2];
@@ -115,6 +115,7 @@ int vesicularFusogenicity_event(double t, double y_[], void *par, int EventLabel
 	double *p_=par;
 	if (!y_ || !par || EventLabel<0) return 4;
 	double CagPHYS=0.1;
+	double het=0;
 	double k1f0=p_[0];
 	double k1f=p_[1];
 	double k1b=p_[2];
@@ -132,25 +133,24 @@ int vesicularFusogenicity_event(double t, double y_[], void *par, int EventLabel
 	double complexin_Kh=p_[14];
 	double c0=p_[15];
 	double fus=p_[16];
-	double het=p_[17];
-	double complexinMutEffect=p_[18];
-	double Munc13Effect=p_[19];
-	double Munc13Cag0=p_[20];
-	double Munc13Cal0=p_[21];
-	double Munc13_dCag=p_[22];
-	double Munc13_dCal=p_[23];
-	double a=p_[24];
-	double rrp_ss_dr=p_[25];
-	double complexinMutBoolean=p_[26];
-	double BasuB=p_[27];
-	double Munc13Boolean=p_[28];
-	double Cag0Def=p_[29];
-	double Cal0Def=p_[30];
-	double RRP0=p_[31];
-	double EPSC0=p_[32];
-	double relSize=p_[33];
-	double rrp_ss=p_[34];
-	double b=p_[35];
+	double complexinMutEffect=p_[17];
+	double Munc13Effect=p_[18];
+	double Munc13Cag0=p_[19];
+	double Munc13Cal0=p_[20];
+	double Munc13_dCag=p_[21];
+	double Munc13_dCal=p_[22];
+	double a=p_[23];
+	double rrp_ss_dr=p_[24];
+	double complexinMutBoolean=p_[25];
+	double BasuB=p_[26];
+	double Munc13Boolean=p_[27];
+	double Cag0Def=p_[28];
+	double Cal0Def=p_[29];
+	double RRP0=p_[30];
+	double EPSC0=p_[31];
+	double relSize=p_[32];
+	double rrp_ss=p_[33];
+	double b=p_[34];
 	double Cag=y_[0];
 	double Cal=y_[1];
 	double Vdh=y_[2];
@@ -217,6 +217,7 @@ int vesicularFusogenicity_jac(double t, const double y_[], double *jac_, double 
 	double *p_=par;
 	if (!y_ || !jac_) return 8*8;
 	double CagPHYS=0.1;
+	double het=0;
 	double k1f0=p_[0];
 	double k1f=p_[1];
 	double k1b=p_[2];
@@ -234,25 +235,24 @@ int vesicularFusogenicity_jac(double t, const double y_[], double *jac_, double 
 	double complexin_Kh=p_[14];
 	double c0=p_[15];
 	double fus=p_[16];
-	double het=p_[17];
-	double complexinMutEffect=p_[18];
-	double Munc13Effect=p_[19];
-	double Munc13Cag0=p_[20];
-	double Munc13Cal0=p_[21];
-	double Munc13_dCag=p_[22];
-	double Munc13_dCal=p_[23];
-	double a=p_[24];
-	double rrp_ss_dr=p_[25];
-	double complexinMutBoolean=p_[26];
-	double BasuB=p_[27];
-	double Munc13Boolean=p_[28];
-	double Cag0Def=p_[29];
-	double Cal0Def=p_[30];
-	double RRP0=p_[31];
-	double EPSC0=p_[32];
-	double relSize=p_[33];
-	double rrp_ss=p_[34];
-	double b=p_[35];
+	double complexinMutEffect=p_[17];
+	double Munc13Effect=p_[18];
+	double Munc13Cag0=p_[19];
+	double Munc13Cal0=p_[20];
+	double Munc13_dCag=p_[21];
+	double Munc13_dCal=p_[22];
+	double a=p_[23];
+	double rrp_ss_dr=p_[24];
+	double complexinMutBoolean=p_[25];
+	double BasuB=p_[26];
+	double Munc13Boolean=p_[27];
+	double Cag0Def=p_[28];
+	double Cal0Def=p_[29];
+	double RRP0=p_[30];
+	double EPSC0=p_[31];
+	double relSize=p_[32];
+	double rrp_ss=p_[33];
+	double b=p_[34];
 	double Cag=y_[0];
 	double Cal=y_[1];
 	double Vdh=y_[2];
@@ -324,8 +324,9 @@ int vesicularFusogenicity_jac(double t, const double y_[], double *jac_, double 
 int vesicularFusogenicity_jacp(double t, const double y_[], double *jacp_, double *dfdt_, void *par)
 {
 	double *p_=par;
-	if (!y_ || !jacp_) return 8*36;
+	if (!y_ || !jacp_) return 8*35;
 	double CagPHYS=0.1;
+	double het=0;
 	double k1f0=p_[0];
 	double k1f=p_[1];
 	double k1b=p_[2];
@@ -343,25 +344,24 @@ int vesicularFusogenicity_jacp(double t, const double y_[], double *jacp_, doubl
 	double complexin_Kh=p_[14];
 	double c0=p_[15];
 	double fus=p_[16];
-	double het=p_[17];
-	double complexinMutEffect=p_[18];
-	double Munc13Effect=p_[19];
-	double Munc13Cag0=p_[20];
-	double Munc13Cal0=p_[21];
-	double Munc13_dCag=p_[22];
-	double Munc13_dCal=p_[23];
-	double a=p_[24];
-	double rrp_ss_dr=p_[25];
-	double complexinMutBoolean=p_[26];
-	double BasuB=p_[27];
-	double Munc13Boolean=p_[28];
-	double Cag0Def=p_[29];
-	double Cal0Def=p_[30];
-	double RRP0=p_[31];
-	double EPSC0=p_[32];
-	double relSize=p_[33];
-	double rrp_ss=p_[34];
-	double b=p_[35];
+	double complexinMutEffect=p_[17];
+	double Munc13Effect=p_[18];
+	double Munc13Cag0=p_[19];
+	double Munc13Cal0=p_[20];
+	double Munc13_dCag=p_[21];
+	double Munc13_dCal=p_[22];
+	double a=p_[23];
+	double rrp_ss_dr=p_[24];
+	double complexinMutBoolean=p_[25];
+	double BasuB=p_[26];
+	double Munc13Boolean=p_[27];
+	double Cag0Def=p_[28];
+	double Cal0Def=p_[29];
+	double RRP0=p_[30];
+	double EPSC0=p_[31];
+	double relSize=p_[32];
+	double rrp_ss=p_[33];
+	double b=p_[34];
 	double Cag=y_[0];
 	double Cal=y_[1];
 	double Vdh=y_[2];
@@ -399,27 +399,27 @@ int vesicularFusogenicity_jacp(double t, const double y_[], double *jacp_, doubl
 	double ReactionFlux7=k1f_Ca*Np-k1b*Vdl;
 	double ReactionFlux8=k2f_Ca*Vdl-k2b*Vpl;
 	double ReactionFlux9=k3f*Vpl;
-	memset(jacp_,0,sizeof(double)*numStateVar*numParam); /* 288 */
+	memset(jacp_,0,sizeof(double)*numStateVar*numParam); /* 280 */
 /* column 1 (df/dp_0) */
 /* column 2 (df/dp_1) */
 /* column 3 (df/dp_2) */
-	jacp_[74] = (0-Vdh); /* [2, 2] */
-	jacp_[110] = (0-Vdl); /* [3, 2] */
-	jacp_[218] = ((-1*(0-Vdh))-(0-Vdl)); /* [6, 2] */
+	jacp_[72] = (0-Vdh); /* [2, 2] */
+	jacp_[107] = (0-Vdl); /* [3, 2] */
+	jacp_[212] = ((-1*(0-Vdh))-(0-Vdl)); /* [6, 2] */
 /* column 4 (df/dp_3) */
 /* column 5 (df/dp_4) */
 /* column 6 (df/dp_5) */
-	jacp_[77] = (0-(0-Vph)); /* [2, 5] */
-	jacp_[113] = (0-(0-Vpl)); /* [3, 5] */
-	jacp_[149] = (0-Vph); /* [4, 5] */
-	jacp_[185] = (0-Vpl); /* [5, 5] */
+	jacp_[75] = (0-(0-Vph)); /* [2, 5] */
+	jacp_[110] = (0-(0-Vpl)); /* [3, 5] */
+	jacp_[145] = (0-Vph); /* [4, 5] */
+	jacp_[180] = (0-Vpl); /* [5, 5] */
 /* column 7 (df/dp_6) */
 /* column 8 (df/dp_7) */
 /* column 9 (df/dp_8) */
 /* column 10 (df/dp_9) */
 	jacp_[9] = (((0-Cag0)/(taug*taug))-((0-Cag)/(taug*taug))); /* [0, 9] */
 /* column 11 (df/dp_10) */
-	jacp_[46] = (((0-Cal0)/(taul*taul))-((0-Cal)/(taul*taul))); /* [1, 10] */
+	jacp_[45] = (((0-Cal0)/(taul*taul))-((0-Cal)/(taul*taul))); /* [1, 10] */
 /* column 12 (df/dp_11) */
 /* column 13 (df/dp_12) */
 /* column 14 (df/dp_13) */
@@ -444,7 +444,6 @@ int vesicularFusogenicity_jacp(double t, const double y_[], double *jacp_, doubl
 /* column 33 (df/dp_32) */
 /* column 34 (df/dp_33) */
 /* column 35 (df/dp_34) */
-/* column 36 (df/dp_35) */
 	return GSL_SUCCESS;
 }
 /* ode Functions F(t,y;p) */
@@ -453,6 +452,7 @@ int vesicularFusogenicity_func(double t, const double y_[], double *func_, void 
 	double *p_=par;
 	if (!y_ || !func_) return 6;
 	double CagPHYS=0.1;
+	double het=0;
 	double k1f0=p_[0];
 	double k1f=p_[1];
 	double k1b=p_[2];
@@ -470,25 +470,24 @@ int vesicularFusogenicity_func(double t, const double y_[], double *func_, void 
 	double complexin_Kh=p_[14];
 	double c0=p_[15];
 	double fus=p_[16];
-	double het=p_[17];
-	double complexinMutEffect=p_[18];
-	double Munc13Effect=p_[19];
-	double Munc13Cag0=p_[20];
-	double Munc13Cal0=p_[21];
-	double Munc13_dCag=p_[22];
-	double Munc13_dCal=p_[23];
-	double a=p_[24];
-	double rrp_ss_dr=p_[25];
-	double complexinMutBoolean=p_[26];
-	double BasuB=p_[27];
-	double Munc13Boolean=p_[28];
-	double Cag0Def=p_[29];
-	double Cal0Def=p_[30];
-	double RRP0=p_[31];
-	double EPSC0=p_[32];
-	double relSize=p_[33];
-	double rrp_ss=p_[34];
-	double b=p_[35];
+	double complexinMutEffect=p_[17];
+	double Munc13Effect=p_[18];
+	double Munc13Cag0=p_[19];
+	double Munc13Cal0=p_[20];
+	double Munc13_dCag=p_[21];
+	double Munc13_dCal=p_[22];
+	double a=p_[23];
+	double rrp_ss_dr=p_[24];
+	double complexinMutBoolean=p_[25];
+	double BasuB=p_[26];
+	double Munc13Boolean=p_[27];
+	double Cag0Def=p_[28];
+	double Cal0Def=p_[29];
+	double RRP0=p_[30];
+	double EPSC0=p_[31];
+	double relSize=p_[32];
+	double rrp_ss=p_[33];
+	double b=p_[34];
 	double Cag=y_[0];
 	double Cal=y_[1];
 	double Vdh=y_[2];
@@ -540,6 +539,7 @@ int vesicularFusogenicity_funcJac(double t, const double y_[], double *funcJac_,
 	double *p_=par;
 	if (!y_ || !funcJac_) return 48;
 	double CagPHYS=0.1;
+	double het=0;
 	double k1f0=p_[0];
 	double k1f=p_[1];
 	double k1b=p_[2];
@@ -557,25 +557,24 @@ int vesicularFusogenicity_funcJac(double t, const double y_[], double *funcJac_,
 	double complexin_Kh=p_[14];
 	double c0=p_[15];
 	double fus=p_[16];
-	double het=p_[17];
-	double complexinMutEffect=p_[18];
-	double Munc13Effect=p_[19];
-	double Munc13Cag0=p_[20];
-	double Munc13Cal0=p_[21];
-	double Munc13_dCag=p_[22];
-	double Munc13_dCal=p_[23];
-	double a=p_[24];
-	double rrp_ss_dr=p_[25];
-	double complexinMutBoolean=p_[26];
-	double BasuB=p_[27];
-	double Munc13Boolean=p_[28];
-	double Cag0Def=p_[29];
-	double Cal0Def=p_[30];
-	double RRP0=p_[31];
-	double EPSC0=p_[32];
-	double relSize=p_[33];
-	double rrp_ss=p_[34];
-	double b=p_[35];
+	double complexinMutEffect=p_[17];
+	double Munc13Effect=p_[18];
+	double Munc13Cag0=p_[19];
+	double Munc13Cal0=p_[20];
+	double Munc13_dCag=p_[21];
+	double Munc13_dCal=p_[22];
+	double a=p_[23];
+	double rrp_ss_dr=p_[24];
+	double complexinMutBoolean=p_[25];
+	double BasuB=p_[26];
+	double Munc13Boolean=p_[27];
+	double Cag0Def=p_[28];
+	double Cal0Def=p_[29];
+	double RRP0=p_[30];
+	double EPSC0=p_[31];
+	double relSize=p_[32];
+	double rrp_ss=p_[33];
+	double b=p_[34];
 	double Cag=y_[0];
 	double Cal=y_[1];
 	double Vdh=y_[2];
@@ -642,8 +641,9 @@ int vesicularFusogenicity_funcJac(double t, const double y_[], double *funcJac_,
 int vesicularFusogenicity_funcJacp(double t, const double y_[], double *funcJacp_, void *par)
 {
 	double *p_=par;
-	if (!y_ || !funcJacp_) return 216;
+	if (!y_ || !funcJacp_) return 210;
 	double CagPHYS=0.1;
+	double het=0;
 	double k1f0=p_[0];
 	double k1f=p_[1];
 	double k1b=p_[2];
@@ -661,25 +661,24 @@ int vesicularFusogenicity_funcJacp(double t, const double y_[], double *funcJacp
 	double complexin_Kh=p_[14];
 	double c0=p_[15];
 	double fus=p_[16];
-	double het=p_[17];
-	double complexinMutEffect=p_[18];
-	double Munc13Effect=p_[19];
-	double Munc13Cag0=p_[20];
-	double Munc13Cal0=p_[21];
-	double Munc13_dCag=p_[22];
-	double Munc13_dCal=p_[23];
-	double a=p_[24];
-	double rrp_ss_dr=p_[25];
-	double complexinMutBoolean=p_[26];
-	double BasuB=p_[27];
-	double Munc13Boolean=p_[28];
-	double Cag0Def=p_[29];
-	double Cal0Def=p_[30];
-	double RRP0=p_[31];
-	double EPSC0=p_[32];
-	double relSize=p_[33];
-	double rrp_ss=p_[34];
-	double b=p_[35];
+	double complexinMutEffect=p_[17];
+	double Munc13Effect=p_[18];
+	double Munc13Cag0=p_[19];
+	double Munc13Cal0=p_[20];
+	double Munc13_dCag=p_[21];
+	double Munc13_dCal=p_[22];
+	double a=p_[23];
+	double rrp_ss_dr=p_[24];
+	double complexinMutBoolean=p_[25];
+	double BasuB=p_[26];
+	double Munc13Boolean=p_[27];
+	double Cag0Def=p_[28];
+	double Cal0Def=p_[29];
+	double RRP0=p_[30];
+	double EPSC0=p_[31];
+	double relSize=p_[32];
+	double rrp_ss=p_[33];
+	double b=p_[34];
 	double Cag=y_[0];
 	double Cal=y_[1];
 	double Vdh=y_[2];
@@ -717,7 +716,7 @@ int vesicularFusogenicity_funcJacp(double t, const double y_[], double *funcJacp
 	double ReactionFlux7=k1f_Ca*Np-k1b*Vdl;
 	double ReactionFlux8=k2f_Ca*Vdl-k2b*Vpl;
 	double ReactionFlux9=k3f*Vpl;
-	memset(funcJacp_,0,sizeof(double)*numFunc*numParam); /* 216 */
+	memset(funcJacp_,0,sizeof(double)*numFunc*numParam); /* 210 */
 /* column 1 (dF/dp_0) */
 /* column 2 (dF/dp_1) */
 /* column 3 (dF/dp_2) */
@@ -749,21 +748,21 @@ int vesicularFusogenicity_funcJacp(double t, const double y_[], double *funcJacp
 /* column 29 (dF/dp_28) */
 /* column 30 (dF/dp_29) */
 /* column 31 (dF/dp_30) */
+	funcJacp_[100] = ((0-(Vph+Vpl))/(RRP0*RRP0)); /* [2, 30] */
 /* column 32 (dF/dp_31) */
-	funcJacp_[103] = ((0-(Vph+Vpl))/(RRP0*RRP0)); /* [2, 31] */
+	funcJacp_[31] = ((0-(CaStep*((p4*Vph)+(p3*Vpl))))/(EPSC0*EPSC0)); /* [0, 31] */
 /* column 33 (dF/dp_32) */
-	funcJacp_[32] = ((0-(CaStep*((p4*Vph)+(p3*Vpl))))/(EPSC0*EPSC0)); /* [0, 32] */
 /* column 34 (dF/dp_33) */
 /* column 35 (dF/dp_34) */
-/* column 36 (dF/dp_35) */
 	return GSL_SUCCESS;
 }
 /* ode default parameters */
 int vesicularFusogenicity_default(double t, void *par)
 {
 	double *p_=par;
-	if (!p_) return 36;
+	if (!p_) return 35;
 	double CagPHYS=0.1;
+	double het=0;
 	memset(p_,0,sizeof(double)*numParam);
 	p_[_k1f0] = 3.24143718547476;
 	p_[_k1f] = 0.756835174439569;
@@ -782,7 +781,6 @@ int vesicularFusogenicity_default(double t, void *par)
 	p_[_complexin_Kh] = 0.774047476287722;
 	p_[_c0] = 0.807858076198045;
 	p_[_fus] = 0.110726321444106;
-	p_[_het] = 0.27331702571138;
 	p_[_complexinMutEffect] = 0.346741925861919;
 	p_[_Munc13Effect] = 3.2660729065558;
 	p_[_Munc13Cag0] = 0.594427587620915;
@@ -805,6 +803,7 @@ int vesicularFusogenicity_init(double t, double *y_, void *par)
 	double *p_=par;
 	if (!y_) return 8;
 	double CagPHYS=0.1;
+	double het=0;
 	double k1f0=p_[0];
 	double k1f=p_[1];
 	double k1b=p_[2];
@@ -822,25 +821,24 @@ int vesicularFusogenicity_init(double t, double *y_, void *par)
 	double complexin_Kh=p_[14];
 	double c0=p_[15];
 	double fus=p_[16];
-	double het=p_[17];
-	double complexinMutEffect=p_[18];
-	double Munc13Effect=p_[19];
-	double Munc13Cag0=p_[20];
-	double Munc13Cal0=p_[21];
-	double Munc13_dCag=p_[22];
-	double Munc13_dCal=p_[23];
-	double a=p_[24];
-	double rrp_ss_dr=p_[25];
-	double complexinMutBoolean=p_[26];
-	double BasuB=p_[27];
-	double Munc13Boolean=p_[28];
-	double Cag0Def=p_[29];
-	double Cal0Def=p_[30];
-	double RRP0=p_[31];
-	double EPSC0=p_[32];
-	double relSize=p_[33];
-	double rrp_ss=p_[34];
-	double b=p_[35];
+	double complexinMutEffect=p_[17];
+	double Munc13Effect=p_[18];
+	double Munc13Cag0=p_[19];
+	double Munc13Cal0=p_[20];
+	double Munc13_dCag=p_[21];
+	double Munc13_dCal=p_[22];
+	double a=p_[23];
+	double rrp_ss_dr=p_[24];
+	double complexinMutBoolean=p_[25];
+	double BasuB=p_[26];
+	double Munc13Boolean=p_[27];
+	double Cag0Def=p_[28];
+	double Cal0Def=p_[29];
+	double RRP0=p_[30];
+	double EPSC0=p_[31];
+	double relSize=p_[32];
+	double rrp_ss=p_[33];
+	double b=p_[34];
 	/* the initial value of y may depend on the parameters. */
 	memset(y_,0,sizeof(double)*numStateVar);
 	y_[_Cag] = 0.1;
