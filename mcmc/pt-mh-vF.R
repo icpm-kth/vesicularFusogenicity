@@ -65,8 +65,7 @@ suppressMessages(
 
 experiments <- sbtab.data(sb)
 subset <- c(
-	grep("Xue",names(experiments)),
-	grep("Basu",names(experiments)),
+	grep("DuttaRoy",names(experiments)),
 	grep("Sucrose",names(experiments))
 )
 experiments <- experiments[subset]
