@@ -79,8 +79,6 @@
  <Function Name="RRP1" Description="output" Formula="(Vph+Vpl)/RRP0"/>
  <Function Name="PvR" Description="output" Formula="(ph*Vph+pl*Vpl)/(Vph+Vpl)"/>
  <Function Name="Ntot_rec" Description="output" Formula="Vph+Vpl+Vdh+Vdl+Nu+Np"/>
- <Function Name="p3_and_p4_are_probabilities" Description="output" Formula="(p3<=1.0)*(p4<=1.0)*(p3>=0.0)*(p4>=0.0)"/>
- <Function Name="pl_and_ph_are_probabilities" Description="output" Formula="(pl<=1.0)*(ph<=1.0)*(pl>=0.0)*(ph>=0.0)"/>
  <Function Name="cMutE_is_small" Description="output" Formula="complexinMutEffect<0.9"/>
 </VectorField>
 <!-- VFGEN doesn't have a Transformation mechanism, the following matter will not be parsed by the vfgen tool -->

@@ -1,7 +1,7 @@
 TITLE vesicularFusogenicity
 COMMENT
 	automatically generated from an SBtab file
-	date: Mon Sep 15 13:19:22 2025
+	date: Tue Sep 16 23:54:06 2025
 ENDCOMMENT
 NEURON {
 	SUFFIX vesicularFusogenicity : OR perhaps POINT_PROCESS ?
@@ -15,14 +15,7 @@ NEURON {
 	RANGE relSize : input
 	RANGE rrp_ss : input
 	RANGE b : input
-	RANGE EPSC : output
-	RANGE RRP : output
-	RANGE RRP1 : output
-	RANGE PvR : output
-	RANGE Ntot_rec : output
-	RANGE p3_and_p4_are_probabilities : output
-	RANGE pl_and_ph_are_probabilities : output
-	RANGE cMutE_is_small : output
+	RANGE EPSC, RRP, RRP1, PvR, Ntot_rec, cMutE_is_small : output
 	RANGE kf : assigned
 	RANGE Kh : assigned
 	RANGE Cag0 : assigned
@@ -50,32 +43,32 @@ CONSTANT {
 	CagPHYS = 0.1 (microM) : a constant
 }
 PARAMETER {
-	k1f0 = 3.24144 (/s): does not appear in reactions.
-	k1f = 0.756835 (/s): does not appear in reactions.
-	k1b = 0.0970304 (/s): Np<=>Vdh, Np<=>Vdl
-	k2f0 = 128.043 (/s): does not appear in reactions.
-	k2f = 1 (/s): does not appear in reactions.
-	k2b = 0.0103983 (1): Vdh<=>Vph, Vdl<=>Vpl
-	k34Base = 0.000705958 (/s): does not appear in reactions.
-	k5f0 = 0.204597 (/s): does not appear in reactions.
-	k5f = 0.220482 (/s): does not appear in reactions.
-	taug = 0.111781 (s): NULL <=>Cag
-	taul = 0.316142 (s): NULL <=>Cal
-	dCagDef = 0.339892 (microM): does not appear in reactions.
-	dCalDef = 1.01314 (microM): does not appear in reactions.
-	KhDef = 0.256825 (microM): does not appear in reactions.
-	complexin_Kh = 0.774047 (microM): does not appear in reactions.
-	c0 = 0.807858 (1): does not appear in reactions.
-	fus = 0.110726 (1): does not appear in reactions.
-	het = 0.273317 (1): does not appear in reactions.
-	complexinMutEffect = 0.346742 (/s): does not appear in reactions.
-	Munc13Effect = 3.26607 (/s): does not appear in reactions.
-	Munc13Cag0 = 0.594428 (1): does not appear in reactions.
-	Munc13Cal0 = 0.0350889 (1): does not appear in reactions.
-	Munc13_dCag = 1.91465 (1): does not appear in reactions.
-	Munc13_dCal = 0.965023 (1): does not appear in reactions.
-	a = 0.0239511 (1): does not appear in reactions.
-	rrp_ss_dr = 917.233 (1): does not appear in reactions.
+	k1f0 = 3.24144 (/s): a kinetic parameter
+	k1f = 0.756835 (/s): a kinetic parameter
+	k1b = 0.0970304 (/s): a kinetic parameter
+	k2f0 = 128.043 (/s): a kinetic parameter
+	k2f = 1 (/s): a kinetic parameter
+	k2b = 0.0103983 (1): a kinetic parameter
+	k34Base = 0.000705958 (/s): a kinetic parameter
+	k5f0 = 0.204597 (/s): a kinetic parameter
+	k5f = 0.220482 (/s): a kinetic parameter
+	taug = 0.111781 (s): a kinetic parameter
+	taul = 0.316142 (s): a kinetic parameter
+	dCagDef = 0.339892 (microM): a kinetic parameter
+	dCalDef = 1.01314 (microM): a kinetic parameter
+	KhDef = 0.256825 (microM): a kinetic parameter
+	complexin_Kh = 0.774047 (microM): a kinetic parameter
+	c0 = 0.807858 (1): a kinetic parameter
+	fus = 0.110726 (1): a kinetic parameter
+	het = 0.273317 (1): a kinetic parameter
+	complexinMutEffect = 0.346742 (/s): a kinetic parameter
+	Munc13Effect = 3.26607 (/s): a kinetic parameter
+	Munc13Cag0 = 0.594428 (1): a kinetic parameter
+	Munc13Cal0 = 0.0350889 (1): a kinetic parameter
+	Munc13_dCag = 1.91465 (1): a kinetic parameter
+	Munc13_dCal = 0.965023 (1): a kinetic parameter
+	a = 0.0239511 (1): a kinetic parameter
+	rrp_ss_dr = 917.233 (1): a kinetic parameter
 	complexinMutBoolean  = 0 (1) : an input
 	BasuB  = 0 (1) : an input
 	Munc13Boolean  = 0 (1) : an input
@@ -123,8 +116,6 @@ ASSIGNED {
 	RRP1 : an observable
 	PvR : an observable
 	Ntot_rec : an observable
-	p3_and_p4_are_probabilities : an observable
-	pl_and_ph_are_probabilities : an observable
 	cMutE_is_small : an observable
 }
 PROCEDURE assign_calculated_values() {
@@ -199,7 +190,5 @@ PROCEDURE observables_func() {
 	RRP1 = (Vph+Vpl)/RRP0 : Output ID RRP1
 	PvR = (ph*Vph+pl*Vpl)/(Vph+Vpl) : Output ID PvR
 	Ntot_rec = Vph+Vpl+Vdh+Vdl+Nu+Np : Output ID Ntot_rec
-	p3_and_p4_are_probabilities = (p3<=1.0)*(p4<=1.0)*(p3>=0.0)*(p4>=0.0) : Output ID p3_and_p4_are_probabilities
-	pl_and_ph_are_probabilities = (pl<=1.0)*(ph<=1.0)*(pl>=0.0)*(ph>=0.0) : Output ID pl_and_ph_are_probabilities
 	cMutE_is_small = complexinMutEffect<0.9 : Output ID cMutE_is_small
 }

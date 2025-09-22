@@ -41,7 +41,7 @@ C <- \(o,xp,L) hcl(h(xp)%%360,(20+ch(o))%%80, (round(L+ch(o)/2)))
 
 out <- c("PVR","RRP","EPSC","RRP1")
 names(out) <- out
-xp <- c("Xue WT","Xue TKO","DuttaRoy WT","Basu WT","Basu KI","1Hz","20Hz","Sucrose")
+xp <- c("Xue WT","Xue TKO","DuttaRoy WT","Basu WT","Basu KI","1Hz","20Hz","Pyott")
 names(xp) <- xp
 fillColor <- outer(
 	out,
@@ -106,18 +106,18 @@ RRP <- function(ex,y,...){
 }
 
 RRP1 <- function(ex,y,exFine,yFine,v=NULL,...){
-	t_ <- ex$DataSucrose$outputTimes
+	t_ <- ex$DataPyott$outputTimes
 	l <- length(t_)
 	j <- seq(2,l-1,by=2)
-	rrp1 <- ex$DataSucrose$outputValues$RRP1[j]
+	rrp1 <- ex$DataPyott$outputValues$RRP1[j]
 	plot(t_[j],rrp1,xlab="time",ylab="RRP/RRP0",type="p",ylim=c(0,1.5),...)
-	errBar <- ex$DataSucrose$errorValue$RRP1[j]
-	boxes <- t(y$DataSucrose$func['RRP1',j,])
-	errorBars(t_[j],rrp1,errBar,xlab="time",ylab="RRP/RRP0",lwd=1,main="Sucrose")
+	errBar <- ex$DataPyott$errorValue$RRP1[j]
+	boxes <- t(y$DataPyott$func['RRP1',j,])
+	errorBars(t_[j],rrp1,errBar,xlab="time",ylab="RRP/RRP0",lwd=1,main="Pyott")
 	boxp <- boxplot(boxes,at=t_[j],axes=FALSE,add=TRUE,bty="n",outline=FALSE,boxwex=16)
-	lines(exFine$DataSucrose$outputTimes,yFine$DataSucrose$func['RRP1',,1])
+	lines(exFine$DataPyott$outputTimes,yFine$DataPyott$func['RRP1',,1])
 	if (!missing(v)){
-		points(t_,y$DataSucrose$func['RRP1',,tail(order(v['RRP1','DataSucrose',]),1)],col="red3")
+		points(t_,y$DataPyott$func['RRP1',,tail(order(v['RRP1','DataPyott',]),1)],col="red3")
 	}
 }
 
@@ -268,13 +268,13 @@ makeFigures <- function(ex,sb,y,x,exFine=ex,yFine=y,sWidth=30){
 	dev.off()
 	message("done with Basu")
 
-	## RRP1 - Sucrose
-	pdf(file=sprintf("%s-RRP1-Sucrose.pdf",currentBranch),width=cm(20),height=cm(16))
+	## RRP1 - Pyott
+	pdf(file=sprintf("%s-RRP1-Pyott.pdf",currentBranch),width=cm(20),height=cm(16))
 	par(bty="n")
 	RRP1(ex,y,exFine,yFine,main=sprintf("F)%*sPyott et al., 2002%*s",sWidth," ",sWidth," "),v=v)
 	legend("topright",legend=c("measured data","sample (fit)"),border=c(NA,"black"),fill=c(NA,"gray"),pch=c(1,NA),lty=c(1,NA))
 	dev.off()
-	message("done with Sucrose")
+	message("done with Pyott")
 
 
 	## State Variables DR
