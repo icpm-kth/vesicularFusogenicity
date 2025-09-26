@@ -111,7 +111,7 @@ metropolis <- mcmcUpdate(
 	dprior=dprior,
 	parAcceptable=function(parMCMC){
 		p <- 10^parMCMC
-		return(dunif(p['het'])>0)
+		return(all(dunif(p[c('fus','het')])>0))
 	}
 )
 mhmcmc <- mcmc(metropolis) # no-swap version for step-size tuning
@@ -133,7 +133,7 @@ for (i in seq(cycl)){
 	names(x) <- names(parMCMC)
 	if (i < round(cycl/2)){
 		for (k in seq(5)){
-			s <- mhmcmc(x,100,h)
+			s <- mhmcmc(x,300,h)
 			ar <- attr(s,"acceptanceRate")
 			ml <- max(attr(s,"logLikelihood"))
 			message(
@@ -148,10 +148,11 @@ for (i in seq(cycl)){
 				)
 			)
 			h <- h * (0.5 + ar^4/(0.25^4 + ar^4)) # 0.25 is the target acceptance value
+			x <- attr(s,"lastPoint")
 		}
 	}
 	## This is where the main amount of work is done:
-	s <- ptMetropolis(x,sampleSize[i],h/2)
+	s <- ptMetropolis(x,sampleSize[i],h/8)
 	##
 	commonName <- sprintf("%s-%s-branch-Sample",
 		PREFIX,
@@ -174,6 +175,7 @@ for (i in seq(cycl)){
 	gc()
 
 	X <- uqsa::gatherSample(f,beta)
+	colnames(X) <- rownames(sb$Parameter)
 	effar <- as.integer(round(100*mean(diff(sort(attr(X,"logLikelihood")))>1e-14)))
 	attr(X,"beta") <- beta
 	parMCMC <- as.numeric(tail(X,1))
