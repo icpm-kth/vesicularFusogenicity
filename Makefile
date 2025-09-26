@@ -2,7 +2,7 @@
 
 model = vesicularFusogenicity
 
-all: C/$(model)_gvf.c R/$(model).R
+all: C/$(model)_gvf.c R/$(model).R $(model).tar.gz
 
 
 R/%.R: %.tar.gz

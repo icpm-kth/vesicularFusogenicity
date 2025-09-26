@@ -794,32 +794,32 @@ vesicularFusogenicity_default<-function(t=0.0)
 {
 	CagPHYS <- 0.1
 	parameters <- vector(mode='numeric',len=36)
-	parameters[1] <- 0.0508449201935581
-	parameters[2] <- 0.919219777803993
-	parameters[3] <- 0.0295384573174148
-	parameters[4] <- 47.1164976278542
-	parameters[5] <- 0.0300183184144602
-	parameters[6] <- 0.0135346715164096
-	parameters[7] <- 0.0287451262216197
-	parameters[8] <- 3.1549770904083
-	parameters[9] <- 5.66785615866787
-	parameters[10] <- 0.132073038674683
-	parameters[11] <- 0.0788772480340227
-	parameters[12] <- 0.333804809687818
-	parameters[13] <- 1.04804548170568
-	parameters[14] <- 0.638175753758201
-	parameters[15] <- 0.506864855989064
-	parameters[16] <- 2.24868721136668
-	parameters[17] <- 0.253721534889686
-	parameters[18] <- 0.298546614037108
-	parameters[19] <- 0.481303522338756
-	parameters[20] <- 2.05700297591828
-	parameters[21] <- 0.884935769837205
-	parameters[22] <- 0.0288833837232123
-	parameters[23] <- 0.222690443400505
-	parameters[24] <- 26.1513443890402
-	parameters[25] <- 0.057052840291156
-	parameters[26] <- 558.868085918254
+	parameters[1] <- 0.137117766673741
+	parameters[2] <- 0.343874156417561
+	parameters[3] <- 0.0876443157926796
+	parameters[4] <- 8.57173187917055
+	parameters[5] <- 46.4374890823293
+	parameters[6] <- 0.000252759593942629
+	parameters[7] <- 0.0135364414149727
+	parameters[8] <- 112.880622825931
+	parameters[9] <- 79.0702787794919
+	parameters[10] <- 0.107287691076378
+	parameters[11] <- 0.415388988798349
+	parameters[12] <- 0.410707306462924
+	parameters[13] <- 82.936650909012
+	parameters[14] <- 2.69113734499366
+	parameters[15] <- 76.5071533155861
+	parameters[16] <- 3.56608708844422
+	parameters[17] <- 0.151651497793939
+	parameters[18] <- 0.339111666405439
+	parameters[19] <- 0.346547207002114
+	parameters[20] <- 2.89588364390607
+	parameters[21] <- 1.0141104337269
+	parameters[22] <- 0.222859845447022
+	parameters[23] <- 0.105071739447601
+	parameters[24] <- 0.31750739586998
+	parameters[25] <- 0.0229156010089687
+	parameters[26] <- 21.4831494660222
 	parameters[27] <- 0
 	parameters[28] <- 0
 	parameters[29] <- 0
