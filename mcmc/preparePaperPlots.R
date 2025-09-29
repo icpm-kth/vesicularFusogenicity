@@ -69,7 +69,7 @@ tau <- ceiling(res$tauint)
 cat("tau: ",res$tauint,"±",res$dtauint,"\n")
 
 attr(tau,"stdErr") <- ceiling(res$dtauint)
-s <- simcf(ex,modelName,parMap=uqsa::log10ParMap)
+s <- simulator.c(ex,modelName,parMap=uqsa::log10ParMap)
 i <- seq(1,N,by=ceiling(tau))
 X <- x[i,]
 L <- l[i]

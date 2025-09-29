@@ -184,6 +184,36 @@ StateVars <- function(ex,y,h='EPSC',f=identity,v=NULL,...){
 	}
 }
 
+pcpost <- function(x){
+## Parall Coordinate plot
+	pI <- seq(NCOL(x))
+	m <- sb$Parameter[['!Median']]
+	u <- m+sb$Parameter[['!Std']]
+	l <- m-sb$Parameter[['!Std']]
+	names(pI) <- colnames(x)
+
+	matplot(pI,t(x),type="l",lty=1,col=rgb(0.5,0.5,0.5,0.05),main="Sample in logarithmic space",xlab=NA,ylab="log10(par)",axes = FALSE,lw=3)
+	arrows(pI,m,pI,u,angle=90,col="black",lw=2)
+	arrows(pI,m,pI,l,angle=90,col="black",lw=2)
+
+	lines(pI,x[1,],col="red3",lw=2)
+	arrows(pI,m,pI,u,angle=90,col="green")
+	arrows(pI,m,pI,l,angle=90,col="green")
+	axis(2)
+	axis(1,at=pI,labels=colnames(x),xpd=TRUE)
+	## add Dutta Roy best logLikelihood
+	o <- order(colSums(v["EPSC",grep("DuttaRoy",names(ex)),]),decreasing=TRUE)
+	lines(pI,x[head(o,1),],col=borderColor['EPSC','DuttaRoy WT'],lwd=3);
+
+	o <- order(colSums(v["EPSC",grep("DataXue",names(ex)),]),decreasing=TRUE)
+	lines(pI,x[head(o,1),],col=borderColor['EPSC','Xue WT'],lwd=3);
+
+	o <- order(colSums(v["EPSC",grep("DataBasu",names(ex)),]),decreasing=TRUE)
+	lines(pI,x[head(o,1),],col=borderColor['EPSC','Basu WT'],lwd=3);
+	legend("topleft",legend=c("ML","best fit Dutta Roy","best fit Xue","best fit Basu"),lty=c(1,1,1,1),col=c("red3",borderColor['EPSC','DuttaRoy WT'],borderColor['EPSC','Xue WT'],borderColor['EPSC','Basu WT']))
+}
+
+
 #' Produces PDFs of all paper graphics done in R
 #'
 #' @param ex a list of experiments
@@ -295,33 +325,8 @@ makeFigures <- function(ex,sb,y,x,exFine=ex,yFine=y,sWidth=30){
 	StateVars(ex[c("DataBasuWT","DataBasuKI")],y[c("DataBasuWT","DataBasuKI")],h='EPSC',xlab='time',xlim=c(0.0,4.9),v=v[,c("DataBasuWT","DataBasuKI"),])
 	dev.off()
 
-	## The Parameters themselves
-	png(file="SampleParallelCoordinatesSolid.png",width=4000,height=1000,res=150)
-	MC <- colorRampPalette(c("white","blue","black"),bias=0.01)
-	pI <- seq(NCOL(x))
-	par(las=2,xpd=TRUE,mar=c(7, 4, 4, 2) + 0.1)
-	names(pI) <- colnames(x)
-	i <- seq(NROW(x),1,by=-1)
-	matplot(pI,t(x[i,]),type="l",lty=1,col=MC(NROW(x)),main="Sample in logarithmic space",xlab=NA,ylab="log10(par)",axes = FALSE)
-	axis(2)
-	axis(1,at=pI,labels=colnames(x),xpd=TRUE)
-	dev.off()
-
 	png(file="SampleParallelCoordinates.png",width=4000,height=1000,res=150)
-	pI <- seq(NCOL(x))
-	m <- sb$Parameter[['!Median']]
-	u <- m+sb$Parameter[['!Std']]
-	l <- m-sb$Parameter[['!Std']]
 	par(las=2,xpd=TRUE,mar=c(7, 4, 4, 2) + 0.1)
-	names(pI) <- colnames(x)
-	matplot(pI,t(x),type="l",lty=1,col=rgb(0.1,0.1,0.5,0.05),main="Sample in logarithmic space",xlab=NA,ylab="log10(par)",axes = FALSE,lw=3)
-	arrows(pI,m,pI,u,angle=90,col="black",lw=2)
-	arrows(pI,m,pI,l,angle=90,col="black",lw=2)
-
-	lines(pI,x[1,],col="red2",lw=2)
-	arrows(pI,m,pI,u,angle=90,col="green")
-	arrows(pI,m,pI,l,angle=90,col="green")
-	axis(2)
-	axis(1,at=pI,labels=colnames(x),xpd=TRUE)
+	pcpost(x)
 	dev.off()
 }
