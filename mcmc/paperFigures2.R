@@ -153,21 +153,34 @@ EPSC <- function(ex,y,borderColor="red",fillColor="red3",add=FALSE,f=identity,v=
 }
 
 StateVars <- function(ex,y,h='EPSC',f=identity,v=NULL,...){
-	out <- Reduce(\(a,b) return(c(a,as.numeric(b$func[h,,]))),y,init=NULL)
-	q <- quantile(out,probs=c(0.05,0.95),na.rm=TRUE)
-	n <- lapply(ex, \(x) {f(x$outputTimes)})
-	print(n)
 	m <- textDifference(names(y))
 	for (h in c("EPSC","PvR","RRP")){
-		for (i in seq_along(ex)){
+		out <- Reduce(\(a,b) return(c(a,as.numeric(b$func[h,,]))),y,init=NULL)
+		q <- quantile(out,probs=c(0.05,0.95),na.rm=TRUE)
+		n <- lapply(ex, \(x) {f(x$outputTimes)})
+			for (i in seq_along(ex)){
 			o <- ex[[i]]$outputValues[,h]
 			e <- ex[[i]]$errorValues[,h]
 			yl <- c(min(q[1],o-e,na.rm=TRUE),max(q[2],o+e,na.rm=TRUE))
+			#cat("h:", h, ", experiment: ",names(ex)[i], ", yl: ",yl,"\n")
 			bw <- mean(diff(n[[i]]))
-			boxplot(t(y[[i]]$func[h,,]),at=n[[i]],bty="n",outline=FALSE,main=m[i],ylab=h,ylim=yl,boxwex=bw/2,names=n[[i]],...)
+			yh <- y[[i]]$func[h,,]
+			boxplot(
+				t(yh),
+				at=n[[i]],
+				bty="n",
+				outline=FALSE,
+				main=m[i],
+				ylab=h,
+				ylim=yl,
+				boxwex=bw/2,
+				names=n[[i]],...
+			)
 			lines(n[[i]],y[[i]]$func[h,,1],col="red4")
-			errorBars(n[[i]],o,e)
-			points(n[[i]],ex[[i]]$outputValues[,h])
+			if (any(is.finite(o))){
+				errorBars(n[[i]],o,e)
+				points(n[[i]],ex[[i]]$outputValues[,h])
+			}
 			if (!missing(v)){
 				lines(n[[i]],y[[i]]$func[h,,tail(order(v[h,i,]),1)],col="blue3")
 			}
@@ -192,7 +205,7 @@ pcpost <- function(x){
 	l <- m-sb$Parameter[['!Std']]
 	names(pI) <- colnames(x)
 
-	matplot(pI,t(x),type="l",lty=1,col=rgb(0.5,0.5,0.5,0.05),main="Sample in logarithmic space",xlab=NA,ylab="log10(par)",axes = FALSE,lw=3)
+	matplot(pI,t(x),type="l",lty=1,col=rgb(0.1,0.1,0.1,0.05),main="Sample in logarithmic space",xlab=NA,ylab="log10(par)",axes = FALSE,lw=3, ylim=c(-8,5))
 	arrows(pI,m,pI,u,angle=90,col="black",lw=2)
 	arrows(pI,m,pI,l,angle=90,col="black",lw=2)
 
@@ -320,12 +333,12 @@ makeFigures <- function(ex,sb,y,x,exFine=ex,yFine=y,sWidth=30){
 	dev.off()
 
 	## State Variables for Basu
-	pdf(file=sprintf("%s-StateVarsBasu.pdf",currentBranch),width=cm(60),height=cm(30))
+	pdf(file=sprintf("%s-StateVarsBasu.pdf",currentBranch),width=cm(60),height=cm(40))
 	par(mfrow=c(4,6))
 	StateVars(ex[c("DataBasuWT","DataBasuKI")],y[c("DataBasuWT","DataBasuKI")],h='EPSC',xlab='time',xlim=c(0.0,4.9),v=v[,c("DataBasuWT","DataBasuKI"),])
 	dev.off()
 
-	png(file="SampleParallelCoordinates.png",width=4000,height=1000,res=150)
+	png(file=sprintf("%s-sample.png",currentBranch),width=4000,height=1000,res=150)
 	par(las=2,xpd=TRUE,mar=c(7, 4, 4, 2) + 0.1)
 	pcpost(x)
 	dev.off()
