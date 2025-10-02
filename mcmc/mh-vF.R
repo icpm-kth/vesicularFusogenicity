@@ -9,10 +9,12 @@ library(uqsa)
 library(parallel)
 library(rgsl)
 library(SBtabVFGEN)
-library(pndMPI)
+library(pbdMPI)
 
 Branch <- system2("git",c("branch","--show-current"),stdout=TRUE)
 start_time <- Sys.time()                         # measure sampling time
+
+comm  <- 0
 r <- pbdMPI::comm.rank(comm=comm)
 cs <- pbdMPI::comm.size(comm=comm)
 pbdMPI::init()
