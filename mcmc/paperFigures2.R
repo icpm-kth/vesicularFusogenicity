@@ -162,7 +162,6 @@ StateVars <- function(ex,y,h='EPSC',f=identity,v=NULL,...){
 			o <- ex[[i]]$outputValues[,h]
 			e <- ex[[i]]$errorValues[,h]
 			yl <- c(min(q[1],o-e,na.rm=TRUE),max(q[2],o+e,na.rm=TRUE))
-			#cat("h:", h, ", experiment: ",names(ex)[i], ", yl: ",yl,"\n")
 			bw <- mean(diff(n[[i]]))
 			yh <- y[[i]]$func[h,,]
 			boxplot(

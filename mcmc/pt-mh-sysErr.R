@@ -47,7 +47,7 @@ if (!is.null(a) && length(a)>0 && length(a) %% 2 == 0){
 }
 beta <- (1.0 - ((r %% R)/R))^2
 
-scale <- \(x) return(round(log10(x))+1)
+scale <- \(x) return(ceiling(log10(x+1e-4)))
 
 Hash <- digest::sha1(x=c(N,R,cycl,r,cs,beta))
 shortHash <- substr(Hash,1,8)
