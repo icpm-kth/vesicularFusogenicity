@@ -18,13 +18,15 @@ comm  <- 0
 r <- pbdMPI::comm.rank(comm=comm)
 cs <- pbdMPI::comm.size(comm=comm)
 pbdMPI::init()
-set.seed(137*r + 1337*cs)
+rseed <- 137*r + 1337*cs
+set.seed(rseed)
 
 #set.seed(137 + 1337)
 N <- 10000
 h <- 2e-2
 cycl <- 7
 PREFIX <- "main"
+do.subset <- FALSE
 ## possibly adjust sampling-settings
 a <- commandArgs(trailingOnly=TRUE)
 if (!is.null(a) && length(a)>0 && length(a) %% 2 == 0){
@@ -35,8 +37,9 @@ if (!is.null(a) && length(a)>0 && length(a) %% 2 == 0){
 			"-N"={N <- as.integer(val)},
 			"-h"={h <- as.double(val)},
 			"-c"={cycl <- as.integer(val)},
-			"--seed"={set.seed(as.double(val))},
+			"--seed"={rseed <- as.double(val)+137*cs+r*1337; set.seed(rseed)},
 			"--prefix"={PREFIX=as.character(val)},
+			"--subset"={do.subset<-as.logical(val)},
 			{warning(sprintf("unknown option %s %s",key,val))}
 		)
 	}
@@ -59,20 +62,21 @@ suppressMessages(
 	)
 )
 
-experiments <- sbtab.data(sb)
 subset <- function(ex){
-	return(
-		ex[
-			c(
-				grep("Xue",names(ex)),
-				grep("Basu",names(ex)),
-				grep("Pyott",names(ex))
-			)
-		]
+	i <- c(
+		grep("Xue",names(ex)),
+		grep("Basu",names(ex)),
+		grep("Pyott",names(ex))
 	)
+	cat(sprintf("subset: %s\n",paste(names(ex)[i],collapce=", ")))
+	return(ex[i])
 }
-# take a subset:
-# experiments <- subset(experiments)
+
+if (do.subset){
+	experiments <- subset(sbtab.data(sb))
+} else {
+	experiments <- sbtab.data(sb)
+}
 
 options(mc.cores = length(experiments))
 ## ----default------------------------------------------------------------------
@@ -152,11 +156,12 @@ for (i in seq(cycl)){
 		PREFIX,
 		Branch
 	)
-	sampleFile=sprintf("%s-%s-cycle-%0*i-serial-rank-%i-of-%i.RDS",
+	sampleFile=sprintf("%s-%s-cycle-%0*i-seed-%i-serial-rank-%0*i-of-%i.RDS",
 		commonName,
 		shortHash,
 		scale(cycl),i,
-		scale(cs),r)
+		rseed,
+		scale(cs),r,cs)
 	saveRDS(s,file=sampleFile)
 	## free up memory for next sample
 	ar <- as.integer(round(100*attr(s,"acceptanceRate")))
