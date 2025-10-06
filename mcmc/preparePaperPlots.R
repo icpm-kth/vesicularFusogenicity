@@ -14,6 +14,7 @@ if (length(files)<1){
 	files <- dir(pattern="logNormal-All-Sample-cycle-9-rank-.*256[.]RDS$")
 }
 
+message(sprintf("There are %i files.",length(files)))
 if (length(files)>20){
 	cat(head(files),sep="\n")
 	cat("[...]\n")
@@ -63,16 +64,25 @@ vllf <- function(ex,y){
 l <- attr(x,"logLikelihood")
 plot(l,type="l")
 N <- length(l)
-sub <- seq(ceiling(N*0.75),N)
+sub <- seq(ceiling(N*0.5),N,by=100)
+
+dev.new()
+par(mfrow=c(1,3))
 res <- hadron::uwerr(data=l[sub],pl=TRUE)
-tau <- ceiling(res$tauint)
+
+tau <- ceiling(res$tauint)*100
 cat("tau: ",res$tauint,"±",res$dtauint,"\n")
 
-attr(tau,"stdErr") <- ceiling(res$dtauint)
+if (requireNamespace("errors")){
+	tau <- errors::set_errors(tau,res$dtauint)
+} else {
+	attr(tau,"stdErr") <- ceiling(res$dtauint)
+}
+
 s <- simulator.c(ex,modelName,parMap=uqsa::log10ParMap)
-i <- seq(1,N,by=ceiling(tau))
-X <- x[i,]
-L <- l[i]
+X <- x[seq(1,N,by=ceiling(tau)),]
+L <- l[seq(1,N,by=ceiling(tau))]
+rm(x)
 if (is.matrix(xPrior) && NROW(xPrior)==NROW(x)){
 	Xp <- xPrior[i,]
 }
