@@ -36,7 +36,6 @@ ex <- sbtab.data(sb)
 ## ---- load the sample, and sample near prior
 R <- parallel::detectCores()
 x <- gatherSample(files,beta=1.0)
-xPrior <- gatherSample(files,beta=1/R^2) # nearly-prior
 colnames(x) <- rownames(sb$Parameter)
 
 vllf <- function(ex,y){
@@ -64,17 +63,14 @@ vllf <- function(ex,y){
 l <- attr(x,"logLikelihood")
 plot(l,type="l")
 N <- length(l)
-sub <- seq(ceiling(N*0.5),N,by=100)
 
 dev.new()
 par(mfrow=c(1,3))
-res <- hadron::uwerr(data=l[sub],pl=TRUE)
-
-tau <- ceiling(res$tauint)*100
+res <- hadron::uwerr(data=l,pl=TRUE)
 cat("tau: ",res$tauint,"±",res$dtauint,"\n")
 
 if (requireNamespace("errors")){
-	tau <- errors::set_errors(tau,res$dtauint)
+	tau <- errors::set_errors(res$tauint,res$dtauint)
 } else {
 	attr(tau,"stdErr") <- ceiling(res$dtauint)
 }
@@ -82,10 +78,6 @@ if (requireNamespace("errors")){
 s <- simulator.c(ex,modelName,parMap=uqsa::log10ParMap)
 X <- x[seq(1,N,by=ceiling(tau)),]
 L <- l[seq(1,N,by=ceiling(tau))]
-rm(x)
-if (is.matrix(xPrior) && NROW(xPrior)==NROW(x)){
-	Xp <- xPrior[i,]
-}
 
 o <- order(L,decreasing=TRUE)
 Xo <- X[o,]
@@ -106,17 +98,18 @@ for (i in seq_along(exfine)){
 sfine <- simcf(exfine,modelName,parMap=uqsa::log10ParMap)
 yfine <- sfine(t(Xo[1:9,]))
 
-if (is.matrix(xPrior) && NROW(xPrior)==NROW(x)){
+rprior <- uqsa::rNormalPrior(sb$Parameter[["!Median"]],sb$Parameter[["!Std"]])
+
 i <- c(5,14,15,16,17,22,24)
-uqsa::showPosterior(Xo[,i],Xp[,i])
+uqsa::showPosterior(Xo[,i],rprior(NROW(Xo))[,i])
 
 png(file="posterior-selection-fus-het-and-mutations.png",res=150,width=1920,height=1920)
-uqsa::showPosterior(Xo[,i],Xp[,i])
+uqsa::showPosterior(Xo[,i],rprior(NROW(Xo))[,i])
 dev.off()
 
 i <- which(startsWith(colnames(Xo),"k"))
 png(file="posterior-selection-k_i-fb.png",res=150,width=1920,height=1920)
-uqsa::showPosterior(Xo[,i],Xp[,i])
+uqsa::showPosterior(Xo[,i],rprior(NROW(Xo))[,i])
 dev.off()
-}
+
 
