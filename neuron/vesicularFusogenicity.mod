@@ -1,7 +1,7 @@
 TITLE vesicularFusogenicity
 COMMENT
 	automatically generated from an SBtab file
-	date: Fri Oct  3 20:05:50 2025
+	date: Wed Oct  8 11:17:25 2025
 ENDCOMMENT
 NEURON {
 	SUFFIX vesicularFusogenicity : OR perhaps POINT_PROCESS ?
@@ -37,7 +37,6 @@ NEURON {
 	RANGE pl : assigned
 	RANGE ph : assigned
 	RANGE Cag, Cal, Vdh, Vdl, Vph, Vpl, Np, Nu : compound
-: USEION ca READ cai VALENCE 2 : sth. like this may be needed for ions you have in your model
 }
 CONSTANT {
 	CagPHYS = 0.1 (microM) : a constant
