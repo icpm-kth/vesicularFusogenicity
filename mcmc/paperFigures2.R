@@ -203,8 +203,9 @@ pcpost <- function(x){
 	u <- m+sb$Parameter[['!Std']]
 	l <- m-sb$Parameter[['!Std']]
 	names(pI) <- colnames(x)
-
-	matplot(pI,t(x),type="l",lty=1,col=rgb(0.1,0.1,0.1,0.05),main="Sample in logarithmic space",xlab=NA,ylab="log10(par)",axes = FALSE,lw=3, ylim=c(-8,5))
+	a <- exp(-NROW(x)/100)
+	print(a)
+	matplot(pI,t(x),type="l",lty=1,col=rgb(0.1,0.1,0.1,max(0.01,a)),main="Sample in logarithmic space",xlab=NA,ylab="log10(par)",axes = FALSE,lw=3, ylim=c(-8,5))
 	arrows(pI,m,pI,u,angle=90,col="black",lw=2)
 	arrows(pI,m,pI,l,angle=90,col="black",lw=2)
 

@@ -1,7 +1,7 @@
 TITLE vesicularFusogenicity
 COMMENT
 	automatically generated from an SBtab file
-	date: Fri Sep 26 14:17:25 2025
+	date: Thu Oct  2 12:03:44 2025
 ENDCOMMENT
 NEURON {
 	SUFFIX vesicularFusogenicity : OR perhaps POINT_PROCESS ?
@@ -57,7 +57,6 @@ PARAMETER {
 	dCagDef = 0.410707 (microM): does not appear in reactions.
 	dCalDef = 82.9367 (microM): does not appear in reactions.
 	KhDef = 2.69114 (microM): does not appear in reactions.
-	complexin_Kh = 76.5072 (microM): does not appear in reactions.
 	c0 = 3.56609 (1): does not appear in reactions.
 	fus = 0.151651 (1): does not appear in reactions.
 	het = 0.339112 (1): does not appear in reactions.
@@ -121,7 +120,7 @@ ASSIGNED {
 PROCEDURE assign_calculated_values() {
 	time = t : an alias for the time variable, if needed.
 	kf = fus*(1 - complexinMutBoolean*complexinMutEffect + Munc13Boolean*Munc13Effect) : assignment for expression kf
-	Kh = (KhDef+complexinMutBoolean*complexin_Kh) : assignment for expression Kh
+	Kh = KhDef : assignment for expression Kh
 	Cag0 = Cag0Def*(1+BasuB*Munc13Cag0) : assignment for expression Cag0
 	Cal0 = Cal0Def*(1+BasuB*Munc13Cal0) : assignment for expression Cal0
 	dCag = dCagDef*(1+BasuB*Munc13_dCag) : assignment for expression dCag

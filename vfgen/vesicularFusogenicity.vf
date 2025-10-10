@@ -15,7 +15,6 @@
  <Parameter Name="dCagDef" Description="independent parameter" DefaultValue="0.410707"/>
  <Parameter Name="dCalDef" Description="independent parameter" DefaultValue="82.9367"/>
  <Parameter Name="KhDef" Description="independent parameter" DefaultValue="2.69114"/>
- <Parameter Name="complexin_Kh" Description="independent parameter" DefaultValue="76.5072"/>
  <Parameter Name="c0" Description="independent parameter" DefaultValue="3.56609"/>
  <Parameter Name="fus" Description="independent parameter" DefaultValue="0.151651"/>
  <Parameter Name="het" Description="independent parameter" DefaultValue="0.339112"/>
@@ -38,7 +37,7 @@
  <Parameter Name="rrp_ss" Description="input parameter" DefaultValue="10000"/>
  <Parameter Name="b" Description="input parameter" DefaultValue="0"/>
  <Expression Name="kf" Description="defined expression" Formula="fus*(1 - complexinMutBoolean*complexinMutEffect + Munc13Boolean*Munc13Effect)"/>
- <Expression Name="Kh" Description="defined expression" Formula="(KhDef+complexinMutBoolean*complexin_Kh)"/>
+ <Expression Name="Kh" Description="defined expression" Formula="KhDef"/>
  <Expression Name="Cag0" Description="defined expression" Formula="Cag0Def*(1+BasuB*Munc13Cag0)"/>
  <Expression Name="Cal0" Description="defined expression" Formula="Cal0Def*(1+BasuB*Munc13Cal0)"/>
  <Expression Name="dCag" Description="defined expression" Formula="dCagDef*(1+BasuB*Munc13_dCag)"/>
@@ -97,7 +96,6 @@
   <Assign Name="dCagDef" Type="par" Formula="dCagDef"/>
   <Assign Name="dCalDef" Type="par" Formula="dCalDef"/>
   <Assign Name="KhDef" Type="par" Formula="KhDef"/>
-  <Assign Name="complexin_Kh" Type="par" Formula="complexin_Kh"/>
   <Assign Name="c0" Type="par" Formula="c0"/>
   <Assign Name="fus" Type="par" Formula="fus"/>
   <Assign Name="het" Type="par" Formula="het"/>
@@ -142,7 +140,6 @@
   <Assign Name="dCagDef" Type="par" Formula="dCagDef"/>
   <Assign Name="dCalDef" Type="par" Formula="dCalDef"/>
   <Assign Name="KhDef" Type="par" Formula="KhDef"/>
-  <Assign Name="complexin_Kh" Type="par" Formula="complexin_Kh"/>
   <Assign Name="c0" Type="par" Formula="c0"/>
   <Assign Name="fus" Type="par" Formula="fus"/>
   <Assign Name="het" Type="par" Formula="het"/>
@@ -187,7 +184,6 @@
   <Assign Name="dCagDef" Type="par" Formula="dCagDef"/>
   <Assign Name="dCalDef" Type="par" Formula="dCalDef"/>
   <Assign Name="KhDef" Type="par" Formula="KhDef"/>
-  <Assign Name="complexin_Kh" Type="par" Formula="complexin_Kh"/>
   <Assign Name="c0" Type="par" Formula="c0"/>
   <Assign Name="fus" Type="par" Formula="fus"/>
   <Assign Name="het" Type="par" Formula="het"/>
@@ -232,7 +228,6 @@
   <Assign Name="dCagDef" Type="par" Formula="dCagDef"/>
   <Assign Name="dCalDef" Type="par" Formula="dCalDef"/>
   <Assign Name="KhDef" Type="par" Formula="KhDef"/>
-  <Assign Name="complexin_Kh" Type="par" Formula="complexin_Kh"/>
   <Assign Name="c0" Type="par" Formula="c0"/>
   <Assign Name="fus" Type="par" Formula="fus"/>
   <Assign Name="het" Type="par" Formula="het"/>
