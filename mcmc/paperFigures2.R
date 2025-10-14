@@ -72,7 +72,7 @@ PVR <- function(ex,y,...){
 	boxes <- Reduce(\(a,b) cbind(a,as.matrix(b$func['PvR',1,])),y[j],init=NULL)*100
 	print(dim(boxes))
 	boxes
-	colnames(boxes) <- c("DuttaRoy WT","Xue WT","Xue TKO","Basu WT", "Basu KI")
+	colnames(boxes) <- c("Xue WT","Xue TKO","Basu WT", "Basu KI","DuttaRoy WT")
 	names(height) <- colnames(boxes)
 	b<-barplotWithBoxes(height,errBar,boxes,barBorder=borderColor['PVR',colnames(boxes)],barFill=fillColor['PVR',colnames(boxes)],boxFill=boxColor['PVR',colnames(boxes)], ylab="Probability of Vesicle Release [%]",...)
 	mlp <- sapply(y[j],\(a) a$func['PvR',1,1])
@@ -96,7 +96,7 @@ RRP <- function(ex,y,...){
 	boxes <- Reduce(\(a,b) cbind(a,as.matrix(b$func['RRP',1,])),y[j],init=NULL)/1000
 	print(NCOL(boxes))
 	print(names(y[j]))
-	colnames(boxes) <- c("DuttaRoy WT","Xue WT","Xue TKO","Basu WT", "Basu KI")#c("Xue WT","Xue TKO","DuttaRoy WT","Basu WT", "Basu KI")
+	colnames(boxes) <- c("Xue WT","Xue TKO","Basu WT", "Basu KI","DuttaRoy WT")#c("Xue WT","Xue TKO","DuttaRoy WT","Basu WT", "Basu KI")
 	print(colnames(boxes))
 	print(names(y[j]))
 	names(height) <- colnames(boxes)
@@ -203,9 +203,11 @@ pcpost <- function(x){
 	u <- m+sb$Parameter[['!Std']]
 	l <- m-sb$Parameter[['!Std']]
 	names(pI) <- colnames(x)
-	a <- exp(-NROW(x)/100)
+	a <- 255*exp(-0.5*log(NROW(x)))   # an alpha value that decreases with sample size
+	n <- round(exp(0.5*log(NROW(x)))) # a smaller number than NROW(x) but increases with sample size
 	print(a)
-	matplot(pI,t(x),type="l",lty=1,col=rgb(0.1,0.1,0.1,max(0.01,a)),main="Sample in logarithmic space",xlab=NA,ylab="log10(par)",axes = FALSE,lw=3, ylim=c(-8,5))
+	matplot(pI,t(x),type="l",lty=1,col=rgb(1,1,1,ceiling(a),maxColorValue=255),main="Sample in logarithmic space",xlab=NA,ylab="log10(par)",axes = FALSE,lw=3, ylim=c(-8,5))
+	matplot(pI,t(head(x,n)),type="l",lty=1,col=rgb(1,1,1,ceiling(255*exp(-0.5*log(n))),maxColorValue=255),axes = FALSE,lw=4,add=TRUE)
 	arrows(pI,m,pI,u,angle=90,col="black",lw=2)
 	arrows(pI,m,pI,l,angle=90,col="black",lw=2)
 
@@ -241,13 +243,14 @@ makeFigures <- function(ex,sb,y,x,exFine=ex,yFine=y,sWidth=30){
 
 	pdf(file=sprintf("%s-PVR.pdf",currentBranch),width=cm(12),height=cm(12))
 	par(bty="n",las=2,mar=c(7, 4, 4, 2) + 0.1)
-	PVR(ex,y,main=sprintf("B)%*sPvr,i%*s",sWidth," ",sWidth," "))
+	k <- c(2,seq(5,12),c(1,3,4))
+	PVR(ex[k],y[k],main=sprintf("B)%*sPvr,i%*s",sWidth," ",sWidth," "))
 	dev.off()
 	message("done with combined PvR plot")
 
 	pdf(file=sprintf("%s-RRP.pdf",currentBranch),width=cm(12),height=cm(12))
 	par(bty="n", las=2, mar=c(7, 4, 4, 2) + 0.1)
-	RRP(ex,y,main=sprintf("A)%*sRRP%*s",sWidth," ",sWidth," "))
+	RRP(ex[k],y[k],main=sprintf("A)%*sRRP%*s",sWidth," ",sWidth," "))
 	dev.off()
 	message("done with combined RRP plot")
 

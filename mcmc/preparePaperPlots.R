@@ -9,11 +9,24 @@ if ("files" %in% ls()){
 	files <- commandArgs(trailingOnly=TRUE)
 }
 
-if (length(files)<1){
+if (is.null(files) || length(files)<1){
 	message("trying fallback default file-names: ")
-	files <- dir(pattern="logNormal-All-Sample-cycle-9-rank-.*256[.]RDS$")
+	files <- dir(pattern="[.]RDS$")
 }
 
+if (is.null(files)){ # still
+	stop("files variable is null")
+} else if (any(!file.exists(files))) {
+	message(paste(files[!file.exists(files)],collapse=", "))
+	stop("files do not exist") # everything has failed
+} else if (any(!grepl("[.]RDS$",files))){
+	message(paste(files[!grepl("[.](RDS|rds)$",files)],collapse=", "))
+	stop("files must be in RDS format.")
+} else {
+	cat("files seem OK.\n")
+}
+
+## print some feedback on the file-names on screen, but not all if too long:
 if (length(files)>20){
 	cat(head(files),sep="\n")
 	cat("[...]\n")
@@ -21,8 +34,6 @@ if (length(files)>20){
 } else {
 	cat(files,sep="\n")
 }
-
-if (is.null(files)) stop() # everything has failed
 
 prefix <- uqsa::determinePrefix(files)
 modelName <- "vesicularFusogenicity"
@@ -32,10 +43,11 @@ comment(modelName) <- "./vesicularFusogenicity.so"
 sb <- sbtab_from_tsv(dir("..",pattern="tsv$",full.names=TRUE))
 ex <- sbtab.data(sb)
 
-## ---- load the sample, and sample near prior
-R <- parallel::detectCores()
-x <- gatherSample(files,beta=1.0)
-xPrior <- gatherSample(files,beta=1/R^2) # nearly-prior
+if (length(files)==1){
+	x <- readRDS(files)
+} else {
+	x <- gatherSample(files,beta=1.0)
+}
 colnames(x) <- rownames(sb$Parameter)
 
 vllf <- function(ex,y){
@@ -63,23 +75,13 @@ vllf <- function(ex,y){
 l <- attr(x,"logLikelihood")
 plot(l,type="l")
 N <- length(l)
-sub <- seq(ceiling(N*0.75),N)
-res <- hadron::uwerr(data=l[sub],pl=TRUE)
-tau <- ceiling(res$tauint)
-cat("tau: ",res$tauint,"±",res$dtauint,"\n")
 
-attr(tau,"stdErr") <- ceiling(res$dtauint)
+o <- order(l,decreasing=TRUE)
+Xo <- x[o,]
+attr(Xo,"logLikelihood") <- l[o]
+
+options(mc.cores = parallel::detectCores())
 s <- simulator.c(ex,modelName,parMap=uqsa::log10ParMap)
-i <- seq(1,N,by=ceiling(tau))
-X <- x[i,]
-L <- l[i]
-if (is.matrix(xPrior) && NROW(xPrior)==NROW(x)){
-	Xp <- xPrior[i,]
-}
-
-o <- order(L,decreasing=TRUE)
-Xo <- X[o,]
-attr(Xo,"logLikelihood") <- L[o]
 
 y <- s(t(Xo))
 v <- vllf(ex,y)
@@ -96,17 +98,24 @@ for (i in seq_along(exfine)){
 sfine <- simcf(exfine,modelName,parMap=uqsa::log10ParMap)
 yfine <- sfine(t(Xo[1:9,]))
 
-if (is.matrix(xPrior) && NROW(xPrior)==NROW(x)){
-i <- c(5,14,15,16,17,22,24)
-uqsa::showPosterior(Xo[,i],Xp[,i])
+rprior <- uqsa::rNormalPrior(mean=sb$Parameter[["!Median"]],sd=sb$Parameter[["!Std"]])
 
-png(file="posterior-selection-fus-het-and-mutations.png",res=150,width=1920,height=1920)
-uqsa::showPosterior(Xo[,i],Xp[,i])
+C <- cor(x)
+U <- abs(C * upper.tri(C,diag=FALSE))
+o <- order(as.numeric(U),decreasing=TRUE)
+i <- ((o-1) %% NROW(U))+1
+j <- ((o-1) %/% NCOL(U))+1
+k <- unique(c(head(i,10),head(j,10)))
+uqsa::showPosterior(Xo[,k],rprior)
+
+P <- rprior(NROW(x))
+
+png(file="posterior-selection-high-cor.png",res=150,width=1920,height=1920)
+uqsa::showPosterior(Xo[,k],P[,k])
 dev.off()
 
-i <- which(startsWith(colnames(Xo),"k"))
+k <- which(startsWith(colnames(Xo),"k"))
 png(file="posterior-selection-k_i-fb.png",res=150,width=1920,height=1920)
-uqsa::showPosterior(Xo[,i],Xp[,i])
+uqsa::showPosterior(Xo[,k],P[,k])
 dev.off()
-}
 
