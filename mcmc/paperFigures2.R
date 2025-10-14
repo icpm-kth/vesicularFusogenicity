@@ -206,7 +206,7 @@ pcpost <- function(x){
 	a <- 255*exp(-0.5*log(NROW(x)))   # an alpha value that decreases with sample size
 	n <- round(exp(0.5*log(NROW(x)))) # a smaller number than NROW(x) but increases with sample size
 	print(a)
-	matplot(pI,t(x),type="l",lty=1,col=rgb(1,1,1,ceiling(a),maxColorValue=255),main="Sample in logarithmic space",xlab=NA,ylab="log10(par)",axes = FALSE,lw=3, ylim=c(-8,5))
+	matplot(pI,t(x),type="l",lty=1,col=rgb(1,1,1,ceiling(a),maxColorValue=255),main="Sample in logarithmic space",xlab=NA,ylab="log10(par)",axes = FALSE,lw=3, ylim=c(-6,5))
 	matplot(pI,t(head(x,n)),type="l",lty=1,col=rgb(1,1,1,ceiling(255*exp(-0.5*log(n))),maxColorValue=255),axes = FALSE,lw=4,add=TRUE)
 	arrows(pI,m,pI,u,angle=90,col="black",lw=2)
 	arrows(pI,m,pI,l,angle=90,col="black",lw=2)
@@ -225,7 +225,7 @@ pcpost <- function(x){
 
 	o <- order(colSums(v["EPSC",grep("DataBasu",names(ex)),]),decreasing=TRUE)
 	lines(pI,x[head(o,1),],col=borderColor['EPSC','Basu WT'],lwd=3);
-	legend("topleft",legend=c("ML","best fit Dutta Roy","best fit Xue","best fit Basu"),lty=c(1,1,1,1),col=c("red3",borderColor['EPSC','DuttaRoy WT'],borderColor['EPSC','Xue WT'],borderColor['EPSC','Basu WT']))
+	legend("topleft",legend=c("ML","best fit Dutta Roy","best fit Xue","best fit Basu"),lty=c(1,1,1,1),lwd=c(3,3,3,3),col=c("red3",borderColor['EPSC','DuttaRoy WT'],borderColor['EPSC','Xue WT'],borderColor['EPSC','Basu WT']))
 }
 
 

@@ -7,7 +7,7 @@
  <Parameter Name="k2f0" Description="independent parameter" DefaultValue="8.57173"/>
  <Parameter Name="k2f" Description="independent parameter" DefaultValue="46.4375"/>
  <Parameter Name="k2b" Description="independent parameter" DefaultValue="0.00025276"/>
- <Parameter Name="k34Base" Description="independent parameter" DefaultValue="0.0135364"/>
+ <Parameter Name="k34" Description="independent parameter" DefaultValue="0.0135364"/>
  <Parameter Name="k5f0" Description="independent parameter" DefaultValue="112.881"/>
  <Parameter Name="k5f" Description="independent parameter" DefaultValue="79.0703"/>
  <Parameter Name="taug" Description="independent parameter" DefaultValue="0.107288"/>
@@ -48,8 +48,8 @@
  <Expression Name="k2f_Ca" Description="defined expression" Formula="k2f0*CagPhysRatio + k2f*Cag_Cag0"/>
  <Expression Name="k5f_Ca" Description="defined expression" Formula="k5f0*CagPhysRatio + k5f*Cag_Cag0"/>
  <Expression Name="notKIB" Description="defined expression" Formula="(1-Munc13Boolean)"/>
- <Expression Name="k3f" Description="defined expression" Formula="kf*(1-het*notKIB)*0.5*k34Base"/>
- <Expression Name="k4f" Description="defined expression" Formula="kf*(1+het*notKIB)*0.5*k34Base"/>
+ <Expression Name="k3f" Description="defined expression" Formula="kf*(1-het*notKIB)*0.5*k34"/>
+ <Expression Name="k4f" Description="defined expression" Formula="kf*(1+het*notKIB)*0.5*k34"/>
  <Expression Name="p3" Description="defined expression" Formula="kf*(1-het*notKIB)*0.5"/>
  <Expression Name="p4" Description="defined expression" Formula="kf*(1+het*notKIB)*0.5"/>
  <Expression Name="c1" Description="defined expression" Formula="(1+c0)"/>
@@ -88,7 +88,7 @@
   <Assign Name="k2f0" Type="par" Formula="k2f0"/>
   <Assign Name="k2f" Type="par" Formula="k2f"/>
   <Assign Name="k2b" Type="par" Formula="k2b"/>
-  <Assign Name="k34Base" Type="par" Formula="k34Base"/>
+  <Assign Name="k34" Type="par" Formula="k34"/>
   <Assign Name="k5f0" Type="par" Formula="k5f0"/>
   <Assign Name="k5f" Type="par" Formula="k5f"/>
   <Assign Name="taug" Type="par" Formula="taug"/>
@@ -132,7 +132,7 @@
   <Assign Name="k2f0" Type="par" Formula="k2f0"/>
   <Assign Name="k2f" Type="par" Formula="k2f"/>
   <Assign Name="k2b" Type="par" Formula="k2b"/>
-  <Assign Name="k34Base" Type="par" Formula="k34Base"/>
+  <Assign Name="k34" Type="par" Formula="k34"/>
   <Assign Name="k5f0" Type="par" Formula="k5f0"/>
   <Assign Name="k5f" Type="par" Formula="k5f"/>
   <Assign Name="taug" Type="par" Formula="taug"/>
@@ -176,7 +176,7 @@
   <Assign Name="k2f0" Type="par" Formula="k2f0"/>
   <Assign Name="k2f" Type="par" Formula="k2f"/>
   <Assign Name="k2b" Type="par" Formula="k2b"/>
-  <Assign Name="k34Base" Type="par" Formula="k34Base"/>
+  <Assign Name="k34" Type="par" Formula="k34"/>
   <Assign Name="k5f0" Type="par" Formula="k5f0"/>
   <Assign Name="k5f" Type="par" Formula="k5f"/>
   <Assign Name="taug" Type="par" Formula="taug"/>
@@ -220,7 +220,7 @@
   <Assign Name="k1b" Type="par" Formula="k1b"/>
   <Assign Name="k2f" Type="par" Formula="k2f"/>
   <Assign Name="k2b" Type="par" Formula="k2b"/>
-  <Assign Name="k34Base" Type="par" Formula="k34Base"/>
+  <Assign Name="k34" Type="par" Formula="k34"/>
   <Assign Name="k5f0" Type="par" Formula="k5f0"/>
   <Assign Name="k5f" Type="par" Formula="k5f"/>
   <Assign Name="taug" Type="par" Formula="taug"/>

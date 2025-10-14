@@ -106,7 +106,6 @@ o <- order(as.numeric(U),decreasing=TRUE)
 i <- ((o-1) %% NROW(U))+1
 j <- ((o-1) %/% NCOL(U))+1
 k <- unique(c(head(i,10),head(j,10)))
-uqsa::showPosterior(Xo[,k],rprior)
 
 P <- rprior(NROW(x))
 

@@ -1,7 +1,7 @@
 TITLE vesicularFusogenicity
 COMMENT
 	automatically generated from an SBtab file
-	date: Thu Oct  2 12:03:44 2025
+	date: Tue Oct 14 14:13:59 2025
 ENDCOMMENT
 NEURON {
 	SUFFIX vesicularFusogenicity : OR perhaps POINT_PROCESS ?
@@ -49,7 +49,7 @@ PARAMETER {
 	k2f0 = 8.57173 (/s): does not appear in reactions.
 	k2f = 46.4375 (/s): does not appear in reactions.
 	k2b = 0.00025276 (1): Vdh<=>Vph, Vdl<=>Vpl
-	k34Base = 0.0135364 (/s): does not appear in reactions.
+	k34 = 0.0135364 (/s): does not appear in reactions.
 	k5f0 = 112.881 (/s): does not appear in reactions.
 	k5f = 79.0703 (/s): does not appear in reactions.
 	taug = 0.107288 (s): NULL <=>Cag
@@ -131,8 +131,8 @@ PROCEDURE assign_calculated_values() {
 	k2f_Ca = k2f0*CagPhysRatio + k2f*Cag_Cag0 : assignment for expression k2f_Ca
 	k5f_Ca = k5f0*CagPhysRatio + k5f*Cag_Cag0 : assignment for expression k5f_Ca
 	notKIB = (1-Munc13Boolean) : assignment for expression notKIB
-	k3f = kf*(1-het*notKIB)*0.5*k34Base : assignment for expression k3f
-	k4f = kf*(1+het*notKIB)*0.5*k34Base : assignment for expression k4f
+	k3f = kf*(1-het*notKIB)*0.5*k34 : assignment for expression k3f
+	k4f = kf*(1+het*notKIB)*0.5*k34 : assignment for expression k4f
 	p3 = kf*(1-het*notKIB)*0.5 : assignment for expression p3
 	p4 = kf*(1+het*notKIB)*0.5 : assignment for expression p4
 	c1 = (1+c0) : assignment for expression c1

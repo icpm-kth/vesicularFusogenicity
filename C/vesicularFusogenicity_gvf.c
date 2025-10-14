@@ -7,7 +7,7 @@
 
 /* string.h for memset() */
 enum stateVariable { _Cag,_Cal,_Vdh,_Vdl,_Vph,_Vpl,_Np,_Nu, numStateVar }; /* state variable indexes  */
-enum param { _k1f0,_k1f,_k1b,_k2f0,_k2f,_k2b,_k34Base,_k5f0,_k5f,_taug,_taul,_dCagDef,_dCalDef,_KhDef,_c0,_fus,_het,_complexinMutEffect,_Munc13Effect,_Munc13Cag0,_Munc13Cal0,_Munc13_dCag,_Munc13_dCal,_a,_rrp_ss_dr,_complexinMutBoolean,_BasuB,_Munc13Boolean,_Cag0Def,_Cal0Def,_RRP0,_EPSC0,_relSize,_rrp_ss,_b, numParam }; /* parameter indexes  */
+enum param { _k1f0,_k1f,_k1b,_k2f0,_k2f,_k2b,_k34,_k5f0,_k5f,_taug,_taul,_dCagDef,_dCalDef,_KhDef,_c0,_fus,_het,_complexinMutEffect,_Munc13Effect,_Munc13Cag0,_Munc13Cal0,_Munc13_dCag,_Munc13_dCal,_a,_rrp_ss_dr,_complexinMutBoolean,_BasuB,_Munc13Boolean,_Cag0Def,_Cal0Def,_RRP0,_EPSC0,_relSize,_rrp_ss,_b, numParam }; /* parameter indexes  */
 enum eventLabel { APCa,APV,Tsucr,Remember, numEvents }; /* event name indexes */
 enum func { _EPSC,_RRP,_RRP1,_PvR,_Ntot_rec,_cMutE_is_small, numFunc }; /* parameter indexes  */
 
@@ -30,7 +30,7 @@ int vesicularFusogenicity_vf(double t, const double y_[], double f_[], void *par
 	double k2f0=p_[3];
 	double k2f=p_[4];
 	double k2b=p_[5];
-	double k34Base=p_[6];
+	double k34=p_[6];
 	double k5f0=p_[7];
 	double k5f=p_[8];
 	double taug=p_[9];
@@ -79,8 +79,8 @@ int vesicularFusogenicity_vf(double t, const double y_[], double f_[], void *par
 	double k2f_Ca=k2f0*CagPhysRatio + k2f*Cag_Cag0;
 	double k5f_Ca=k5f0*CagPhysRatio + k5f*Cag_Cag0;
 	double notKIB=(1-Munc13Boolean);
-	double k3f=kf*(1-het*notKIB)*0.5*k34Base;
-	double k4f=kf*(1+het*notKIB)*0.5*k34Base;
+	double k3f=kf*(1-het*notKIB)*0.5*k34;
+	double k4f=kf*(1+het*notKIB)*0.5*k34;
 	double p3=kf*(1-het*notKIB)*0.5;
 	double p4=kf*(1+het*notKIB)*0.5;
 	double c1=(1+c0);
@@ -120,7 +120,7 @@ int vesicularFusogenicity_event(double t, double y_[], void *par, int EventLabel
 	double k2f0=p_[3];
 	double k2f=p_[4];
 	double k2b=p_[5];
-	double k34Base=p_[6];
+	double k34=p_[6];
 	double k5f0=p_[7];
 	double k5f=p_[8];
 	double taug=p_[9];
@@ -169,8 +169,8 @@ int vesicularFusogenicity_event(double t, double y_[], void *par, int EventLabel
 	double k2f_Ca=k2f0*CagPhysRatio + k2f*Cag_Cag0;
 	double k5f_Ca=k5f0*CagPhysRatio + k5f*Cag_Cag0;
 	double notKIB=(1-Munc13Boolean);
-	double k3f=kf*(1-het*notKIB)*0.5*k34Base;
-	double k4f=kf*(1+het*notKIB)*0.5*k34Base;
+	double k3f=kf*(1-het*notKIB)*0.5*k34;
+	double k4f=kf*(1+het*notKIB)*0.5*k34;
 	double p3=kf*(1-het*notKIB)*0.5;
 	double p4=kf*(1+het*notKIB)*0.5;
 	double c1=(1+c0);
@@ -221,7 +221,7 @@ int vesicularFusogenicity_jac(double t, const double y_[], double *jac_, double 
 	double k2f0=p_[3];
 	double k2f=p_[4];
 	double k2b=p_[5];
-	double k34Base=p_[6];
+	double k34=p_[6];
 	double k5f0=p_[7];
 	double k5f=p_[8];
 	double taug=p_[9];
@@ -270,8 +270,8 @@ int vesicularFusogenicity_jac(double t, const double y_[], double *jac_, double 
 	double k2f_Ca=k2f0*CagPhysRatio + k2f*Cag_Cag0;
 	double k5f_Ca=k5f0*CagPhysRatio + k5f*Cag_Cag0;
 	double notKIB=(1-Munc13Boolean);
-	double k3f=kf*(1-het*notKIB)*0.5*k34Base;
-	double k4f=kf*(1+het*notKIB)*0.5*k34Base;
+	double k3f=kf*(1-het*notKIB)*0.5*k34;
+	double k4f=kf*(1+het*notKIB)*0.5*k34;
 	double p3=kf*(1-het*notKIB)*0.5;
 	double p4=kf*(1+het*notKIB)*0.5;
 	double c1=(1+c0);
@@ -308,12 +308,12 @@ int vesicularFusogenicity_jac(double t, const double y_[], double *jac_, double 
 	jac_[51] = (0-(0-k1b)); /* [6, 3] */
 /* column 5 (df/dy_4) */
 	jac_[20] = (0-(0-k2b)); /* [2, 4] */
-	jac_[36] = ((0-k2b)-(0.5*(fus*(k34Base*(((1-(complexinMutBoolean*complexinMutEffect))+(Munc13Boolean*Munc13Effect))*(1+(het*(1-Munc13Boolean)))))))); /* [4, 4] */
-	jac_[60] = (0.5*(fus*(k34Base*(((1-(complexinMutBoolean*complexinMutEffect))+(Munc13Boolean*Munc13Effect))*(1+(het*(1-Munc13Boolean))))))); /* [7, 4] */
+	jac_[36] = ((0-k2b)-(0.5*(fus*(k34*(((1-(complexinMutBoolean*complexinMutEffect))+(Munc13Boolean*Munc13Effect))*(1+(het*(1-Munc13Boolean)))))))); /* [4, 4] */
+	jac_[60] = (0.5*(fus*(k34*(((1-(complexinMutBoolean*complexinMutEffect))+(Munc13Boolean*Munc13Effect))*(1+(het*(1-Munc13Boolean))))))); /* [7, 4] */
 /* column 6 (df/dy_5) */
 	jac_[29] = (0-(0-k2b)); /* [3, 5] */
-	jac_[45] = ((0-k2b)-(0.5*(fus*(k34Base*(((1-(complexinMutBoolean*complexinMutEffect))+(Munc13Boolean*Munc13Effect))*(1-(het*(1-Munc13Boolean)))))))); /* [5, 5] */
-	jac_[61] = (0.5*(fus*(k34Base*(((1-(complexinMutBoolean*complexinMutEffect))+(Munc13Boolean*Munc13Effect))*(1-(het*(1-Munc13Boolean))))))); /* [7, 5] */
+	jac_[45] = ((0-k2b)-(0.5*(fus*(k34*(((1-(complexinMutBoolean*complexinMutEffect))+(Munc13Boolean*Munc13Effect))*(1-(het*(1-Munc13Boolean)))))))); /* [5, 5] */
+	jac_[61] = (0.5*(fus*(k34*(((1-(complexinMutBoolean*complexinMutEffect))+(Munc13Boolean*Munc13Effect))*(1-(het*(1-Munc13Boolean))))))); /* [7, 5] */
 /* column 7 (df/dy_6) */
 	jac_[22] = ((k1f0*((2*(Cag0Def*(1+(BasuB*Munc13Cag0))))/(CagPHYS+(Cag0Def*(1+(BasuB*Munc13Cag0))))))+(k1f*(Cag-(Cag0Def*(1+(BasuB*Munc13Cag0)))))); /* [2, 6] */
 	jac_[30] = ((k1f0*((2*(Cag0Def*(1+(BasuB*Munc13Cag0))))/(CagPHYS+(Cag0Def*(1+(BasuB*Munc13Cag0))))))+(k1f*(Cag-(Cag0Def*(1+(BasuB*Munc13Cag0)))))); /* [3, 6] */
@@ -335,7 +335,7 @@ int vesicularFusogenicity_jacp(double t, const double y_[], double *jacp_, doubl
 	double k2f0=p_[3];
 	double k2f=p_[4];
 	double k2b=p_[5];
-	double k34Base=p_[6];
+	double k34=p_[6];
 	double k5f0=p_[7];
 	double k5f=p_[8];
 	double taug=p_[9];
@@ -384,8 +384,8 @@ int vesicularFusogenicity_jacp(double t, const double y_[], double *jacp_, doubl
 	double k2f_Ca=k2f0*CagPhysRatio + k2f*Cag_Cag0;
 	double k5f_Ca=k5f0*CagPhysRatio + k5f*Cag_Cag0;
 	double notKIB=(1-Munc13Boolean);
-	double k3f=kf*(1-het*notKIB)*0.5*k34Base;
-	double k4f=kf*(1+het*notKIB)*0.5*k34Base;
+	double k3f=kf*(1-het*notKIB)*0.5*k34;
+	double k4f=kf*(1+het*notKIB)*0.5*k34;
 	double p3=kf*(1-het*notKIB)*0.5;
 	double p4=kf*(1+het*notKIB)*0.5;
 	double c1=(1+c0);
@@ -448,21 +448,21 @@ int vesicularFusogenicity_jacp(double t, const double y_[], double *jacp_, doubl
 /* column 14 (df/dp_13) */
 /* column 15 (df/dp_14) */
 /* column 16 (df/dp_15) */
-	jacp_[155] = (0-((((((1-(complexinMutBoolean*complexinMutEffect))+(Munc13Boolean*Munc13Effect))*(1+(het*(1-Munc13Boolean))))*0.5)*k34Base)*Vph)); /* [4, 15] */
-	jacp_[190] = (0-((((((1-(complexinMutBoolean*complexinMutEffect))+(Munc13Boolean*Munc13Effect))*(1-(het*(1-Munc13Boolean))))*0.5)*k34Base)*Vpl)); /* [5, 15] */
-	jacp_[260] = (((1-(complexinMutBoolean*complexinMutEffect))+(Munc13Boolean*Munc13Effect))*(0.5*((((1+(het*(1-Munc13Boolean)))*k34Base)*Vph)+(((1-(het*(1-Munc13Boolean)))*k34Base)*Vpl)))); /* [7, 15] */
+	jacp_[155] = (0-((((((1-(complexinMutBoolean*complexinMutEffect))+(Munc13Boolean*Munc13Effect))*(1+(het*(1-Munc13Boolean))))*0.5)*k34)*Vph)); /* [4, 15] */
+	jacp_[190] = (0-((((((1-(complexinMutBoolean*complexinMutEffect))+(Munc13Boolean*Munc13Effect))*(1-(het*(1-Munc13Boolean))))*0.5)*k34)*Vpl)); /* [5, 15] */
+	jacp_[260] = (((1-(complexinMutBoolean*complexinMutEffect))+(Munc13Boolean*Munc13Effect))*(0.5*((((1+(het*(1-Munc13Boolean)))*k34)*Vph)+(((1-(het*(1-Munc13Boolean)))*k34)*Vpl)))); /* [7, 15] */
 /* column 17 (df/dp_16) */
-	jacp_[156] = (0-((((fus*(((1-(complexinMutBoolean*complexinMutEffect))+(Munc13Boolean*Munc13Effect))*(1-Munc13Boolean)))*0.5)*k34Base)*Vph)); /* [4, 16] */
-	jacp_[191] = (0-((((fus*(((1-(complexinMutBoolean*complexinMutEffect))+(Munc13Boolean*Munc13Effect))*(0-(1-Munc13Boolean))))*0.5)*k34Base)*Vpl)); /* [5, 16] */
-	jacp_[261] = (fus*(((1-(complexinMutBoolean*complexinMutEffect))+(Munc13Boolean*Munc13Effect))*(((((1-Munc13Boolean)*0.5)*k34Base)*Vph)+((((0-(1-Munc13Boolean))*0.5)*k34Base)*Vpl)))); /* [7, 16] */
+	jacp_[156] = (0-((((fus*(((1-(complexinMutBoolean*complexinMutEffect))+(Munc13Boolean*Munc13Effect))*(1-Munc13Boolean)))*0.5)*k34)*Vph)); /* [4, 16] */
+	jacp_[191] = (0-((((fus*(((1-(complexinMutBoolean*complexinMutEffect))+(Munc13Boolean*Munc13Effect))*(0-(1-Munc13Boolean))))*0.5)*k34)*Vpl)); /* [5, 16] */
+	jacp_[261] = (fus*(((1-(complexinMutBoolean*complexinMutEffect))+(Munc13Boolean*Munc13Effect))*(((((1-Munc13Boolean)*0.5)*k34)*Vph)+((((0-(1-Munc13Boolean))*0.5)*k34)*Vpl)))); /* [7, 16] */
 /* column 18 (df/dp_17) */
-	jacp_[157] = (0-((((fus*((0-complexinMutBoolean)*(1+(het*(1-Munc13Boolean)))))*0.5)*k34Base)*Vph)); /* [4, 17] */
-	jacp_[192] = (0-((((fus*((0-complexinMutBoolean)*(1-(het*(1-Munc13Boolean)))))*0.5)*k34Base)*Vpl)); /* [5, 17] */
-	jacp_[262] = (fus*((0-complexinMutBoolean)*(((((1+(het*(1-Munc13Boolean)))*0.5)*k34Base)*Vph)+((((1-(het*(1-Munc13Boolean)))*0.5)*k34Base)*Vpl)))); /* [7, 17] */
+	jacp_[157] = (0-((((fus*((0-complexinMutBoolean)*(1+(het*(1-Munc13Boolean)))))*0.5)*k34)*Vph)); /* [4, 17] */
+	jacp_[192] = (0-((((fus*((0-complexinMutBoolean)*(1-(het*(1-Munc13Boolean)))))*0.5)*k34)*Vpl)); /* [5, 17] */
+	jacp_[262] = (fus*((0-complexinMutBoolean)*(((((1+(het*(1-Munc13Boolean)))*0.5)*k34)*Vph)+((((1-(het*(1-Munc13Boolean)))*0.5)*k34)*Vpl)))); /* [7, 17] */
 /* column 19 (df/dp_18) */
-	jacp_[158] = (0-((((fus*(Munc13Boolean*(1+(het*(1-Munc13Boolean)))))*0.5)*k34Base)*Vph)); /* [4, 18] */
-	jacp_[193] = (0-((((fus*(Munc13Boolean*(1-(het*(1-Munc13Boolean)))))*0.5)*k34Base)*Vpl)); /* [5, 18] */
-	jacp_[263] = (fus*(Munc13Boolean*(((((1+(het*(1-Munc13Boolean)))*0.5)*k34Base)*Vph)+((((1-(het*(1-Munc13Boolean)))*0.5)*k34Base)*Vpl)))); /* [7, 18] */
+	jacp_[158] = (0-((((fus*(Munc13Boolean*(1+(het*(1-Munc13Boolean)))))*0.5)*k34)*Vph)); /* [4, 18] */
+	jacp_[193] = (0-((((fus*(Munc13Boolean*(1-(het*(1-Munc13Boolean)))))*0.5)*k34)*Vpl)); /* [5, 18] */
+	jacp_[263] = (fus*(Munc13Boolean*(((((1+(het*(1-Munc13Boolean)))*0.5)*k34)*Vph)+((((1-(het*(1-Munc13Boolean)))*0.5)*k34)*Vpl)))); /* [7, 18] */
 /* column 20 (df/dp_19) */
 	jacp_[19] = ((Cag0Def*BasuB)/taug); /* [0, 19] */
 	jacp_[89] = ((((k1f0*((2*(Cag0Def*(BasuB*((CagPHYS+(Cag0Def*(1+(BasuB*Munc13Cag0))))-((1+(BasuB*Munc13Cag0))*Cag0Def)))))/((CagPHYS+(Cag0Def*(1+(BasuB*Munc13Cag0))))*(CagPHYS+(Cag0Def*(1+(BasuB*Munc13Cag0)))))))+(k1f*(0-(Cag0Def*BasuB))))*Np)-(((k2f0*((2*(Cag0Def*(BasuB*((CagPHYS+(Cag0Def*(1+(BasuB*Munc13Cag0))))-((1+(BasuB*Munc13Cag0))*Cag0Def)))))/((CagPHYS+(Cag0Def*(1+(BasuB*Munc13Cag0))))*(CagPHYS+(Cag0Def*(1+(BasuB*Munc13Cag0)))))))+(k2f*(0-(Cag0Def*BasuB))))*Vdh)); /* [2, 19] */
@@ -478,9 +478,9 @@ int vesicularFusogenicity_jacp(double t, const double y_[], double *jacp_, doubl
 /* column 24 (df/dp_23) */
 /* column 25 (df/dp_24) */
 /* column 26 (df/dp_25) */
-	jacp_[165] = (0-((((fus*((0-complexinMutEffect)*(1+(het*(1-Munc13Boolean)))))*0.5)*k34Base)*Vph)); /* [4, 25] */
-	jacp_[200] = (0-((((fus*((0-complexinMutEffect)*(1-(het*(1-Munc13Boolean)))))*0.5)*k34Base)*Vpl)); /* [5, 25] */
-	jacp_[270] = (fus*((0-complexinMutEffect)*(((((1+(het*(1-Munc13Boolean)))*0.5)*k34Base)*Vph)+((((1-(het*(1-Munc13Boolean)))*0.5)*k34Base)*Vpl)))); /* [7, 25] */
+	jacp_[165] = (0-((((fus*((0-complexinMutEffect)*(1+(het*(1-Munc13Boolean)))))*0.5)*k34)*Vph)); /* [4, 25] */
+	jacp_[200] = (0-((((fus*((0-complexinMutEffect)*(1-(het*(1-Munc13Boolean)))))*0.5)*k34)*Vpl)); /* [5, 25] */
+	jacp_[270] = (fus*((0-complexinMutEffect)*(((((1+(het*(1-Munc13Boolean)))*0.5)*k34)*Vph)+((((1-(het*(1-Munc13Boolean)))*0.5)*k34)*Vpl)))); /* [7, 25] */
 /* column 27 (df/dp_26) */
 	jacp_[26] = ((Cag0Def*Munc13Cag0)/taug); /* [0, 26] */
 	jacp_[61] = ((Cal0Def*Munc13Cal0)/taul); /* [1, 26] */
@@ -491,9 +491,9 @@ int vesicularFusogenicity_jacp(double t, const double y_[], double *jacp_, doubl
 	jacp_[236] = (((-1*(((k1f0*((2*(Cag0Def*(Munc13Cag0*((CagPHYS+(Cag0Def*(1+(BasuB*Munc13Cag0))))-((1+(BasuB*Munc13Cag0))*Cag0Def)))))/((CagPHYS+(Cag0Def*(1+(BasuB*Munc13Cag0))))*(CagPHYS+(Cag0Def*(1+(BasuB*Munc13Cag0)))))))+(k1f*(0-(Cag0Def*Munc13Cag0))))*Np))+(((k5f0*((2*(Cag0Def*(Munc13Cag0*((CagPHYS+(Cag0Def*(1+(BasuB*Munc13Cag0))))-((1+(BasuB*Munc13Cag0))*Cag0Def)))))/((CagPHYS+(Cag0Def*(1+(BasuB*Munc13Cag0))))*(CagPHYS+(Cag0Def*(1+(BasuB*Munc13Cag0)))))))+(k5f*(0-(Cag0Def*Munc13Cag0))))*Nu))-(((k1f0*((2*(Cag0Def*(Munc13Cag0*((CagPHYS+(Cag0Def*(1+(BasuB*Munc13Cag0))))-((1+(BasuB*Munc13Cag0))*Cag0Def)))))/((CagPHYS+(Cag0Def*(1+(BasuB*Munc13Cag0))))*(CagPHYS+(Cag0Def*(1+(BasuB*Munc13Cag0)))))))+(k1f*(0-(Cag0Def*Munc13Cag0))))*Np)); /* [6, 26] */
 	jacp_[271] = (0-(((k5f0*((2*(Cag0Def*(Munc13Cag0*((CagPHYS+(Cag0Def*(1+(BasuB*Munc13Cag0))))-((1+(BasuB*Munc13Cag0))*Cag0Def)))))/((CagPHYS+(Cag0Def*(1+(BasuB*Munc13Cag0))))*(CagPHYS+(Cag0Def*(1+(BasuB*Munc13Cag0)))))))+(k5f*(0-(Cag0Def*Munc13Cag0))))*Nu)); /* [7, 26] */
 /* column 28 (df/dp_27) */
-	jacp_[167] = (0-((((fus*((Munc13Effect*(1+(het*(1-Munc13Boolean))))+(((1-(complexinMutBoolean*complexinMutEffect))+(Munc13Boolean*Munc13Effect))*(het*-1))))*0.5)*k34Base)*Vph)); /* [4, 27] */
-	jacp_[202] = (0-((((fus*((Munc13Effect*(1-(het*(1-Munc13Boolean))))+(((1-(complexinMutBoolean*complexinMutEffect))+(Munc13Boolean*Munc13Effect))*(0-(het*-1)))))*0.5)*k34Base)*Vpl)); /* [5, 27] */
-	jacp_[272] = (fus*(0.5*(((((Munc13Effect*(1+(het*(1-Munc13Boolean))))+(((1-(complexinMutBoolean*complexinMutEffect))+(Munc13Boolean*Munc13Effect))*(het*-1)))*k34Base)*Vph)+((((Munc13Effect*(1-(het*(1-Munc13Boolean))))+(((1-(complexinMutBoolean*complexinMutEffect))+(Munc13Boolean*Munc13Effect))*(0-(het*-1))))*k34Base)*Vpl)))); /* [7, 27] */
+	jacp_[167] = (0-((((fus*((Munc13Effect*(1+(het*(1-Munc13Boolean))))+(((1-(complexinMutBoolean*complexinMutEffect))+(Munc13Boolean*Munc13Effect))*(het*-1))))*0.5)*k34)*Vph)); /* [4, 27] */
+	jacp_[202] = (0-((((fus*((Munc13Effect*(1-(het*(1-Munc13Boolean))))+(((1-(complexinMutBoolean*complexinMutEffect))+(Munc13Boolean*Munc13Effect))*(0-(het*-1)))))*0.5)*k34)*Vpl)); /* [5, 27] */
+	jacp_[272] = (fus*(0.5*(((((Munc13Effect*(1+(het*(1-Munc13Boolean))))+(((1-(complexinMutBoolean*complexinMutEffect))+(Munc13Boolean*Munc13Effect))*(het*-1)))*k34)*Vph)+((((Munc13Effect*(1-(het*(1-Munc13Boolean))))+(((1-(complexinMutBoolean*complexinMutEffect))+(Munc13Boolean*Munc13Effect))*(0-(het*-1))))*k34)*Vpl)))); /* [7, 27] */
 /* column 29 (df/dp_28) */
 	jacp_[28] = ((1+(BasuB*Munc13Cag0))/taug); /* [0, 28] */
 	jacp_[98] = ((((k1f0*((2*((1+(BasuB*Munc13Cag0))*((CagPHYS+(Cag0Def*(1+(BasuB*Munc13Cag0))))-(Cag0Def*(1+(BasuB*Munc13Cag0))))))/((CagPHYS+(Cag0Def*(1+(BasuB*Munc13Cag0))))*(CagPHYS+(Cag0Def*(1+(BasuB*Munc13Cag0)))))))+(k1f*(0-(1+(BasuB*Munc13Cag0)))))*Np)-(((k2f0*((2*((1+(BasuB*Munc13Cag0))*((CagPHYS+(Cag0Def*(1+(BasuB*Munc13Cag0))))-(Cag0Def*(1+(BasuB*Munc13Cag0))))))/((CagPHYS+(Cag0Def*(1+(BasuB*Munc13Cag0))))*(CagPHYS+(Cag0Def*(1+(BasuB*Munc13Cag0)))))))+(k2f*(0-(1+(BasuB*Munc13Cag0)))))*Vdh)); /* [2, 28] */
@@ -523,7 +523,7 @@ int vesicularFusogenicity_func(double t, const double y_[], double *func_, void 
 	double k2f0=p_[3];
 	double k2f=p_[4];
 	double k2b=p_[5];
-	double k34Base=p_[6];
+	double k34=p_[6];
 	double k5f0=p_[7];
 	double k5f=p_[8];
 	double taug=p_[9];
@@ -572,8 +572,8 @@ int vesicularFusogenicity_func(double t, const double y_[], double *func_, void 
 	double k2f_Ca=k2f0*CagPhysRatio + k2f*Cag_Cag0;
 	double k5f_Ca=k5f0*CagPhysRatio + k5f*Cag_Cag0;
 	double notKIB=(1-Munc13Boolean);
-	double k3f=kf*(1-het*notKIB)*0.5*k34Base;
-	double k4f=kf*(1+het*notKIB)*0.5*k34Base;
+	double k3f=kf*(1-het*notKIB)*0.5*k34;
+	double k4f=kf*(1+het*notKIB)*0.5*k34;
 	double p3=kf*(1-het*notKIB)*0.5;
 	double p4=kf*(1+het*notKIB)*0.5;
 	double c1=(1+c0);
@@ -609,7 +609,7 @@ int vesicularFusogenicity_funcJac(double t, const double y_[], double *funcJac_,
 	double k2f0=p_[3];
 	double k2f=p_[4];
 	double k2b=p_[5];
-	double k34Base=p_[6];
+	double k34=p_[6];
 	double k5f0=p_[7];
 	double k5f=p_[8];
 	double taug=p_[9];
@@ -658,8 +658,8 @@ int vesicularFusogenicity_funcJac(double t, const double y_[], double *funcJac_,
 	double k2f_Ca=k2f0*CagPhysRatio + k2f*Cag_Cag0;
 	double k5f_Ca=k5f0*CagPhysRatio + k5f*Cag_Cag0;
 	double notKIB=(1-Munc13Boolean);
-	double k3f=kf*(1-het*notKIB)*0.5*k34Base;
-	double k4f=kf*(1+het*notKIB)*0.5*k34Base;
+	double k3f=kf*(1-het*notKIB)*0.5*k34;
+	double k4f=kf*(1+het*notKIB)*0.5*k34;
 	double p3=kf*(1-het*notKIB)*0.5;
 	double p4=kf*(1+het*notKIB)*0.5;
 	double c1=(1+c0);
@@ -724,7 +724,7 @@ int vesicularFusogenicity_funcJacp(double t, const double y_[], double *funcJacp
 	double k2f0=p_[3];
 	double k2f=p_[4];
 	double k2b=p_[5];
-	double k34Base=p_[6];
+	double k34=p_[6];
 	double k5f0=p_[7];
 	double k5f=p_[8];
 	double taug=p_[9];
@@ -773,8 +773,8 @@ int vesicularFusogenicity_funcJacp(double t, const double y_[], double *funcJacp
 	double k2f_Ca=k2f0*CagPhysRatio + k2f*Cag_Cag0;
 	double k5f_Ca=k5f0*CagPhysRatio + k5f*Cag_Cag0;
 	double notKIB=(1-Munc13Boolean);
-	double k3f=kf*(1-het*notKIB)*0.5*k34Base;
-	double k4f=kf*(1+het*notKIB)*0.5*k34Base;
+	double k3f=kf*(1-het*notKIB)*0.5*k34;
+	double k4f=kf*(1+het*notKIB)*0.5*k34;
 	double p3=kf*(1-het*notKIB)*0.5;
 	double p4=kf*(1+het*notKIB)*0.5;
 	double c1=(1+c0);
@@ -912,7 +912,7 @@ int vesicularFusogenicity_default(double t, void *par)
 	p_[_k2f0] = 8.57173187917055;
 	p_[_k2f] = 46.4374890823293;
 	p_[_k2b] = 0.000252759593942629;
-	p_[_k34Base] = 0.0135364414149727;
+	p_[_k34] = 0.0135364414149727;
 	p_[_k5f0] = 112.880622825931;
 	p_[_k5f] = 79.0702787794919;
 	p_[_taug] = 0.107287691076378;
@@ -951,7 +951,7 @@ int vesicularFusogenicity_init(double t, double *y_, void *par)
 	double k2f0=p_[3];
 	double k2f=p_[4];
 	double k2b=p_[5];
-	double k34Base=p_[6];
+	double k34=p_[6];
 	double k5f0=p_[7];
 	double k5f=p_[8];
 	double taug=p_[9];
