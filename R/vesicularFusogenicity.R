@@ -17,7 +17,7 @@ vesicularFusogenicity_vf <- function(t, state, parameters)
 	taul <- parameters[11]
 	dCagDef <- parameters[12]
 	dCalDef <- parameters[13]
-	KhDef <- parameters[14]
+	Kh <- parameters[14]
 	c0 <- parameters[15]
 	fus <- parameters[16]
 	het <- parameters[17]
@@ -48,7 +48,6 @@ vesicularFusogenicity_vf <- function(t, state, parameters)
 	Np <- state[7]
 	Nu <- state[8]
 	kf <- fus*(1 - complexinMutBoolean*complexinMutEffect + Munc13Boolean*Munc13Effect)
-	Kh <- KhDef
 	Cag0 <- Cag0Def*(1+BasuB*Munc13Cag0)
 	Cal0 <- Cal0Def*(1+BasuB*Munc13Cal0)
 	dCag <- dCagDef*(1+BasuB*Munc13_dCag)
@@ -59,14 +58,14 @@ vesicularFusogenicity_vf <- function(t, state, parameters)
 	k2f_Ca <- k2f0*CagPhysRatio + k2f*Cag_Cag0
 	k5f_Ca <- k5f0*CagPhysRatio + k5f*Cag_Cag0
 	notKIB <- (1-Munc13Boolean)
-	k3f <- kf*(1-het*notKIB)*0.5*k34
-	k4f <- kf*(1+het*notKIB)*0.5*k34
-	p3 <- kf*(1-het*notKIB)*0.5
-	p4 <- kf*(1+het*notKIB)*0.5
+	pminus <- kf*(1-het*notKIB)*0.5
+	pplus <- kf*(1+het*notKIB)*0.5
+	k3f <- pminus*k34
+	k4f <- pplus*k34
 	c1 <- (1+c0)
 	CaStep <- Cal^c1/(Cal^c1+Kh^c1)
-	pl <- p3*CaStep
-	ph <- p4*CaStep
+	p3 <- pminus*CaStep
+	p4 <- pplus*CaStep
 	ReactionFlux1 <- Cag0/taug-Cag/taug
 	ReactionFlux2 <- Cal0/taul-Cal/taul
 	ReactionFlux3 <- k1f_Ca*Np-k1b*Vdh
@@ -106,7 +105,7 @@ vesicularFusogenicity_jac<-function(t, state, parameters)
 	taul <- parameters[11]
 	dCagDef <- parameters[12]
 	dCalDef <- parameters[13]
-	KhDef <- parameters[14]
+	Kh <- parameters[14]
 	c0 <- parameters[15]
 	fus <- parameters[16]
 	het <- parameters[17]
@@ -137,7 +136,6 @@ vesicularFusogenicity_jac<-function(t, state, parameters)
 	Np <- state[7]
 	Nu <- state[8]
 	kf <- fus*(1 - complexinMutBoolean*complexinMutEffect + Munc13Boolean*Munc13Effect)
-	Kh <- KhDef
 	Cag0 <- Cag0Def*(1+BasuB*Munc13Cag0)
 	Cal0 <- Cal0Def*(1+BasuB*Munc13Cal0)
 	dCag <- dCagDef*(1+BasuB*Munc13_dCag)
@@ -148,14 +146,14 @@ vesicularFusogenicity_jac<-function(t, state, parameters)
 	k2f_Ca <- k2f0*CagPhysRatio + k2f*Cag_Cag0
 	k5f_Ca <- k5f0*CagPhysRatio + k5f*Cag_Cag0
 	notKIB <- (1-Munc13Boolean)
-	k3f <- kf*(1-het*notKIB)*0.5*k34
-	k4f <- kf*(1+het*notKIB)*0.5*k34
-	p3 <- kf*(1-het*notKIB)*0.5
-	p4 <- kf*(1+het*notKIB)*0.5
+	pminus <- kf*(1-het*notKIB)*0.5
+	pplus <- kf*(1+het*notKIB)*0.5
+	k3f <- pminus*k34
+	k4f <- pplus*k34
 	c1 <- (1+c0)
 	CaStep <- Cal^c1/(Cal^c1+Kh^c1)
-	pl <- p3*CaStep
-	ph <- p4*CaStep
+	p3 <- pminus*CaStep
+	p4 <- pplus*CaStep
 	ReactionFlux1 <- Cag0/taug-Cag/taug
 	ReactionFlux2 <- Cal0/taul-Cal/taul
 	ReactionFlux3 <- k1f_Ca*Np-k1b*Vdh
@@ -220,7 +218,7 @@ vesicularFusogenicity_jacp<-function(t, state, parameters)
 	taul <- parameters[11]
 	dCagDef <- parameters[12]
 	dCalDef <- parameters[13]
-	KhDef <- parameters[14]
+	Kh <- parameters[14]
 	c0 <- parameters[15]
 	fus <- parameters[16]
 	het <- parameters[17]
@@ -251,7 +249,6 @@ vesicularFusogenicity_jacp<-function(t, state, parameters)
 	Np <- state[7]
 	Nu <- state[8]
 	kf<-fus*(1 - complexinMutBoolean*complexinMutEffect + Munc13Boolean*Munc13Effect)
-	Kh<-KhDef
 	Cag0<-Cag0Def*(1+BasuB*Munc13Cag0)
 	Cal0<-Cal0Def*(1+BasuB*Munc13Cal0)
 	dCag<-dCagDef*(1+BasuB*Munc13_dCag)
@@ -262,14 +259,14 @@ vesicularFusogenicity_jacp<-function(t, state, parameters)
 	k2f_Ca<-k2f0*CagPhysRatio + k2f*Cag_Cag0
 	k5f_Ca<-k5f0*CagPhysRatio + k5f*Cag_Cag0
 	notKIB<-(1-Munc13Boolean)
-	k3f<-kf*(1-het*notKIB)*0.5*k34
-	k4f<-kf*(1+het*notKIB)*0.5*k34
-	p3<-kf*(1-het*notKIB)*0.5
-	p4<-kf*(1+het*notKIB)*0.5
+	pminus<-kf*(1-het*notKIB)*0.5
+	pplus<-kf*(1+het*notKIB)*0.5
+	k3f<-pminus*k34
+	k4f<-pplus*k34
 	c1<-(1+c0)
 	CaStep<-Cal^c1/(Cal^c1+Kh^c1)
-	pl<-p3*CaStep
-	ph<-p4*CaStep
+	p3<-pminus*CaStep
+	p4<-pplus*CaStep
 	ReactionFlux1<-Cag0/taug-Cag/taug
 	ReactionFlux2<-Cal0/taul-Cal/taul
 	ReactionFlux3<-k1f_Ca*Np-k1b*Vdh
@@ -388,7 +385,7 @@ vesicularFusogenicity_jacp<-function(t, state, parameters)
 # column 34
 # column 35
 	rownames(jacp_) <- c("Cag", "Cal", "Vdh", "Vdl", "Vph", "Vpl", "Np", "Nu")
-	colnames(jacp_) <- c("k1f0", "k1f", "k1b", "k2f0", "k2f", "k2b", "k34", "k5f0", "k5f", "taug", "taul", "dCagDef", "dCalDef", "KhDef", "c0", "fus", "het", "complexinMutEffect", "Munc13Effect", "Munc13Cag0", "Munc13Cal0", "Munc13_dCag", "Munc13_dCal", "a", "rrp_ss_dr", "complexinMutBoolean", "BasuB", "Munc13Boolean", "Cag0Def", "Cal0Def", "RRP0", "EPSC0", "relSize", "rrp_ss", "b")
+	colnames(jacp_) <- c("k1f0", "k1f", "k1b", "k2f0", "k2f", "k2b", "k34", "k5f0", "k5f", "taug", "taul", "dCagDef", "dCalDef", "Kh", "c0", "fus", "het", "complexinMutEffect", "Munc13Effect", "Munc13Cag0", "Munc13Cal0", "Munc13_dCag", "Munc13_dCal", "a", "rrp_ss_dr", "complexinMutBoolean", "BasuB", "Munc13Boolean", "Cag0Def", "Cal0Def", "RRP0", "EPSC0", "relSize", "rrp_ss", "b")
 	return(jacp_)
 }
 # ode Functions F(t,y;p)
@@ -408,7 +405,7 @@ vesicularFusogenicity_func<-function(t, state, parameters)
 	taul <- parameters[11]
 	dCagDef <- parameters[12]
 	dCalDef <- parameters[13]
-	KhDef <- parameters[14]
+	Kh <- parameters[14]
 	c0 <- parameters[15]
 	fus <- parameters[16]
 	het <- parameters[17]
@@ -439,7 +436,6 @@ vesicularFusogenicity_func<-function(t, state, parameters)
 	Np <- state[7]
 	Nu <- state[8]
 	kf <- fus*(1 - complexinMutBoolean*complexinMutEffect + Munc13Boolean*Munc13Effect)
-	Kh <- KhDef
 	Cag0 <- Cag0Def*(1+BasuB*Munc13Cag0)
 	Cal0 <- Cal0Def*(1+BasuB*Munc13Cal0)
 	dCag <- dCagDef*(1+BasuB*Munc13_dCag)
@@ -450,14 +446,14 @@ vesicularFusogenicity_func<-function(t, state, parameters)
 	k2f_Ca <- k2f0*CagPhysRatio + k2f*Cag_Cag0
 	k5f_Ca <- k5f0*CagPhysRatio + k5f*Cag_Cag0
 	notKIB <- (1-Munc13Boolean)
-	k3f <- kf*(1-het*notKIB)*0.5*k34
-	k4f <- kf*(1+het*notKIB)*0.5*k34
-	p3 <- kf*(1-het*notKIB)*0.5
-	p4 <- kf*(1+het*notKIB)*0.5
+	pminus <- kf*(1-het*notKIB)*0.5
+	pplus <- kf*(1+het*notKIB)*0.5
+	k3f <- pminus*k34
+	k4f <- pplus*k34
 	c1 <- (1+c0)
 	CaStep <- Cal^c1/(Cal^c1+Kh^c1)
-	pl <- p3*CaStep
-	ph <- p4*CaStep
+	p3 <- pminus*CaStep
+	p4 <- pplus*CaStep
 	ReactionFlux1 <- Cag0/taug-Cag/taug
 	ReactionFlux2 <- Cal0/taul-Cal/taul
 	ReactionFlux3 <- k1f_Ca*Np-k1b*Vdh
@@ -468,10 +464,10 @@ vesicularFusogenicity_func<-function(t, state, parameters)
 	ReactionFlux8 <- k2f_Ca*Vdl-k2b*Vpl
 	ReactionFlux9 <- k3f*Vpl
 	func_ <- vector(mode='numeric',len=6)
-	func_[1] <- (ph*Vph+pl*Vpl)/EPSC0 # EPSC
+	func_[1] <- (p4*Vph+p3*Vpl)/EPSC0 # EPSC
 	func_[2] <- Vph+Vpl # RRP
 	func_[3] <- (Vph+Vpl)/RRP0 # RRP1
-	func_[4] <- (ph*Vph+pl*Vpl)/(Vph+Vpl) # PvR
+	func_[4] <- (p4*Vph+p3*Vpl)/(Vph+Vpl) # PvR
 	func_[5] <- Vph+Vpl+Vdh+Vdl+Nu+Np # Ntot_rec
 	func_[6] <- complexinMutEffect<0.9 # cMutE_is_small
 	names(func_) <- c("EPSC", "RRP", "RRP1", "PvR", "Ntot_rec", "cMutE_is_small")
@@ -494,7 +490,7 @@ vesicularFusogenicity_funcJac<-function(t, state, parameters)
 	taul <- parameters[11]
 	dCagDef <- parameters[12]
 	dCalDef <- parameters[13]
-	KhDef <- parameters[14]
+	Kh <- parameters[14]
 	c0 <- parameters[15]
 	fus <- parameters[16]
 	het <- parameters[17]
@@ -525,7 +521,6 @@ vesicularFusogenicity_funcJac<-function(t, state, parameters)
 	Np <- state[7]
 	Nu <- state[8]
 	kf<-fus*(1 - complexinMutBoolean*complexinMutEffect + Munc13Boolean*Munc13Effect)
-	Kh<-KhDef
 	Cag0<-Cag0Def*(1+BasuB*Munc13Cag0)
 	Cal0<-Cal0Def*(1+BasuB*Munc13Cal0)
 	dCag<-dCagDef*(1+BasuB*Munc13_dCag)
@@ -536,14 +531,14 @@ vesicularFusogenicity_funcJac<-function(t, state, parameters)
 	k2f_Ca<-k2f0*CagPhysRatio + k2f*Cag_Cag0
 	k5f_Ca<-k5f0*CagPhysRatio + k5f*Cag_Cag0
 	notKIB<-(1-Munc13Boolean)
-	k3f<-kf*(1-het*notKIB)*0.5*k34
-	k4f<-kf*(1+het*notKIB)*0.5*k34
-	p3<-kf*(1-het*notKIB)*0.5
-	p4<-kf*(1+het*notKIB)*0.5
+	pminus<-kf*(1-het*notKIB)*0.5
+	pplus<-kf*(1+het*notKIB)*0.5
+	k3f<-pminus*k34
+	k4f<-pplus*k34
 	c1<-(1+c0)
 	CaStep<-Cal^c1/(Cal^c1+Kh^c1)
-	pl<-p3*CaStep
-	ph<-p4*CaStep
+	p3<-pminus*CaStep
+	p4<-pplus*CaStep
 	ReactionFlux1<-Cag0/taug-Cag/taug
 	ReactionFlux2<-Cal0/taul-Cal/taul
 	ReactionFlux3<-k1f_Ca*Np-k1b*Vdh
@@ -558,8 +553,8 @@ vesicularFusogenicity_funcJac<-function(t, state, parameters)
 	fjac_[1,1] <- (0/EPSC0)
 	fjac_[4,1] <- (0/(Vph+Vpl))
 # column 2
-	fjac_[1,2] <- ((pow(Cal,(1+c0))*(0.5*(fus*(((1-(complexinMutBoolean*complexinMutEffect))+(Munc13Boolean*Munc13Effect))*((1+c0)*(1*((((1+(het*(1-Munc13Boolean)))*((1*(((1/Cal)*(pow(Cal,(1+c0))+pow(KhDef,(1+c0))))-(pow(Cal,(1+c0))*(1/Cal))))/((pow(Cal,(1+c0))+pow(KhDef,(1+c0)))*(pow(Cal,(1+c0))+pow(KhDef,(1+c0))))))*Vph)+(((1-(het*(1-Munc13Boolean)))*((1*(((1/Cal)*(pow(Cal,(1+c0))+pow(KhDef,(1+c0))))-(pow(Cal,(1+c0))*(1/Cal))))/((pow(Cal,(1+c0))+pow(KhDef,(1+c0)))*(pow(Cal,(1+c0))+pow(KhDef,(1+c0))))))*Vpl))))))))/EPSC0)
-	fjac_[4,2] <- ((pow(Cal,(1+c0))*(0.5*(fus*(((1-(complexinMutBoolean*complexinMutEffect))+(Munc13Boolean*Munc13Effect))*((1+c0)*(1*((((1+(het*(1-Munc13Boolean)))*((1*(((1/Cal)*(pow(Cal,(1+c0))+pow(KhDef,(1+c0))))-(pow(Cal,(1+c0))*(1/Cal))))/((pow(Cal,(1+c0))+pow(KhDef,(1+c0)))*(pow(Cal,(1+c0))+pow(KhDef,(1+c0))))))*Vph)+(((1-(het*(1-Munc13Boolean)))*((1*(((1/Cal)*(pow(Cal,(1+c0))+pow(KhDef,(1+c0))))-(pow(Cal,(1+c0))*(1/Cal))))/((pow(Cal,(1+c0))+pow(KhDef,(1+c0)))*(pow(Cal,(1+c0))+pow(KhDef,(1+c0))))))*Vpl))))))))/(Vph+Vpl))
+	fjac_[1,2] <- ((pow(Cal,(1+c0))*(0.5*(fus*(((1-(complexinMutBoolean*complexinMutEffect))+(Munc13Boolean*Munc13Effect))*((1+c0)*(1*((((1+(het*(1-Munc13Boolean)))*((1*(((1/Cal)*(pow(Cal,(1+c0))+pow(Kh,(1+c0))))-(pow(Cal,(1+c0))*(1/Cal))))/((pow(Cal,(1+c0))+pow(Kh,(1+c0)))*(pow(Cal,(1+c0))+pow(Kh,(1+c0))))))*Vph)+(((1-(het*(1-Munc13Boolean)))*((1*(((1/Cal)*(pow(Cal,(1+c0))+pow(Kh,(1+c0))))-(pow(Cal,(1+c0))*(1/Cal))))/((pow(Cal,(1+c0))+pow(Kh,(1+c0)))*(pow(Cal,(1+c0))+pow(Kh,(1+c0))))))*Vpl))))))))/EPSC0)
+	fjac_[4,2] <- ((pow(Cal,(1+c0))*(0.5*(fus*(((1-(complexinMutBoolean*complexinMutEffect))+(Munc13Boolean*Munc13Effect))*((1+c0)*(1*((((1+(het*(1-Munc13Boolean)))*((1*(((1/Cal)*(pow(Cal,(1+c0))+pow(Kh,(1+c0))))-(pow(Cal,(1+c0))*(1/Cal))))/((pow(Cal,(1+c0))+pow(Kh,(1+c0)))*(pow(Cal,(1+c0))+pow(Kh,(1+c0))))))*Vph)+(((1-(het*(1-Munc13Boolean)))*((1*(((1/Cal)*(pow(Cal,(1+c0))+pow(Kh,(1+c0))))-(pow(Cal,(1+c0))*(1/Cal))))/((pow(Cal,(1+c0))+pow(Kh,(1+c0)))*(pow(Cal,(1+c0))+pow(Kh,(1+c0))))))*Vpl))))))))/(Vph+Vpl))
 # column 3
 	fjac_[1,3] <- (0/EPSC0)
 	fjac_[4,3] <- (0/(Vph+Vpl))
@@ -569,16 +564,16 @@ vesicularFusogenicity_funcJac<-function(t, state, parameters)
 	fjac_[4,4] <- (0/(Vph+Vpl))
 	fjac_[5,4] <- 1
 # column 5
-	fjac_[1,5] <- ((pow(Cal,(1+c0))*(0.5*(fus*((((1-(complexinMutBoolean*complexinMutEffect))+(Munc13Boolean*Munc13Effect))*(1+(het*(1-Munc13Boolean))))*(1/(pow(Cal,(1+c0))+pow(KhDef,(1+c0))))))))/EPSC0)
+	fjac_[1,5] <- ((pow(Cal,(1+c0))*(0.5*(fus*((((1-(complexinMutBoolean*complexinMutEffect))+(Munc13Boolean*Munc13Effect))*(1+(het*(1-Munc13Boolean))))*(1/(pow(Cal,(1+c0))+pow(Kh,(1+c0))))))))/EPSC0)
 	fjac_[2,5] <- 1
 	fjac_[3,5] <- (1/RRP0)
-	fjac_[4,5] <- ((pow(Cal,(1+c0))*(0.5*(fus*(((1-(complexinMutBoolean*complexinMutEffect))+(Munc13Boolean*Munc13Effect))*(1*((((1+(het*(1-Munc13Boolean)))*(1/(pow(Cal,(1+c0))+pow(KhDef,(1+c0)))))*(Vph+Vpl))-(1*((((1+(het*(1-Munc13Boolean)))*(1/(pow(Cal,(1+c0))+pow(KhDef,(1+c0)))))*Vph)+(((1-(het*(1-Munc13Boolean)))*(1/(pow(Cal,(1+c0))+pow(KhDef,(1+c0)))))*Vpl)))))))))/((Vph+Vpl)*(Vph+Vpl)))
+	fjac_[4,5] <- ((pow(Cal,(1+c0))*(0.5*(fus*(((1-(complexinMutBoolean*complexinMutEffect))+(Munc13Boolean*Munc13Effect))*(1*((((1+(het*(1-Munc13Boolean)))*(1/(pow(Cal,(1+c0))+pow(Kh,(1+c0)))))*(Vph+Vpl))-(1*((((1+(het*(1-Munc13Boolean)))*(1/(pow(Cal,(1+c0))+pow(Kh,(1+c0)))))*Vph)+(((1-(het*(1-Munc13Boolean)))*(1/(pow(Cal,(1+c0))+pow(Kh,(1+c0)))))*Vpl)))))))))/((Vph+Vpl)*(Vph+Vpl)))
 	fjac_[5,5] <- 1
 # column 6
-	fjac_[1,6] <- ((pow(Cal,(1+c0))*(0.5*(fus*((((1-(complexinMutBoolean*complexinMutEffect))+(Munc13Boolean*Munc13Effect))*(1-(het*(1-Munc13Boolean))))*(1/(pow(Cal,(1+c0))+pow(KhDef,(1+c0))))))))/EPSC0)
+	fjac_[1,6] <- ((pow(Cal,(1+c0))*(0.5*(fus*((((1-(complexinMutBoolean*complexinMutEffect))+(Munc13Boolean*Munc13Effect))*(1-(het*(1-Munc13Boolean))))*(1/(pow(Cal,(1+c0))+pow(Kh,(1+c0))))))))/EPSC0)
 	fjac_[2,6] <- 1
 	fjac_[3,6] <- (1/RRP0)
-	fjac_[4,6] <- ((pow(Cal,(1+c0))*(0.5*(fus*(((1-(complexinMutBoolean*complexinMutEffect))+(Munc13Boolean*Munc13Effect))*(1*((((1-(het*(1-Munc13Boolean)))*(1/(pow(Cal,(1+c0))+pow(KhDef,(1+c0)))))*(Vph+Vpl))-(1*((((1+(het*(1-Munc13Boolean)))*(1/(pow(Cal,(1+c0))+pow(KhDef,(1+c0)))))*Vph)+(((1-(het*(1-Munc13Boolean)))*(1/(pow(Cal,(1+c0))+pow(KhDef,(1+c0)))))*Vpl)))))))))/((Vph+Vpl)*(Vph+Vpl)))
+	fjac_[4,6] <- ((pow(Cal,(1+c0))*(0.5*(fus*(((1-(complexinMutBoolean*complexinMutEffect))+(Munc13Boolean*Munc13Effect))*(1*((((1-(het*(1-Munc13Boolean)))*(1/(pow(Cal,(1+c0))+pow(Kh,(1+c0)))))*(Vph+Vpl))-(1*((((1+(het*(1-Munc13Boolean)))*(1/(pow(Cal,(1+c0))+pow(Kh,(1+c0)))))*Vph)+(((1-(het*(1-Munc13Boolean)))*(1/(pow(Cal,(1+c0))+pow(Kh,(1+c0)))))*Vpl)))))))))/((Vph+Vpl)*(Vph+Vpl)))
 	fjac_[5,6] <- 1
 # column 7
 	fjac_[1,7] <- (0/EPSC0)
@@ -609,7 +604,7 @@ vesicularFusogenicity_funcJacp<-function(t, state, parameters)
 	taul <- parameters[11]
 	dCagDef <- parameters[12]
 	dCalDef <- parameters[13]
-	KhDef <- parameters[14]
+	Kh <- parameters[14]
 	c0 <- parameters[15]
 	fus <- parameters[16]
 	het <- parameters[17]
@@ -640,7 +635,6 @@ vesicularFusogenicity_funcJacp<-function(t, state, parameters)
 	Np <- state[7]
 	Nu <- state[8]
 	kf<-fus*(1 - complexinMutBoolean*complexinMutEffect + Munc13Boolean*Munc13Effect)
-	Kh<-KhDef
 	Cag0<-Cag0Def*(1+BasuB*Munc13Cag0)
 	Cal0<-Cal0Def*(1+BasuB*Munc13Cal0)
 	dCag<-dCagDef*(1+BasuB*Munc13_dCag)
@@ -651,14 +645,14 @@ vesicularFusogenicity_funcJacp<-function(t, state, parameters)
 	k2f_Ca<-k2f0*CagPhysRatio + k2f*Cag_Cag0
 	k5f_Ca<-k5f0*CagPhysRatio + k5f*Cag_Cag0
 	notKIB<-(1-Munc13Boolean)
-	k3f<-kf*(1-het*notKIB)*0.5*k34
-	k4f<-kf*(1+het*notKIB)*0.5*k34
-	p3<-kf*(1-het*notKIB)*0.5
-	p4<-kf*(1+het*notKIB)*0.5
+	pminus<-kf*(1-het*notKIB)*0.5
+	pplus<-kf*(1+het*notKIB)*0.5
+	k3f<-pminus*k34
+	k4f<-pplus*k34
 	c1<-(1+c0)
 	CaStep<-Cal^c1/(Cal^c1+Kh^c1)
-	pl<-p3*CaStep
-	ph<-p4*CaStep
+	p3<-pminus*CaStep
+	p4<-pplus*CaStep
 	ReactionFlux1<-Cag0/taug-Cag/taug
 	ReactionFlux2<-Cal0/taul-Cal/taul
 	ReactionFlux3<-k1f_Ca*Np-k1b*Vdh
@@ -709,23 +703,23 @@ vesicularFusogenicity_funcJacp<-function(t, state, parameters)
 	fjacp_[1,13] <- (0/EPSC0)
 	fjacp_[4,13] <- (0/(Vph+Vpl))
 # column 14
-	fjacp_[1,14] <- ((pow(Cal,(1+c0))*(0.5*(fus*(((1-(complexinMutBoolean*complexinMutEffect))+(Munc13Boolean*Munc13Effect))*((0-(pow(KhDef,(1+c0))*((1+c0)/KhDef)))*(1*((((1+(het*(1-Munc13Boolean)))*(1/((pow(Cal,(1+c0))+pow(KhDef,(1+c0)))*(pow(Cal,(1+c0))+pow(KhDef,(1+c0))))))*Vph)+(((1-(het*(1-Munc13Boolean)))*(1/((pow(Cal,(1+c0))+pow(KhDef,(1+c0)))*(pow(Cal,(1+c0))+pow(KhDef,(1+c0))))))*Vpl))))))))/EPSC0)
-	fjacp_[4,14] <- ((pow(Cal,(1+c0))*(0.5*(fus*(((1-(complexinMutBoolean*complexinMutEffect))+(Munc13Boolean*Munc13Effect))*((0-(pow(KhDef,(1+c0))*((1+c0)/KhDef)))*(1*((((1+(het*(1-Munc13Boolean)))*(1/((pow(Cal,(1+c0))+pow(KhDef,(1+c0)))*(pow(Cal,(1+c0))+pow(KhDef,(1+c0))))))*Vph)+(((1-(het*(1-Munc13Boolean)))*(1/((pow(Cal,(1+c0))+pow(KhDef,(1+c0)))*(pow(Cal,(1+c0))+pow(KhDef,(1+c0))))))*Vpl))))))))/(Vph+Vpl))
+	fjacp_[1,14] <- ((pow(Cal,(1+c0))*(0.5*(fus*(((1-(complexinMutBoolean*complexinMutEffect))+(Munc13Boolean*Munc13Effect))*((0-(pow(Kh,(1+c0))*((1+c0)/Kh)))*(1*((((1+(het*(1-Munc13Boolean)))*(1/((pow(Cal,(1+c0))+pow(Kh,(1+c0)))*(pow(Cal,(1+c0))+pow(Kh,(1+c0))))))*Vph)+(((1-(het*(1-Munc13Boolean)))*(1/((pow(Cal,(1+c0))+pow(Kh,(1+c0)))*(pow(Cal,(1+c0))+pow(Kh,(1+c0))))))*Vpl))))))))/EPSC0)
+	fjacp_[4,14] <- ((pow(Cal,(1+c0))*(0.5*(fus*(((1-(complexinMutBoolean*complexinMutEffect))+(Munc13Boolean*Munc13Effect))*((0-(pow(Kh,(1+c0))*((1+c0)/Kh)))*(1*((((1+(het*(1-Munc13Boolean)))*(1/((pow(Cal,(1+c0))+pow(Kh,(1+c0)))*(pow(Cal,(1+c0))+pow(Kh,(1+c0))))))*Vph)+(((1-(het*(1-Munc13Boolean)))*(1/((pow(Cal,(1+c0))+pow(Kh,(1+c0)))*(pow(Cal,(1+c0))+pow(Kh,(1+c0))))))*Vpl))))))))/(Vph+Vpl))
 # column 15
-	fjacp_[1,15] <- ((pow(Cal,(1+c0))*(0.5*(fus*(((1-(complexinMutBoolean*complexinMutEffect))+(Munc13Boolean*Munc13Effect))*(((Cal*(pow(Cal,(1+c0))+pow(KhDef,(1+c0))))-((pow(Cal,(1+c0))*Cal)+(pow(KhDef,(1+c0))*KhDef)))*(1*((((1+(het*(1-Munc13Boolean)))*(1/((pow(Cal,(1+c0))+pow(KhDef,(1+c0)))*(pow(Cal,(1+c0))+pow(KhDef,(1+c0))))))*Vph)+(((1-(het*(1-Munc13Boolean)))*(1/((pow(Cal,(1+c0))+pow(KhDef,(1+c0)))*(pow(Cal,(1+c0))+pow(KhDef,(1+c0))))))*Vpl))))))))/EPSC0)
-	fjacp_[4,15] <- ((pow(Cal,(1+c0))*(0.5*(fus*(((1-(complexinMutBoolean*complexinMutEffect))+(Munc13Boolean*Munc13Effect))*(((Cal*(pow(Cal,(1+c0))+pow(KhDef,(1+c0))))-((pow(Cal,(1+c0))*Cal)+(pow(KhDef,(1+c0))*KhDef)))*(1*((((1+(het*(1-Munc13Boolean)))*(1/((pow(Cal,(1+c0))+pow(KhDef,(1+c0)))*(pow(Cal,(1+c0))+pow(KhDef,(1+c0))))))*Vph)+(((1-(het*(1-Munc13Boolean)))*(1/((pow(Cal,(1+c0))+pow(KhDef,(1+c0)))*(pow(Cal,(1+c0))+pow(KhDef,(1+c0))))))*Vpl))))))))/(Vph+Vpl))
+	fjacp_[1,15] <- ((pow(Cal,(1+c0))*(0.5*(fus*(((1-(complexinMutBoolean*complexinMutEffect))+(Munc13Boolean*Munc13Effect))*(((Cal*(pow(Cal,(1+c0))+pow(Kh,(1+c0))))-((pow(Cal,(1+c0))*Cal)+(pow(Kh,(1+c0))*Kh)))*(1*((((1+(het*(1-Munc13Boolean)))*(1/((pow(Cal,(1+c0))+pow(Kh,(1+c0)))*(pow(Cal,(1+c0))+pow(Kh,(1+c0))))))*Vph)+(((1-(het*(1-Munc13Boolean)))*(1/((pow(Cal,(1+c0))+pow(Kh,(1+c0)))*(pow(Cal,(1+c0))+pow(Kh,(1+c0))))))*Vpl))))))))/EPSC0)
+	fjacp_[4,15] <- ((pow(Cal,(1+c0))*(0.5*(fus*(((1-(complexinMutBoolean*complexinMutEffect))+(Munc13Boolean*Munc13Effect))*(((Cal*(pow(Cal,(1+c0))+pow(Kh,(1+c0))))-((pow(Cal,(1+c0))*Cal)+(pow(Kh,(1+c0))*Kh)))*(1*((((1+(het*(1-Munc13Boolean)))*(1/((pow(Cal,(1+c0))+pow(Kh,(1+c0)))*(pow(Cal,(1+c0))+pow(Kh,(1+c0))))))*Vph)+(((1-(het*(1-Munc13Boolean)))*(1/((pow(Cal,(1+c0))+pow(Kh,(1+c0)))*(pow(Cal,(1+c0))+pow(Kh,(1+c0))))))*Vpl))))))))/(Vph+Vpl))
 # column 16
-	fjacp_[1,16] <- ((pow(Cal,(1+c0))*(0.5*(((1-(complexinMutBoolean*complexinMutEffect))+(Munc13Boolean*Munc13Effect))*((1/(pow(Cal,(1+c0))+pow(KhDef,(1+c0))))*(((1+(het*(1-Munc13Boolean)))*Vph)+((1-(het*(1-Munc13Boolean)))*Vpl))))))/EPSC0)
-	fjacp_[4,16] <- ((pow(Cal,(1+c0))*(0.5*(((1-(complexinMutBoolean*complexinMutEffect))+(Munc13Boolean*Munc13Effect))*((1/(pow(Cal,(1+c0))+pow(KhDef,(1+c0))))*(((1+(het*(1-Munc13Boolean)))*Vph)+((1-(het*(1-Munc13Boolean)))*Vpl))))))/(Vph+Vpl))
+	fjacp_[1,16] <- ((pow(Cal,(1+c0))*(0.5*(((1-(complexinMutBoolean*complexinMutEffect))+(Munc13Boolean*Munc13Effect))*((1/(pow(Cal,(1+c0))+pow(Kh,(1+c0))))*(((1+(het*(1-Munc13Boolean)))*Vph)+((1-(het*(1-Munc13Boolean)))*Vpl))))))/EPSC0)
+	fjacp_[4,16] <- ((pow(Cal,(1+c0))*(0.5*(((1-(complexinMutBoolean*complexinMutEffect))+(Munc13Boolean*Munc13Effect))*((1/(pow(Cal,(1+c0))+pow(Kh,(1+c0))))*(((1+(het*(1-Munc13Boolean)))*Vph)+((1-(het*(1-Munc13Boolean)))*Vpl))))))/(Vph+Vpl))
 # column 17
-	fjacp_[1,17] <- ((pow(Cal,(1+c0))*(0.5*(fus*(((1-(complexinMutBoolean*complexinMutEffect))+(Munc13Boolean*Munc13Effect))*(1*((((1-Munc13Boolean)*(1/(pow(Cal,(1+c0))+pow(KhDef,(1+c0)))))*Vph)+(((0-(1-Munc13Boolean))*(1/(pow(Cal,(1+c0))+pow(KhDef,(1+c0)))))*Vpl)))))))/EPSC0)
-	fjacp_[4,17] <- ((pow(Cal,(1+c0))*(0.5*(fus*(((1-(complexinMutBoolean*complexinMutEffect))+(Munc13Boolean*Munc13Effect))*(1*((((1-Munc13Boolean)*(1/(pow(Cal,(1+c0))+pow(KhDef,(1+c0)))))*Vph)+(((0-(1-Munc13Boolean))*(1/(pow(Cal,(1+c0))+pow(KhDef,(1+c0)))))*Vpl)))))))/(Vph+Vpl))
+	fjacp_[1,17] <- ((pow(Cal,(1+c0))*(0.5*(fus*(((1-(complexinMutBoolean*complexinMutEffect))+(Munc13Boolean*Munc13Effect))*(1*((((1-Munc13Boolean)*(1/(pow(Cal,(1+c0))+pow(Kh,(1+c0)))))*Vph)+(((0-(1-Munc13Boolean))*(1/(pow(Cal,(1+c0))+pow(Kh,(1+c0)))))*Vpl)))))))/EPSC0)
+	fjacp_[4,17] <- ((pow(Cal,(1+c0))*(0.5*(fus*(((1-(complexinMutBoolean*complexinMutEffect))+(Munc13Boolean*Munc13Effect))*(1*((((1-Munc13Boolean)*(1/(pow(Cal,(1+c0))+pow(Kh,(1+c0)))))*Vph)+(((0-(1-Munc13Boolean))*(1/(pow(Cal,(1+c0))+pow(Kh,(1+c0)))))*Vpl)))))))/(Vph+Vpl))
 # column 18
-	fjacp_[1,18] <- ((pow(Cal,(1+c0))*(0.5*(fus*(((0-complexinMutBoolean)*(1/(pow(Cal,(1+c0))+pow(KhDef,(1+c0)))))*(((1+(het*(1-Munc13Boolean)))*Vph)+((1-(het*(1-Munc13Boolean)))*Vpl))))))/EPSC0)
-	fjacp_[4,18] <- ((pow(Cal,(1+c0))*(0.5*(fus*(((0-complexinMutBoolean)*(1/(pow(Cal,(1+c0))+pow(KhDef,(1+c0)))))*(((1+(het*(1-Munc13Boolean)))*Vph)+((1-(het*(1-Munc13Boolean)))*Vpl))))))/(Vph+Vpl))
+	fjacp_[1,18] <- ((pow(Cal,(1+c0))*(0.5*(fus*(((0-complexinMutBoolean)*(1/(pow(Cal,(1+c0))+pow(Kh,(1+c0)))))*(((1+(het*(1-Munc13Boolean)))*Vph)+((1-(het*(1-Munc13Boolean)))*Vpl))))))/EPSC0)
+	fjacp_[4,18] <- ((pow(Cal,(1+c0))*(0.5*(fus*(((0-complexinMutBoolean)*(1/(pow(Cal,(1+c0))+pow(Kh,(1+c0)))))*(((1+(het*(1-Munc13Boolean)))*Vph)+((1-(het*(1-Munc13Boolean)))*Vpl))))))/(Vph+Vpl))
 # column 19
-	fjacp_[1,19] <- ((pow(Cal,(1+c0))*(0.5*(fus*((Munc13Boolean*(1/(pow(Cal,(1+c0))+pow(KhDef,(1+c0)))))*(((1+(het*(1-Munc13Boolean)))*Vph)+((1-(het*(1-Munc13Boolean)))*Vpl))))))/EPSC0)
-	fjacp_[4,19] <- ((pow(Cal,(1+c0))*(0.5*(fus*((Munc13Boolean*(1/(pow(Cal,(1+c0))+pow(KhDef,(1+c0)))))*(((1+(het*(1-Munc13Boolean)))*Vph)+((1-(het*(1-Munc13Boolean)))*Vpl))))))/(Vph+Vpl))
+	fjacp_[1,19] <- ((pow(Cal,(1+c0))*(0.5*(fus*((Munc13Boolean*(1/(pow(Cal,(1+c0))+pow(Kh,(1+c0)))))*(((1+(het*(1-Munc13Boolean)))*Vph)+((1-(het*(1-Munc13Boolean)))*Vpl))))))/EPSC0)
+	fjacp_[4,19] <- ((pow(Cal,(1+c0))*(0.5*(fus*((Munc13Boolean*(1/(pow(Cal,(1+c0))+pow(Kh,(1+c0)))))*(((1+(het*(1-Munc13Boolean)))*Vph)+((1-(het*(1-Munc13Boolean)))*Vpl))))))/(Vph+Vpl))
 # column 20
 	fjacp_[1,20] <- (0/EPSC0)
 	fjacp_[4,20] <- (0/(Vph+Vpl))
@@ -745,14 +739,14 @@ vesicularFusogenicity_funcJacp<-function(t, state, parameters)
 	fjacp_[1,25] <- (0/EPSC0)
 	fjacp_[4,25] <- (0/(Vph+Vpl))
 # column 26
-	fjacp_[1,26] <- ((pow(Cal,(1+c0))*(0.5*(fus*(((0-complexinMutEffect)*(1/(pow(Cal,(1+c0))+pow(KhDef,(1+c0)))))*(((1+(het*(1-Munc13Boolean)))*Vph)+((1-(het*(1-Munc13Boolean)))*Vpl))))))/EPSC0)
-	fjacp_[4,26] <- ((pow(Cal,(1+c0))*(0.5*(fus*(((0-complexinMutEffect)*(1/(pow(Cal,(1+c0))+pow(KhDef,(1+c0)))))*(((1+(het*(1-Munc13Boolean)))*Vph)+((1-(het*(1-Munc13Boolean)))*Vpl))))))/(Vph+Vpl))
+	fjacp_[1,26] <- ((pow(Cal,(1+c0))*(0.5*(fus*(((0-complexinMutEffect)*(1/(pow(Cal,(1+c0))+pow(Kh,(1+c0)))))*(((1+(het*(1-Munc13Boolean)))*Vph)+((1-(het*(1-Munc13Boolean)))*Vpl))))))/EPSC0)
+	fjacp_[4,26] <- ((pow(Cal,(1+c0))*(0.5*(fus*(((0-complexinMutEffect)*(1/(pow(Cal,(1+c0))+pow(Kh,(1+c0)))))*(((1+(het*(1-Munc13Boolean)))*Vph)+((1-(het*(1-Munc13Boolean)))*Vpl))))))/(Vph+Vpl))
 # column 27
 	fjacp_[1,27] <- (0/EPSC0)
 	fjacp_[4,27] <- (0/(Vph+Vpl))
 # column 28
-	fjacp_[1,28] <- ((pow(Cal,(1+c0))*(0.5*(fus*(1*(((((Munc13Effect*(1+(het*(1-Munc13Boolean))))+(((1-(complexinMutBoolean*complexinMutEffect))+(Munc13Boolean*Munc13Effect))*(het*-1)))*(1/(pow(Cal,(1+c0))+pow(KhDef,(1+c0)))))*Vph)+((((Munc13Effect*(1-(het*(1-Munc13Boolean))))+(((1-(complexinMutBoolean*complexinMutEffect))+(Munc13Boolean*Munc13Effect))*(0-(het*-1))))*(1/(pow(Cal,(1+c0))+pow(KhDef,(1+c0)))))*Vpl))))))/EPSC0)
-	fjacp_[4,28] <- ((pow(Cal,(1+c0))*(0.5*(fus*(1*(((((Munc13Effect*(1+(het*(1-Munc13Boolean))))+(((1-(complexinMutBoolean*complexinMutEffect))+(Munc13Boolean*Munc13Effect))*(het*-1)))*(1/(pow(Cal,(1+c0))+pow(KhDef,(1+c0)))))*Vph)+((((Munc13Effect*(1-(het*(1-Munc13Boolean))))+(((1-(complexinMutBoolean*complexinMutEffect))+(Munc13Boolean*Munc13Effect))*(0-(het*-1))))*(1/(pow(Cal,(1+c0))+pow(KhDef,(1+c0)))))*Vpl))))))/(Vph+Vpl))
+	fjacp_[1,28] <- ((pow(Cal,(1+c0))*(0.5*(fus*(1*(((((Munc13Effect*(1+(het*(1-Munc13Boolean))))+(((1-(complexinMutBoolean*complexinMutEffect))+(Munc13Boolean*Munc13Effect))*(het*-1)))*(1/(pow(Cal,(1+c0))+pow(Kh,(1+c0)))))*Vph)+((((Munc13Effect*(1-(het*(1-Munc13Boolean))))+(((1-(complexinMutBoolean*complexinMutEffect))+(Munc13Boolean*Munc13Effect))*(0-(het*-1))))*(1/(pow(Cal,(1+c0))+pow(Kh,(1+c0)))))*Vpl))))))/EPSC0)
+	fjacp_[4,28] <- ((pow(Cal,(1+c0))*(0.5*(fus*(1*(((((Munc13Effect*(1+(het*(1-Munc13Boolean))))+(((1-(complexinMutBoolean*complexinMutEffect))+(Munc13Boolean*Munc13Effect))*(het*-1)))*(1/(pow(Cal,(1+c0))+pow(Kh,(1+c0)))))*Vph)+((((Munc13Effect*(1-(het*(1-Munc13Boolean))))+(((1-(complexinMutBoolean*complexinMutEffect))+(Munc13Boolean*Munc13Effect))*(0-(het*-1))))*(1/(pow(Cal,(1+c0))+pow(Kh,(1+c0)))))*Vpl))))))/(Vph+Vpl))
 # column 29
 	fjacp_[1,29] <- (0/EPSC0)
 	fjacp_[4,29] <- (0/(Vph+Vpl))
@@ -764,7 +758,7 @@ vesicularFusogenicity_funcJacp<-function(t, state, parameters)
 	fjacp_[3,31] <- ((0-(Vph+Vpl))/(RRP0*RRP0))
 	fjacp_[4,31] <- (0/(Vph+Vpl))
 # column 32
-	fjacp_[1,32] <- ((pow(Cal,(1+c0))*(0.5*(fus*(0-(((1-(complexinMutBoolean*complexinMutEffect))+(Munc13Boolean*Munc13Effect))*(1*((((1+(het*(1-Munc13Boolean)))*(1/(pow(Cal,(1+c0))+pow(KhDef,(1+c0)))))*Vph)+(((1-(het*(1-Munc13Boolean)))*(1/(pow(Cal,(1+c0))+pow(KhDef,(1+c0)))))*Vpl))))))))/(EPSC0*EPSC0))
+	fjacp_[1,32] <- ((pow(Cal,(1+c0))*(0.5*(fus*(0-(((1-(complexinMutBoolean*complexinMutEffect))+(Munc13Boolean*Munc13Effect))*(1*((((1+(het*(1-Munc13Boolean)))*(1/(pow(Cal,(1+c0))+pow(Kh,(1+c0)))))*Vph)+(((1-(het*(1-Munc13Boolean)))*(1/(pow(Cal,(1+c0))+pow(Kh,(1+c0)))))*Vpl))))))))/(EPSC0*EPSC0))
 	fjacp_[4,32] <- (0/(Vph+Vpl))
 # column 33
 	fjacp_[1,33] <- (0/EPSC0)
@@ -776,7 +770,7 @@ vesicularFusogenicity_funcJacp<-function(t, state, parameters)
 	fjacp_[1,35] <- (0/EPSC0)
 	fjacp_[4,35] <- (0/(Vph+Vpl))
 	rownames(fjacp_) <- c("EPSC", "RRP", "RRP1", "PvR", "Ntot_rec", "cMutE_is_small")
-	colnames(fjacp_) <- c("k1f0", "k1f", "k1b", "k2f0", "k2f", "k2b", "k34", "k5f0", "k5f", "taug", "taul", "dCagDef", "dCalDef", "KhDef", "c0", "fus", "het", "complexinMutEffect", "Munc13Effect", "Munc13Cag0", "Munc13Cal0", "Munc13_dCag", "Munc13_dCal", "a", "rrp_ss_dr", "complexinMutBoolean", "BasuB", "Munc13Boolean", "Cag0Def", "Cal0Def", "RRP0", "EPSC0", "relSize", "rrp_ss", "b")
+	colnames(fjacp_) <- c("k1f0", "k1f", "k1b", "k2f0", "k2f", "k2b", "k34", "k5f0", "k5f", "taug", "taul", "dCagDef", "dCalDef", "Kh", "c0", "fus", "het", "complexinMutEffect", "Munc13Effect", "Munc13Cag0", "Munc13Cal0", "Munc13_dCag", "Munc13_dCal", "a", "rrp_ss_dr", "complexinMutBoolean", "BasuB", "Munc13Boolean", "Cag0Def", "Cal0Def", "RRP0", "EPSC0", "relSize", "rrp_ss", "b")
 	return(fjacp_)
 }
 # ode default parameters; can depend on constants, and time  of initialization
@@ -819,7 +813,7 @@ vesicularFusogenicity_default<-function(t=0.0)
 	parameters[33] <- 1
 	parameters[34] <- 10000
 	parameters[35] <- 0
-	names(parameters) <- c("k1f0", "k1f", "k1b", "k2f0", "k2f", "k2b", "k34", "k5f0", "k5f", "taug", "taul", "dCagDef", "dCalDef", "KhDef", "c0", "fus", "het", "complexinMutEffect", "Munc13Effect", "Munc13Cag0", "Munc13Cal0", "Munc13_dCag", "Munc13_dCal", "a", "rrp_ss_dr", "complexinMutBoolean", "BasuB", "Munc13Boolean", "Cag0Def", "Cal0Def", "RRP0", "EPSC0", "relSize", "rrp_ss", "b")
+	names(parameters) <- c("k1f0", "k1f", "k1b", "k2f0", "k2f", "k2b", "k34", "k5f0", "k5f", "taug", "taul", "dCagDef", "dCalDef", "Kh", "c0", "fus", "het", "complexinMutEffect", "Munc13Effect", "Munc13Cag0", "Munc13Cal0", "Munc13_dCag", "Munc13_dCal", "a", "rrp_ss_dr", "complexinMutBoolean", "BasuB", "Munc13Boolean", "Cag0Def", "Cal0Def", "RRP0", "EPSC0", "relSize", "rrp_ss", "b")
 	return(parameters);
 }
 # ode initial values
@@ -839,7 +833,7 @@ vesicularFusogenicity_init<-function(t=0.0, parameters=NA)
 	taul <- parameters[11]
 	dCagDef <- parameters[12]
 	dCalDef <- parameters[13]
-	KhDef <- parameters[14]
+	Kh <- parameters[14]
 	c0 <- parameters[15]
 	fus <- parameters[16]
 	het <- parameters[17]

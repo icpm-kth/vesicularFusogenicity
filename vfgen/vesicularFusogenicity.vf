@@ -14,7 +14,7 @@
  <Parameter Name="taul" Description="independent parameter" DefaultValue="0.415389"/>
  <Parameter Name="dCagDef" Description="independent parameter" DefaultValue="0.410707"/>
  <Parameter Name="dCalDef" Description="independent parameter" DefaultValue="82.9367"/>
- <Parameter Name="KhDef" Description="independent parameter" DefaultValue="2.69114"/>
+ <Parameter Name="Kh" Description="independent parameter" DefaultValue="2.69114"/>
  <Parameter Name="c0" Description="independent parameter" DefaultValue="3.56609"/>
  <Parameter Name="fus" Description="independent parameter" DefaultValue="0.151651"/>
  <Parameter Name="het" Description="independent parameter" DefaultValue="0.339112"/>
@@ -37,7 +37,6 @@
  <Parameter Name="rrp_ss" Description="input parameter" DefaultValue="10000"/>
  <Parameter Name="b" Description="input parameter" DefaultValue="0"/>
  <Expression Name="kf" Description="defined expression" Formula="fus*(1 - complexinMutBoolean*complexinMutEffect + Munc13Boolean*Munc13Effect)"/>
- <Expression Name="Kh" Description="defined expression" Formula="KhDef"/>
  <Expression Name="Cag0" Description="defined expression" Formula="Cag0Def*(1+BasuB*Munc13Cag0)"/>
  <Expression Name="Cal0" Description="defined expression" Formula="Cal0Def*(1+BasuB*Munc13Cal0)"/>
  <Expression Name="dCag" Description="defined expression" Formula="dCagDef*(1+BasuB*Munc13_dCag)"/>
@@ -48,14 +47,14 @@
  <Expression Name="k2f_Ca" Description="defined expression" Formula="k2f0*CagPhysRatio + k2f*Cag_Cag0"/>
  <Expression Name="k5f_Ca" Description="defined expression" Formula="k5f0*CagPhysRatio + k5f*Cag_Cag0"/>
  <Expression Name="notKIB" Description="defined expression" Formula="(1-Munc13Boolean)"/>
- <Expression Name="k3f" Description="defined expression" Formula="kf*(1-het*notKIB)*0.5*k34"/>
- <Expression Name="k4f" Description="defined expression" Formula="kf*(1+het*notKIB)*0.5*k34"/>
- <Expression Name="p3" Description="defined expression" Formula="kf*(1-het*notKIB)*0.5"/>
- <Expression Name="p4" Description="defined expression" Formula="kf*(1+het*notKIB)*0.5"/>
+ <Expression Name="pminus" Description="defined expression" Formula="kf*(1-het*notKIB)*0.5"/>
+ <Expression Name="pplus" Description="defined expression" Formula="kf*(1+het*notKIB)*0.5"/>
+ <Expression Name="k3f" Description="defined expression" Formula="pminus*k34"/>
+ <Expression Name="k4f" Description="defined expression" Formula="pplus*k34"/>
  <Expression Name="c1" Description="defined expression" Formula="(1+c0)"/>
  <Expression Name="CaStep" Description="defined expression" Formula="Cal^c1/(Cal^c1+Kh^c1)"/>
- <Expression Name="pl" Description="defined expression" Formula="p3*CaStep"/>
- <Expression Name="ph" Description="defined expression" Formula="p4*CaStep"/>
+ <Expression Name="p3" Description="defined expression" Formula="pminus*CaStep"/>
+ <Expression Name="p4" Description="defined expression" Formula="pplus*CaStep"/>
  <Expression Name="ReactionFlux1" Description="flux" Formula="Cag0/taug-Cag/taug"/>
  <Expression Name="ReactionFlux2" Description="flux" Formula="Cal0/taul-Cal/taul"/>
  <Expression Name="ReactionFlux3" Description="flux" Formula="k1f_Ca*Np-k1b*Vdh"/>
@@ -73,10 +72,10 @@
  <StateVariable Name="Vpl" Description="compound" DefaultInitialCondition="0" Formula="+ReactionFlux8-ReactionFlux9"/>
  <StateVariable Name="Np" Description="compound" DefaultInitialCondition="0" Formula="-ReactionFlux3+ReactionFlux6-ReactionFlux7"/>
  <StateVariable Name="Nu" Description="compound" DefaultInitialCondition="(1+a)*rrp_ss+b*rrp_ss_dr" Formula="+ReactionFlux5-ReactionFlux6+ReactionFlux9"/>
- <Function Name="EPSC" Description="output" Formula="(ph*Vph+pl*Vpl)/EPSC0"/>
+ <Function Name="EPSC" Description="output" Formula="(p4*Vph+p3*Vpl)/EPSC0"/>
  <Function Name="RRP" Description="output" Formula="Vph+Vpl"/>
  <Function Name="RRP1" Description="output" Formula="(Vph+Vpl)/RRP0"/>
- <Function Name="PvR" Description="output" Formula="(ph*Vph+pl*Vpl)/(Vph+Vpl)"/>
+ <Function Name="PvR" Description="output" Formula="(p4*Vph+p3*Vpl)/(Vph+Vpl)"/>
  <Function Name="Ntot_rec" Description="output" Formula="Vph+Vpl+Vdh+Vdl+Nu+Np"/>
  <Function Name="cMutE_is_small" Description="output" Formula="complexinMutEffect<0.9"/>
 </VectorField>
@@ -95,7 +94,7 @@
   <Assign Name="taul" Type="par" Formula="taul"/>
   <Assign Name="dCagDef" Type="par" Formula="dCagDef"/>
   <Assign Name="dCalDef" Type="par" Formula="dCalDef"/>
-  <Assign Name="KhDef" Type="par" Formula="KhDef"/>
+  <Assign Name="Kh" Type="par" Formula="Kh"/>
   <Assign Name="c0" Type="par" Formula="c0"/>
   <Assign Name="fus" Type="par" Formula="fus"/>
   <Assign Name="het" Type="par" Formula="het"/>
@@ -139,7 +138,7 @@
   <Assign Name="taul" Type="par" Formula="taul"/>
   <Assign Name="dCagDef" Type="par" Formula="dCagDef"/>
   <Assign Name="dCalDef" Type="par" Formula="dCalDef"/>
-  <Assign Name="KhDef" Type="par" Formula="KhDef"/>
+  <Assign Name="Kh" Type="par" Formula="Kh"/>
   <Assign Name="c0" Type="par" Formula="c0"/>
   <Assign Name="fus" Type="par" Formula="fus"/>
   <Assign Name="het" Type="par" Formula="het"/>
@@ -165,10 +164,10 @@
   <Assign Name="Cal" Type="var" Formula="Cal"/>
   <Assign Name="Vdh" Type="var" Formula="Vdh"/>
   <Assign Name="Vdl" Type="var" Formula="Vdl"/>
-  <Assign Name="Vph" Type="var" Formula="Vph-ph*Vph"/>
-  <Assign Name="Vpl" Type="var" Formula="Vpl-pl*Vpl"/>
+  <Assign Name="Vph" Type="var" Formula="Vph-p4*Vph"/>
+  <Assign Name="Vpl" Type="var" Formula="Vpl-p3*Vpl"/>
   <Assign Name="Np" Type="var" Formula="Np"/>
-  <Assign Name="Nu" Type="var" Formula="Nu+ph*Vph+pl*Vpl"/>
+  <Assign Name="Nu" Type="var" Formula="Nu+p4*Vph+p3*Vpl"/>
  </Transformation>
  <Transformation Name="Tsucr">
   <Assign Name="k1f0" Type="par" Formula="k1f0"/>
@@ -183,7 +182,7 @@
   <Assign Name="taul" Type="par" Formula="taul"/>
   <Assign Name="dCagDef" Type="par" Formula="dCagDef"/>
   <Assign Name="dCalDef" Type="par" Formula="dCalDef"/>
-  <Assign Name="KhDef" Type="par" Formula="KhDef"/>
+  <Assign Name="Kh" Type="par" Formula="Kh"/>
   <Assign Name="c0" Type="par" Formula="c0"/>
   <Assign Name="fus" Type="par" Formula="fus"/>
   <Assign Name="het" Type="par" Formula="het"/>
@@ -227,7 +226,7 @@
   <Assign Name="taul" Type="par" Formula="taul"/>
   <Assign Name="dCagDef" Type="par" Formula="dCagDef"/>
   <Assign Name="dCalDef" Type="par" Formula="dCalDef"/>
-  <Assign Name="KhDef" Type="par" Formula="KhDef"/>
+  <Assign Name="Kh" Type="par" Formula="Kh"/>
   <Assign Name="c0" Type="par" Formula="c0"/>
   <Assign Name="fus" Type="par" Formula="fus"/>
   <Assign Name="het" Type="par" Formula="het"/>
@@ -245,7 +244,7 @@
   <Assign Name="Cag0Def" Type="par" Formula="Cag0Def"/>
   <Assign Name="Cal0Def" Type="par" Formula="Cal0Def"/>
   <Assign Name="RRP0" Type="par" Formula="Vph+Vpl"/>
-  <Assign Name="EPSC0" Type="par" Formula="ph*Vph+pl*Vpl"/>
+  <Assign Name="EPSC0" Type="par" Formula="p4*Vph+p3*Vpl"/>
   <Assign Name="relSize" Type="par" Formula="relSize"/>
   <Assign Name="rrp_ss" Type="par" Formula="rrp_ss"/>
   <Assign Name="b" Type="par" Formula="b"/>

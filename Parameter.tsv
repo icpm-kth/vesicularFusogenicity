@@ -1,27 +1,27 @@
-!!SBtab	Document='vesicularFusogenicity' TableName='Parameter'								
+!!SBtab	Document='vesicularFusogenicity'	TableName='Parameter'							
 !ID	!Name	!DefaultValue	!Std	!Scale	!Min	!Median	!Max	!Unit	!Comment
-k1f0	k₀¹ᶠ	-0.862906269	1.412	log10	-1.5228787452803	-0.1109243748082	1.301029995664	1/s	Min is in linear scale
-k1f	k¹ᶠ	-0.463600462	1.412	log10	0	1	2	1/s	Min is in linear scale
-k1b	k¹ᵇ	-1.057276245	0.684	log10	-2.5228787452803	-1.838890352633	-1.1549019599857	1/s	Max is in linear scale
-k2f0	k₀²ᶠ	0.933068578	1.412	log10	-1.5228787452803	-0.1109243748082	1.301029995664	1/s	Std is in  log10 scale
-k2f	k²ᶠ	1.666868729	2	log10	-2	0	2	1/s	Std is in  log10 scale
-k2b	k²ᵇ	-3.597292351	0.684	log10	-2.5228787452803	-1.838890352633	-1.1549019599857	1	DefaultValue is also in log10 scale
+k1f0	k₀¹ᶠ	-0.862906269	1.412	log10	-1.5228787452803	-0.1109243748082	1.301029995664	1/s	
+k1f	k₁¹ᶠ	-0.463600462	1.412	log10	0	1	2	1/s	Min is in linear scale
+k1b	k¹ᵇ	-1.057276245	0.684	log10	-2.5228787452803	-1.838890352633	-1.1549019599857	1/s	
+k2f0	k₀²ᶠ	0.933068578	1.412	log10	-1.5228787452803	-0.1109243748082	1.301029995664	1/s	
+k2f	k₁²ᶠ	1.666868729	2	log10	-2	0	2	1/s	Std is in  log10 scale
+k2b	k²ᵇ	-3.597292351	0.684	log10	-2.5228787452803	-1.838890352633	-1.1549019599857	1	
 k34	k¾	-1.868495492	1	log10	-3	-2	-1	1/s	Note: k3f<k4f
 k5f0	k₀⁵ᶠ	2.052619397	1.412	log10	-1.5228787452803	-0.1109243748082	1.301029995664	1/s	
-k5f	k⁵ᶠ	1.89801327	1.412	log10	0	1	2	1/s	
+k5f	k₁⁵ᶠ	1.89801327	1.412	log10	0	1	2	1/s	
 taug	τᵍ	-0.969450101	0.5	log10	-1.301029995664	-0.801029995664	-0.301029995664	s	
 taul	τˡ	-0.38154502	0.7386	log10	-2	-1.2614393726402	-0.5228787452803	s	
 dCagDef	ΔCaᵍ	-0.386467571	0.2271	log10	-0.5850266520292	-0.3578974661491	-0.130768280269	microM	
 dCalDef	ΔCaˡ	1.918746494	1.1505	log10	-2	0	2	microM	
-KhDef	K½	0.429935863	1	log10	0	1	2	microM	
+Kh	K½	0.429935863	1	log10	0	1	1	microM	
 c0	c₀	0.552191945	0.5	log10	-0.2	0.3	0.8	1	
-fus	fus	-0.819153296	1	log10	-2	0	2	1	Fusogenicity factor
-het	het	-0.469657269	0.5	log10	-3	-0.3	0	1	Heterogeneity
+fus	kfᵂᵀ	-0.819153296	1	log10	-10	0	0	1	Fusogenicity factor
+het	h	-0.469657269	0.5	log10	-3	-0.3	0	1	Heterogeneity
 complexinMutEffect	Complexin Effect	-0.460237597	0.2386	log10	-0.602059991328	-0.3634993639681	-0.1249387366083	1/s	Effect (size) of kf global fusogenicity (complexin) mutation
-Munc13Effect	Munc13 Effect	0.461781108	1	log10	-2	0	2	1/s	Effect of Munc13
+Munc13Effect	Munc13 Effect	0.461781108	1	log10	-2	0	0	1/s	Effect of Munc13
 Munc13Cag0	Munc13 [Caᵍ]₀	0.006085251	1.1505	log10	-2	0	0.301029995664	1	Effect of global Ca-base-level increase
 Munc13Cal0	Munc13 [Caˡ]₀	-0.651968175	1.1505	log10	-2	0	0.301029995664	1	Effect of local Ca-base-level increase
 Munc13_dCag	Munc13 Δ[Caᵍ]	-0.978514078	1.1505	log10	-2	0	0.301029995664	1	Effect of global Ca-spike-height increase
 Munc13_dCal	Munc13 Δ[Caˡ]	-0.498246154	1.1505	log10	-2	0	0.301029995664	1	Effect of local Ca-spike-height increase
 a	a	-1.639868748	1.2386	log10	-2	-0.7614393726402	0.4771212547197	1	Estimate for the cell size correction
-rrp_ss_dr	rrp_ss_dr	1.33209795	1.5	log10	2	3	4	1	rrp correction for DuttaRoy Experiments
+rrp_ss_dr	rrp_ss_dr	1.33209795	1.5	log10	1	2	3	1	rrp correction for DuttaRoy Experiments

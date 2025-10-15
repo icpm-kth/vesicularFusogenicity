@@ -1,6 +1,6 @@
 !!SBtab	Document='vesicularFusogenicity' TableName='Transformation'							
 !ID	>Cag	>Cal	>Vph	>Vpl	>Nu	>RRP0	>EPSC0	!Comment
 APCa	Cag+dCag	Cal+dCal	Vph	Vpl	Nu	RRP0	EPSC0	
-APV	Cag	Cal	Vph-ph*Vph	Vpl-pl*Vpl	Nu+ph*Vph+pl*Vpl	RRP0	EPSC0	
+APV	Cag	Cal	Vph-p4*Vph	Vpl-p3*Vpl	Nu+p4*Vph+p3*Vpl	RRP0	EPSC0	
 Tsucr	Cag	Cal	0	0	Nu+Vph+Vpl	RRP0	EPSC0	Sucrose is added: all RRP is released
-Remember	Cag	Cal	Vph	Vpl	Nu	Vph+Vpl	ph*Vph+pl*Vpl	For normalization
+Remember	Cag	Cal	Vph	Vpl	Nu	Vph+Vpl	p4*Vph+p3*Vpl	For normalization

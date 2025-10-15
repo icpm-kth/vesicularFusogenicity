@@ -1,7 +1,7 @@
 TITLE vesicularFusogenicity
 COMMENT
 	automatically generated from an SBtab file
-	date: Tue Oct 14 14:13:59 2025
+	date: Wed Oct 15 17:59:27 2025
 ENDCOMMENT
 NEURON {
 	SUFFIX vesicularFusogenicity : OR perhaps POINT_PROCESS ?
@@ -17,7 +17,6 @@ NEURON {
 	RANGE b : input
 	RANGE EPSC, RRP, RRP1, PvR, Ntot_rec, cMutE_is_small : output
 	RANGE kf : assigned
-	RANGE Kh : assigned
 	RANGE Cag0 : assigned
 	RANGE Cal0 : assigned
 	RANGE dCag : assigned
@@ -28,14 +27,14 @@ NEURON {
 	RANGE k2f_Ca : assigned
 	RANGE k5f_Ca : assigned
 	RANGE notKIB : assigned
+	RANGE pminus : assigned
+	RANGE pplus : assigned
 	RANGE k3f : assigned
 	RANGE k4f : assigned
-	RANGE p3 : assigned
-	RANGE p4 : assigned
 	RANGE c1 : assigned
 	RANGE CaStep : assigned
-	RANGE pl : assigned
-	RANGE ph : assigned
+	RANGE p3 : assigned
+	RANGE p4 : assigned
 	RANGE Cag, Cal, Vdh, Vdl, Vph, Vpl, Np, Nu : compound
 : USEION ca READ cai VALENCE 2 : sth. like this may be needed for ions you have in your model
 }
@@ -56,7 +55,7 @@ PARAMETER {
 	taul = 0.415389 (s): NULL <=>Cal
 	dCagDef = 0.410707 (microM): does not appear in reactions.
 	dCalDef = 82.9367 (microM): does not appear in reactions.
-	KhDef = 2.69114 (microM): does not appear in reactions.
+	Kh = 2.69114 (microM): does not appear in reactions.
 	c0 = 3.56609 (1): does not appear in reactions.
 	fus = 0.151651 (1): does not appear in reactions.
 	het = 0.339112 (1): does not appear in reactions.
@@ -82,7 +81,6 @@ PARAMETER {
 ASSIGNED {
 	time (millisecond) : alias for t
 	kf : a pre-defined algebraic expression
-	Kh : a pre-defined algebraic expression
 	Cag0 : a pre-defined algebraic expression
 	Cal0 : a pre-defined algebraic expression
 	dCag : a pre-defined algebraic expression
@@ -93,14 +91,14 @@ ASSIGNED {
 	k2f_Ca : a pre-defined algebraic expression
 	k5f_Ca : a pre-defined algebraic expression
 	notKIB : a pre-defined algebraic expression
+	pminus : a pre-defined algebraic expression
+	pplus : a pre-defined algebraic expression
 	k3f : a pre-defined algebraic expression
 	k4f : a pre-defined algebraic expression
-	p3 : a pre-defined algebraic expression
-	p4 : a pre-defined algebraic expression
 	c1 : a pre-defined algebraic expression
 	CaStep : a pre-defined algebraic expression
-	pl : a pre-defined algebraic expression
-	ph : a pre-defined algebraic expression
+	p3 : a pre-defined algebraic expression
+	p4 : a pre-defined algebraic expression
 	ReactionFlux1 : a flux, for use in DERIVATIVE mechanism
 	ReactionFlux2 : a flux, for use in DERIVATIVE mechanism
 	ReactionFlux3 : a flux, for use in DERIVATIVE mechanism
@@ -120,7 +118,6 @@ ASSIGNED {
 PROCEDURE assign_calculated_values() {
 	time = t : an alias for the time variable, if needed.
 	kf = fus*(1 - complexinMutBoolean*complexinMutEffect + Munc13Boolean*Munc13Effect) : assignment for expression kf
-	Kh = KhDef : assignment for expression Kh
 	Cag0 = Cag0Def*(1+BasuB*Munc13Cag0) : assignment for expression Cag0
 	Cal0 = Cal0Def*(1+BasuB*Munc13Cal0) : assignment for expression Cal0
 	dCag = dCagDef*(1+BasuB*Munc13_dCag) : assignment for expression dCag
@@ -131,14 +128,14 @@ PROCEDURE assign_calculated_values() {
 	k2f_Ca = k2f0*CagPhysRatio + k2f*Cag_Cag0 : assignment for expression k2f_Ca
 	k5f_Ca = k5f0*CagPhysRatio + k5f*Cag_Cag0 : assignment for expression k5f_Ca
 	notKIB = (1-Munc13Boolean) : assignment for expression notKIB
-	k3f = kf*(1-het*notKIB)*0.5*k34 : assignment for expression k3f
-	k4f = kf*(1+het*notKIB)*0.5*k34 : assignment for expression k4f
-	p3 = kf*(1-het*notKIB)*0.5 : assignment for expression p3
-	p4 = kf*(1+het*notKIB)*0.5 : assignment for expression p4
+	pminus = kf*(1-het*notKIB)*0.5 : assignment for expression pminus
+	pplus = kf*(1+het*notKIB)*0.5 : assignment for expression pplus
+	k3f = pminus*k34 : assignment for expression k3f
+	k4f = pplus*k34 : assignment for expression k4f
 	c1 = (1+c0) : assignment for expression c1
 	CaStep = Cal^c1/(Cal^c1+Kh^c1) : assignment for expression CaStep
-	pl = p3*CaStep : assignment for expression pl
-	ph = p4*CaStep : assignment for expression ph
+	p3 = pminus*CaStep : assignment for expression p3
+	p4 = pplus*CaStep : assignment for expression p4
 	ReactionFlux1 = Cag0/taug-Cag/taug : flux expression ReactionFlux1
 	ReactionFlux2 = Cal0/taul-Cal/taul : flux expression ReactionFlux2
 	ReactionFlux3 = k1f_Ca*Np-k1b*Vdh : flux expression ReactionFlux3
@@ -184,10 +181,10 @@ DERIVATIVE ode {
 	Nu' = ReactionFlux5-ReactionFlux6+ReactionFlux9 : affects compound Nu
 }
 PROCEDURE observables_func() {
-	EPSC = (ph*Vph+pl*Vpl)/EPSC0 : Output ID EPSC
+	EPSC = (p4*Vph+p3*Vpl)/EPSC0 : Output ID EPSC
 	RRP = Vph+Vpl : Output ID RRP
 	RRP1 = (Vph+Vpl)/RRP0 : Output ID RRP1
-	PvR = (ph*Vph+pl*Vpl)/(Vph+Vpl) : Output ID PvR
+	PvR = (p4*Vph+p3*Vpl)/(Vph+Vpl) : Output ID PvR
 	Ntot_rec = Vph+Vpl+Vdh+Vdl+Nu+Np : Output ID Ntot_rec
 	cMutE_is_small = complexinMutEffect<0.9 : Output ID cMutE_is_small
 }

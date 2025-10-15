@@ -1,7 +1,6 @@
 !!SBtab	Document='vesicularFusogenicity' TableName='Expression'		
 !ID	!Formula	!Unit	!Comment
 kf	fus*(1 - complexinMutBoolean*complexinMutEffect + Munc13Boolean*Munc13Effect)	1	
-Kh	KhDef	microM	
 Cag0	Cag0Def*(1+BasuB*Munc13Cag0)	microM	
 Cal0	Cal0Def*(1+BasuB*Munc13Cal0)	microM	
 dCag	dCagDef*(1+BasuB*Munc13_dCag)	microM	
@@ -12,11 +11,11 @@ k1f_Ca	k1f0*CagPhysRatio + k1f*Cag_Cag0	1/s
 k2f_Ca	k2f0*CagPhysRatio + k2f*Cag_Cag0	1/s	
 k5f_Ca	k5f0*CagPhysRatio + k5f*Cag_Cag0	1/s	
 notKIB	(1-Munc13Boolean)	1	
-k3f	kf*(1-het*notKIB)*0.5*k34	1/s	
-k4f	kf*(1+het*notKIB)*0.5*k34	1/s	
-p3	kf*(1-het*notKIB)*0.5	1	
-p4	kf*(1+het*notKIB)*0.5	1	
+pminus	kf*(1-het*notKIB)*0.5	1	
+pplus	kf*(1+het*notKIB)*0.5	1	
+k3f	pminus*k34	1/s	
+k4f	pplus*k34	1/s	
 c1	(1+c0)	1	
 CaStep	Cal^c1/(Cal^c1+Kh^c1)	1	
-pl	p3*CaStep	1	
-ph	p4*CaStep	1	
+p3	pminus*CaStep	1	
+p4	pplus*CaStep	1	
