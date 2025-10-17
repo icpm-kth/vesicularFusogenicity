@@ -17,6 +17,9 @@ errorBars <- function(x,o,e,...){
 }
 
 textDifference <- function(txt){
+	if (length(txt)==1) {
+		return("")
+	}
 	l <- strsplit(txt, split="", fixed=TRUE)
 	k <- l[[1]]!=l[[2]] #which(head(l[[1]],m)!=head(l[[2]],m));
 	return(sapply(l,\(x) paste0(x[head(k,length(x))],collapse="")))
@@ -69,7 +72,7 @@ PVR <- function(ex,y,...){
 	names(errBar) <- names(ex)
 	height <- height[j]
 	errBar <- errBar[j]
-	boxes <- Reduce(\(a,b) cbind(a,as.matrix(b$func['PvR',1,])),y[j],init=NULL)*100
+	boxes <- Reduce(\(a,b) cbind(a,as.matrix(b$func["PvR",1,])),y[j],init=NULL)*100
 	print(dim(boxes))
 	boxes
 	colnames(boxes) <- c("Xue WT","Xue TKO","Basu WT", "Basu KI","DuttaRoy WT")
@@ -152,8 +155,10 @@ EPSC <- function(ex,y,borderColor="red",fillColor="red3",add=FALSE,f=identity,v=
 	}
 }
 
-StateVars <- function(ex,y,h='EPSC',f=identity,v=NULL,...){
-	m <- textDifference(names(y))
+StateVars <- function(ex,y,h='EPSC',f=identity,v=NULL,m=NULL,...){
+	if (is.null(m)){
+		m <- textDifference(names(y))
+	}
 	for (h in c("EPSC","PvR","RRP")){
 		out <- Reduce(\(a,b) return(c(a,as.numeric(b$func[h,,]))),y,init=NULL)
 		q <- quantile(out,probs=c(0.05,0.95),na.rm=TRUE)
@@ -187,7 +192,11 @@ StateVars <- function(ex,y,h='EPSC',f=identity,v=NULL,...){
 	}
 	for (j in seq(NROW(y[[1]]$state))){
 		for (i in seq_along(y)){
-		yl <- quantile(c(as.numeric(y[[1]]$state[j,,]),as.numeric(y[[2]]$state[j,,])),probs=c(0.05,0.95),na.rm=TRUE)
+		if (length(y)>1){
+			yl <- quantile(c(as.numeric(y[[1]]$state[j,,]),as.numeric(y[[2]]$state[j,,])),probs=c(0.05,0.95),na.rm=TRUE)
+		} else {
+			yl <- quantile(as.numeric(y[[1]]$state[j,,]),probs=c(0.05,0.95),na.rm=TRUE)
+		}
 		bw <- mean(diff(n[[i]]))
 
 		boxplot(t(y[[i]]$state[j,,]),at=n[[i]],bty="n",outline=FALSE,main=m[i],ylab=rownames(y[[i]]$state)[j],ylim=yl,boxwex=bw/2,names=n[[i]],...)
@@ -330,9 +339,30 @@ makeFigures <- function(ex,sb,y,x,exFine=ex,yFine=y,sWidth=30){
 	dev.off()
 
 	## State Variables for Xue
-	pdf(file=sprintf("%s-StateVarsXue.pdf",currentBranch),width=cm(60),height=cm(30))
+	pdf(file=sprintf("%s-StateVarsXue.pdf",currentBranch),width=cm(40),height=cm(30))
 	par(mfrow=c(4,6))
 	StateVars(ex[c("DataXue10HzWT","DataXue10HzTKO")],y[c("DataXue10HzWT","DataXue10HzTKO")],h='EPSC',xlab='time',xlim=c(0.0,4.9),v=v[,c("DataXue10HzWT","DataXue10HzTKO"),])
+	dev.off()
+	pdf(file=sprintf("%s-StateVarsXueWT.pdf",currentBranch),width=cm(25),height=cm(18))
+	par(mfrow=c(3,4))
+	StateVars(ex[c("DataXue10HzWT")],y[c("DataXue10HzWT")],m="WT",h='EPSC',xlab='time',xlim=c(0.0,4.9),v=v[,c("DataXue10HzWT"),,drop=FALSE])
+	dev.off()
+	pdf(file=sprintf("%s-StateVarsXueTKO.pdf",currentBranch),width=cm(25),height=cm(18))
+	par(mfrow=c(3,4))
+	StateVars(ex[c("DataXue10HzTKO")],y[c("DataXue10HzTKO")],m="TKO",h='EPSC',xlab='time',xlim=c(0.0,4.9),v=v[,c("DataXue10HzTKO"),,drop=FALSE])
+	dev.off()
+	## same as png
+	png(file=sprintf("%s-StateVarsXue.png",currentBranch),width=4000,height=3000,res=150)
+	par(mfrow=c(4,6))
+	StateVars(ex[c("DataXue10HzWT","DataXue10HzTKO")],y[c("DataXue10HzWT","DataXue10HzTKO")],h='EPSC',xlab='time',xlim=c(0.0,4.9),v=v[,c("DataXue10HzWT","DataXue10HzTKO"),])
+	dev.off()
+	png(file=sprintf("%s-StateVarsXueWT.png",currentBranch),width=2500,height=1800,res=150)
+	par(mfrow=c(3,4))
+	StateVars(ex[c("DataXue10HzWT")],y[c("DataXue10HzWT")],m="WT",h='EPSC',xlab='time',xlim=c(0.0,4.9),v=v[,c("DataXue10HzWT"),,drop=FALSE])
+	dev.off()
+	png(file=sprintf("%s-StateVarsXueTKO.png",currentBranch),width=2500,height=1800,res=150)
+	par(mfrow=c(3,4))
+	StateVars(ex[c("DataXue10HzTKO")],y[c("DataXue10HzTKO")],m="TKO",h='EPSC',xlab='time',xlim=c(0.0,4.9),v=v[,c("DataXue10HzTKO"),,drop=FALSE])
 	dev.off()
 
 	## State Variables for Basu

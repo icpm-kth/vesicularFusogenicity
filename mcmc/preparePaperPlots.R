@@ -35,7 +35,12 @@ if (length(files)>20){
 	cat(files,sep="\n")
 }
 
-prefix <- uqsa::determinePrefix(files)
+if (length(files)==1){
+	prefix <- sub("^([^-]+).*$","\\1",files)
+} else {
+	prefix <- uqsa::determinePrefix(files)
+}
+
 modelName <- "vesicularFusogenicity"
 comment(modelName) <- "./vesicularFusogenicity.so"
 
@@ -83,11 +88,16 @@ attr(Xo,"logLikelihood") <- l[o]
 options(mc.cores = parallel::detectCores())
 s <- simulator.c(ex,modelName,parMap=uqsa::log10ParMap)
 
-y <- s(t(Xo))
-v <- vllf(ex,y)
-attr(y,"vllf") <- v
-for (i in seq_along(y)){
-	rownames(y[[i]]$state) <- rownames(sb$Compound)
+if ("y" %in% ls()){
+	message("using preexisting simulation results.")
+} else {
+	y <- s(t(Xo))
+	v <- vllf(ex,y)
+	attr(y,"vllf") <- v
+	for (i in seq_along(y)){
+		rownames(y[[i]]$state) <- rownames(sb$Compound)
+	}
+	saveRDS(y,file=sprintf("%s-simulations.RDS",prefix))
 }
 
 exfine <- ex
@@ -96,7 +106,14 @@ for (i in seq_along(exfine)){
 	exfine[[i]]$outputTimes <- sort(c(t_,seq(min(t_),max(t_),length.out=1321)))
 }
 sfine <- simcf(exfine,modelName,parMap=uqsa::log10ParMap)
-yfine <- sfine(t(Xo[1:9,]))
+
+if ("yfine" %in% ls()){
+	message("using pre-existing simulation results.")
+} else {
+	yfine <- sfine(t(Xo[1:9,]))
+}
+
+save(Xo,y,ex,sb,exfine,yfine,file=sprintf("%s.Rdata",prefix))
 
 rprior <- uqsa::rNormalPrior(mean=sb$Parameter[["!Median"]],sd=sb$Parameter[["!Std"]])
 
@@ -117,4 +134,5 @@ k <- which(startsWith(colnames(Xo),"k"))
 png(file="posterior-selection-k_i-fb.png",res=150,width=1920,height=1920)
 uqsa::showPosterior(Xo[,k],P[,k])
 dev.off()
+
 

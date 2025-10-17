@@ -42,7 +42,7 @@ pl_proff <- function(X,prior){
 		lines(p,d,col="green4")
 		axis(4,col.axis="green4")
 		mtext("prior density", side = 4, las=3, line=2, col="green4")
-		legend("topright",legend=c("profile-l","prior"),lty=c(2,1))
+		legend("bottomright",legend=c("profile-l","prior"),lty=c(2,1))
 	}
 }
 
@@ -54,4 +54,17 @@ ml <- function(C,n=8){
 	i <- ((I-1) %% d[1])+1
 	j <- ((I-1) %/% d[1])+1
 	return(data.frame(rows=i,cols=j))
+}
+
+if (all(c("x","prior") %in% ls())){
+	png(file="prof-ll.png",width=4000,height=3000,res=200)
+	par(
+		mfrow=c(
+			ceiling(sqrt(NCOL(x))),
+			floor(sqrt(NCOL(x)))
+		),
+		mar=c(5, 4, 4, 4) + 0.1
+	)
+	pl_proff(x,prior)
+	dev.off()
 }
