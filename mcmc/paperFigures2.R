@@ -205,7 +205,7 @@ StateVars <- function(ex,y,h='EPSC',f=identity,v=NULL,m=NULL,...){
 	}
 }
 
-pcpost <- function(x){
+pcpost <- function(x,v=NULL){
 ## Parall Coordinate plot
 	pI <- seq(NCOL(x))
 	m <- sb$Parameter[['!Median']]
@@ -226,15 +226,27 @@ pcpost <- function(x){
 	axis(2)
 	axis(1,at=pI,labels=colnames(x),xpd=TRUE)
 	## add Dutta Roy best logLikelihood
-	o <- order(colSums(v["EPSC",grep("DuttaRoy",names(ex)),]),decreasing=TRUE)
-	lines(pI,x[head(o,1),],col=borderColor['EPSC','DuttaRoy WT'],lwd=3);
+	if (!missing(v)){
+		o <- order(colSums(v["EPSC",grep("DuttaRoy",names(ex)),]),decreasing=TRUE)
+		lines(pI,x[head(o,1),],col=borderColor['EPSC','DuttaRoy WT'],lwd=3);
 
-	o <- order(colSums(v["EPSC",grep("DataXue",names(ex)),]),decreasing=TRUE)
-	lines(pI,x[head(o,1),],col=borderColor['EPSC','Xue WT'],lwd=3);
+		o <- order(colSums(v["EPSC",grep("DataXue",names(ex)),]),decreasing=TRUE)
+		lines(pI,x[head(o,1),],col=borderColor['EPSC','Xue WT'],lwd=3);
 
-	o <- order(colSums(v["EPSC",grep("DataBasu",names(ex)),]),decreasing=TRUE)
-	lines(pI,x[head(o,1),],col=borderColor['EPSC','Basu WT'],lwd=3);
-	legend("topleft",legend=c("ML","best fit Dutta Roy","best fit Xue","best fit Basu"),lty=c(1,1,1,1),lwd=c(3,3,3,3),col=c("red3",borderColor['EPSC','DuttaRoy WT'],borderColor['EPSC','Xue WT'],borderColor['EPSC','Basu WT']))
+		o <- order(colSums(v["EPSC",grep("DataBasu",names(ex)),]),decreasing=TRUE)
+		lines(pI,x[head(o,1),],col=borderColor['EPSC','Basu WT'],lwd=3);
+		legend("topleft",
+			legend=c("ML","best fit Dutta Roy","best fit Xue","best fit Basu"),
+			lty=c(1,1,1,1),
+			lwd=c(3,3,3,3),
+			col=c(
+				"red3",
+				borderColor['EPSC','DuttaRoy WT'],
+				borderColor['EPSC','Xue WT'],
+				borderColor['EPSC','Basu WT']
+			)
+		)
+	}
 }
 
 
@@ -345,24 +357,24 @@ makeFigures <- function(ex,sb,y,x,exFine=ex,yFine=y,sWidth=30){
 	dev.off()
 	pdf(file=sprintf("%s-StateVarsXueWT.pdf",currentBranch),width=cm(25),height=cm(18))
 	par(mfrow=c(3,4))
-	StateVars(ex[c("DataXue10HzWT")],y[c("DataXue10HzWT")],m="WT",h='EPSC',xlab='time',xlim=c(0.0,4.9),v=v[,c("DataXue10HzWT"),,drop=FALSE])
+	StateVars(ex[c("DataXue10HzWT")],y[c("DataXue10HzWT")],m="WT",h='EPSC',xlab='time',xlim=c(0.0,4.9))
 	dev.off()
 	pdf(file=sprintf("%s-StateVarsXueTKO.pdf",currentBranch),width=cm(25),height=cm(18))
 	par(mfrow=c(3,4))
-	StateVars(ex[c("DataXue10HzTKO")],y[c("DataXue10HzTKO")],m="TKO",h='EPSC',xlab='time',xlim=c(0.0,4.9),v=v[,c("DataXue10HzTKO"),,drop=FALSE])
+	StateVars(ex[c("DataXue10HzTKO")],y[c("DataXue10HzTKO")],m="TKO",h='EPSC',xlab='time',xlim=c(0.0,4.9))
 	dev.off()
 	## same as png
 	png(file=sprintf("%s-StateVarsXue.png",currentBranch),width=4000,height=3000,res=150)
 	par(mfrow=c(4,6))
-	StateVars(ex[c("DataXue10HzWT","DataXue10HzTKO")],y[c("DataXue10HzWT","DataXue10HzTKO")],h='EPSC',xlab='time',xlim=c(0.0,4.9),v=v[,c("DataXue10HzWT","DataXue10HzTKO"),])
+	StateVars(ex[c("DataXue10HzWT","DataXue10HzTKO")],y[c("DataXue10HzWT","DataXue10HzTKO")],h='EPSC',xlab='time',xlim=c(0.0,4.9))
 	dev.off()
 	png(file=sprintf("%s-StateVarsXueWT.png",currentBranch),width=2500,height=1800,res=150)
 	par(mfrow=c(3,4))
-	StateVars(ex[c("DataXue10HzWT")],y[c("DataXue10HzWT")],m="WT",h='EPSC',xlab='time',xlim=c(0.0,4.9),v=v[,c("DataXue10HzWT"),,drop=FALSE])
+	StateVars(ex[c("DataXue10HzWT")],y[c("DataXue10HzWT")],m="WT",h='EPSC',xlab='time',xlim=c(0.0,4.9))
 	dev.off()
 	png(file=sprintf("%s-StateVarsXueTKO.png",currentBranch),width=2500,height=1800,res=150)
 	par(mfrow=c(3,4))
-	StateVars(ex[c("DataXue10HzTKO")],y[c("DataXue10HzTKO")],m="TKO",h='EPSC',xlab='time',xlim=c(0.0,4.9),v=v[,c("DataXue10HzTKO"),,drop=FALSE])
+	StateVars(ex[c("DataXue10HzTKO")],y[c("DataXue10HzTKO")],m="TKO",h='EPSC',xlab='time',xlim=c(0.0,4.9))
 	dev.off()
 
 	## State Variables for Basu
@@ -373,6 +385,6 @@ makeFigures <- function(ex,sb,y,x,exFine=ex,yFine=y,sWidth=30){
 
 	png(file=sprintf("%s-sample.png",currentBranch),width=4000,height=1000,res=150)
 	par(las=2,xpd=TRUE,mar=c(7, 4, 4, 2) + 0.1)
-	pcpost(x)
+	pcpost(x,v)
 	dev.off()
 }
