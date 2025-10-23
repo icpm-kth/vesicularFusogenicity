@@ -103,7 +103,7 @@ if ("y" %in% ls()){
 exfine <- ex
 for (i in seq_along(exfine)){
 	t_ <- exfine[[i]]$outputTimes
-	exfine[[i]]$outputTimes <- sort(c(t_,seq(min(t_),max(t_),length.out=1321)))
+	exfine[[i]]$outputTimes <- sort(c(t_,seq(min(t_)-0.1,max(t_)+0.1,length.out=1321)))
 }
 sfine <- simcf(exfine,modelName,parMap=uqsa::log10ParMap)
 
@@ -111,6 +111,9 @@ if ("yfine" %in% ls()){
 	message("using pre-existing simulation results.")
 } else {
 	yfine <- sfine(t(Xo[1:9,]))
+	for (i in seq_along(yfine)){
+		rownames(yfine[[i]]$state) <- rownames(sb$Compound)
+	}
 }
 
 save(Xo,y,ex,sb,exfine,yfine,file=sprintf("%s.Rdata",prefix))

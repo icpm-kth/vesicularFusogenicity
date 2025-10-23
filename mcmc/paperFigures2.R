@@ -1,4 +1,13 @@
-require(SBtabVFGEN)
+library(SBtabVFGEN)
+library(tikzDevice)
+
+rgb255 <- function(r,g,b,a){
+	return(rgb(r,g,b,a,maxColorValue=255))
+}
+
+alpha <- function(N,k=-0.5){ # alpha should never be 0
+	return(ceiling(255*exp(k*log(N))))
+}
 
 branch <- function(){
 	if (require("gitr")){
@@ -197,9 +206,11 @@ StateVars <- function(ex,y,h='EPSC',f=identity,v=NULL,m=NULL,...){
 		} else {
 			yl <- quantile(as.numeric(y[[1]]$state[j,,]),probs=c(0.05,0.95),na.rm=TRUE)
 		}
-		bw <- mean(diff(n[[i]]))
-
-		boxplot(t(y[[i]]$state[j,,]),at=n[[i]],bty="n",outline=FALSE,main=m[i],ylab=rownames(y[[i]]$state)[j],ylim=yl,boxwex=bw/2,names=n[[i]],...)
+		N <- dim(y[[i]]$state)[3]
+		#bw <- mean(diff(n[[i]]))
+		matplot(n[[i]],(y[[i]]$state[j,,]),bty="n",main=m[i],ylab=rownames(y[[i]]$state)[j],ylim=yl,lty=1,type="l",col=rgb255(0,0,0,alpha(N)))
+		matplot(n[[i]],(y[[i]]$state[j,,seq(sqrt(N))]),add=TRUE,lty=1,type="l",col=rgb255(0,0,0,alpha(sqrt(N))))
+		#boxplot(t(y[[i]]$state[j,,]),at=n[[i]],bty="n",outline=FALSE,main=m[i],ylab=rownames(y[[i]]$state)[j],ylim=yl,boxwex=bw/2,names=n[[i]],...)
 		lines(n[[i]],y[[i]]$state[j,,1],col="red4")
 		}
 	}
@@ -212,11 +223,11 @@ pcpost <- function(x,v=NULL){
 	u <- m+sb$Parameter[['!Std']]
 	l <- m-sb$Parameter[['!Std']]
 	names(pI) <- colnames(x)
-	a <- 255*exp(-0.5*log(NROW(x)))   # an alpha value that decreases with sample size
-	n <- round(exp(0.5*log(NROW(x)))) # a smaller number than NROW(x) but increases with sample size
+	a <- alpha(NROW(x))   # an alpha value that decreases with sample size
+	n <- round(exp(0.5*log(NROW(x)))) # a smaller number than NROW(x) but increases with sample size, like sqrt(NROW(x)), but maybe other exponents are better?
 	print(a)
-	matplot(pI,t(x),type="l",lty=1,col=rgb(1,1,1,ceiling(a),maxColorValue=255),main="Sample in logarithmic space",xlab=NA,ylab="log10(par)",axes = FALSE,lw=3, ylim=c(-6,5))
-	matplot(pI,t(head(x,n)),type="l",lty=1,col=rgb(1,1,1,ceiling(255*exp(-0.5*log(n))),maxColorValue=255),axes = FALSE,lw=4,add=TRUE)
+	matplot(pI,t(x),type="l",lty=1,col=rgb255(1,1,1,ceiling(a)),main="Sample in logarithmic space",xlab=NA,ylab="log10(par)",axes = FALSE,lw=3, ylim=c(-6,5))
+	matplot(pI,t(head(x,n)),type="l",lty=1,col=rgb255(1,1,1,ceiling(255*exp(-0.5*log(n)))),axes = FALSE,lw=4,add=TRUE)
 	arrows(pI,m,pI,u,angle=90,col="black",lw=2)
 	arrows(pI,m,pI,l,angle=90,col="black",lw=2)
 
@@ -345,40 +356,126 @@ makeFigures <- function(ex,sb,y,x,exFine=ex,yFine=y,sWidth=30){
 
 
 	## State Variables DR
-	pdf(file=sprintf("%s-StateVarsDuttaRoy.pdf",currentBranch),width=cm(60),height=cm(30))
+	# pdf(file=sprintf("%s-StateVarsDuttaRoy.pdf",currentBranch),width=cm(60),height=cm(30))
+	png(file=sprintf("%s-StateVarsDuttaRoy.png",currentBranch),width=6000,height=3000,res=150)
 	par(mfrow=c(4,6))
 	StateVars(ex[c("DuttaRoy1Hz","DuttaRoy20Hz")],y[c("DuttaRoy1Hz","DuttaRoy20Hz")],f=seq_along,h='EPSC',xlab='AP number',v=v[,c("DuttaRoy1Hz","DuttaRoy20Hz"),])
 	dev.off()
 
 	## State Variables for Xue
-	pdf(file=sprintf("%s-StateVarsXue.pdf",currentBranch),width=cm(40),height=cm(30))
+	png(file=sprintf("%s-StateVarsXue.png",currentBranch),width=4000,height=3000,res=150)
 	par(mfrow=c(4,6))
 	StateVars(ex[c("DataXue10HzWT","DataXue10HzTKO")],y[c("DataXue10HzWT","DataXue10HzTKO")],h='EPSC',xlab='time',xlim=c(0.0,4.9),v=v[,c("DataXue10HzWT","DataXue10HzTKO"),])
 	dev.off()
-	pdf(file=sprintf("%s-StateVarsXueWT.pdf",currentBranch),width=cm(25),height=cm(18))
-	par(mfrow=c(3,4))
-	StateVars(ex[c("DataXue10HzWT")],y[c("DataXue10HzWT")],m="WT",h='EPSC',xlab='time',xlim=c(0.0,4.9))
-	dev.off()
-	pdf(file=sprintf("%s-StateVarsXueTKO.pdf",currentBranch),width=cm(25),height=cm(18))
-	par(mfrow=c(3,4))
-	StateVars(ex[c("DataXue10HzTKO")],y[c("DataXue10HzTKO")],m="TKO",h='EPSC',xlab='time',xlim=c(0.0,4.9))
-	dev.off()
-	## same as png
-	png(file=sprintf("%s-StateVarsXue.png",currentBranch),width=4000,height=3000,res=150)
-	par(mfrow=c(4,6))
-	StateVars(ex[c("DataXue10HzWT","DataXue10HzTKO")],y[c("DataXue10HzWT","DataXue10HzTKO")],h='EPSC',xlab='time',xlim=c(0.0,4.9))
-	dev.off()
-	png(file=sprintf("%s-StateVarsXueWT.png",currentBranch),width=2500,height=1800,res=150)
-	par(mfrow=c(3,4))
-	StateVars(ex[c("DataXue10HzWT")],y[c("DataXue10HzWT")],m="WT",h='EPSC',xlab='time',xlim=c(0.0,4.9))
-	dev.off()
-	png(file=sprintf("%s-StateVarsXueTKO.png",currentBranch),width=2500,height=1800,res=150)
-	par(mfrow=c(3,4))
-	StateVars(ex[c("DataXue10HzTKO")],y[c("DataXue10HzTKO")],m="TKO",h='EPSC',xlab='time',xlim=c(0.0,4.9))
-	dev.off()
 
+	png(file=sprintf("%s-StateVarsXueWT.pdf",currentBranch),width=2500,height=1800,res=150)
+	par(mfrow=c(3,4))
+	StateVars(ex[c("DataXue10HzWT")],y[c("DataXue10HzWT")],m="WT",h='EPSC',xlab='time',xlim=c(0.0,4.9))
+	dev.off()
+	png(file=sprintf("%s-StateVarsXueTKO.pdf",currentBranch),width=2500,height=1800,res=150)
+	par(mfrow=c(3,4))
+	StateVars(ex[c("DataXue10HzTKO")],y[c("DataXue10HzTKO")],m="TKO",h='EPSC',xlab='time',xlim=c(0.0,4.9))
+	dev.off()
+	if (requireNamespace("tikzDevice")){
+		setTikzDefaults(overwrite = TRUE)
+		defOpt <- getOption("tikzLatexPackages")
+		options(
+		 tikzLatexPackages=c(
+		  defOpt,
+		  "\\usepackage[utf8]{inputenc}",
+		  "\\usepackage[T1]{fontenc}",
+		  "\\usepackage{amsmath,amssymb}",
+		  "\\usepackage[sfdefault,lining]{FiraSans}"
+		 )
+		)
+		tikzSize <- c(width=4.5,height=4)
+		tikz(file=sprintf("%s-10Hz-WT-Vph-Vpl.tex",currentBranch),
+			standAlone=TRUE,
+			width=tikzSize['width'],
+			height=tikzSize['height']
+		)
+		i <- which(exfine$DataXue10HzWT$outputTimes<=2)
+		tm <- exfine$DataXue10HzWT$outputTimes[i]
+		Vpl <- yfine$DataXue10HzWT$state['Vpl',i,1]
+		Vph <- yfine$DataXue10HzWT$state['Vph',i,1]
+		plot(tm,Vpl,
+			type="l",
+			xlab="time",
+			ylab="number of vesicles",
+			main="Simulations for 10 Hz, WT",
+			col="orange4",
+			ylim=c(0,8e3)
+		)
+		lines(tm,Vph,col="navy")
+		legend("topright",
+			legend=c("$[V^{\\text{prim}}_{\\text{low}}N^{\\text{occ}}]$"," ","$[V^{\\text{prim}}_{\\text{high}}N^{\\text{occ}}]$"),
+			lty=c(1,NA,1),
+			col=c("orange4","white","navy")
+		)
+		dev.off()
+
+		Cal <- yfine$DataXue10HzWT$state['Cal',i,1]
+		Cag <- yfine$DataXue10HzWT$state['Cag',i,1]
+		tikz(file=sprintf("%s-10Hz-WT-Cal-Cag.tex",currentBranch),
+			standAlone=TRUE,
+			width=tikzSize['width'],
+			height=tikzSize['height']
+		)
+		plot(tm,Cal,
+			type="l",
+			xlab="time",
+			ylab="Calcium",
+			main="Calcium, 10\\,Hz, wild type (WT)",
+			col="magenta4",
+			ylim=c(0,1.2)
+		)
+		lines(tm,Cag,col="cyan4")
+		legend("right",
+			legend=c("$[\\text{Ca}_{\\text{g}}^{2+}]$","","$[\\text{Ca}_{\\ell}^{2+}]$"),
+			lty=c(1,NA,1),
+			col=c("cyan4","white","magenta4")
+		)
+		dev.off()
+
+		tikz(file=sprintf("%s-1Hz-DR-Cal-Cag.tex",currentBranch),
+			standAlone=TRUE,
+			width=tikzSize['width'],
+			height=tikzSize['height']
+		)
+		plot(exfine$DuttaRoy1Hz$outputTimes[i],yfine$DuttaRoy1Hz$state['Cal',i,1],type="l",xlab="time",ylab="Calcium",main="[DuttaRoy] Calcium, 1\\,Hz, wild type (WT)",col="magenta4",ylim=c(0,0.5))
+		lines(exfine$DuttaRoy1Hz$outputTimes[i],yfine$DuttaRoy1Hz$state['Cag',i,1],col="cyan4")
+		legend("topright",legend=c("$[\\text{Ca}_{\\text{g}}^{2+}]$","","$[\\text{Ca}_{\\ell}^{2+}]$"),lty=c(1,NA,1),col=c("cyan4","white","magenta4"))
+		dev.off()
+
+		tikz(file=sprintf("%s-10Hz-WT-EPSC.tex",currentBranch),standAlone=TRUE,width=tikzSize['width'],height=tikzSize['height'])
+		plot(ex$DataXue10HzWT$outputTimes[seq(20)],y$DataXue10HzWT$func['EPSC',seq(20),1],type="p",xlab="time",ylab="\\texttt{EPSC}",main="Simulation for 10 Hz, WT",col="blue4")
+		#errorBars(tm,ex$DataXue10HzWT$outputValues$EPSC,ex$DataXue10HzWT$errorValues$EPSC,col="red4")
+		legend("topright",legend=c("Simulation","Data, Xue et al. (2008)"),lty=c(1,NA),pch=c(NA,1),col=c("blue4","red"))
+		dev.off()
+	} else {
+		png(file=sprintf("%s-10Hz-WT-Cal-Cag.png",currentBranch),width=1000,height=1000,res=150)
+		plot(exfine$DataXue10HzWT$outputTimes,yfine$DataXue10HzWT$state['Cal',,1],type="l",xlab="time",ylab="Calcium",main="local and global Calcium",col="magenta4",ylim=c(0,1.2))
+		lines(exfine$DataXue10HzWT$outputTimes,yfine$DataXue10HzWT$state['Cag',,1],col="cyan4")
+		legend("topleft",legend=c("[Caˡ]","[Caᵍ]"),lty=1,col=c("magenta4","cyan4"))
+		dev.off()
+
+		png(file=sprintf("%s-10Hz-WT-Vph-Vpl.png",currentBranch),width=1000,height=1000,res=150)
+		tm <- exfine$DataXue10HzWT$outputTimes
+		Vpl <- yfine$DataXue10HzWT$state['Vpl',,1]
+		Vph <- yfine$DataXue10HzWT$state['Vph',,1]
+		plot(tm,Vpl,type="l",xlab="time",ylab="number of vesicles",main="Simulations for 10 Hz, WT",col="orange4",ylim=c(0,8e3))
+		lines(tm,Vph,col="navy")
+		legend("topright",legend=c("[VplNocc]","[VphNocc]"),lty=1,col=c("orange4","navy"))
+		dev.off()
+
+		png(file=sprintf("%s-10Hz-WT-EPSC.png",currentBranch),width=1000,height=1000,res=150)
+		plot(exfine$DataXue10HzWT$outputTimes,yfine$DataXue10HzWT$func['EPSC',,1],type="l",xlab="time",ylab="EPSC",main="simulation for 10 Hz, WT",col="blue4")
+		errorBars(ex$DataXue10HzWT$outputTimes,ex$DataXue10HzWT$outputValues$EPSC,ex$DataXue10HzWT$errorValues$EPSC,col="red4")
+		legend("topright",legend=c("Simulation","Data, Xue et al. (2008)"),lty=c(1,NA),pch=c(NA,1),col=c("blue4","red"))
+		dev.off()
+	}
 	## State Variables for Basu
-	pdf(file=sprintf("%s-StateVarsBasu.pdf",currentBranch),width=cm(60),height=cm(40))
+	png(file=sprintf("%s-StateVarsBasu.png",currentBranch),width=6000,height=4000,res=150)
 	par(mfrow=c(4,6))
 	StateVars(ex[c("DataBasuWT","DataBasuKI")],y[c("DataBasuWT","DataBasuKI")],h='EPSC',xlab='time',xlim=c(0.0,4.9),v=v[,c("DataBasuWT","DataBasuKI"),])
 	dev.off()
