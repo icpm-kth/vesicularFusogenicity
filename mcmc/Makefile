@@ -10,3 +10,6 @@ all: vesicularFusogenicity.so
 
 %.so: ../C/%_gvf.c
 	$(CC) -shared $(CFLAGS) -o $@ $^ $(LIBS)
+
+%.pdf: %.tex
+	pdflatex $^
