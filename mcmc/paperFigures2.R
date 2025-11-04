@@ -32,6 +32,17 @@ barplotWithBoxes <- function(height,errBar,boxes, barBorder="black", barFill="li
 	return(barp)
 }
 
+corOrder <- function(C,n=10){
+	if (diff(dim(C))!=0) {
+		C <- cor(C)
+	}
+	U <- abs(C*upper.tri(C,diag=FALSE))
+	o <- order(U,decreasing=TRUE)
+	i <- ((head(o)-1) %% NROW(C))+1
+	j <- ((head(o)-1) %/% NROW(C))+1
+	return(data.frame(i=i,j=j))
+}
+
 ## conversion function, where the function's name is the unit of measurement and value is what plotting functions expect
 cm <- \(l) {l/2.54} # so, this is read as cm(x) -> x in inches
 
@@ -203,8 +214,9 @@ pcpost <- function(x){
 	u <- m+sb$Parameter[['!Std']]
 	l <- m-sb$Parameter[['!Std']]
 	names(pI) <- colnames(x)
-	a <- exp(-NROW(x)/100)
-	matplot(pI,t(x),type="l",lty=1,col=rgb(0.1,0.1,0.1,a),main="Sample in logarithmic space",xlab=NA,ylab="log10(par)",axes = FALSE,lw=3, ylim=c(-8,5))
+	a <- 0.5*exp(-0.25*log(NROW(x)))
+	print(a)
+	matplot(pI,t(x),type="l",lty=1,col=rgb(0.1,0.1,0.1,a),main="Sample in logarithmic space",xlab=NA,ylab="log10(par)",axes = FALSE,lw=3, ylim=c(-8,8))
 	arrows(pI,m,pI,u,angle=90,col="black",lw=2)
 	arrows(pI,m,pI,l,angle=90,col="black",lw=2)
 
@@ -340,5 +352,11 @@ makeFigures <- function(ex,sb,y,x,exFine=ex,yFine=y,sWidth=30){
 	png(file=sprintf("%s-sample.png",currentBranch),width=4000,height=1000,res=150)
 	par(las=2,xpd=TRUE,mar=c(7, 4, 4, 2) + 0.1)
 	pcpost(x)
+	dev.off()
+
+	png(file=sprintf("%s-correlated-pairs.png",currentBranch), width=4000, height=4000,res=150)
+	co <- corOrder(cor(x),10)
+	j <- unique(unlist(co))
+	showPosterior(x[,j],rprior(NROW(x))[,j])
 	dev.off()
 }

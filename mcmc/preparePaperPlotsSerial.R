@@ -66,7 +66,7 @@ plot(l,type="l")
 N <- length(l)
 
 dev.new()
-
+options(mc.cores=parallel::detectCores())
 s <- simulator.c(ex,modelName,parMap=uqsa::log10ParMap)
 o <- order(l,decreasing=TRUE)
 Xo <- x[o,]
