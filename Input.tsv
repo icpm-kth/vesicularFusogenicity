@@ -1,12 +1,11 @@
-!!SBtab	Document='vesicularFusogenicity' TableName='Input'		
-!ID	!DefaultValue	!Unit	!Comment
-complexinMutBoolean	0	1	used to turn global fusogenicity (complexin) mutation on (1) or off (0)
-BasuB	0	1	used to change Ca parameters to the increased external Ca in the Basu paper
-Munc13Boolean	0	1	used to turn off p3 in Basu KI mutation
-Cag0Def	0.1	microM	
-Cal0Def	0.1	microM	
-RRP0	100	1	RRP at t=0
-EPSC0	100	1	EPSC at t=0
-relSize	1	1	relative size of the cell (to Xue)
-rrp_ss	10000	1	Xue RRP
-b	0	1	Boolean to turn on/off RRP correction
+!!SBtab	Document='vesicularFusogenicity' TableName='Input'				
+!ID	!Name	!LaTeX	!DefaultValue	!Unit	!Comment
+cplxMutB	cplxMutB	\texttt{cplxMutB}	0	1	used to turn global fusogenicity (complexin) mutation on (1) or off (0)
+BasuCaB	BasuCaB	\texttt{BasuCaB}	0	1	used to change Ca parameters to the increased external Ca in the Basu paper
+Munc13MutB	Munc13MutB	\texttt{Munc13MutB}	0	1	used to turn off q_minus in Basu KI mutation
+Cag0Def	Cag0Def	[\text{Ca}_{\text{g}}^{2+}]	0.1	microM	in plots, there is no distinction between the two: Cag0Def and Cag0
+Cal0Def	Cal0Def	[\text{Ca}_{\ell}^{2+}]	0.1	microM	in plots, there is no distinction between the two: Cal0Def and Cal0
+RRP0	RRP0	\texttt{RRP0}	100	1	RRP at t=0
+EPSC0	EPSC0	\texttt{EPSC0}	100	1	EPSC at t=0
+srrp	srrp	\bar{\text{rrp}}	10000	1	Xue RRP at steady state
+NtotAbs	NtotAbsB	\texttt{N}_{\text{tot.}^{\text{abs}}}	0	1	Boolean to turn on/off RRP correction

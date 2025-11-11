@@ -1,22 +1,21 @@
 TITLE vesicularFusogenicity
 COMMENT
 	automatically generated from an SBtab file
-	date: Wed Oct 22 13:06:58 2025
+	date: Tue Nov 11 14:50:08 2025
 ENDCOMMENT
 NEURON {
 	SUFFIX vesicularFusogenicity : OR perhaps POINT_PROCESS ?
-	RANGE complexinMutBoolean : input
-	RANGE BasuB : input
-	RANGE Munc13Boolean : input
+	RANGE cplxMutB : input
+	RANGE BasuCaB : input
+	RANGE Munc13MutB : input
 	RANGE Cag0Def : input
 	RANGE Cal0Def : input
 	RANGE RRP0 : input
 	RANGE EPSC0 : input
-	RANGE relSize : input
-	RANGE rrp_ss : input
-	RANGE b : input
+	RANGE srrp : input
+	RANGE NtotAbs : input
 	RANGE EPSC, RRP, RRP1, PvR, Ntot_rec, cMutE_is_small : output
-	RANGE kf : assigned
+	RANGE kfus : assigned
 	RANGE Kh : assigned
 	RANGE Cag0 : assigned
 	RANGE Cal0 : assigned
@@ -26,16 +25,16 @@ NEURON {
 	RANGE CagPhysRatio : assigned
 	RANGE k1f_Ca : assigned
 	RANGE k2f_Ca : assigned
-	RANGE k5f_Ca : assigned
+	RANGE k4_Ca : assigned
 	RANGE notKIB : assigned
-	RANGE k3f : assigned
-	RANGE k4f : assigned
-	RANGE p3 : assigned
-	RANGE p4 : assigned
+	RANGE q_minus : assigned
+	RANGE q_plus : assigned
+	RANGE k3minus : assigned
+	RANGE k3plus : assigned
 	RANGE c1 : assigned
 	RANGE CaStep : assigned
-	RANGE pl : assigned
-	RANGE ph : assigned
+	RANGE p3_minus_Ca : assigned
+	RANGE p3_plus_Ca : assigned
 	RANGE Cag, Cal, Vdh, Vdl, Vph, Vpl, Np, Nu : compound
 }
 CONSTANT {
@@ -43,45 +42,44 @@ CONSTANT {
 }
 PARAMETER {
 	k1f0 = 0.137118 (/s): does not appear in reactions.
-	k1f = 0.343874 (/s): does not appear in reactions.
+	k1f1 = 0.343874 (/s): does not appear in reactions.
 	k1b = 0.0876443 (/s): Np<=>Vdh, Np<=>Vdl
 	k2f0 = 8.57173 (/s): does not appear in reactions.
-	k2f = 46.4375 (/s): does not appear in reactions.
+	k2f1 = 46.4375 (/s): does not appear in reactions.
 	k2b = 0.00025276 (1): Vdh<=>Vph, Vdl<=>Vpl
-	k34Base = 0.0135364 (/s): does not appear in reactions.
-	k5f0 = 112.881 (/s): does not appear in reactions.
-	k5f = 79.0703 (/s): does not appear in reactions.
-	taug = 0.107288 (s): NULL <=>Cag
-	taul = 0.415389 (s): NULL <=>Cal
+	k3 = 0.0135364 (/s): does not appear in reactions.
+	k4f0 = 112.881 (/s): does not appear in reactions.
+	k4f1 = 79.0703 (/s): does not appear in reactions.
+	tau_g = 0.107288 (s): NULL <=>Cag
+	tau_l = 0.415389 (s): NULL <=>Cal
 	dCagDef = 0.410707 (microM): does not appear in reactions.
 	dCalDef = 82.9367 (microM): does not appear in reactions.
 	KhDef = 2.69114 (microM): does not appear in reactions.
-	complexin_Kh = 76.5072 (microM): does not appear in reactions.
+	cplxKh = 76.5072 (microM): does not appear in reactions.
 	c0 = 3.56609 (1): does not appear in reactions.
-	fus = 0.151651 (1): does not appear in reactions.
-	het = 0.339112 (1): does not appear in reactions.
-	complexinMutEffect = 0.346547 (/s): does not appear in reactions.
-	Munc13Effect = 2.89588 (/s): does not appear in reactions.
+	kfusDef = 0.151651 (1): does not appear in reactions.
+	khet = 0.339112 (1): does not appear in reactions.
+	cplxMutEff = 0.346547 (/s): does not appear in reactions.
+	Munc13Eff = 2.89588 (/s): does not appear in reactions.
 	Munc13Cag0 = 1.01411 (1): does not appear in reactions.
 	Munc13Cal0 = 0.22286 (1): does not appear in reactions.
 	Munc13_dCag = 0.105072 (1): does not appear in reactions.
 	Munc13_dCal = 0.317507 (1): does not appear in reactions.
-	a = 0.0229156 (1): does not appear in reactions.
-	rrp_ss_dr = 21.4831 (1): does not appear in reactions.
-	complexinMutBoolean  = 0 (1) : an input
-	BasuB  = 0 (1) : an input
-	Munc13Boolean  = 0 (1) : an input
+	NtotRel = 0.0229156 (1): does not appear in reactions.
+	srrp_dr = 21.4831 (1): does not appear in reactions.
+	cplxMutB  = 0 (1) : an input
+	BasuCaB  = 0 (1) : an input
+	Munc13MutB  = 0 (1) : an input
 	Cag0Def  = 0.1 (microM) : an input
 	Cal0Def  = 0.1 (microM) : an input
 	RRP0  = 100 (1) : an input
 	EPSC0  = 100 (1) : an input
-	relSize  = 1 (1) : an input
-	rrp_ss  = 10000 (1) : an input
-	b  = 0 (1) : an input
+	srrp  = 10000 (1) : an input
+	NtotAbs  = 0 (1) : an input
 }
 ASSIGNED {
 	time (millisecond) : alias for t
-	kf : a pre-defined algebraic expression
+	kfus : a pre-defined algebraic expression
 	Kh : a pre-defined algebraic expression
 	Cag0 : a pre-defined algebraic expression
 	Cal0 : a pre-defined algebraic expression
@@ -91,16 +89,16 @@ ASSIGNED {
 	CagPhysRatio : a pre-defined algebraic expression
 	k1f_Ca : a pre-defined algebraic expression
 	k2f_Ca : a pre-defined algebraic expression
-	k5f_Ca : a pre-defined algebraic expression
+	k4_Ca : a pre-defined algebraic expression
 	notKIB : a pre-defined algebraic expression
-	k3f : a pre-defined algebraic expression
-	k4f : a pre-defined algebraic expression
-	p3 : a pre-defined algebraic expression
-	p4 : a pre-defined algebraic expression
+	q_minus : a pre-defined algebraic expression
+	q_plus : a pre-defined algebraic expression
+	k3minus : a pre-defined algebraic expression
+	k3plus : a pre-defined algebraic expression
 	c1 : a pre-defined algebraic expression
 	CaStep : a pre-defined algebraic expression
-	pl : a pre-defined algebraic expression
-	ph : a pre-defined algebraic expression
+	p3_minus_Ca : a pre-defined algebraic expression
+	p3_plus_Ca : a pre-defined algebraic expression
 	ReactionFlux1 : a flux, for use in DERIVATIVE mechanism
 	ReactionFlux2 : a flux, for use in DERIVATIVE mechanism
 	ReactionFlux3 : a flux, for use in DERIVATIVE mechanism
@@ -119,35 +117,35 @@ ASSIGNED {
 }
 PROCEDURE assign_calculated_values() {
 	time = t : an alias for the time variable, if needed.
-	kf = fus*(1 - complexinMutBoolean*complexinMutEffect + Munc13Boolean*Munc13Effect) : assignment for expression kf
-	Kh = (KhDef+complexinMutBoolean*complexin_Kh) : assignment for expression Kh
-	Cag0 = Cag0Def*(1+BasuB*Munc13Cag0) : assignment for expression Cag0
-	Cal0 = Cal0Def*(1+BasuB*Munc13Cal0) : assignment for expression Cal0
-	dCag = dCagDef*(1+BasuB*Munc13_dCag) : assignment for expression dCag
-	dCal = dCalDef*(1+BasuB*Munc13_dCal) : assignment for expression dCal
+	kfus = kfusDef*(1 - cplxMutB*cplxMutEff + Munc13MutB*Munc13Eff) : assignment for expression kfus
+	Kh = (KhDef+cplxMutB*cplxKh) : assignment for expression Kh
+	Cag0 = Cag0Def*(1+BasuCaB*Munc13Cag0) : assignment for expression Cag0
+	Cal0 = Cal0Def*(1+BasuCaB*Munc13Cal0) : assignment for expression Cal0
+	dCag = dCagDef*(1+BasuCaB*Munc13_dCag) : assignment for expression dCag
+	dCal = dCalDef*(1+BasuCaB*Munc13_dCal) : assignment for expression dCal
 	Cag_Cag0 = (Cag-Cag0) : assignment for expression Cag_Cag0
 	CagPhysRatio = (2*Cag0/(CagPHYS+Cag0)) : assignment for expression CagPhysRatio
-	k1f_Ca = k1f0*CagPhysRatio + k1f*Cag_Cag0 : assignment for expression k1f_Ca
-	k2f_Ca = k2f0*CagPhysRatio + k2f*Cag_Cag0 : assignment for expression k2f_Ca
-	k5f_Ca = k5f0*CagPhysRatio + k5f*Cag_Cag0 : assignment for expression k5f_Ca
-	notKIB = (1-Munc13Boolean) : assignment for expression notKIB
-	k3f = kf*(1-het*notKIB)*0.5*k34Base : assignment for expression k3f
-	k4f = kf*(1+het*notKIB)*0.5*k34Base : assignment for expression k4f
-	p3 = kf*(1-het*notKIB)*0.5 : assignment for expression p3
-	p4 = kf*(1+het*notKIB)*0.5 : assignment for expression p4
+	k1f_Ca = k1f0*CagPhysRatio + k1f1*Cag_Cag0 : assignment for expression k1f_Ca
+	k2f_Ca = k2f0*CagPhysRatio + k2f1*Cag_Cag0 : assignment for expression k2f_Ca
+	k4_Ca = k4f0*CagPhysRatio + k4f1*Cag_Cag0 : assignment for expression k4_Ca
+	notKIB = (1-Munc13MutB) : assignment for expression notKIB
+	q_minus = kfus*(1-khet*notKIB)*0.5 : assignment for expression q_minus
+	q_plus = kfus*(1+khet*notKIB)*0.5 : assignment for expression q_plus
+	k3minus = q_minus*k3 : assignment for expression k3minus
+	k3plus = q_plus*k3 : assignment for expression k3plus
 	c1 = (1+c0) : assignment for expression c1
 	CaStep = Cal^c1/(Cal^c1+Kh^c1) : assignment for expression CaStep
-	pl = p3*CaStep : assignment for expression pl
-	ph = p4*CaStep : assignment for expression ph
-	ReactionFlux1 = Cag0/taug-Cag/taug : flux expression ReactionFlux1
-	ReactionFlux2 = Cal0/taul-Cal/taul : flux expression ReactionFlux2
+	p3_minus_Ca = q_minus*CaStep : assignment for expression p3_minus_Ca
+	p3_plus_Ca = q_plus*CaStep : assignment for expression p3_plus_Ca
+	ReactionFlux1 = Cag0/tau_g-Cag/tau_g : flux expression ReactionFlux1
+	ReactionFlux2 = Cal0/tau_l-Cal/tau_l : flux expression ReactionFlux2
 	ReactionFlux3 = k1f_Ca*Np-k1b*Vdh : flux expression ReactionFlux3
 	ReactionFlux4 = k2f_Ca*Vdh-k2b*Vph : flux expression ReactionFlux4
-	ReactionFlux5 = k4f*Vph : flux expression ReactionFlux5
-	ReactionFlux6 = k5f_Ca*Nu : flux expression ReactionFlux6
+	ReactionFlux5 = k3plus*Vph : flux expression ReactionFlux5
+	ReactionFlux6 = k4_Ca*Nu : flux expression ReactionFlux6
 	ReactionFlux7 = k1f_Ca*Np-k1b*Vdl : flux expression ReactionFlux7
 	ReactionFlux8 = k2f_Ca*Vdl-k2b*Vpl : flux expression ReactionFlux8
-	ReactionFlux9 = k3f*Vpl : flux expression ReactionFlux9
+	ReactionFlux9 = k3minus*Vpl : flux expression ReactionFlux9
 }
 STATE {
 	Cag (microM) : a state variable
@@ -167,7 +165,7 @@ INITIAL {
 	 Vph = 0 : initial condition
 	 Vpl = 0 : initial condition
 	 Np = 0 : initial condition
-	 Nu = (1+a)*rrp_ss+b*rrp_ss_dr : initial condition
+	 Nu = (1+NtotRel)*srrp+NtotAbs*srrp_dr : initial condition
 }
 BREAKPOINT {
 	SOLVE ode METHOD cnexp
@@ -184,10 +182,10 @@ DERIVATIVE ode {
 	Nu' = ReactionFlux5-ReactionFlux6+ReactionFlux9 : affects compound Nu
 }
 PROCEDURE observables_func() {
-	EPSC = (ph*Vph+pl*Vpl)/EPSC0 : Output ID EPSC
+	EPSC = (p3_plus_Ca*Vph+p3_minus_Ca*Vpl)/EPSC0 : Output ID EPSC
 	RRP = Vph+Vpl : Output ID RRP
 	RRP1 = (Vph+Vpl)/RRP0 : Output ID RRP1
-	PvR = (ph*Vph+pl*Vpl)/(Vph+Vpl) : Output ID PvR
+	PvR = (p3_plus_Ca*Vph+p3_minus_Ca*Vpl)/(Vph+Vpl) : Output ID PvR
 	Ntot_rec = Vph+Vpl+Vdh+Vdl+Nu+Np : Output ID Ntot_rec
-	cMutE_is_small = complexinMutEffect<0.9 : Output ID cMutE_is_small
+	cMutE_is_small = cplxMutEff<0.9 : Output ID cMutE_is_small
 }

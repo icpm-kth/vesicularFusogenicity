@@ -1,11 +1,11 @@
 !!SBtab	Document='vesicularFusogenicity' TableName='Reaction'				
 !ID	!KineticLaw	!IsReversible	!Location	!ReactionFormula	!Comment
-ReactionFlux1	Cag0/taug-Cag/taug	TRUE		NULL <=>Cag	
-ReactionFlux2	Cal0/taul-Cal/taul	TRUE		NULL <=>Cal	
+ReactionFlux1	Cag0/tau_g-Cag/tau_g	TRUE		NULL <=>Cag	
+ReactionFlux2	Cal0/tau_l-Cal/tau_l	TRUE		NULL <=>Cal	
 ReactionFlux3	k1f_Ca*Np-k1b*Vdh	TRUE		Np<=>Vdh	
 ReactionFlux4	k2f_Ca*Vdh-k2b*Vph	TRUE		Vdh<=>Vph	
-ReactionFlux5	k4f*Vph	FALSE		Vph<=>Nu	
-ReactionFlux6	k5f_Ca*Nu	FALSE		Nu<=>Np	
+ReactionFlux5	k3plus*Vph	FALSE		Vph<=>Nu	
+ReactionFlux6	k4_Ca*Nu	FALSE		Nu<=>Np	
 ReactionFlux7	k1f_Ca*Np-k1b*Vdl	TRUE		Np<=>Vdl	
 ReactionFlux8	k2f_Ca*Vdl-k2b*Vpl	TRUE		Vdl<=>Vpl	
-ReactionFlux9	k3f*Vpl	FALSE		Vpl<=>Nu	
+ReactionFlux9	k3minus*Vpl	FALSE		Vpl<=>Nu	

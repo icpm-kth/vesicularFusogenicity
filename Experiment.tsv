@@ -1,5 +1,5 @@
 !!SBtab	Document='vesicularFusogenicity' TableName='Experiment'							
-!ID	!Event	!T0	>complexinMutBoolean	>BasuB	>Munc13Boolean	>rrp_ss	rrp_ss_uncertainty	>b
+!ID	!Event	!T0	>cplxMutB	>BasuCaB	>Munc13MutB	>srrp	rrp_ss_uncertainty	>NtotAbs
 DuttaRoyPvR	OneAP	-200	0	0	0	2000	not known	TRUE
 XuePvRandRRPwt	OneAP	-200	0	0	0	10000	-900	FALSE
 DuttaRoy1Hz	AP1Hz	-200	0	0	0	2000	not known	TRUE

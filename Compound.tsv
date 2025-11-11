@@ -1,10 +1,10 @@
-!!SBtab	Document='vesicularFusogenicity' TableName='Compound'			
-!ID	!InitialValue	!Unit	!Location	!Comment
-Cag	0.1	microM	presynaptic spine	Initial value should be similar to input Cag0 (for a short relaxation period), OBS Cag0 is different for Basu
-Cal	0.1	microM	presynaptic spine	Initial value should be similar to input Cal0 (for a short relaxation period), , OBS Cal0 is different for Basu
-Vdh	0	1	presynaptic spine	
-Vdl	0	1	presynaptic spine	
-Vph	0	1	presynaptic spine	
-Vpl	0	1	presynaptic spine	
-Np	0	1	presynaptic spine	Nprimed (earlier Nfree)
-Nu	(1+a)*rrp_ss+b*rrp_ss_dr	1	presynaptic spine	Nunprimed
+!!SBtab	Document='vesicularFusogenicity' 		TableName='Compound'			
+!ID	!Name	!LaTeX	!InitialValue	!Unit	!Location	!Comment
+Cag	Cag	[\text{Ca}_{\text{g}}^{2+}]	0.1	microM	presynaptic spine	Initial value should be similar to the target base value: Cag0
+Cal	Cal	[\text{Ca}_{\ell}^{2+}]	0.1	microM	presynaptic spine	Initial value should be similar to the target base value: Cal0
+Vdh	VdhNo	[V_{\text{high}}^{\text{dock}}N^{\text{occ}}]	0	1	presynaptic spine	V docked (high) in complex with N (occupied)
+Vdl	VdlNo	[V_{\text{low}}^{\text{dock}}N^{\text{occ}}]	0	1	presynaptic spine	V docked (low) in complex with N (occupied)
+Vph	VphNo	[V_{\text{high}}^{\text{prim}}N^{\text{occ}}]	0	1	presynaptic spine	V primed (high) in complex with N (occupied)
+Vpl	VplNo	[V_{\text{low}}^{\text{prim}}N^{\text{occ}}]	0	1	presynaptic spine	V primedl (low) in complex with N (occupied)
+Np	Np	[N^{\text{prim}}]	0	1	presynaptic spine	primed N
+Nu	Nu	[N^{\text{unp}}]	(1+NtotRel)*srrp+NtotAbs*srrp_dr	1	presynaptic spine	unprimed N

@@ -1,8 +1,8 @@
 !!SBtab	Document='vesicularFusogenicity' TableName='Output'		
 !ID	!Formula	!Unit	!Comment
-EPSC	(ph*Vph+pl*Vpl)/EPSC0	1	Note: unnormalized expression, has to be normilized to compare with data
+EPSC	(p3_plus_Ca*Vph+p3_minus_Ca*Vpl)/EPSC0	1	Note: unnormalized expression, has to be normilized to compare with data
 RRP	Vph+Vpl	1	absolute value, shall not be normalized
 RRP1	(Vph+Vpl)/RRP0	1	normalized to [0,1] by RRP[t==0], at first action potential
-PvR	(ph*Vph+pl*Vpl)/(Vph+Vpl)	1	
+PvR	(p3_plus_Ca*Vph+p3_minus_Ca*Vpl)/(Vph+Vpl)	1	
 Ntot_rec	Vph+Vpl+Vdh+Vdl+Nu+Np	1	
-cMutE_is_small	complexinMutEffect<0.9	1	inequality constraint
+cMutE_is_small	cplxMutEff<0.9	1	inequality constraint

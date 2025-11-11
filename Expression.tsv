@@ -1,22 +1,22 @@
 !!SBtab	Document='vesicularFusogenicity' TableName='Expression'		
 !ID	!Formula	!Unit	!Comment
-kf	fus*(1 - complexinMutBoolean*complexinMutEffect + Munc13Boolean*Munc13Effect)	1	
-Kh	(KhDef+complexinMutBoolean*complexin_Kh)	microM	
-Cag0	Cag0Def*(1+BasuB*Munc13Cag0)	microM	
-Cal0	Cal0Def*(1+BasuB*Munc13Cal0)	microM	
-dCag	dCagDef*(1+BasuB*Munc13_dCag)	microM	
-dCal	dCalDef*(1+BasuB*Munc13_dCal)	microM	
+kfus	kfusDef*(1 - cplxMutB*cplxMutEff + Munc13MutB*Munc13Eff)	1	
+Kh	(KhDef+cplxMutB*cplxKh)	microM	
+Cag0	Cag0Def*(1+BasuCaB*Munc13Cag0)	microM	
+Cal0	Cal0Def*(1+BasuCaB*Munc13Cal0)	microM	
+dCag	dCagDef*(1+BasuCaB*Munc13_dCag)	microM	
+dCal	dCalDef*(1+BasuCaB*Munc13_dCal)	microM	
 Cag_Cag0	(Cag-Cag0)	microM
 CagPhysRatio	(2*Cag0/(CagPHYS+Cag0))	1	
-k1f_Ca	k1f0*CagPhysRatio + k1f*Cag_Cag0	1/s	
-k2f_Ca	k2f0*CagPhysRatio + k2f*Cag_Cag0	1/s	
-k5f_Ca	k5f0*CagPhysRatio + k5f*Cag_Cag0	1/s	
-notKIB	(1-Munc13Boolean)	1	
-k3f	kf*(1-het*notKIB)*0.5*k34Base	1/s	
-k4f	kf*(1+het*notKIB)*0.5*k34Base	1/s	
-p3	kf*(1-het*notKIB)*0.5	1	
-p4	kf*(1+het*notKIB)*0.5	1	
+k1f_Ca	k1f0*CagPhysRatio + k1f1*Cag_Cag0	1/s	
+k2f_Ca	k2f0*CagPhysRatio + k2f1*Cag_Cag0	1/s	
+k4_Ca	k4f0*CagPhysRatio + k4f1*Cag_Cag0	1/s	
+notKIB	(1-Munc13MutB)	1	
+q_minus	kfus*(1-khet*notKIB)*0.5	1	
+q_plus	kfus*(1+khet*notKIB)*0.5	1	
+k3minus	q_minus*k3	1/s	
+k3plus	q_plus*k3	1/s	
 c1	(1+c0)	1
 CaStep	Cal^c1/(Cal^c1+Kh^c1)	1	
-pl	p3*CaStep	1	
-ph	p4*CaStep	1	
+p3_minus_Ca	q_minus*CaStep	1	
+p3_plus_Ca	q_plus*CaStep	1	
