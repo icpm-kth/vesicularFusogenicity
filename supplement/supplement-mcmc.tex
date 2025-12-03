@@ -1,0 +1,222 @@
+% This is a perfectly fine document from what I can see
+% I have compiled it on several machines, but not here.
+% Debugging has lead nowhere; overleaf's compilation procedure 
+% doesn't give me enough to work with (so far).
+% I suggest to include this supplement as pdf only.
+\documentclass[utf8,english,DIV=14,10pt]{scrartcl}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+%\usepackage[bitstream-charter]{mathdesign}
+%\usepackage{InriaSans}
+\usepackage{FiraSans}
+\usepackage{mathpazo}
+\usepackage{babel}
+\usepackage{amsmath,amssymb}
+\usepackage{microtype}
+\usepackage{upgreek}
+\usepackage{graphicx}
+\usepackage{multicol}
+\usepackage{tikz}
+\usepackage{rotating}
+\usepackage{hyperref}
+\hypersetup{
+    colorlinks=true,
+    linkcolor=blue!40!black,
+    filecolor=magenta!40!black,
+    urlcolor=cyan!40!black,
+    citecolor=green!40!black
+}
+
+\addtokomafont{caption}{\sffamily}
+\addtokomafont{captionlabel}{\sffamily\bfseries}
+\setcapindent{0em}
+
+\subject{Supplement}
+\title{MCMC Specifics}
+\author{Andrei Kramer-Miehe <andrei.kramer@scilifelab.se>}
+
+\begin{document}
+\maketitle
+\begin{abstract}
+  \noindent For this manuscript we used the MCMC sampling technique
+  extensively. Here we explain the MCMC results in more detail. For
+  the remainder of this supplement, we refer to the data sets we used
+  by the names of the authors; the names are consistent with the names
+  used in the github repository for this model
+  \href{https://github.com/icpm-kth/vesicularFusogenicity}{\texttt{icpm-kth/vesicularFusogenicity}}.
+\end{abstract}
+
+\begin{multicols}{2}
+\section{Different Experiments}
+
+The model we present in this manuscript is mechanistic: the components
+of the model are variables that correspond to constituents of the real
+system, like concentrations of substances that are really present in
+the system. The goal is not to obtain a perfect fit to data points (curve fits),
+but rather:
+\begin{enumerate}
+\item find a model (with parameters) representing a good \emph{compromise} between
+  \begin{itemize}
+  \item previous knowledge
+  \item hypotheses about how the real system works
+  \item data from various sources
+  \end{itemize}
+\item model all unknown or unmeasured components heuristically (with
+  parameters that don't transfer to other models)
+\item retain as much predictive power as possible
+\end{enumerate}
+
+The model we present has flaws, and some aspects remain unmodeled. Our
+model estimates\footnote{linearly} the total number of vesicles in the
+system from the measured RRP values presented by the various data
+sources. Furthermore, there is no mechanism in the model that could
+lead to different \texttt{PvRi} values for the three different wild
+type cell-lines we are presented with. For these reasons, we do not
+expect a perfect fit to all data sets. However the model has enough
+degrees of freedom to fit most scenarios regardless.
+
+\subsection{Model Flexibility and Tension}
+\label{sec:flexibility}
+
+The compromise between the different demands we put on the model
+creates tension. To illustrate this, we depict the maximum likelihood
+solution of the model\footnote{usually in red} in all graphics
+alongside a solution that fits the data shown in the particular
+graphic\footnote{usually in blue}. We focus on three data sets: Xue,
+Basu, and Pyott~\cite{Xue2008,Basu2007,Pyott2002}.
+Figure~\ref{fig:xue-red-blue} shows that the red
+maximum-likelihood-estimate\footnote{taking the Xue, Basu, and
+  Pyott data into account} (MLE) of the parameters doesn't fit the
+data points of the Xue data-set as well as picking the best fit for
+the Xue et-al. data-set alone.
+
+This is also visible in a parallel coordinate plot of the posterior
+sample, where we mark the highest likelihood line in red (all thee
+data sets) and lines that score highest for each data set
+individually. Figure~\ref{fig:pcplot} shows two samples side-by-side,
+one sample was taken using the data sets: Xue et al., Basu et al., and
+Pyott et al.; the other used the Dutta Roy, and Pyott data sets. We
+can see that the samples are fairly similar. Yet, the selected
+best-fitting parameters for the individual data sets are very
+different.
+
+\begin{figure*}[t]
+  \centering
+  \hspace*{-5mm}
+  \includegraphics[width=1.05\textwidth]{prof-ll}
+  \caption[profile-likelihood]{The estimated profile of the likelihood
+    function (estimated by binning the range of parameters and
+    calculating the maximum in each bin).\label{fig:prof-ll}}
+\end{figure*}
+
+Within the chosen prior the likelihood can be fairly
+flat. Figure~\ref{fig:prof-ll} shows the estimated profile of the
+log-likelihood function\footnote{in the obtained sample}. It is flat
+for many parameters within the bounds of the prior, along the
+profile. This does not mean that the experiments are uninformative,
+but it can explain why the maximum likelihood estimate is
+volatile. The location of the best fit (overall or per-experiment) can
+jump from one shallow, local optimum to another (an \emph{ill-posed}
+problem). The sample has correlations (min: -0.63, max: 0.98), so the
+profile alone presents a very incomplete picture. This is apparent in
+the parallel coordinate plots~\ref{fig:pcplot} and in the classic
+pairs plot in Figure~\ref{fig:pairs}.
+
+
+\subsection{Data from the Dutta Roy experiment}
+\label{sec:dr}
+
+The data presented in this manuscript, has been measured with yet
+another cell line, with not entirely captured differences (not
+captured by the model). Yet, this data set can also be fitted by the
+same model, yielding a similar
+posterior. Figure~\ref{fig:drp-red-blue} shows a perfect fit to
+the Dutta Roy data set.
+
+\section{Prior}
+\label{sec:prior}
+
+We have chosen a prior distribution based on the ranges for the
+parameters in literature. For this model, we chose to sample in
+logarithmic space, the MCMC variables are $\theta=\log(\rho)$, where
+$\rho$ are the actual model parameters. This is benefitial as the
+model parameters vary dramatically in scale and must all be
+positive. When adding data after a sucessful MCMC run, the R package
+we used (\href{https://icpm-kth.github.io/uqsa/}{uqsa}) offers copula
+based density estimation for follow-up sampling. The initial prior
+however is Gaussian, in logarithmic
+space. Figure~\ref{fig:prior-densities} shows the log-normal prior, as
+density curves, and their relationship to the interval we found in the
+literature.
+\begin{figure*}
+  \centering
+  \includegraphics[width=\textwidth]{prior-densities}
+  \caption[prior densities]{The log-normal prior-density in the model's parameter space, for each of the parameters. Sampling was actually performed in log-space. The horizontal error-bar above the curves indicates the range for that parameter in the literature.}
+  \label{fig:prior-densities}
+\end{figure*}
+
+\end{multicols}
+
+\begin{sidewaysfigure}
+  \centering
+  \begin{tikzpicture}
+    \node (A) {\includegraphics[width=\textwidth]{xbp-sample}};
+    \node (a) [right of=A, right=10cm, yshift=2cm, rotate=-90]{\sffamily\footnotesize Xue et al., Basu et al., Pyott et al. (xbp)};
+    \node (LabA) [above of=A, above=13.3mm, xshift=-1.5cm]{\sffamily A) {\footnotesize xbp}};
+    \node (B) [below of=A, below=3cm]{\includegraphics[width=\textwidth]{drp-sample}};
+    \node (b) [right of=B, right=10cm, yshift=2cm, rotate=-90]{\sffamily\footnotesize Dutta Roy, Pyott et al. (drp)};
+    \node (LabB) [above of=B, above=13.3mm, xshift=-1.5cm]{\sffamily B) {\footnotesize drp}};
+  \end{tikzpicture}
+  \caption[parallel coordinates]{The parallel coordinate plot for the
+    posterior sample (given different experiment subsets): (A) using
+    all three data sets (\emph{top}): Xue et al., Basu et al., and (B)
+    Pyott et al.; and Dutta Roy, Pyott data set (\emph{bottom}) --
+    these two plots represent two different samples taken. Within each
+    plot, we mark the lines that result in the best fit one data set
+    at a time. Parameters, when simulated lead to trajectories, the
+    best fitting parameter vector is marked for each data set, and
+    overall (red). Parameters that fit one data set well, can be quite
+    far apart from parameters that fit a different data set well. The
+    sample taken with fewer data-points is wider, which makes sense as
+    it contains less information.\label{fig:pcplot}}
+\end{sidewaysfigure}
+
+\begin{sidewaysfigure}
+  \centering
+  \includegraphics[width=\textwidth]{xbp-main-StateVarsXue}
+  \caption{The boxplot in each frame represents the ensemble of
+    simulations derived from an MCMC sample. The red line is the
+    simulation with the highest overall likelihood, given the
+    experiments: Xue, Basu, and Pyott. The blue line represents the
+    best fit in each particular frame, using only the data in that
+    experiment: either Xue, Basu, or Pyott. The red line is a
+    compromise between different experiments, performed by different
+    labs. The blue line is a much simpler compromise between the two
+    time-series (wild-type and perturbation) belonging to the same
+    authors.\label{fig:xue-red-blue}}
+\end{sidewaysfigure}
+
+\begin{sidewaysfigure}
+  \centering
+  \includegraphics[width=\textwidth]{drp-main-StateVarsDuttaRoy}
+  \caption[Dutta Roy data set]{A fit to the Dutta Roy data set
+    together with the Pyott et al. data set. This is obtained from a
+    fresh sample that only includes these two data sets in the
+    likelihood function.\label{fig:drp-red-blue}}
+\end{sidewaysfigure}
+
+\begin{figure}
+  \centering
+  \includegraphics[width=\textwidth]{xbp-pairs-sample}
+  \caption[pairs plot]{Pairwise posterior density plot, showing a
+    posterior that includes information from the Xue, Basu, and Pyott
+    experiments. The shading shows density, the contour lines show a
+    distribution that is very close to the prior (parallel tempering
+    regime with very low $\beta$). The green sub-region indicates $x<y$
+    (below the diagonal).\label{fig:pairs}}
+\end{figure}
+
+\bibliographystyle{plain}
+\bibliography{pnas-sample}
+\end{document}
