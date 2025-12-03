@@ -1,0 +1,7 @@
+# LaTeX
+supplement-mcmc.pdf
+*.aux
+*.log
+*.out
+*.blg
+*.bbl

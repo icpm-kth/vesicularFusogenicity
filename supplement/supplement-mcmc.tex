@@ -152,7 +152,15 @@ literature.
 \begin{figure*}
   \centering
   \includegraphics[width=\textwidth]{prior-densities}
-  \caption[prior densities]{The log-normal prior-density in the model's parameter space, for each of the parameters. Sampling was actually performed in log-space. The horizontal error-bar above the curves indicates the range for that parameter in the literature.}
+  \caption[prior densities]{The log-normal prior-density in the
+    model's parameter space, for each of the parameters. Sampling was
+    actually performed in log-space. The horizontal error-bar above
+    the curves indicates the approximate range for that parameter in
+    the literature, if a range can be found (otherwise it is our
+    assumption). We would use a similar range for a uniform prior
+    (perhaps wider); if we opted for that approach rather than
+    log-normal priors. The red vertical line indicates the starting
+    position we chose for all Markov chains (the default value).}
   \label{fig:prior-densities}
 \end{figure*}
 
@@ -218,5 +226,5 @@ literature.
 \end{figure}
 
 \bibliographystyle{plain}
-\bibliography{pnas-sample}
+\bibliography{references}
 \end{document}

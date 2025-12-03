@@ -1,3 +1,6 @@
+# at times we use 'sed -i' to rename variables in the model
+*.sed
+
 # R files
 *.RData
 *.RDS
