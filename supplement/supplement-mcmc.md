@@ -1,7 +1,3 @@
-<div class="multicols">
-
-2
-
 # Different Experiments
 
 The model we present in this manuscript is mechanistic: the components
@@ -104,29 +100,9 @@ data-reference="fig:prior-densities">[fig:prior-densities]</a> shows the
 log-normal prior, as density curves, and their relationship to the
 interval we found in the literature.
 
-<div class="figure*">
-
-<img src="prior-densities.png" alt="image" />
-
-</div>
-
-</div>
-
-<div class="sidewaysfigure">
-
-</div>
-
-<div class="sidewaysfigure">
-
-<embed src="xbp-main-StateVarsXue.pdf" />
-
-</div>
-
-<div class="sidewaysfigure">
-
-<embed src="drp-main-StateVarsDuttaRoy.pdf" />
-
-</div>
+![prior densities](./prior-densities.png)
+![Xue state variables](./xbp-main-StateVarsXue.png)
+![Dutta Roy state variables](./drp-main-StateVarsDuttaRoy.png)
 
 <figure id="fig:pairs">
 <img src="xbp-pairs-sample.png" />
