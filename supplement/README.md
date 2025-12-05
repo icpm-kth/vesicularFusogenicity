@@ -1,9 +1,13 @@
 # Supplement on MCMC
 
-This folder contains [supplementary material](./supplement-mcmc.tex)
+This folder contains [supplementary material](./supplement-mcmc.md)
 which describes some of the details on hwo we used _Markov chain Monte
 Carlo_ (MCMC) methods to analyse the properties of the model in this
 repository.
+
+The root source for this supplement is the $\LaTeX$ file
+[supplement-mcmc.tex](./supplement-mcmc.tex), the markdown file was
+derived from it using [pandoc](https://pandoc.org/)
 
 It emphasizes that we combined several data sets from different
 sources, obtained with different cell lines (of different volumes).
