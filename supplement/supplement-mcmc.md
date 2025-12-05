@@ -14,7 +14,8 @@ subject: Supplement
 title: MCMC Specifics
 ---
 
-::: multicols
+<div class="multicols">
+
 2
 
 # Different Experiments
@@ -28,14 +29,14 @@ fits), but rather:
 1.  find a model (with parameters) representing a good *compromise*
     between
 
-    -   previous knowledge
+    - previous knowledge
 
-    -   hypotheses about how the real system works
+    - hypotheses about how the real system works
 
-    -   data from various sources
+    - data from various sources
 
 2.  model all unknown or unmeasured components heuristically (with
-    parameters that don't transfer to other models)
+    parameters that don’t transfer to other models)
 
 3.  retain as much predictive power as possible
 
@@ -48,59 +49,62 @@ with. For these reasons, we do not expect a perfect fit to all data
 sets. However the model has enough degrees of freedom to fit most
 scenarios regardless.
 
-## Model Flexibility and Tension {#sec:flexibility}
+## Model Flexibility and Tension
 
 The compromise between the different demands we put on the model creates
 tension. To illustrate this, we depict the maximum likelihood solution
 of the model[^2] in all graphics alongside a solution that fits the data
 shown in the particular graphic[^3]. We focus on three data sets: Xue,
-Basu, and Pyott [@Xue2008; @Basu2007; @Pyott2002].
-Figure [\[fig:xue-red-blue\]](#fig:xue-red-blue){reference-type="ref"
-reference="fig:xue-red-blue"} shows that the red
-maximum-likelihood-estimate[^4] (MLE) of the parameters doesn't fit the
-data points of the Xue data-set as well as picking the best fit for the
-Xue et-al. data-set alone.
+Basu, and Pyott .
+Figure <a href="#fig:xue-red-blue" data-reference-type="ref"
+data-reference="fig:xue-red-blue">[fig:xue-red-blue]</a> shows that the
+red maximum-likelihood-estimate[^4] (MLE) of the parameters doesn’t fit
+the data points of the Xue data-set as well as picking the best fit for
+the Xue et-al. data-set alone.
 
 This is also visible in a parallel coordinate plot of the posterior
 sample, where we mark the highest likelihood line in red (all thee data
 sets) and lines that score highest for each data set individually.
-Figure [\[fig:pcplot\]](#fig:pcplot){reference-type="ref"
-reference="fig:pcplot"} shows two samples side-by-side, one sample was
-taken using the data sets: Xue et al., Basu et al., and Pyott et al.;
-the other used the Dutta Roy, and Pyott data sets. We can see that the
-samples are fairly similar. Yet, the selected best-fitting parameters
-for the individual data sets are very different.
+Figure <a href="#fig:pcplot" data-reference-type="ref"
+data-reference="fig:pcplot">[fig:pcplot]</a> shows two samples
+side-by-side, one sample was taken using the data sets: Xue et al., Basu
+et al., and Pyott et al.; the other used the Dutta Roy, and Pyott data
+sets. We can see that the samples are fairly similar. Yet, the selected
+best-fitting parameters for the individual data sets are very different.
 
-::: figure*
-![image](prof-ll.png){width="105%"}
-:::
+<div class="figure*">
+
+<img src="prof-ll.png" style="width:105.0%" alt="image" />
+
+</div>
 
 Within the chosen prior the likelihood can be fairly flat.
-Figure [\[fig:prof-ll\]](#fig:prof-ll){reference-type="ref"
-reference="fig:prof-ll"} shows the estimated profile of the
-log-likelihood function[^5]. It is flat for many parameters within the
-bounds of the prior, along the profile. This does not mean that the
-experiments are uninformative, but it can explain why the maximum
-likelihood estimate is volatile. The location of the best fit (overall
-or per-experiment) can jump from one shallow, local optimum to another
-(an *ill-posed* problem). The sample has correlations (min: -0.63, max:
-0.98), so the profile alone presents a very incomplete picture. This is
-apparent in the parallel coordinate
-plots [\[fig:pcplot\]](#fig:pcplot){reference-type="ref"
-reference="fig:pcplot"} and in the classic pairs plot in
-Figure [1](#fig:pairs){reference-type="ref" reference="fig:pairs"}.
+Figure <a href="#fig:prof-ll" data-reference-type="ref"
+data-reference="fig:prof-ll">[fig:prof-ll]</a> shows the estimated
+profile of the log-likelihood function[^5]. It is flat for many
+parameters within the bounds of the prior, along the profile. This does
+not mean that the experiments are uninformative, but it can explain why
+the maximum likelihood estimate is volatile. The location of the best
+fit (overall or per-experiment) can jump from one shallow, local optimum
+to another (an *ill-posed* problem). The sample has correlations (min:
+-0.63, max: 0.98), so the profile alone presents a very incomplete
+picture. This is apparent in the parallel coordinate
+plots <a href="#fig:pcplot" data-reference-type="ref"
+data-reference="fig:pcplot">[fig:pcplot]</a> and in the classic pairs
+plot in Figure <a href="#fig:pairs" data-reference-type="ref"
+data-reference="fig:pairs">1</a>.
 
-## Data from the Dutta Roy experiment {#sec:dr}
+## Data from the Dutta Roy experiment
 
 The data presented in this manuscript, has been measured with yet
 another cell line, with not entirely captured differences (not captured
 by the model). Yet, this data set can also be fitted by the same model,
 yielding a similar posterior.
-Figure [\[fig:drp-red-blue\]](#fig:drp-red-blue){reference-type="ref"
-reference="fig:drp-red-blue"} shows a perfect fit to the Dutta Roy data
-set.
+Figure <a href="#fig:drp-red-blue" data-reference-type="ref"
+data-reference="fig:drp-red-blue">[fig:drp-red-blue]</a> shows a perfect
+fit to the Dutta Roy data set.
 
-# Prior {#sec:prior}
+# Prior
 
 We have chosen a prior distribution based on the ranges for the
 parameters in literature. For this model, we chose to sample in
@@ -111,26 +115,34 @@ adding data after a sucessful MCMC run, the R package we used
 ([uqsa](https://icpm-kth.github.io/uqsa/)) offers copula based density
 estimation for follow-up sampling. The initial prior however is
 Gaussian, in logarithmic space.
-Figure [\[fig:prior-densities\]](#fig:prior-densities){reference-type="ref"
-reference="fig:prior-densities"} shows the log-normal prior, as density
-curves, and their relationship to the interval we found in the
-literature.
+Figure <a href="#fig:prior-densities" data-reference-type="ref"
+data-reference="fig:prior-densities">[fig:prior-densities]</a> shows the
+log-normal prior, as density curves, and their relationship to the
+interval we found in the literature.
 
-::: figure*
-![image](prior-densities.png){width="\\textwidth"}
-:::
-:::
+<div class="figure*">
 
-::: sidewaysfigure
-:::
+<img src="prior-densities.png" alt="image" />
 
-::: sidewaysfigure
-![image](xbp-main-StateVarsXue.pdf){width="\\textwidth"}
-:::
+</div>
 
-::: sidewaysfigure
-![image](drp-main-StateVarsDuttaRoy.pdf){width="\\textwidth"}
-:::
+</div>
+
+<div class="sidewaysfigure">
+
+</div>
+
+<div class="sidewaysfigure">
+
+<embed src="xbp-main-StateVarsXue.pdf" />
+
+</div>
+
+<div class="sidewaysfigure">
+
+<embed src="drp-main-StateVarsDuttaRoy.pdf" />
+
+</div>
 
 <figure id="fig:pairs">
 <img src="xbp-pairs-sample.png" />
