@@ -34,14 +34,15 @@
 \setcapindent{0em}
 
 \subject{Supplement}
-\title{MCMC Specifics}
+\title{Bayesian Methods and MCMC Specifics}
 \author{Andrei Kramer-Miehe <andrei.kramer@scilifelab.se>}
 
 \begin{document}
 \maketitle
 \begin{abstract}
   \noindent For this manuscript we used the MCMC sampling technique
-  extensively. Here we explain the MCMC results in more detail. For
+  extensively. Here we explain the MCMC results in more detail, as
+  well as pointing out differences between some related concepts. For
   the remainder of this supplement, we refer to the data sets we used
   by the names of the authors; the names are consistent with the names
   used in the github repository for this model
@@ -290,11 +291,11 @@ interval we found in the literature.
   \centering
   \begin{tikzpicture}
     \node (A) {\includegraphics[width=\textwidth]{xbp-sample}};
-    \node (a) [right=10cm of A, yshift=2cm, rotate=-90]{\sffamily\footnotesize Xue et al., Basu et al., Pyott et al. (xbp)};
-    \node (LabA) [above=13.3mm of A, xshift=-1.5cm]{\sffamily A) {\footnotesize xbp}};
-    \node (B) [below=3cm of A]{\includegraphics[width=\textwidth]{drp-sample}};
-    \node (b) [right=10cm of B, yshift=2cm, rotate=-90]{\sffamily\footnotesize Dutta Roy, Pyott et al. (drp)};
-    \node (LabB) [above=13.3mm of B, xshift=-1.5cm]{\sffamily B) {\footnotesize drp}};
+    \node (a) [right=1mm of A, yshift=2cm, rotate=-90]{\sffamily\footnotesize Xue et al., Basu et al., Pyott et al. (xbp)};
+    \node (LabA) [above=2mm of A, xshift=-10.5cm]{\sffamily A) {\footnotesize xbp}};
+    \node (B) [below=2cm of A]{\includegraphics[width=\textwidth]{drp-sample}};
+    \node (b) [right=1mm of B, yshift=2cm, rotate=-90]{\sffamily\footnotesize Dutta Roy, Pyott et al. (drp)};
+    \node (LabB) [above=2mm of B, xshift=-10.5cm]{\sffamily B) {\footnotesize drp}};
   \end{tikzpicture}
   \caption[parallel coordinates]{The parallel coordinate plot for the
     posterior sample (given different experiment subsets): (A) using
