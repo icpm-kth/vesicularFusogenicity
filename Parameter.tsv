@@ -22,7 +22,7 @@ cplxMutEff	cplxMutEff	cmplx Effect	cmplx ~ Effect	\text{cmplx Effect}	-0.4602375
 Munc13Eff	Munc13Eff	Munc13 Effect	Munc13 * Effect	\text{Munc13 Effect}	0.461781108	1	log10	-2	0	2	1/s	Effect of Munc13
 Munc13Cag0	Munc13Cag0	Munc13 [Caᵍ]₀	Munc13 * group("[",Ca[g]^{paste(2,"+")},"]")[0]	\text{Munc13} [\text{Ca}_{\text{g}}^{2+}]_0	0.006085251	1.1505	log10	-2	0	0.301029995664	1	Effect of global Ca-base-level increase
 Munc13Cal0	Munc13Cal0	Munc13 [Caˡ]₀	Munc13 * group("[",Ca[l]^{paste(2,"+")},"]")[0]	\text{Munc13} [\text{Ca}_{\ell}^{2+}]_0	-0.651968175	1.1505	log10	-2	0	0.301029995664	1	Effect of local Ca-base-level increase
-Munc13_dCag	Munc13 dCag	Munc13 Δ[Caᵍ]	Munc13 * group("[",Ca[g]^{paste(2,"+")},"]")	\text{Munc13} \Delta[\text{Ca}_{\text{g}}^{2+}]	-0.978514078	1.1505	log10	-2	0	0.301029995664	1	Effect of global Ca-spike-height increase
-Munc13_dCal	Munc13 dCal	Munc13 Δ[Caˡ]	Munc13 * group("[",Ca[l]^{paste(2,"+")},"]")	\text{Munc13} \Delta[\text{Ca}_{\ell}^{2+}]	-0.498246154	1.1505	log10	-2	0	0.301029995664	1	Effect of local Ca-spike-height increase
+Munc13_dCag	Munc13 dCag	Munc13 Δ[Caᵍ]	Munc13 * group(Delta,"[",Ca[g]^{paste(2,"+")},"]")	\text{Munc13} \Delta[\text{Ca}_{\text{g}}^{2+}]	-0.978514078	1.1505	log10	-2	0	0.301029995664	1	Effect of global Ca-spike-height increase
+Munc13_dCal	Munc13 dCal	Munc13 Δ[Caˡ]	Munc13 * group(Delta,"[",Ca[l]^{paste(2,"+")},"]")	\text{Munc13} \Delta[\text{Ca}_{\ell}^{2+}]	-0.498246154	1.1505	log10	-2	0	0.301029995664	1	Effect of local Ca-spike-height increase
 NtotRel	Ntot Rel	Ntot Rel	N[tot,Rel]	N_{\text{tot,Rel}}	-1.639868748	1.2386	log10	-2	-0.7614393726402	0.4771212547197	1	Estimate for the cell size correction
 srrp_dr	srrp dr	srrp dr	bar(rrp[DR])	\bar\texttt{rrp}_{\text{DR}}	1.33209795	1.5	log10	2	3	4	1	rrp correction for DuttaRoy Experiments

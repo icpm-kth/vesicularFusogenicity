@@ -1,8 +1,3 @@
-% This is a perfectly fine document from what I can see
-% I have compiled it on several machines, but not here.
-% Debugging has lead nowhere; overleaf's compilation procedure 
-% doesn't give me enough to work with (so far).
-% I suggest to include this supplement as pdf only.
 \documentclass[utf8,english,DIV=14,10pt]{scrartcl}
 \usepackage[utf8]{inputenc}
 \usepackage[T1]{fontenc}
@@ -17,6 +12,7 @@
 \usepackage{upgreek}
 \usepackage{graphicx}
 \usepackage{multicol}
+\usepackage{siunitx}
 \usepackage{tikz}
 \usetikzlibrary{positioning}
 \usepackage{rotating}
@@ -51,6 +47,11 @@
 
 \begin{multicols}{2}
 \section{Different Experiments}
+
+The three \emph{data sets} we used for our Bayesian analysis
+\cite{Basu2007,Xue2008,Pyott2002} will be referred to by the main
+author's name, e.g.: the \emph{Xue et-al.} data set. The data obtained
+for this study will be referred as the \emph{Dutta Roy} data set.
 
 The model we present in this manuscript is mechanistic, i.e.: the
 components of the model are variables that correspond to constituents
@@ -90,16 +91,20 @@ enough degrees of freedom to fit most scenarios regardless.
 \label{sec:flexibility}
 
 The compromise between the different demands we put on the model
-creates tension. To illustrate this, we depict the maximum likelihood
-solution of the model\footnote{usually in red} in all graphics
-alongside a solution that fits the data shown in the particular
-graphic\footnote{usually in blue}. We focus on three data sets: Xue,
-Basu, and Pyott~\cite{Xue2008,Basu2007,Pyott2002}.
-Figure~\ref{fig:xue-red-blue} shows that the red
-maximum-likelihood-estimate\footnote{taking the Xue, Basu, and
-  Pyott data into account} (MLE) of the parameters doesn't fit the
-data points of the Xue data-set as well as picking the best fit for
-the Xue et-al. data-set alone.
+creates tension. To illustrate this, we have attached plots of the
+measurable model outputs and state variables to the end of this
+document; we depict the \textcolor{red}{maximum likelihood} solution of the Bayesian
+model fitting\footnote{usually in red} in all graphics alongside a
+trajectory that fits the \textcolor{blue}{single experiment data} shown in the particular
+graphic\footnote{usually in blue}. Neither line is a new analysis, it's the
+sample member with the highest overall likelihood (red), and that
+experiment's highest likelihood (ignoring the other experiments).
+
+The figures in the backmatter of this document shows that the red
+maximum-likelihood-estimate of the parameters (MLE\footnote{taking the
+  Xue, Basu, and Pyott data into account}) doesn't fit the data points
+of the Xue data-set as well as picking the best fit for the Xue
+et-al. data-set alone.
 
 This is also visible in a parallel coordinate plot of the posterior
 sample, where we mark the highest likelihood line in red (all three
@@ -115,9 +120,13 @@ different.
   \centering
   \hspace*{-5mm}
   \includegraphics[width=1.05\textwidth]{prof-ll}
-  \caption[profile-likelihood]{The estimated profile of the likelihood
-    function (estimated by binning the range of parameters and
-    calculating the maximum in each bin).\label{fig:prof-ll}}
+  \caption[profile-likelihood]{The (crudely) estimated profile of the
+    likelihood function (estimated by binning the range of parameters
+    and calculating the maximum in each bin). None of the parameters
+    are identifiable, but nevertheless, the combined information in
+    the posterior (correlations, prior, higher order dependencies) is
+    non-zero, we still reject certein parametrizations and obtain good
+    overall fits.\label{fig:prof-ll}}
 \end{figure*}
 
 Within the chosen prior the likelihood can be fairly
@@ -137,11 +146,14 @@ pairs plot in Figure~\ref{fig:pairs}.
 \label{sec:dr}
 
 The data presented in this manuscript has been measured with yet
-another cell line; our model does not entirely capture the differences
-between the cell lines. Yet, this data set can also be fitted by the
-same model, yielding a similar
-posterior. Figure~\ref{fig:drp-red-blue} shows a perfect fit to the
-Dutta Roy data set.
+another cell line; our model does \emph{not entirely} capture the
+differences between the cell lines. The backmatter contains similar
+MLE (red) and single experiment best (blue) curve for the data
+obtained for this study. It is not a perfect fit; this is somewhat
+expected as it wasn't part of the Bayesian analysis (fitting). We see
+however that the sample does include lines that are failry close to
+the data. So we can conclude that the new data is not contradicting
+the information in the other data-sets entirely.
 
 \subsection{Standard Error and Bayesian Methods}
 \label{sec:BayesAndSE}
@@ -190,32 +202,33 @@ combining two sources of data, leads to a likelihood function that is
 more restricted than either of the data sources, see
 Figure~\ref{fig:illustration-of-fits}.
 
-\begin{figure}
-  \centering
+In this (fictional) case the same observable was measured by two
+different labs, they arrive at two different (uncertain) mean values
+$\bar x$ of the raw data $x$ (not shown), with some overlap in their
+estimate distributions ($\bar{x}\pm\sigma_{\bar{x}}$). The product of
+these Gaussians (the likelihood function) is centered on this
+overlap. The shaded rectangles indicate the space within one
+$\sigma_{\bar{x}}$ (the scale, or spread, of the Gaussian
+distribution). In this case $\sigma_{\bar{x}}$ is the standard error
+of the data, or the standard deviation of the mean $\bar{x}$ (over
+repetitions of this experiment). The product has a smaller scale than
+either of the original single-source-distributions (no matter their
+position).  This illustrates that pooling data restricts the model
+(here the model is a constant value) in its behavior overall, and
+comparisons with \emph{individual data sets} seem out of balance. This
+effect increases with more added data sources. This explains why the
+Bayesian fits (posterior sample trajectories) shown in this manuscript
+are often more constrained than each individual data source suggests.
+
+\begin{center}
+  %\centering
   \includegraphics[width=\linewidth]{product-distribution}
-  \caption[Information in Aggregate restricts the model's
+  \captionof{figure}[Information in Aggregate restricts the model's
   behavior.]{Illustration of adding information (represented by
     Gaussian distributions, each with a mean and a scale) from two
-    sources. In this (fictional) case the same observable was measured
-    by two different labs, they arrive at two different (uncertain)
-    mean values $\bar x$ of the raw data $x$ (not shown), with some
-    overlap in their estimate distributions
-    ($\bar{x}\pm\sigma_{\bar{x}}$). The product of these Gaussians
-    (the likelihood function) is centered on this overlap. The shaded
-    rectangles indicate the space within one $\sigma_{\bar{x}}$ (the
-    scale, or spread, of the Gaussian distribution). In this case
-    $\sigma_{\bar{x}}$ is the standard error of the data, or the
-    standard deviation of the mean $\bar{x}$ (over repetitions of this
-    experiment). The product has a smaller scale than either of the
-    original single-source-distributions (no matter their position).
-    This illustrates that pooling data restricts the model (here the
-    model is a constant value) in its behavior overall, and
-    comparisons with \emph{individual data sets} seem out of
-    balance. This effect increases with more added data sources. This
-    explains why the Bayesian fits (posterior sample trajectories)
-    shown in this manuscript are often more constrained than each
-    individual data source suggests.\label{fig:illustration-of-fits}}
-\end{figure}
+    different sources results in a narrower product
+    distribution. \label{fig:illustration-of-fits}}
+\end{center}
 
 \subsection{Simulators}
 
@@ -234,13 +247,12 @@ In that case, we \emph{need} to define what happens if the simulator aborts,
 stops gracefully, or crashes. Assigning a hard $0$ may be the right
 way to handle such cases, but we would need to distinguish two cases:
 \begin{description}
-\item[Physical Impossibility] physics/chemistry/reality/nature forbid a parameter set
-\item[Numerical Truncation] the simulator forbids a parameter set (with the current settings)
+\item[Physical Impossibility] physics (chemistry) forbid a parameter set
+\item[Numerical Truncation] the simulator forbids a parameter set
+  (with the current settings)
 \end{description}
-
-It is important to distinguish between the two. Ideally, this applies
-to edge-cases, where nature and the simulator both agree that the
-posterior probability is negligible.
+Ideally, this applies to edge-cases, where nature and the simulator
+both agree that the posterior probability is negligible.
 
 Generally, with such a rule in place, changing the simulator $S$ may
 cause some parameterizations to have different
@@ -267,22 +279,70 @@ copula-based density estimation for follow-up sampling (Bayesian
 methods can be iterated). The initial prior however is Gaussian, in
 logarithmic space. Figure~\ref{fig:prior-densities} shows the
 log-normal prior, as density curves, and their relationship to the
-interval we found in the literature.
+interval we found in the literature. Figure~\ref{fig:prior-logspace}
+shows the same information, but in the actual sampling space, as
+normal distributions.
+
+The ranges and justifications for them can be found in the main
+manuscript, Table~1. The ranges inform our prior, but there is no
+exact relationship between the prior median and scale to these
+ranges. We would use this range for a uniform prior (perhaps wider),
+if we opted for that approach rather than log-normal priors.  Because
+the parameters have different units, and different scales, log-space
+is more appropriate and numerically more stable than uniform sampling.
+
 \begin{figure*}
   \centering
-  \includegraphics[width=\textwidth]{prior-densities}
-  \caption[prior densities]{The log-normal prior-density in the
+  \includegraphics[width=\textwidth]{prior-linscale}
+  \caption[prior linear scale]{The log-normal prior-density in the
     model's parameter space, for each of the parameters. Sampling was
     actually performed in log-space. The horizontal error-bar above
     the curves indicates the approximate range for that parameter in
-    the literature, if a range can be found (otherwise it is our
-    assumption). The ranges and justifications for them can be found in the main manuscript, Table~1.
-    We would use a similar range for a uniform prior (perhaps wider);
-    if we opted for that approach rather than log-normal priors. The
-    red vertical line indicates the starting position we chose for all
-    Markov chains (the default value).}
+    the literature, if a range could be found.  The red vertical line
+    indicates the default value.}
   \label{fig:prior-densities}
 \end{figure*}
+
+\begin{figure*}
+  \centering
+  \includegraphics[width=\textwidth]{prior-logscale}
+  \caption[prior logscale]{The normal prior-density in the sampling
+    space, for each of the parameters. The horizontal error-bar above
+    the curves indicates the approximate range for that parameter in
+    the literature, if a range can be found, otherwise it is our
+    assumption of a reasonable range. The prior distribution covers
+    space outside the ranges. The red vertical line indicates the
+    starting position we chose for all Markov chains (the default
+    value).}
+  \label{fig:prior-logscale}
+\end{figure*}
+
+\section{State Variables}
+\label{sec:state-vars}
+
+The rest of this document contains plots of all state variables
+(alongside the outputs). Keep in mind that the plots may show lines
+for ease of interpretation, but the actual input signal (Calcium,
+\emph{global} and \emph{local}) has Spikes between each measurement
+time-point. We show neither the spikes, nor the massive number of
+trajectories in the sample (this would be an unreadable mess of
+curves). Instead we show boxes-and-whiskers indicating quantiles of
+curves passing through the measurement time-points. Measurements have
+occured at every time-point that has such a box. We then draw a curve
+connecting specific values fo a state variable or output to guide the
+eye (we don't make this like spike, which it
+does). Figure~\ref{fig:Vph-dense} shows a more accurate, but less
+legible representation of two of the state variables (Vph/Vpl).
+
+\begin{center}
+  \includegraphics[width=\linewidth]{Xue-Vph-dense}
+  \captionof{figure}{Dense trajectories of Vph and Vpl for 9 different
+    parameterization of the model with inputs compatible with the Xue
+    et-al. data set. Here we display the time points between
+    measurements. We see the effect of the \qty{10}{Hz} spiking
+    Calcium input signal. Adding more lines would make this plot less
+    legible.\label{fig:Vph-dense}}
+\end{center}
 
 \end{multicols}
 
