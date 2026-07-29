@@ -13,9 +13,8 @@
 \usepackage{graphicx}
 \usepackage{multicol}
 \usepackage{siunitx}
-\usepackage{tikz}
-\usetikzlibrary{positioning}
 \usepackage{rotating}
+\usepackage{xcolor}
 \usepackage{hyperref}
 \hypersetup{
     colorlinks=true,
@@ -349,14 +348,7 @@ legible representation of two of the state variables (Vph/Vpl).
 \begin{sidewaysfigure}
   \microtypesetup{activate=false}
   \centering
-  \begin{tikzpicture}
-    \node (A) {\includegraphics[width=\textwidth]{xbp-sample}};
-    \node (a) [right=1mm of A, yshift=2cm, rotate=-90]{\sffamily\footnotesize Xue et al., Basu et al., Pyott et al. (xbp)};
-    \node (LabA) [above=2mm of A, xshift=-10.5cm]{\sffamily A) {\footnotesize xbp}};
-    \node (B) [below=2cm of A]{\includegraphics[width=\textwidth]{drp-sample}};
-    \node (b) [right=1mm of B, yshift=2cm, rotate=-90]{\sffamily\footnotesize Dutta Roy, Pyott et al. (drp)};
-    \node (LabB) [above=2mm of B, xshift=-10.5cm]{\sffamily B) {\footnotesize drp}};
-  \end{tikzpicture}
+  \includegraphics[width=\textwidth]{parallel-coordinates}
   \caption[parallel coordinates]{The parallel coordinate plot for the
     posterior sample (given different experiment subsets): (A) using
     all three data sets (\emph{top}): Xue et al., Basu et al., and

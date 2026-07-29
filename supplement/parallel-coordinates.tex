@@ -1,0 +1,20 @@
+\documentclass{standalone}
+\usepackage{mathpazo}
+\usepackage{FiraSans}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{tikz}
+\usetikzlibrary{positioning}
+\usepackage{amsmath}
+\usepackage{amssymb}
+
+\begin{document}
+  \begin{tikzpicture}
+    \node (A) {\includegraphics[width=22cm]{xbp-sample}};
+    \node (a) [right=-1mm of A, yshift=2cm, rotate=-90]{\sffamily\footnotesize Xue et al., Basu et al., Pyott et al. (xbp)};
+    \node (LabA) [above=-1mm of A, xshift=-10.5cm]{\sffamily A) {\footnotesize xbp}};
+    \node (B) [below=0cm of A]{\includegraphics[width=22cm]{drp-sample}};
+    \node (b) [right=-1mm of B, yshift=2cm, rotate=-90]{\sffamily\footnotesize Dutta Roy, Pyott et al. (drp)};
+    \node (LabB) [above=-1mm of B, xshift=-10.5cm]{\sffamily B) {\footnotesize drp}};
+  \end{tikzpicture}
+\end{document}

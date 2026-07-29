@@ -1,6 +1,10 @@
 .PHONY: all clean
 
-all: supplement.pdf $(addsuffic svg, $(addprefix StateVars,DuttaRoy Xue Basu)) README.md
+PDF_FIGS = prof-ll.pdf product-distribution.pdf prior-linscale.pdf prior-logscale.pdf
+PNG_FIGS = $(PDF_FIGS:.pdf=.png)
+
+
+all: supplement.pdf $(addsuffix .svg, $(addprefix StateVars,DuttaRoy Xue Basu)) README.md
 
 clean:
 	latexmk -C
@@ -16,6 +20,11 @@ supplement.pdf: supplement-mcmc.pdf $(wildcard StateVars*.pdf)
 
 %.md: %.tex
 	pandoc -s -t gfm -o $@ $<
+	sed -i 's/\.pdf/\.png/g' $@
 
-README.md: supplement-mcmc.md
+%.png: %.pdf
+	pdftoppm -png -r 300 -singlefile $< $*
+
+README.md: supplement-mcmc.md $(PNG_FIGS)
 	cat $< StateVarsSVG.md > $@
+

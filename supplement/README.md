@@ -91,7 +91,7 @@ best-fitting parameters for the individual data sets are very different.
 
 <div class="figure*">
 
-<embed src="prof-ll.pdf" style="width:105.0%" />
+<embed src="prof-ll.png" style="width:105.0%" />
 
 </div>
 
@@ -186,7 +186,7 @@ each individual data source suggests.
 
 <div class="center">
 
-<embed src="product-distribution.pdf" /> \[Information in Aggregate
+<embed src="product-distribution.png" /> \[Information in Aggregate
 restricts the model’s behavior.\]Illustration of adding information
 (represented by Gaussian distributions, each with a mean and a scale)
 from two different sources results in a narrower product distribution.
@@ -261,13 +261,13 @@ appropriate and numerically more stable than uniform sampling.
 
 <div class="figure*">
 
-<embed src="prior-linscale.pdf" />
+<embed src="prior-linscale.png" />
 
 </div>
 
 <div class="figure*">
 
-<embed src="prior-logscale.pdf" />
+<embed src="prior-logscale.png" />
 
 </div>
 
@@ -298,6 +298,8 @@ accurate, but less legible representation of two of the state variables
 </div>
 
 <div class="sidewaysfigure">
+
+<embed src="parallel-coordinates.png" />
 
 </div>
 
