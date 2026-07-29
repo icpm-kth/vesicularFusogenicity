@@ -90,7 +90,7 @@ that the samples are fairly similar. Yet, the selected best-fitting
 parameters for the individual data sets are very different.
 
 <figure id="fig:prof-ll">
-<embed src="prof-ll.png" style="width:105.0%" />
+<img src="prof-ll.png" style="width:105.0%" />
 <figcaption>The (crudely) estimated profile of the likelihood function
 (estimated by binning the range of parameters and calculating the
 maximum in each bin). None of the parameters are identifiable, but
@@ -191,7 +191,7 @@ each individual data source suggests.
 
 <div class="center">
 
-<embed src="product-distribution.png" /> \[Information in Aggregate
+<img src="product-distribution.png" /> \[Information in Aggregate
 restricts the model’s behavior.\]Illustration of adding information
 (represented by Gaussian distributions, each with a mean and a scale)
 from two different sources results in a narrower product distribution.
@@ -265,7 +265,7 @@ have different units, and different scales, log-space is more
 appropriate and numerically more stable than uniform sampling.
 
 <figure id="fig:prior-densities">
-<embed src="prior-linscale.png" />
+<img src="prior-linscale.png" />
 <figcaption>The log-normal prior-density in the model’s parameter space,
 for each of the parameters. Sampling was actually performed in
 log-space. The horizontal error-bar above the curves indicates the
@@ -275,7 +275,7 @@ value.</figcaption>
 </figure>
 
 <figure id="fig:prior-logscale">
-<embed src="prior-logscale.png" />
+<img src="prior-logscale.png" />
 <figcaption>The normal prior-density in the sampling space, for each of
 the parameters. The horizontal error-bar above the curves indicates the
 approximate range for that parameter in the literature, if a range can
@@ -312,7 +312,7 @@ accurate, but less legible representation of two of the state variables
 </div>
 
 <figure id="fig:pcplot">
-<embed src="parallel-coordinates.png" />
+<img src="parallel-coordinates.png" />
 <figcaption>The parallel coordinate plot for the posterior sample (given
 different experiment subsets): (A) using all three data sets
 (<em>top</em>): Xue et al., Basu et al., and Pyott et al.; and (B) Dutta
