@@ -1,3 +1,20 @@
+---
+abstract: |
+  For this manuscript we used the MCMC sampling technique extensively.
+  Here we explain the MCMC results in more detail, as well as pointing
+  out differences between some related concepts. For the remainder of
+  this supplement, we refer to the data sets we used by the names of the
+  authors; the names are consistent with the names used in the github
+  repository for this model
+  [`icpm-kth/vesicularFusogenicity`](https://github.com/icpm-kth/vesicularFusogenicity).
+author:
+- Andrei Kramer-Miehe \<andrei.kramer@scilifelab.se\>
+bibliography:
+- references.bib
+subject: Supplement
+title: Bayesian Methods and MCMC Specifics
+---
+
 <div class="multicols">
 
 2

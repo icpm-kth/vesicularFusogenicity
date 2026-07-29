@@ -15,7 +15,7 @@ supplement.pdf: supplement-mcmc.pdf $(wildcard StateVars*.pdf)
 	pdftocairo -svg $< $@
 
 %.md: %.tex
-	pandoc -t gfm -o $@ $<
+	pandoc -s -t gfm -o $@ $<
 
 README.md: supplement-mcmc.md
 	cat $< StateVarsSVG.md > $@
