@@ -19,7 +19,7 @@ supplement.pdf: supplement-mcmc.pdf $(wildcard StateVars*.pdf)
 	pdftocairo -svg $< $@
 
 %.md: %.tex
-	pandoc -s -t gfm -o $@ $<
+	sed -e 's/\bfigure\*/figure/g' -e 's/\bsidewaysfigure\b/figure/g' $< | pandoc -s -f latex -t gfm -o $@
 	sed -i 's/\.pdf/\.png/g' $@
 
 %.png: %.pdf
