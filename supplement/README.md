@@ -83,33 +83,38 @@ This is also visible in a parallel coordinate plot of the posterior
 sample, where we mark the highest likelihood line in red (all three data
 sets) and lines that score highest for each data set individually.
 Figure <a href="#fig:pcplot" data-reference-type="ref"
-data-reference="fig:pcplot">[fig:pcplot]</a> shows two samples
-side-by-side, one sample was taken using the data sets: Xue et al., Basu
-et al., and Pyott et al.; the other used the Dutta Roy, and Pyott data
-sets. We can see that the samples are fairly similar. Yet, the selected
-best-fitting parameters for the individual data sets are very different.
+data-reference="fig:pcplot">4</a> shows two samples side-by-side, one
+sample was taken using the data sets: Xue et al., Basu et al., and Pyott
+et al.; the other used the Dutta Roy, and Pyott data sets. We can see
+that the samples are fairly similar. Yet, the selected best-fitting
+parameters for the individual data sets are very different.
 
-<div class="figure*">
-
+<figure id="fig:prof-ll">
 <embed src="prof-ll.png" style="width:105.0%" />
-
-</div>
+<figcaption>The (crudely) estimated profile of the likelihood function
+(estimated by binning the range of parameters and calculating the
+maximum in each bin). None of the parameters are identifiable, but
+nevertheless, the combined information in the posterior (correlations,
+prior, higher order dependencies) is non-zero, we still reject certein
+parametrizations and obtain good overall fits.<span id="fig:prof-ll"
+label="fig:prof-ll"></span></figcaption>
+</figure>
 
 Within the chosen prior the likelihood can be fairly flat.
 Figure <a href="#fig:prof-ll" data-reference-type="ref"
-data-reference="fig:prof-ll">[fig:prof-ll]</a> shows the estimated
-profile of the log-likelihood function[^5]. It is flat for many
-parameters within the bounds of the prior, along the profile. This does
-not mean that the experiments are completely uninformative, but it can
-explain why the maximum likelihood estimate is volatile. The location of
-the best fit (overall or per-experiment) can jump from one shallow,
-local optimum to another (an *ill-posed* problem). The sample has
-correlations (min: -0.63, max: 0.98), so the profile alone presents a
-very incomplete picture. This is apparent in the parallel coordinate
+data-reference="fig:prof-ll">1</a> shows the estimated profile of the
+log-likelihood function[^5]. It is flat for many parameters within the
+bounds of the prior, along the profile. This does not mean that the
+experiments are completely uninformative, but it can explain why the
+maximum likelihood estimate is volatile. The location of the best fit
+(overall or per-experiment) can jump from one shallow, local optimum to
+another (an *ill-posed* problem). The sample has correlations (min:
+-0.63, max: 0.98), so the profile alone presents a very incomplete
+picture. This is apparent in the parallel coordinate
 plots <a href="#fig:pcplot" data-reference-type="ref"
-data-reference="fig:pcplot">[fig:pcplot]</a> and in the classic pairs
-plot in Figure <a href="#fig:pairs" data-reference-type="ref"
-data-reference="fig:pairs">1</a>.
+data-reference="fig:pcplot">4</a> and in the classic pairs plot in
+Figure <a href="#fig:pairs" data-reference-type="ref"
+data-reference="fig:pairs">5</a>.
 
 ## Data from the Dutta Roy experiment
 
@@ -243,9 +248,9 @@ When adding data after a successful MCMC run, the R package we used
 estimation for follow-up sampling (Bayesian methods can be iterated).
 The initial prior however is Gaussian, in logarithmic space.
 Figure <a href="#fig:prior-densities" data-reference-type="ref"
-data-reference="fig:prior-densities">[fig:prior-densities]</a> shows the
-log-normal prior, as density curves, and their relationship to the
-interval we found in the literature.
+data-reference="fig:prior-densities">2</a> shows the log-normal prior,
+as density curves, and their relationship to the interval we found in
+the literature.
 Figure <a href="#fig:prior-logspace" data-reference-type="ref"
 data-reference="fig:prior-logspace">[fig:prior-logspace]</a> shows the
 same information, but in the actual sampling space, as normal
@@ -259,17 +264,26 @@ for that approach rather than log-normal priors. Because the parameters
 have different units, and different scales, log-space is more
 appropriate and numerically more stable than uniform sampling.
 
-<div class="figure*">
-
+<figure id="fig:prior-densities">
 <embed src="prior-linscale.png" />
+<figcaption>The log-normal prior-density in the model’s parameter space,
+for each of the parameters. Sampling was actually performed in
+log-space. The horizontal error-bar above the curves indicates the
+approximate range for that parameter in the literature, if a range could
+be found. The red vertical line indicates the default
+value.</figcaption>
+</figure>
 
-</div>
-
-<div class="figure*">
-
+<figure id="fig:prior-logscale">
 <embed src="prior-logscale.png" />
-
-</div>
+<figcaption>The normal prior-density in the sampling space, for each of
+the parameters. The horizontal error-bar above the curves indicates the
+approximate range for that parameter in the literature, if a range can
+be found, otherwise it is our assumption of a reasonable range. The
+prior distribution covers space outside the ranges. The red vertical
+line indicates the starting position we chose for all Markov chains (the
+default value).</figcaption>
+</figure>
 
 # State Variables
 
@@ -297,11 +311,21 @@ accurate, but less legible representation of two of the state variables
 
 </div>
 
-<div class="sidewaysfigure">
-
+<figure id="fig:pcplot">
 <embed src="parallel-coordinates.png" />
-
-</div>
+<figcaption>The parallel coordinate plot for the posterior sample (given
+different experiment subsets): (A) using all three data sets
+(<em>top</em>): Xue et al., Basu et al., and Pyott et al.; and (B) Dutta
+Roy, Pyott data set (<em>bottom</em>) – these two plots represent two
+different samples taken. Within each plot, we mark the lines that result
+in the best fit one data set at a time. Parameters, when simulated lead
+to trajectories, the best fitting parameter vector is marked for each
+data set, and overall (red). Parameters that fit one data set well, can
+be quite far apart from parameters that fit a different data set well.
+The sample taken with fewer data-points is wider, which makes sense as
+it contains less information.<span id="fig:pcplot"
+label="fig:pcplot"></span></figcaption>
+</figure>
 
 <figure id="fig:pairs">
 <img src="xbp-pairs-sample.png" />
