@@ -1,6 +1,6 @@
 .PHONY: all clean
 
-PDF_FIGS = prof-ll.pdf product-distribution.pdf prior-linscale.pdf prior-logscale.pdf
+PDF_FIGS = prof-ll.pdf product-distribution.pdf prior-linscale.pdf prior-logscale.pdf parallel-coordinates.pdf
 PNG_FIGS = $(PDF_FIGS:.pdf=.png)
 
 
@@ -26,6 +26,6 @@ supplement.pdf: supplement-mcmc.pdf $(wildcard StateVars*.pdf)
 %.png: %.pdf
 	pdftoppm -png -r 300 -singlefile $< $*
 
-README.md: supplement-mcmc.md $(PNG_FIGS)
+README.md: supplement-mcmc.md StateVarsSVG.md $(PNG_FIGS)
 	cat $< StateVarsSVG.md > $@
 

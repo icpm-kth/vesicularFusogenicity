@@ -355,6 +355,8 @@ diagonal).<span id="fig:pairs" label="fig:pairs"></span></figcaption>
     two concepts
 
 [^8]: in some way
+
+
 ![State Variables Basu](./StateVarsBasu.svg)
 ![State Variables Xue](./StateVarsXue.svg)
 ![State Variables Dutta-Roy](./StateVarsDuttaRoy.svg)
